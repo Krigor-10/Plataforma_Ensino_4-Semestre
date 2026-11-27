@@ -246,6 +246,34 @@ describe("ConteudosScreen - trilha do curso compacta: linha de conteudo", () => 
     expect(screen.getByText("Abrir ›")).toBeTruthy();
   });
 
+  test("texto escrito na plataforma pendente mostra 'Ler' (nao so 'Concluir') - teste do app 27/11", async () => {
+    await render(
+      <ConteudosScreen
+        onRecarregar={jest.fn()}
+        onSessionExpired={jest.fn()}
+        snapshot={montarComUmConteudo(1, { arquivoUrl: "", corpoTexto: "Bem-vindo ao curso." })}
+      />
+    );
+    await abrirModulo();
+
+    expect(screen.getByText("Ler ›")).toBeTruthy();
+    expect(screen.queryByText("Concluir")).toBeNull();
+    expect(screen.getByLabelText(/Abrir PDF 1000, Texto/)).toBeTruthy();
+  });
+
+  test("texto sem corpo e sem arquivo continua so com 'Concluir'", async () => {
+    await render(
+      <ConteudosScreen
+        onRecarregar={jest.fn()}
+        onSessionExpired={jest.fn()}
+        snapshot={montarComUmConteudo(1, { arquivoUrl: "", corpoTexto: "" })}
+      />
+    );
+    await abrirModulo();
+
+    expect(screen.getByText("Concluir")).toBeTruthy();
+  });
+
   test("imagem pendente mostra 'Ver'", async () => {
     await render(<ConteudosScreen onRecarregar={jest.fn()} onSessionExpired={jest.fn()} snapshot={montarComUmConteudo(5)} />);
     await abrirModulo();
@@ -277,6 +305,36 @@ describe("ConteudosScreen - trilha do curso compacta: linha de conteudo", () => 
     // tela) - por isso precisa de includeHiddenElements aqui.
     expect(screen.getByTestId("selo-concluido", { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByText("Concluído")).toBeNull();
+  });
+
+  test("quiz enviado com tentativa sobrando conta como concluido no modulo (teste do app 27/11)", async () => {
+    mockRouteParams = { cursoId: 10 };
+    const snapshot = montarSnapshotCurso({
+      avaliacoes: [
+        {
+          id: 6001,
+          cursoId: 10,
+          moduloId: 100,
+          conteudoDidaticoId: null,
+          titulo: "Quiz enviado",
+          tipoAvaliacao: 1,
+          totalQuestoes: 2,
+          tentativasPermitidas: 2,
+          tentativasRealizadas: 1,
+          tentativasRestantes: 1,
+          progressoLiberado: true,
+          dataAbertura: null,
+          dataFechamento: null
+        }
+      ],
+      conteudos: [conteudoPdf(1000)],
+      modulos: [{ id: 100, cursoId: 10, titulo: "Fundamentos", dataCriacao: "2026-01-01" }],
+      progressoConteudos: [{ conteudoDidaticoId: 1000, percentualConclusao: 100 }]
+    });
+
+    await render(<ConteudosScreen onRecarregar={jest.fn()} onSessionExpired={jest.fn()} snapshot={snapshot} />);
+
+    expect(screen.getByLabelText(/2 de 2 concluídos/)).toBeTruthy();
   });
 
   test("quiz disponivel mostra 'Responder'", async () => {

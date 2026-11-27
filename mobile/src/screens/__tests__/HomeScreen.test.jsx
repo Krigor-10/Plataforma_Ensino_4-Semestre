@@ -70,6 +70,34 @@ function montarSnapshotComCursoEmAndamento(extra = {}) {
   });
 }
 
+describe("HomeScreen - aluno recem-matriculado (teste do app 27/11)", () => {
+  test("curso sem registro de progresso aparece como 0% e com 'Continue estudando'", async () => {
+    const snapshot = montarSnapshot({
+      cursos: [CURSO_WEB],
+      matriculas: [{ id: 1, cursoId: 10, status: "Aprovada" }],
+      modulos: [{ id: 100, cursoId: 10, titulo: "APIs e Integração", dataCriacao: "2026-01-01" }],
+      conteudos: [CONTEUDO_PROXIMO],
+      progressos: []
+    });
+
+    await render(<HomeScreen onAbrirAba={jest.fn()} snapshot={snapshot} usuario={{ nome: "Aluno Demo" }} />);
+
+    expect(screen.getByText("CONTINUE ESTUDANDO")).toBeTruthy();
+    expect(screen.getByText("0% concluído")).toBeTruthy();
+  });
+
+  test("curso com pagamento pendente nao aparece", async () => {
+    const snapshot = {
+      ...montarSnapshot({ cursos: [CURSO_WEB], matriculas: [{ id: 1, cursoId: 10, status: "Aprovada" }], progressos: [] }),
+      pagamentos: [{ id: 5, matriculaId: 1, status: 1 }]
+    };
+
+    await render(<HomeScreen onAbrirAba={jest.fn()} snapshot={snapshot} usuario={{ nome: "Aluno Demo" }} />);
+
+    expect(screen.queryByText("CONTINUE ESTUDANDO")).toBeNull();
+  });
+});
+
 describe("HomeScreen - estilo da referencia", () => {
   test("'Acesso rapido' nao renderiza mais", async () => {
     const snapshot = montarSnapshotComCursoEmAndamento();

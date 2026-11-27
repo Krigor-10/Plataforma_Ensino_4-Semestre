@@ -47,12 +47,19 @@ const PAGAMENTO_PENDENTE = 1;
 const PAGAMENTO_PAGO = 2;
 // Tipos abertos dentro do app (modal) com conclusao automatica - ver
 // pendencia_auditoria_conteudos_conclusao_exclusao_visualizacao (item B) na
-// memoria do projeto. Texto (1) e Link externo (4) continuam com handoff
-// via Linking e conclusao manual, fora do escopo pedido.
+// memoria do projeto. Link externo (4) continua com handoff via Linking.
+// Texto (1) escrito na plataforma (corpoTexto) tambem abre no visualizador
+// (teste do app em 27/11: antes o aluno so tinha "Concluir" e nunca via o
+// texto); Texto so com arquivo anexado segue o caminho do arquivo.
+const TIPO_TEXTO = 1;
 const TIPO_PDF = 2;
 const TIPO_VIDEO = 3;
 const TIPO_IMAGEM = 5;
 const TIPOS_COM_VISUALIZADOR_INTEGRADO = new Set([TIPO_PDF, TIPO_VIDEO, TIPO_IMAGEM]);
+
+function ehTextoParaLer(conteudo) {
+  return Number(conteudo?.tipoConteudo) === TIPO_TEXTO && Boolean(String(conteudo?.corpoTexto || "").trim());
+}
 
 // Monta uma lista plana de linhas (conteudo + quiz vinculado + quiz solto do
 // modulo) na ordem de exibicao, pra renderizar o modulo como uma lista unica
@@ -107,6 +114,9 @@ const TEXTO_MOTIVO_BLOQUEIO_CONTEUDO = {
 };
 
 function obterRotuloAcaoConteudo(tipoConteudo) {
+  if (Number(tipoConteudo) === TIPO_TEXTO) {
+    return "Ler";
+  }
   if (Number(tipoConteudo) === TIPO_IMAGEM) {
     return "Ver";
   }
@@ -131,8 +141,12 @@ function contarItensModulo(modulo) {
       }
       return;
     }
+    // Teste do app em 27/11: quiz enviado com tentativa sobrando nao contava
+    // ("2 de 3 concluidos" com o curso em 100%). Enviado uma vez ja conta,
+    // como no servidor (progresso) e na trava da trilha (lib/conteudos.js).
     const disponibilidade = obterDisponibilidadeAvaliacao(linha.dado);
-    if (!disponibilidade.podeRealizar && disponibilidade.tone === "neutro") {
+    const enviado = Number(linha.dado.tentativasRealizadas || 0) > 0;
+    if (enviado || (!disponibilidade.podeRealizar && disponibilidade.tone === "neutro")) {
       concluidos += 1;
     }
   });
@@ -442,6 +456,12 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
   }
 
   async function abrirConteudo(conteudo) {
+    if (ehTextoParaLer(conteudo)) {
+      setConteudoVisualizando(conteudo);
+      setUrlVisualizando(null);
+      return;
+    }
+
     const caminho = conteudo.arquivoUrl || conteudo.linkUrl;
     if (!caminho) {
       return;
@@ -889,10 +909,11 @@ function LinhaConteudo({ abrirConteudo, conteudoProcessando, linha, marcarConclu
 
   if (linha.tipo === "conteudo") {
     const conteudo = linha.dado;
+    const textoParaLer = ehTextoParaLer(conteudo);
     const temArquivo = Boolean(conteudo.arquivoUrl || conteudo.linkUrl);
     const processando = conteudoProcessando === conteudo.id;
-    const tocavel = temArquivo && !conteudo.bloqueado;
-    const comVisualizadorIntegrado = TIPOS_COM_VISUALIZADOR_INTEGRADO.has(conteudo.tipoConteudo);
+    const tocavel = (temArquivo || textoParaLer) && !conteudo.bloqueado;
+    const comVisualizadorIntegrado = textoParaLer || TIPOS_COM_VISUALIZADOR_INTEGRADO.has(conteudo.tipoConteudo);
     const rotuloAcao = obterRotuloAcaoConteudo(conteudo.tipoConteudo);
 
     const corpo = (

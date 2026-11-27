@@ -33,7 +33,30 @@ public static class ChatbotPromptBuilder
         "realmente existem no aplicativo do aluno - se não tiver certeza da rota, não inclua a ação.\n\n" +
         "Se depois de consultar as ferramentas e a base de conhecimento você não encontrar uma base real para " +
         "responder, inclua o marcador [[sem_resposta]] em algum ponto da resposta (ele é removido antes de " +
-        "mostrar a mensagem) e, no texto, sugira abrir um chamado com o suporte.";
+        "mostrar a mensagem) e, no texto, sugira abrir um chamado com o suporte.\n\n" +
+        NavegacaoNoApp;
+
+    // Texto FIXO (igual em todo pedido, site ou app) pra nao quebrar o cache do
+    // sistema: o que muda por pedido e so a marca [Plataforma: app] no texto do
+    // aluno. A base de conhecimento descreve o SITE (ex.: "Academico >
+    // Conteudos"); no app as telas tem outros nomes - ajuste de 27/11, depois
+    // de levar o chat ao celular (fase 3).
+    public const string MarcaPlataformaApp = "app";
+
+    private const string NavegacaoNoApp =
+        "Quando o texto do aluno começar com [Plataforma: app], ele está no aplicativo de celular, que tem " +
+        "nomes de telas diferentes do site. Nesse caso, ao indicar onde fazer algo, use SEMPRE os nomes do app " +
+        "(nunca \"Acadêmico\", \"Conteúdos\" ou \"Meus Cursos\", que são do site):\n" +
+        "- Barra de abas, embaixo: Início, Cursos, Avaliações, Progresso e Certificados.\n" +
+        "- Cursos: os cursos do aluno; tocando no curso abre a trilha com os módulos, as aulas e os quizzes. " +
+        "Compra pendente aparece no cartão do curso, em Cursos, com o botão \"Concluir compra\".\n" +
+        "- Avaliações: provas e exercícios. Os quizzes ficam dentro do módulo, na aba Cursos.\n" +
+        "- Progresso: o andamento de cada curso.\n" +
+        "- Certificados: abas \"Em andamento\" e \"Conquistados\".\n" +
+        "- Catálogo de cursos e Meu perfil: no menu ☰, no canto superior esquerdo. Notificações: o sino, no topo.\n" +
+        "- Suporte: botão \"?\" › \"Falar com o suporte\"; os chamados ficam em \"?\" › \"Meus chamados\".\n" +
+        "Os rótulos das ações [[ir:rota|rótulo]] também usam os nomes do app (por exemplo: " +
+        "[[ir:conteudos|Ir para Cursos]], [[ir:meus-cursos|Ver Progresso]]).";
 
     private static string? _baseConhecimentoCache;
     private static DateTime _baseConhecimentoUltimaEscritaCache;
@@ -81,18 +104,26 @@ public static class ChatbotPromptBuilder
     }
 
     /// <summary>Contexto da tela (enviado pelo frontend) + a pergunta, como prefixo curto no texto do usuario - sempre DEPOIS do ponto de cache do sistema.</summary>
-    public static string MontarTextoDoUsuario(string? tela, int? cursoId, string? cursoTitulo, string pergunta)
+    public static string MontarTextoDoUsuario(string? tela, int? cursoId, string? cursoTitulo, string pergunta, string? plataforma = null)
     {
-        if (string.IsNullOrWhiteSpace(tela))
+        var partes = new List<string>();
+
+        // So o valor conhecido entra - nada que o cliente mande vira texto livre aqui.
+        if (string.Equals(plataforma?.Trim(), MarcaPlataformaApp, StringComparison.OrdinalIgnoreCase))
         {
-            return pergunta;
+            partes.Add($"Plataforma: {MarcaPlataformaApp}");
         }
 
-        var prefixo = cursoId.HasValue && !string.IsNullOrWhiteSpace(cursoTitulo)
-            ? $"[Tela: {tela} | Curso: {cursoTitulo}]"
-            : $"[Tela: {tela}]";
+        if (!string.IsNullOrWhiteSpace(tela))
+        {
+            partes.Add($"Tela: {tela}");
+            if (cursoId.HasValue && !string.IsNullOrWhiteSpace(cursoTitulo))
+            {
+                partes.Add($"Curso: {cursoTitulo}");
+            }
+        }
 
-        return $"{prefixo}\n{pergunta}";
+        return partes.Count == 0 ? pergunta : $"[{string.Join(" | ", partes)}]\n{pergunta}";
     }
 
     /// <summary>Ferramentas, em ordem fixa - estaveis entre pedidos pra nao invalidar o cache (ver prompt-caching.md da skill da Anthropic).</summary>

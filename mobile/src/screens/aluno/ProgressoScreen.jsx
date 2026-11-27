@@ -30,9 +30,13 @@ const ABA_CERTIFICADOS_CONQUISTADOS = "conquistados";
 // cai no fallback "Em andamento": tecnicamente ja cumpriu tudo, mas sem
 // CertificadoEmitidoEm preenchido ainda, mostrar "🏆 Certificado" aqui
 // seria antecipar um dado que o servidor ainda nao gravou.
-function obterSeloCurso(situacao, percentual) {
+export function obterSeloCurso(situacao, percentual) {
   if (situacao === "Emitido") {
     return { cor: cores.sucesso, fundo: cores.sucessoFundo, rotulo: "🏆 Certificado" };
+  }
+  // Teste do app em 27/11: revogado pelo Admin caia no "Em andamento".
+  if (situacao === "Revogado") {
+    return { cor: cores.erro, fundo: cores.erroFundo, rotulo: "Certificado revogado" };
   }
   if (situacao === "AguardandoCorrecao") {
     return { cor: cores.aviso, fundo: cores.avisoFundo, rotulo: "Aguardando correção" };

@@ -2,7 +2,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import EstadoVazio from "../../components/EstadoVazio.jsx";
+import { useAssistente } from "../../components/chatbot/AssistenteContexto.jsx";
 import { apiRequest, ApiError } from "../../lib/api.js";
+import { extrairChamadoDoLink } from "../../lib/chatbot.js";
 import { formatDate } from "../../lib/format.js";
 import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
 
@@ -12,13 +14,16 @@ const ICONE_TIPO = {
   AvaliacaoCorrigida: "clipboard",
   ConteudoPublicado: "book",
   PagamentoConfirmado: "card",
-  CertificadoEmitido: "ribbon"
+  CertificadoEmitido: "ribbon",
+  ChamadoNovo: "chatbubbles",
+  ChamadoNovaMensagem: "chatbubbles"
 };
 
 export default function NotificacoesScreen({ onNotificacoesAtualizadas, onSessionExpired }) {
   const [notificacoes, setNotificacoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const assistente = useAssistente();
 
   useEffect(() => {
     let ativo = true;
@@ -53,6 +58,16 @@ export default function NotificacoesScreen({ onNotificacoesAtualizadas, onSessio
 
   const naoLidas = notificacoes.filter((item) => !item.lida).length;
 
+  // Notificacao de chamado (Link "/chamados/{id}") abre o chamado no
+  // Assistente CodeRyse, como no web (fase 3 do chatbot).
+  function tocarNotificacao(notificacao) {
+    const chamadoId = extrairChamadoDoLink(notificacao.link);
+    if (chamadoId && assistente) {
+      assistente.abrirChamado(chamadoId);
+    }
+    marcarComoLida(notificacao);
+  }
+
   async function marcarComoLida(notificacao) {
     if (notificacao.lida) {
       return;
@@ -83,7 +98,7 @@ export default function NotificacoesScreen({ onNotificacoesAtualizadas, onSessio
     <View style={estilos.container}>
       {naoLidas > 0 ? (
         <View style={estilos.cabecalho}>
-          <TouchableOpacity onPress={marcarTodasComoLidas} style={estilos.marcarTodas}>
+          <TouchableOpacity accessibilityRole="button" onPress={marcarTodasComoLidas} style={estilos.marcarTodas}>
             <Ionicons color={cores.textoSuave} name="checkmark-done-outline" size={14} />
             <Text style={estilos.marcarTodasTexto}>Marcar todas como lidas</Text>
           </TouchableOpacity>
@@ -101,7 +116,7 @@ export default function NotificacoesScreen({ onNotificacoesAtualizadas, onSessio
           contentContainerStyle={estilos.corpo}
           data={notificacoes}
           keyExtractor={(notificacao) => String(notificacao.id)}
-          renderItem={({ item: notificacao }) => <ItemNotificacao notificacao={notificacao} onPress={() => marcarComoLida(notificacao)} />}
+          renderItem={({ item: notificacao }) => <ItemNotificacao notificacao={notificacao} onPress={() => tocarNotificacao(notificacao)} />}
         />
       )}
     </View>
@@ -111,6 +126,7 @@ export default function NotificacoesScreen({ onNotificacoesAtualizadas, onSessio
 function ItemNotificacao({ notificacao, onPress }) {
   return (
     <TouchableOpacity
+      accessibilityHint="Marca a notificação como lida e, se for de chamado, abre o chamado"
       accessibilityLabel={`${notificacao.lida ? "Notificação lida" : "Notificação nova"}: ${notificacao.titulo}. ${notificacao.mensagem}`}
       accessibilityRole="button"
       onPress={onPress}

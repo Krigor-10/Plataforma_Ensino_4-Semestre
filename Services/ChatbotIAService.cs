@@ -51,7 +51,7 @@ public class ChatbotIAService : IChatbotIAService
             throw new InvalidOperationException("O Assistente CodeRyse nao esta configurado neste ambiente.");
         }
 
-        var textoDoUsuario = ChatbotPromptBuilder.MontarTextoDoUsuario(contexto?.Tela, contexto?.CursoId, contexto?.CursoTitulo, textoNovaMensagem);
+        var textoDoUsuario = ChatbotPromptBuilder.MontarTextoDoUsuario(contexto?.Tela, contexto?.CursoId, contexto?.CursoTitulo, textoNovaMensagem, contexto?.Plataforma);
 
         var mensagens = new List<object>();
         foreach (var (papel, texto) in historico.TakeLast(MaximoMensagensDeHistorico))

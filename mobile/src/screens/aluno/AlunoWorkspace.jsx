@@ -2,6 +2,9 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import AlunoHeaderBar from "../../components/AlunoHeaderBar.jsx";
+import AssistenteModal from "../../components/chatbot/AssistenteModal.jsx";
+import { AssistenteProvider } from "../../components/chatbot/AssistenteContexto.jsx";
+import BotaoAssistente from "../../components/chatbot/BotaoAssistente.jsx";
 import CabecalhoSimples from "../../components/CabecalhoSimples.jsx";
 import MenuLateral from "../../components/MenuLateral.jsx";
 import ModalConfirmarSaida from "../../components/ModalConfirmarSaida.jsx";
@@ -13,6 +16,7 @@ import CertificadoDetalheScreen from "./CertificadoDetalheScreen.jsx";
 import PerfilScreen from "./PerfilScreen.jsx";
 import NotificacoesScreen from "./NotificacoesScreen.jsx";
 import { ApiError } from "../../lib/api.js";
+import { montarContextoTela } from "../../lib/chatbot.js";
 import { EMPTY_SNAPSHOT, loadAlunoSnapshot } from "../../lib/dashboard.js";
 import { cores } from "../../lib/theme.js";
 import { ROUTES } from "../../lib/routes.js";
@@ -40,6 +44,11 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
   const [rotaAtivaChave, setRotaAtivaChave] = useState(null);
   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
   const [painelXpAberto, setPainelXpAberto] = useState(false);
+  // Assistente CodeRyse (fase 3 do chatbot): chat em tela cheia, aberto pelo
+  // botao "?", pelos atalhos "Por quê?" ou por uma notificacao de chamado.
+  const [assistenteAberto, setAssistenteAberto] = useState(false);
+  const [perguntaInicialAssistente, setPerguntaInicialAssistente] = useState(null);
+  const [chamadoInicialAssistente, setChamadoInicialAssistente] = useState(null);
 
   // Mesma lista que a Home ja usa pra "Meus cursos" (snapshot.progressos.
   // cursos) decide se o aluno tem pelo menos uma matricula com acesso
@@ -92,6 +101,29 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
     recarregar();
   }
 
+  const valorAssistente = useMemo(
+    () => ({
+      perguntar: (texto) => {
+        setPerguntaInicialAssistente({ texto, chave: Date.now() });
+        setAssistenteAberto(true);
+      },
+      abrirChamado: (chamadoId) => {
+        setChamadoInicialAssistente(chamadoId);
+        setAssistenteAberto(true);
+      }
+    }),
+    []
+  );
+
+  // Contexto da tela no momento da pergunta (aba atual e curso aberto), lido
+  // do estado do navegador - mesmas chaves que o web manda.
+  const obterContextoAssistente = useCallback(() => montarContextoTela(navigationRef.current?.getState?.()), []);
+
+  function irParaDoAssistente(rotaApp) {
+    setAssistenteAberto(false);
+    navigationRef.current?.navigate(ROUTES.ALUNO_TABS, { screen: rotaApp });
+  }
+
   function navegarDoMenu(rota) {
     setMenuAberto(false);
     navigationRef.current?.navigate(rota);
@@ -102,7 +134,10 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
     setConfirmandoSaida(true);
   }
 
+  const mostrarBotaoAssistente = rotaAtivaChave === null && !carregando && !erro && !menuAberto && !assistenteAberto;
+
   return (
+    <AssistenteProvider value={valorAssistente}>
     <View style={estilos.container}>
       <AlunoStack.Navigator
         screenListeners={({ route }) => ({
@@ -210,7 +245,22 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
       <ModalConfirmarSaida onCancelar={() => setConfirmandoSaida(false)} onConfirmar={onLogout} visivel={confirmandoSaida} />
 
       <PainelXp onFechar={() => setPainelXpAberto(false)} visivel={painelXpAberto} xp={xp} />
+
+      {mostrarBotaoAssistente ? <BotaoAssistente onPress={() => setAssistenteAberto(true)} /> : null}
+
+      <AssistenteModal
+        chamadoInicialId={chamadoInicialAssistente}
+        obterContexto={obterContextoAssistente}
+        onChamadoInicialConsumido={() => setChamadoInicialAssistente(null)}
+        onFechar={() => setAssistenteAberto(false)}
+        onIrPara={irParaDoAssistente}
+        onSessionExpired={onSessionExpired}
+        perguntaInicial={perguntaInicialAssistente}
+        usuarioId={usuario?.id ?? null}
+        visivel={assistenteAberto}
+      />
     </View>
+    </AssistenteProvider>
   );
 }
 

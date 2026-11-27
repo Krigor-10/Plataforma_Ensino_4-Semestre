@@ -10,6 +10,9 @@ public class ContextoTelaChatbotDto
     public string Tela { get; set; } = string.Empty;
     public int? CursoId { get; set; }
     public string? CursoTitulo { get; set; }
+
+    /// <summary>"app" quando a pergunta vem do aplicativo de celular (nomes de telas diferentes do site); vazio = site.</summary>
+    public string? Plataforma { get; set; }
 }
 
 public class EnviarMensagemChatbotDto

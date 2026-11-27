@@ -10,6 +10,7 @@ import { extrairNomeArquivo, resolverUrlArquivoAbsoluta } from "../lib/arquivos.
 import { obterTokenValido } from "../lib/api.js";
 import { cores, espacamentos, tipografia } from "../lib/theme.js";
 
+const TIPO_TEXTO = 1;
 const TIPO_PDF = 2;
 const TIPO_VIDEO = 3;
 const TIPO_IMAGEM = 5;
@@ -65,7 +66,8 @@ export default function VisualizadorConteudo({ conteudo, jaConcluido, onConcluir
     if (!visivel || !conteudo || jaConcluido || concluidoRef.current) {
       return;
     }
-    if (tipo === TIPO_IMAGEM || tipo === TIPO_PDF) {
+    // Texto conclui ao abrir, como imagem e PDF (mesma regra do item B).
+    if (tipo === TIPO_IMAGEM || tipo === TIPO_PDF || tipo === TIPO_TEXTO) {
       concluidoRef.current = true;
       onConcluir(conteudo.id);
     }
@@ -122,7 +124,9 @@ export default function VisualizadorConteudo({ conteudo, jaConcluido, onConcluir
         ) : null}
 
         <View style={estilos.corpo}>
-          {!visivel || !url ? null : tipo === TIPO_IMAGEM ? (
+          {!visivel ? null : tipo === TIPO_TEXTO ? (
+            <VisualizadorTexto texto={conteudo?.corpoTexto} />
+          ) : !url ? null : tipo === TIPO_IMAGEM ? (
             <VisualizadorImagem url={url} />
           ) : tipo === TIPO_VIDEO ? (
             <VisualizadorVideo onComecouAReproduzir={marcarVideoAssistido} onErro={onErroVideo} url={url} />
@@ -132,6 +136,24 @@ export default function VisualizadorConteudo({ conteudo, jaConcluido, onConcluir
         </View>
       </View>
     </Modal>
+  );
+}
+
+// Aula escrita na propria plataforma (corpoTexto, texto puro digitado pelo
+// professor num textarea na web) - teste do app em 27/11.
+function VisualizadorTexto({ texto }) {
+  const conteudo = String(texto || "").trim();
+
+  return (
+    <ScrollView contentContainerStyle={estilos.textoConteudo} style={estilos.textoScroll}>
+      {conteudo ? (
+        <Text selectable style={estilos.texto}>
+          {conteudo}
+        </Text>
+      ) : (
+        <Text style={estilos.textoVazio}>Este conteúdo ainda não tem texto.</Text>
+      )}
+    </ScrollView>
   );
 }
 
@@ -218,6 +240,10 @@ const estilos = StyleSheet.create({
   botaoIcone: { padding: 4 },
   toastContainer: { paddingHorizontal: espacamentos.xl, paddingTop: espacamentos.sm },
   corpo: { flex: 1 },
+  textoScroll: { flex: 1 },
+  textoConteudo: { padding: espacamentos.xl, paddingBottom: espacamentos.xl * 2 },
+  texto: { color: cores.texto, fontSize: tipografia.subtitulo, lineHeight: 26 },
+  textoVazio: { color: cores.textoSuave, fontSize: tipografia.corpo, textAlign: "center", marginTop: espacamentos.xl },
   imagemScroll: { flex: 1 },
   imagemScrollConteudo: { flexGrow: 1, alignItems: "center", justifyContent: "center" },
   carregandoOverlay: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center" },

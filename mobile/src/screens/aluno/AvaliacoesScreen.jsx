@@ -9,6 +9,7 @@ import { rascunhoAvaliacaoValido } from "../../lib/quizRascunho.js";
 import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
 import { useAlturaBarraAbas } from "../../lib/useAlturaBarraAbas.js";
 import AbasSegmentadas from "../../components/AbasSegmentadas.jsx";
+import AtalhoAssistente from "../../components/chatbot/AtalhoAssistente.jsx";
 import Botao from "../../components/Botao.jsx";
 import EstadoVazio from "../../components/EstadoVazio.jsx";
 import QuizModal from "../../components/QuizModal.jsx";
@@ -299,7 +300,12 @@ export default function AvaliacoesScreen({ onRecarregar, onSessionExpired, snaps
         ) : null}
 
         {bloqueada ? (
-          <Text style={estilos.cartaoStatusTexto}>{disponibilidade.mensagem}</Text>
+          <>
+            <Text style={estilos.cartaoStatusTexto}>{disponibilidade.mensagem}</Text>
+            <AtalhoAssistente
+              pergunta={`Por que não consigo fazer ${avaliacao.titulo}${avaliacao.cursoTitulo ? ` de ${avaliacao.cursoTitulo}` : ""}?`}
+            />
+          </>
         ) : concluida ? (
           <Botao onPress={() => setAvaliacaoParaRevisar(avaliacao)} style={estilos.botaoPilula} variante="secundario">
             Ver revisão

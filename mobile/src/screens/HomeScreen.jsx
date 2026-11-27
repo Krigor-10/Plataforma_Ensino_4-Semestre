@@ -7,6 +7,7 @@ import { useReducedMotion } from "react-native-reanimated";
 import BotaoContornoSeta from "../components/BotaoContornoSeta.jsx";
 import CapaCurso from "../components/CapaCurso.jsx";
 import { agruparConteudosPorCurso } from "../lib/conteudos.js";
+import { normalizeStatus } from "../lib/format.js";
 import { obterDisponibilidadeAvaliacao, TIPO_AVALIACAO_PROVA, VISUAL_TIPO_AVALIACAO } from "../lib/avaliacoes.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
 import { ROUTES } from "../lib/routes.js";
@@ -15,6 +16,7 @@ import { useAlturaBarraAbas } from "../lib/useAlturaBarraAbas.js";
 const TouchableOpacityAnimadoRN = AnimatedRN.createAnimatedComponent(TouchableOpacity);
 
 const TIPO_QUIZ = 1;
+const PAGAMENTO_PAGO = 2;
 // Mesmo visual roxo (icone+cor) ja usado pra Prova na aba Avaliacoes -
 // reaproveitado aqui pro quadrado do banner "Avaliacoes pendentes" (docs/
 // redesign-mobile/PROMPT-agente-inicio-referencia.md, item 3).
@@ -70,15 +72,36 @@ export default function HomeScreen({ onAbrirAba, onAbrirXp, snapshot, usuario, x
 
   const cursoPorId = useMemo(() => new Map(snapshot.cursos.map((curso) => [curso.id, curso])), [snapshot.cursos]);
 
-  const progressosPorCurso = useMemo(
-    () =>
-      [...(snapshot.progressos.cursos || [])].sort((a, b) => {
-        const tituloA = cursoPorId.get(a.cursoId)?.titulo || "";
-        const tituloB = cursoPorId.get(b.cursoId)?.titulo || "";
-        return tituloA.localeCompare(tituloB);
-      }),
-    [cursoPorId, snapshot.progressos.cursos]
-  );
+  // Teste do app em 27/11: o registro de progresso do curso so nasce com a
+  // primeira atividade, entao o aluno recem-matriculado nao via o curso aqui
+  // (nem "Continue estudando"), so o "Explorar catalogo". Matricula aprovada
+  // com acesso liberado (mesma regra da aba Cursos: sem pagamento ou com
+  // pagamento Pago) entra como 0%.
+  const progressosPorCurso = useMemo(() => {
+    const linhas = [...(snapshot.progressos.cursos || [])];
+    const cursosComProgresso = new Set(linhas.map((progresso) => Number(progresso.cursoId)));
+    const pagamentos = snapshot.pagamentos || [];
+
+    (snapshot.matriculas || []).forEach((matricula) => {
+      const cursoId = Number(matricula.cursoId);
+      if (normalizeStatus(matricula.status) !== "Aprovada" || cursosComProgresso.has(cursoId)) {
+        return;
+      }
+      const pagamentosDaMatricula = pagamentos.filter((pagamento) => pagamento.matriculaId === matricula.id);
+      const acessoLiberado =
+        pagamentosDaMatricula.length === 0 || pagamentosDaMatricula.some((pagamento) => pagamento.status === PAGAMENTO_PAGO);
+      if (acessoLiberado) {
+        cursosComProgresso.add(cursoId);
+        linhas.push({ matriculaId: matricula.id, cursoId, percentualConclusao: 0 });
+      }
+    });
+
+    return linhas.sort((a, b) => {
+      const tituloA = cursoPorId.get(a.cursoId)?.titulo || "";
+      const tituloB = cursoPorId.get(b.cursoId)?.titulo || "";
+      return tituloA.localeCompare(tituloB);
+    });
+  }, [cursoPorId, snapshot.matriculas, snapshot.pagamentos, snapshot.progressos.cursos]);
 
   // Mesmo agrupamento que ConteudosScreen/ProgressoScreen usam - precisamos
   // dele aqui so pra achar o proximo conteudo (material+modulo) do curso em

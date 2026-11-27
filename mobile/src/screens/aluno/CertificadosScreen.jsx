@@ -4,6 +4,7 @@ import * as Clipboard from "expo-clipboard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import AbasSegmentadas from "../../components/AbasSegmentadas.jsx";
+import AtalhoAssistente from "../../components/chatbot/AtalhoAssistente.jsx";
 import Botao from "../../components/Botao.jsx";
 import EstadoVazio from "../../components/EstadoVazio.jsx";
 import { SkeletonCertificados } from "../../components/Skeleton.jsx";
@@ -280,11 +281,11 @@ export default function CertificadosScreen({ onSessionExpired, snapshot }) {
             const corSelo = SELO_COR_POR_SITUACAO[status.situacao] || SELO_COR_POR_SITUACAO.EmAndamento;
 
             return (
+              <View key={matricula.id} style={estilos.blocoEmAndamento}>
               <TouchableOpacity
                 accessibilityHint="Abre a tela do curso na aba Cursos"
                 accessibilityLabel={`Abrir ${curso?.titulo || "curso"}`}
                 accessibilityRole="button"
-                key={matricula.id}
                 onPress={() => abrirCurso(matricula.cursoId)}
                 style={estilos.cartaoEmAndamento}
               >
@@ -305,6 +306,8 @@ export default function CertificadosScreen({ onSessionExpired, snapshot }) {
                   <View style={[estilos.barraPreenchida, { width: `${percentual}%` }]} />
                 </View>
               </TouchableOpacity>
+              <AtalhoAssistente pergunta={`O que falta para eu tirar o certificado de ${curso?.titulo || "este curso"}?`} />
+              </View>
             );
           })}
 
@@ -337,6 +340,7 @@ export default function CertificadosScreen({ onSessionExpired, snapshot }) {
                       <Botao onPress={() => abrirCurso(item.cursoId)} style={estilos.botaoConcluirCompra} variante="primario">
                         Concluir compra
                       </Botao>
+                      <AtalhoAssistente pergunta={`Meu pagamento de ${curso?.titulo || "este curso"} foi confirmado?`} />
                     </View>
                   );
                 })
@@ -352,6 +356,7 @@ export default function CertificadosScreen({ onSessionExpired, snapshot }) {
 const estilos = StyleSheet.create({
   container: { flexGrow: 1, backgroundColor: cores.fundo, padding: espacamentos.xl, gap: espacamentos.md },
   tituloSecao: { color: cores.texto, fontWeight: "700", fontSize: tipografia.subtitulo, marginTop: espacamentos.sm },
+  blocoEmAndamento: { gap: 2 },
 
   cartaoConquistado: {
     flexDirection: "row",
