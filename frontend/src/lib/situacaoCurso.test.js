@@ -1,6 +1,13 @@
 import { describe, expect, test } from "vitest";
 import { isCursoVisivelNoCatalogoPublico } from "../data/appConfig.js";
-import { cursoTravadoParaEdicao, motivoTravaEdicao, textoOrigemConversao, vinculosOpcionais } from "./situacaoCurso.js";
+import {
+  cursoEmMontagem,
+  cursoTravadoParaEdicao,
+  erroPrecoDoModelo,
+  motivoTravaEdicao,
+  textoOrigemConversao,
+  vinculosOpcionais
+} from "./situacaoCurso.js";
 
 // Pacote 7 da auditoria de 26/11: trava de edicao e catalogo por publicacao.
 describe("cursoTravadoParaEdicao", () => {
@@ -61,5 +68,29 @@ describe("vinculosOpcionais", () => {
     expect(vinculosOpcionais({ modeloCurso: 2 })).toBe(false);
     expect(vinculosOpcionais({ modeloCurso: 1, concluidoPeloProfessorEm: "2026-01-01" })).toBe(false);
     expect(vinculosOpcionais({ modeloCurso: 3, encerradoEm: "2026-01-01" })).toBe(false);
+  });
+});
+
+// Teste de fluxos de 27/11: edicao do curso so troca o modelo em montagem e o
+// preco segue o modelo.
+describe("cursoEmMontagem", () => {
+  test("so antes de concluir, encerrar ou publicar", () => {
+    expect(cursoEmMontagem({ modeloCurso: 3 })).toBe(true);
+    expect(cursoEmMontagem({ modeloCurso: 3, concluidoPeloProfessorEm: "2026-11-27" })).toBe(false);
+    expect(cursoEmMontagem({ modeloCurso: 1, encerradoEm: "2026-11-27" })).toBe(false);
+    expect(cursoEmMontagem({ modeloCurso: 1, publicadoParaVendaEm: "2026-11-27" })).toBe(false);
+    expect(cursoEmMontagem({ modeloCurso: 2, retiradoDaVendaEm: "2026-11-27" })).toBe(true);
+  });
+});
+
+describe("erroPrecoDoModelo", () => {
+  test("Gratuito = R$ 0, Pago > R$ 0, Acompanhado qualquer valor", () => {
+    expect(erroPrecoDoModelo(1, 0)).toBe("");
+    expect(erroPrecoDoModelo(1, 50)).toMatch(/Gratuito tem preco R\$ 0/);
+    expect(erroPrecoDoModelo(2, 0)).toMatch(/Pago precisa/);
+    expect(erroPrecoDoModelo(2, 29.9)).toBe("");
+    expect(erroPrecoDoModelo(3, 0)).toBe("");
+    expect(erroPrecoDoModelo(3, 150)).toBe("");
+    expect(erroPrecoDoModelo(3, -1)).toMatch(/preco valido/);
   });
 });

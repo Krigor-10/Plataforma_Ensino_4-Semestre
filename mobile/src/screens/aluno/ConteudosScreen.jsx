@@ -327,6 +327,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
           // confirmado - "so Cancelado" (desistiu/venceu) NAO libera.
           acessoLiberado: pagamentosDaMatricula.length === 0 || Boolean(pagamentoPago),
           certificadoEmitidoEm: matricula?.certificadoEmitidoEm ?? null,
+          certificadoRevogadoEm: matricula?.certificadoRevogadoEm ?? null,
           modulosConcluidos,
           modulosTotal: grupo.modulos.length,
           pagamentoPendente: Boolean(pagamentoPendente),

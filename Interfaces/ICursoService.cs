@@ -20,6 +20,7 @@ public interface ICursoService
     Task EncerrarCursoAsync(int cursoId, int coordenadorId);
     Task ReabrirCursoAsync(int cursoId, int coordenadorId);
     Task DevolverAoProfessorAsync(int cursoId, int coordenadorId, string? motivo);
+    Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo);
     Task AdicionarModuloAsync(int cursoId, Modulo novoModulo);
     Task AtribuirCoordenadorAsync(int cursoId, int coordenadorId);
     Task<Curso> DefinirImagemAsync(int cursoId, string imagemUrl);

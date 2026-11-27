@@ -218,7 +218,8 @@ export function SecaoCursosAluno({
             progresso: progressoCurso?.percentualConclusao || 0,
             ultimaPublicacao: resumoCurso?.ultimaPublicacao || null,
             notaFinal: matricula.notaFinal ?? 0,
-            certificadoEmitidoEm: matricula.certificadoEmitidoEm || null
+            certificadoEmitidoEm: matricula.certificadoEmitidoEm || null,
+            certificadoRevogadoEm: matricula.certificadoRevogadoEm || null
           };
         }),
     [cursoPorId, matriculaIdsComPagamentoPendente, matriculas, modulosPorCursoId, progressoCursoPorMatricula, resumoConteudosPorCurso, turmaPorId]
@@ -392,7 +393,11 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar }) {
     modulo.avaliacoes.some((avaliacao) => Number(avaliacao.tipoAvaliacao) !== 1)
   );
   const curso = cursoPorId.get(detalhe.cursoId) || { titulo: detalhe.curso, descricao: "", imagemUrl: "" };
-  const selo = obterSeloCursoAluno({ certificadoEmitidoEm: detalhe.certificadoEmitidoEm, progresso: percentual });
+  const selo = obterSeloCursoAluno({
+    certificadoEmitidoEm: detalhe.certificadoEmitidoEm,
+    certificadoRevogadoEm: detalhe.certificadoRevogadoEm,
+    progresso: percentual
+  });
   const kpisCurso = [
     {
       id: "modulos",
@@ -1414,7 +1419,7 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
           cursos={cursosComAvaliacao.map(({ cursoId, cursoTitulo, disponiveis, total }) => ({
             curso: cursoPorId.get(cursoId) || { id: cursoId, titulo: cursoTitulo, descricao: "" },
             resumo: `${total} avaliaca${total === 1 ? "o" : "oes"}`,
-            rodapeEsquerda: `${disponiveis} disponivel${disponiveis === 1 ? "" : "eis"}`,
+            rodapeEsquerda: `${disponiveis} ${disponiveis === 1 ? "disponivel" : "disponiveis"}`,
             badge: disponiveis > 0 ? "Disponivel" : "Sem pendencias"
           }))}
           mensagemVazia="Quando um professor publicar uma avaliacao para sua turma, ela aparecera aqui."
@@ -1700,7 +1705,8 @@ export function SecaoConteudosAluno({
         totalConteudos: 0,
         concluidos: 0,
         matriculaId: null,
-        certificadoEmitidoEm: null
+        certificadoEmitidoEm: null,
+        certificadoRevogadoEm: null
       };
 
       cursosMapeados.set(chaveCurso, curso);
@@ -1733,6 +1739,7 @@ export function SecaoConteudosAluno({
       const curso = garantirCurso(cursoId, obterTituloCursoMatricula(matricula, cursoPorId), `matricula-${matricula.id}`);
       curso.matriculaId = matricula.id;
       curso.certificadoEmitidoEm = matricula.certificadoEmitidoEm || null;
+      curso.certificadoRevogadoEm = matricula.certificadoRevogadoEm || null;
       curso.turmas.add(obterNomeTurmaMatricula(matricula, turmaPorId));
 
       (modulosPorCursoId.get(cursoId) || []).forEach((modulo) => {
@@ -2362,8 +2369,9 @@ function formatarTempoRestante(segundosRestantes) {
 // quando o certificado foi EMITIDO DE FATO (matricula.certificadoEmitidoEm,
 // preenchido por EmissaoCertificadoService) - nao so por progresso() >= 100,
 // que pode terminar antes da emissao (nota final, criterios do curso etc.).
+// Revogado pelo Admin (pacote 4) nao conta como emitido (teste dos perfis 27/11).
 export function obterSeloCursoAluno(curso) {
-  if (curso.certificadoEmitidoEm) {
+  if (curso.certificadoEmitidoEm && !curso.certificadoRevogadoEm) {
     return "🏆 Certificado emitido";
   }
 

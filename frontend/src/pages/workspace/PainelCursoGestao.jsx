@@ -382,8 +382,10 @@ export default function PainelCursoGestao({
   // do catalogo/da venda.
   const temCicloDeEncerramento = ehAcompanhado || ehGratuito;
   const cursoPublicado = Boolean(curso.publicadoParaVendaEm);
+  // Teste de fluxos de 27/11: o Admin devolve o Pago (que nao passa pelo
+  // coordenador e pode nem ter um); o coordenador, os demais.
   const podeDevolverAoProfessor =
-    !ehAdmin && Boolean(curso.concluidoPeloProfessorEm) && !curso.encerradoEm && !cursoPublicado;
+    (!ehAdmin || ehPagoPacote) && Boolean(curso.concluidoPeloProfessorEm) && !curso.encerradoEm && !cursoPublicado;
   const pacoteTravadoNaVenda = cursoPublicado;
   // Round 6 (plano fluxo-venda-cursos): Gratuito encerrado (fora do
   // catalogo) abre a janela pra virar pacote; PagoPacote reabre a mesma

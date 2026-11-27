@@ -157,17 +157,30 @@ public class Curso
         EncerradoEm = momento ?? DateTime.UtcNow;
     }
 
+    // Reabrir e devolver voltam o curso para a montagem: a marca "retirado da
+    // venda" sai junto, senao a situacao ficaria "Fora de venda" durante todo o
+    // novo ciclo (teste de fluxos de 27/11) em vez de Em andamento/Aguardando.
     public void Reabrir()
     {
         EncerradoPorId = null;
         EncerradoEm = null;
+        RetiradoDaVendaEm = null;
     }
 
     public void DesfazerConclusao()
     {
         ConcluidoPeloProfessorId = null;
         ConcluidoPeloProfessorEm = null;
+        RetiradoDaVendaEm = null;
     }
+
+    /// <summary>
+    /// Em montagem: ainda nao concluido, encerrado nem publicado. So nesta fase
+    /// o Admin troca o modelo pela edicao do curso; depois disso a troca e a
+    /// conversao de "Preparar para venda" (CursoService.DefinirPacoteAsync).
+    /// </summary>
+    public bool EstaEmMontagem() =>
+        !ConcluidoPeloProfessorEm.HasValue && !EncerradoEm.HasValue && !PublicadoParaVendaEm.HasValue;
 
     /// <summary>
     /// Regra unica de "curso aceita edicao de conteudo/avaliacao/modulo",

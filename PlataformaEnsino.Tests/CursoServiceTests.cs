@@ -210,14 +210,25 @@ public class CursoServiceTests
     }
 
     [Fact]
-    public async Task AtualizarCursoAsync_GratuitoPublicadoViraAcompanhado_LimpaPublicacaoEDestravaEdicao()
+    public async Task AtualizarCursoAsync_GratuitoTiradoDoCatalogoViraAcompanhado_LimpaPublicacaoEDestravaEdicao()
     {
+        // O caso do Python (27/11): Gratuito em montagem marcado como publicado.
+        // Publicado nao troca de modelo; tirado do catalogo, troca e a marca sai.
         var context = TestContextFactory.Criar();
         var service = CriarService(context);
         var curso = CriarCurso(context, ModeloCurso.Gratuito);
         curso.PublicarParaVenda();
         context.SaveChanges();
-        Assert.False(curso.AceitaEdicao());
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
+        {
+            Titulo = curso.Titulo,
+            Preco = 0,
+            ModeloCurso = ModeloCurso.Acompanhado
+        }));
+
+        curso.DespublicarDaVenda();
+        context.SaveChanges();
 
         var atualizado = await service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
         {
@@ -230,6 +241,128 @@ public class CursoServiceTests
         Assert.Null(atualizado.RetiradoDaVendaEm);
         Assert.True(atualizado.AceitaEdicao());
         Assert.True(atualizado.DisponivelParaNovosAlunos);
+    }
+
+    [Theory]
+    [InlineData(ModeloCurso.Gratuito, 50)]
+    [InlineData(ModeloCurso.PagoPacote, 0)]
+    public async Task AtualizarCursoAsync_PrecoQueNaoBateComOModelo_LancaArgumentException(ModeloCurso modelo, decimal preco)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, modelo);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
+        {
+            Titulo = curso.Titulo,
+            Preco = preco,
+            ModeloCurso = modelo
+        }));
+    }
+
+    [Theory]
+    [InlineData(ModeloCurso.Gratuito, 50)]
+    [InlineData(ModeloCurso.PagoPacote, 0)]
+    public async Task CriarCursoAsync_PrecoQueNaoBateComOModelo_LancaArgumentException(ModeloCurso modelo, decimal preco)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.CriarCursoAsync(new CriarCursoDto
+        {
+            Titulo = "Curso novo",
+            Preco = preco,
+            ModeloCurso = modelo
+        }, 1));
+    }
+
+    [Fact]
+    public async Task AtualizarCursoAsync_AcompanhadoEncerradoNaoViraPagoPelaEdicao()
+    {
+        // Converter e pela janela "Preparar para venda" (DefinirPacoteAsync),
+        // que registra a origem e confere as questoes dissertativas.
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = await CriarCursoEncerradoAsync(context, service, ModeloCurso.Acompanhado);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
+        {
+            Titulo = curso.Titulo,
+            Preco = 99.9m,
+            ModeloCurso = ModeloCurso.PagoPacote
+        }));
+        Assert.Equal(ModeloCurso.Acompanhado, context.Cursos.AsNoTracking().Single(c => c.Id == curso.Id).ModeloCurso);
+    }
+
+    [Fact]
+    public async Task AtualizarCursoAsync_EmMontagemTrocaDeModelo()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, ModeloCurso.Acompanhado);
+
+        var atualizado = await service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
+        {
+            Titulo = curso.Titulo,
+            Preco = 0,
+            ModeloCurso = ModeloCurso.Gratuito
+        });
+
+        Assert.Equal(ModeloCurso.Gratuito, atualizado.ModeloCurso);
+    }
+
+    [Fact]
+    public async Task DevolverPagoAoProfessorComoAdminAsync_PagoSemCoordenadorTiradoDaVenda_Destrava()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, ModeloCurso.PagoPacote);
+        curso.ConcluirPeloProfessor(1);
+        curso.PublicarParaVenda();
+        curso.DespublicarDaVenda();
+        context.SaveChanges();
+        Assert.False(curso.AceitaEdicao());
+
+        await service.DevolverPagoAoProfessorComoAdminAsync(curso.Id, "corrigir aula 2");
+
+        var noBanco = context.Cursos.AsNoTracking().Single(c => c.Id == curso.Id);
+        Assert.True(noBanco.AceitaEdicao());
+        Assert.Null(noBanco.RetiradoDaVendaEm);
+        Assert.Equal(SituacaoCurso.EmAndamento, SituacaoCurso.Calcular(noBanco));
+    }
+
+    [Theory]
+    [InlineData(ModeloCurso.Acompanhado)]
+    [InlineData(ModeloCurso.Gratuito)]
+    public async Task DevolverPagoAoProfessorComoAdminAsync_ForaDoPago_LancaInvalidOperationException(ModeloCurso modelo)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, modelo);
+        curso.ConcluirPeloProfessor(1);
+        context.SaveChanges();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.DevolverPagoAoProfessorComoAdminAsync(curso.Id, null));
+    }
+
+    [Fact]
+    public void Reabrir_CursoQueJaFoiVendido_VoltaAoCicloNormal()
+    {
+        // Antes ficava "Fora de venda" durante todo o novo ciclo.
+        var curso = new Curso { Titulo = "x", ModeloCurso = ModeloCurso.Gratuito };
+        curso.ConcluirPeloProfessor(1);
+        curso.Encerrar(3);
+        curso.PublicarParaVenda();
+        curso.DespublicarDaVenda();
+        Assert.Equal(SituacaoCurso.ForaDeVenda, SituacaoCurso.Calcular(curso));
+
+        curso.Reabrir();
+        curso.DesfazerConclusao();
+        Assert.Equal(SituacaoCurso.EmAndamento, SituacaoCurso.Calcular(curso));
+
+        curso.ConcluirPeloProfessor(1);
+        Assert.Equal(SituacaoCurso.AguardandoCoordenador, SituacaoCurso.Calcular(curso));
     }
 
     [Fact]

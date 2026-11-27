@@ -91,18 +91,20 @@ public class MatriculaService : IMatriculaService
 
             if (pagamentoPendente is null)
             {
-                var jaPagou = matriculaAprovada.Pagamentos.Any(p => p.Status == StatusPagamento.Pago);
                 var precoAtual = await _context.Cursos
                     .Where(curso => curso.Id == cursoId)
                     .Select(curso => curso.Preco)
                     .FirstOrDefaultAsync();
 
-                // So Pago (ou curso gratuito, sem cobranca nenhuma pra fazer)
-                // continua "Você já tem este curso." - matricula com so
-                // Pagamentos Cancelados (desistiu ou venceu, ver
-                // PagamentoVencimentoExecutor) pode comprar de novo, pelo
-                // preco ATUAL do curso (nao o congelado na matricula antiga).
-                if (jaPagou || precoAtual <= 0)
+                // So matricula com TODOS os pagamentos Cancelados (desistiu ou
+                // venceu, ver PagamentoVencimentoExecutor) compra de novo, pelo
+                // preco ATUAL do curso. Sem pagamento nenhum o aluno entrou de
+                // graca - inclusive quando o curso era Gratuito/Acompanhado sem
+                // preco e depois foi convertido em Pago (teste de 27/11: era
+                // cobrado de novo por um curso que ja tinha).
+                var soPagamentosCancelados = matriculaAprovada.Pagamentos.Count > 0 &&
+                    matriculaAprovada.Pagamentos.All(p => p.Status == StatusPagamento.Cancelado);
+                if (!soPagamentosCancelados || precoAtual <= 0)
                 {
                     throw new InvalidOperationException("Você já tem este curso.");
                 }

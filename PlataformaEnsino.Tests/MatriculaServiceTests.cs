@@ -330,6 +330,23 @@ public class MatriculaServiceTests
     }
 
     [Fact]
+    public async Task ComprarCursoAsync_EntrouGratisECursoVirouPago_NaoCobraDeNovo()
+    {
+        // Teste de 27/11: Gratuito convertido em Pago cobrava quem ja tinha o curso.
+        var (service, context) = CriarService();
+        var curso = CriarCurso(context);
+        var aluno = CriarAluno(context);
+        await service.ComprarCursoAsync(aluno.Id, curso.Id);
+
+        curso.ConverterPara(ModeloCurso.PagoPacote, 49.90m);
+        curso.PublicarParaVenda();
+        context.SaveChanges();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.ComprarCursoAsync(aluno.Id, curso.Id));
+        Assert.Empty(context.Pagamentos.Where(p => p.Matricula!.AlunoId == aluno.Id));
+    }
+
+    [Fact]
     public async Task ComprarCursoAsync_CursoGratuitoJaIniciado_LancaInvalidOperation()
     {
         var (service, context) = CriarService();

@@ -120,6 +120,17 @@ describe("GradeCursosConteudos - cartao", () => {
     expect(screen.getByText("🏆 Certificado")).toBeTruthy();
   });
 
+  test("certificado revogado pelo Admin nao mostra o selo 'Certificado'", async () => {
+    const itens = [
+      montarItem({ certificadoEmitidoEm: "2026-08-28T00:00:00Z", certificadoRevogadoEm: "2026-11-27T00:00:00Z", progresso: 100 })
+    ];
+
+    await render(<GradeCursosConteudos {...montarProps(itens)} />);
+
+    expect(screen.getByText("✓ Concluído")).toBeTruthy();
+    expect(screen.queryByText("🏆 Certificado")).toBeNull();
+  });
+
   test("compra pendente mostra a etiqueta âmbar, 'Concluir compra' e 'Desistir', chamando os mesmos callbacks", async () => {
     const onConcluirCompra = jest.fn();
     const onDesistir = jest.fn();

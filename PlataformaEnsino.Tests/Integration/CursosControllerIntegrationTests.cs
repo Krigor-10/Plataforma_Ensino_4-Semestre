@@ -107,7 +107,7 @@ public class CursosControllerIntegrationTests : IClassFixture<ApiWebApplicationF
             titulo = curso.Titulo,
             descricao = curso.Descricao,
             preco = 149.90m,
-            modeloCurso = (int)ModeloCurso.Gratuito
+            modeloCurso = (int)ModeloCurso.PagoPacote
         });
 
         Assert.Equal(HttpStatusCode.OK, resposta.StatusCode);
@@ -116,7 +116,7 @@ public class CursosControllerIntegrationTests : IClassFixture<ApiWebApplicationF
         var context = scope.ServiceProvider.GetRequiredService<PlataformaContext>();
         var cursoAtualizado = await context.Cursos.AsNoTracking().FirstAsync(c => c.Id == curso.Id);
         Assert.Equal(149.90m, cursoAtualizado.Preco);
-        Assert.Equal(ModeloCurso.Gratuito, cursoAtualizado.ModeloCurso);
+        Assert.Equal(ModeloCurso.PagoPacote, cursoAtualizado.ModeloCurso);
     }
 
     // ---------- POST /Cursos (ajuste de responsabilidades - criar curso so pelo Admin) ----------

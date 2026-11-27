@@ -16,7 +16,7 @@ import { getCourseCover } from "../../data/courseCovers.js";
 import { resolverImagemCurso } from "../../lib/courseImage.js";
 import PainelCursoGestao from "./PainelCursoGestao.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
-import { abaAdminDoCurso, textoOrigemConversao, vinculosOpcionais } from "../../lib/situacaoCurso.js";
+import { abaAdminDoCurso, cursoEmMontagem, erroPrecoDoModelo, textoOrigemConversao, vinculosOpcionais } from "../../lib/situacaoCurso.js";
 
 const MODELO_GRATUITO = 1;
 const MODELO_PAGO_PACOTE = 2;
@@ -413,15 +413,17 @@ export function SecaoCursos({
   async function salvarEdicaoCurso(event) {
     event.preventDefault();
 
-    const preco = Number(dadosEdicaoCurso.preco);
+    const ehGratuitoNaEdicao = Number(dadosEdicaoCurso.modeloCurso) === 1;
+    const preco = ehGratuitoNaEdicao ? 0 : Number(dadosEdicaoCurso.preco);
 
     if (!dadosEdicaoCurso.titulo.trim()) {
       setMensagemEdicao({ tone: "error", message: "Informe o titulo do curso." });
       return;
     }
 
-    if (!Number.isFinite(preco) || preco < 0) {
-      setMensagemEdicao({ tone: "error", message: "Informe um preco valido." });
+    const erroPreco = erroPrecoDoModelo(dadosEdicaoCurso.modeloCurso, preco);
+    if (erroPreco) {
+      setMensagemEdicao({ tone: "error", message: erroPreco });
       return;
     }
 
@@ -476,15 +478,16 @@ export function SecaoCursos({
   async function salvarNovoCurso(event) {
     event.preventDefault();
 
-    const preco = Number(dadosCriacaoCurso.preco || 0);
+    const preco = Number(dadosCriacaoCurso.modeloCurso) === 1 ? 0 : Number(dadosCriacaoCurso.preco || 0);
 
     if (!dadosCriacaoCurso.titulo.trim()) {
       setMensagemCriacao({ tone: "error", message: "Informe o titulo do curso." });
       return;
     }
 
-    if (!Number.isFinite(preco) || preco < 0) {
-      setMensagemCriacao({ tone: "error", message: "Informe um preco valido." });
+    const erroPreco = erroPrecoDoModelo(dadosCriacaoCurso.modeloCurso, preco);
+    if (erroPreco) {
+      setMensagemCriacao({ tone: "error", message: erroPreco });
       return;
     }
 
@@ -622,7 +625,8 @@ export function SecaoCursos({
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="novo-curso-preco">Preco (R$) *</label>
-              <input className="campo__entrada" disabled={salvandoCriacao} id="novo-curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoCriacaoCurso} step="0.01" type="number" value={dadosCriacaoCurso.preco} />
+              <input className="campo__entrada" disabled={salvandoCriacao || Number(dadosCriacaoCurso.modeloCurso) === 1} id="novo-curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoCriacaoCurso} step="0.01" type="number" value={Number(dadosCriacaoCurso.modeloCurso) === 1 ? "0" : dadosCriacaoCurso.preco} />
+              {Number(dadosCriacaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito nao tem preco.</p> : null}
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="novo-curso-modelo">Modelo de curso *</label>
@@ -665,15 +669,19 @@ export function SecaoCursos({
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="curso-preco">Preco (R$) *</label>
-              <input className="campo__entrada" disabled={salvandoEdicao} id="curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoEdicao} step="0.01" type="number" value={dadosEdicaoCurso.preco} />
+              <input className="campo__entrada" disabled={salvandoEdicao || Number(dadosEdicaoCurso.modeloCurso) === 1} id="curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoEdicao} step="0.01" type="number" value={Number(dadosEdicaoCurso.modeloCurso) === 1 ? "0" : dadosEdicaoCurso.preco} />
+              {Number(dadosEdicaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito nao tem preco.</p> : null}
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="curso-modelo">Modelo de curso *</label>
-              <select className="campo__entrada" disabled={salvandoEdicao} id="curso-modelo" name="modeloCurso" onChange={atualizarCampoEdicao} value={dadosEdicaoCurso.modeloCurso}>
+              <select className="campo__entrada" disabled={salvandoEdicao || !cursoEmMontagem(cursoParaEditar)} id="curso-modelo" name="modeloCurso" onChange={atualizarCampoEdicao} value={dadosEdicaoCurso.modeloCurso}>
                 <option value={1}>Gratuito (conteudo pronto)</option>
                 <option value={2}>Pago (pacote pronto)</option>
                 <option value={3}>Acompanhado (professor libera aos poucos)</option>
               </select>
+              {!cursoEmMontagem(cursoParaEditar) ? (
+                <p className="campo__ajuda">O modelo so muda enquanto o curso esta em montagem. Depois de concluido, encerrado ou publicado, use "Preparar para venda" para converter.</p>
+              ) : null}
             </div>
 
             {mensagemEdicao.message ? <InlineMessage tone={mensagemEdicao.tone}>{mensagemEdicao.message}</InlineMessage> : null}

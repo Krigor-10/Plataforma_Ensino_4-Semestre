@@ -29,10 +29,18 @@ public class ModuloRepository : GenericRepository<Modulo>, IModuloRepository
 
     public async Task<List<Modulo>> ObterPorProfessorAsync(int professorId)
     {
+        // Teste dos perfis de 27/11: so olhava Turma, entao o professor vinculado
+        // pela tela "Professores" do curso (ProfessorCurso, mesma fonte de
+        // GET /Cursos/meus) via o curso sem nenhum modulo. Turma continua valendo
+        // para quem foi vinculado do jeito antigo.
         return await Context.Modulos
-            .Where(modulo => Context.Turmas.Any(turma =>
-                turma.ProfessorId == professorId &&
-                turma.CursoId == modulo.CursoId))
+            .Where(modulo =>
+                Context.ProfessoresCursos.Any(vinculo =>
+                    vinculo.ProfessorId == professorId &&
+                    vinculo.CursoId == modulo.CursoId) ||
+                Context.Turmas.Any(turma =>
+                    turma.ProfessorId == professorId &&
+                    turma.CursoId == modulo.CursoId))
             .OrderBy(modulo => modulo.CursoId)
             .ThenBy(modulo => modulo.Titulo)
             .ToListAsync();

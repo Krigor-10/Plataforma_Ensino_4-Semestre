@@ -112,6 +112,30 @@ export function cursoTravadoParaEdicao(curso) {
   return Boolean(curso.publicadoParaVendaEm || curso.concluidoPeloProfessorEm || curso.encerradoEm);
 }
 
+// Teste de fluxos de 27/11 (espelha Curso.EstaEmMontagem no servidor): so em
+// montagem o Admin troca o modelo pela edicao do curso; depois, a troca e a
+// conversao de "Preparar para venda".
+export function cursoEmMontagem(curso) {
+  if (!curso) {
+    return false;
+  }
+  return !curso.concluidoPeloProfessorEm && !curso.encerradoEm && !curso.publicadoParaVendaEm;
+}
+
+// Preco segue o modelo (mesma regra do servidor): Gratuito = R$ 0, Pago > R$ 0.
+export function erroPrecoDoModelo(modelo, preco) {
+  if (!Number.isFinite(preco) || preco < 0) {
+    return "Informe um preco valido.";
+  }
+  if (Number(modelo) === MODELO_GRATUITO && preco > 0) {
+    return "Curso Gratuito tem preco R$ 0. Para cobrar, escolha o modelo Pago.";
+  }
+  if (Number(modelo) === MODELO_PAGO_PACOTE && preco <= 0) {
+    return "Curso Pago precisa de um preco maior que zero.";
+  }
+  return "";
+}
+
 // Pacote 8 da auditoria de 26/11 (decisao D4): "convertido de Acompanhado".
 // Vazio quando o curso nunca foi convertido.
 export function textoOrigemConversao(curso) {

@@ -195,11 +195,18 @@ public class CursosController : ControllerBase
 
     // Desfaz a conclusao do professor sem encerrar/reabrir - destrava a
     // edicao e volta o curso pra "Em andamento" direto de "Aguardando
-    // encerramento". So Gratuito/Acompanhado tem esse botao.
+    // encerramento". Coordenador: Gratuito/Acompanhado. Admin: so Pago, que
+    // nao passa pelo coordenador (teste de fluxos de 27/11).
     [HttpPost("{id:int}/devolver-ao-professor")]
-    [Authorize(Roles = "Coordenador")]
+    [Authorize(Roles = "Coordenador,Admin")]
     public async Task<IActionResult> DevolverAoProfessor(int id, [FromBody] DevolverAoProfessorDto? dto)
     {
+        if (User.IsInRole("Admin"))
+        {
+            await _cursoService.DevolverPagoAoProfessorComoAdminAsync(id, dto?.Motivo);
+            return Ok(new { mensagem = "Curso devolvido ao professor para ajustes." });
+        }
+
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {

@@ -172,7 +172,8 @@ function CardCurso({ accessibilityLabelPrefix, item, onAbrirDetalhe, onConcluirC
         ) : null
       }
       selo={
-        item.certificadoEmitidoEm
+        // Revogado pelo Admin nao mostra o selo (teste dos perfis 27/11).
+        item.certificadoEmitidoEm && !item.certificadoRevogadoEm
           ? { corBorda: "rgba(245, 197, 66, 0.5)", corFundo: "rgba(17, 19, 25, 0.8)", corTexto: "#f5c542", rotulo: "🏆 Certificado" }
           : null
       }

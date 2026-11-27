@@ -23,6 +23,25 @@ public class ModuloServiceTests
         return (new ModuloService(new ModuloRepository(context), new GenericRepository<Curso>(context), cursoService, progressoAlunoService, context), context);
     }
 
+    // Teste dos perfis de 27/11: professor vinculado so pela tela "Professores"
+    // do curso (ProfessorCurso, sem Turma) via o curso sem nenhum modulo.
+    [Fact]
+    public async Task ListarModulosPorProfessorAsync_VinculadoSoPeloCurso_VeOsModulos()
+    {
+        var (service, context) = CriarService();
+        var curso = CriarCurso(context);
+        var outroCurso = CriarCurso(context);
+        var modulo = CriarModulo(context, curso.Id);
+        CriarModulo(context, outroCurso.Id);
+        context.ProfessoresCursos.Add(new ProfessorCurso { ProfessorId = 77, CursoId = curso.Id });
+        context.SaveChanges();
+
+        var modulos = (await service.ListarModulosPorProfessorAsync(77)).ToList();
+
+        Assert.Single(modulos);
+        Assert.Equal(modulo.Id, modulos[0].Id);
+    }
+
     private static Curso CriarCurso(PlataformaContext context)
     {
         var curso = new Curso { Titulo = "Curso Teste", CodigoRegistro = $"CUR-{Guid.NewGuid():N}"[..9] };

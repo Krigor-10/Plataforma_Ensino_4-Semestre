@@ -32,13 +32,15 @@ public class CursoService : ICursoService
     public async Task<Curso> CriarCursoAsync(CriarCursoDto dto, int criadoPorId)
     {
         ValidarTitulo(dto.Titulo);
+        var modelo = dto.ModeloCurso ?? InferirModeloPorPreco(dto.Preco);
+        ValidarPrecoDoModelo(modelo, dto.Preco);
 
         var novoCurso = new Curso
         {
             Titulo = dto.Titulo.Trim(),
             Descricao = dto.Descricao?.Trim() ?? string.Empty,
             Preco = dto.Preco,
-            ModeloCurso = dto.ModeloCurso ?? InferirModeloPorPreco(dto.Preco),
+            ModeloCurso = modelo,
             CriadoPor = criadoPorId,
             CodigoRegistro = await GerarCodigoCursoAsync()
         };
@@ -56,14 +58,22 @@ public class CursoService : ICursoService
         var curso = await _cursoRepository.ObterPorIdAsync(id)
             ?? throw new KeyNotFoundException("Curso não encontrado.");
 
+        // Teste de fluxos de 27/11: a edicao trocava modelo e preco em qualquer
+        // situacao (Pago a venda por R$ 0, "Gratuito" cobrando o aluno,
+        // Acompanhado encerrado virando Pago sem passar pela conversao).
+        var novoModelo = dto.ModeloCurso ?? curso.ModeloCurso;
+        if (novoModelo != curso.ModeloCurso && !curso.EstaEmMontagem())
+        {
+            throw new InvalidOperationException(
+                "O modelo do curso so pode ser trocado enquanto ele esta em montagem. Depois de concluido, encerrado ou publicado, use \"Preparar para venda\" para converter.");
+        }
+
+        ValidarPrecoDoModelo(novoModelo, dto.Preco);
+
         curso.Titulo = dto.Titulo.Trim();
         curso.Descricao = dto.Descricao?.Trim() ?? string.Empty;
         curso.Preco = dto.Preco;
-
-        if (dto.ModeloCurso.HasValue)
-        {
-            curso.ModeloCurso = dto.ModeloCurso.Value;
-        }
+        curso.ModeloCurso = novoModelo;
 
         // 27/11: curso Python ficou travado e "A venda" depois de trocar de
         // Gratuito publicado para Acompanhado. Ver Curso.LimparPublicacao.
@@ -80,6 +90,26 @@ public class CursoService : ICursoService
 
     private static ModeloCurso InferirModeloPorPreco(decimal preco) =>
         preco <= 0 ? ModeloCurso.Gratuito : ModeloCurso.PagoPacote;
+
+    // Preco segue o modelo: a cobranca olha so o preco (MatriculaService), entao
+    // um "Gratuito" com preco cobraria o aluno e um Pago por R$ 0 sairia de graca.
+    private static void ValidarPrecoDoModelo(ModeloCurso modelo, decimal preco)
+    {
+        if (preco < 0)
+        {
+            throw new ArgumentException("O preco nao pode ser negativo.");
+        }
+
+        if (modelo == ModeloCurso.Gratuito && preco > 0)
+        {
+            throw new ArgumentException("Curso Gratuito tem preco R$ 0. Para cobrar, escolha o modelo Pago.");
+        }
+
+        if (modelo == ModeloCurso.PagoPacote && preco <= 0)
+        {
+            throw new ArgumentException("Curso Pago precisa de um preco maior que zero.");
+        }
+    }
 
     public async Task<Curso> ObterCursoPorIdAsync(int id)
     {
@@ -463,6 +493,44 @@ public class CursoService : ICursoService
             throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
         }
 
+        await ConcluirDevolucaoAsync(curso, motivo);
+    }
+
+    /// <summary>
+    /// Teste de fluxos de 27/11: o Pago nao passa pelo coordenador (D11) e pode
+    /// nem ter um (D12). Concluido e tirado da venda, ninguem conseguia devolve-lo
+    /// ao professor - o Admin passa a poder, so para curso Pago.
+    /// </summary>
+    public async Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo)
+    {
+        var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
+
+        if (curso.ModeloCurso != ModeloCurso.PagoPacote)
+        {
+            throw new InvalidOperationException("O Admin devolve ao professor so curso Pago. Acompanhado e Gratuito sao devolvidos pelo coordenador.");
+        }
+
+        if (curso.PublicadoParaVendaEm.HasValue)
+        {
+            throw new InvalidOperationException("Tire o curso da venda antes de devolver ao professor.");
+        }
+
+        if (curso.EncerradoEm.HasValue)
+        {
+            throw new InvalidOperationException("Este curso esta encerrado. Ele precisa ser reaberto em vez de devolvido.");
+        }
+
+        if (!curso.ConcluidoPeloProfessorEm.HasValue)
+        {
+            throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
+        }
+
+        await ConcluirDevolucaoAsync(curso, motivo);
+    }
+
+    private async Task ConcluirDevolucaoAsync(Curso curso, string? motivo)
+    {
         var motivoTratado = string.IsNullOrWhiteSpace(motivo) ? null : motivo.Trim();
         if (motivoTratado is { Length: > 500 })
         {
@@ -477,7 +545,7 @@ public class CursoService : ICursoService
             ? $"O curso \"{curso.Titulo}\" foi devolvido para ajustes."
             : $"O curso \"{curso.Titulo}\" foi devolvido para ajustes. Motivo: {motivoTratado}";
 
-        await NotificarProfessoresDoCursoAsync(cursoId, "Curso devolvido para ajustes", mensagem);
+        await NotificarProfessoresDoCursoAsync(curso.Id, "Curso devolvido para ajustes", mensagem);
     }
 
     private async Task NotificarProfessoresDoCursoAsync(int cursoId, string titulo, string mensagem)

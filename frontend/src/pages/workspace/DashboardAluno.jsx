@@ -46,8 +46,16 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
     };
   });
 
+  // Teste dos perfis de 27/11: curso ja concluido aparecia como "Pronto para
+  // comecar" e curso pela metade (modulo 1 a 100%, modulo 2 a 0%) tambem.
+  // "Em andamento": curso entre 0% e 100% -> primeiro modulo nao concluido.
+  // "Pronto para comecar": so curso a 0%. Curso concluido nao mostra cartao.
   const moduloEmAndamento = (() => {
-    for (const matricula of matriculasAprovadas) {
+    for (const matricula of cursosAtivos) {
+      if (!(matricula.percentual > 0 && matricula.percentual < 100)) {
+        continue;
+      }
+
       const modulosDoCurso = modulos
         .filter((modulo) => Number(modulo.cursoId) === Number(matricula.cursoId))
         .sort((a, b) => new Date(a.dataCriacao || 0).getTime() - new Date(b.dataCriacao || 0).getTime());
@@ -56,7 +64,7 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
         const progresso = progressoModuloPorChave.get(`${matricula.id}-${modulo.id}`);
         const percentual = Number(progresso?.percentualConclusao || 0);
 
-        if (percentual > 0 && percentual < 100) {
+        if (percentual < 100) {
           return { matricula, moduloId: modulo.id, moduloTitulo: modulo.titulo, percentual };
         }
       }
@@ -76,7 +84,7 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
       })
     : null;
 
-  const cursoParaComecar = !moduloEmAndamento && matriculasAprovadas.length ? matriculasAprovadas[0] : null;
+  const cursoParaComecar = moduloEmAndamento ? null : cursosAtivos.find((curso) => curso.percentual === 0) || null;
 
   const conteudosConcluidos = progressosConteudos.filter(
     (item) => normalizeProgressStatus(item.statusProgresso) === "Concluido"
