@@ -208,6 +208,25 @@ public class AvaliacaoServiceTests
     }
 
     [Fact]
+    public async Task CriarAvaliacaoAsync_ProvaJaPublicadaSemQuestao_MensagemFalaEmAvaliacao()
+    {
+        // Item 4 da auditoria de 28/11: Prova/Exercicio nao e "quiz".
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var professor = CriarProfessor(context);
+        var curso = CriarCurso(context);
+        var modulo = CriarModulo(context, curso.Id);
+        CriarTurma(context, curso.Id, professor.Id);
+
+        var dto = NovaAvaliacaoDto(curso.Id, modulo.Id, status: StatusPublicacao.Publicado, tipoAvaliacao: TipoAvaliacao.Prova);
+
+        var excecao = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.CriarAvaliacaoAsync(professor.Id, dto));
+
+        Assert.Equal("Adicione ao menos uma questao antes de publicar a avaliacao.", excecao.Message);
+    }
+
+    [Fact]
     public async Task CriarAvaliacaoAsync_CursoAcompanhadoEncerrado_LancaInvalidOperation()
     {
         var context = TestContextFactory.Criar();

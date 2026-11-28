@@ -190,6 +190,12 @@ public class AvaliacaoService : IAvaliacaoService
         return avaliacao;
     }
 
+    // Item 4 da auditoria de 28/11: a mensagem falava "quiz" ate numa Prova.
+    private static string MensagemPublicarSemQuestao(TipoAvaliacao tipo) =>
+        tipo == TipoAvaliacao.Quiz
+            ? "Adicione ao menos uma questao antes de publicar o quiz."
+            : "Adicione ao menos uma questao antes de publicar a avaliacao.";
+
     public async Task<Avaliacao> CriarAvaliacaoAsync(int professorId, CriarAvaliacaoDto dto)
     {
         ArgumentNullException.ThrowIfNull(dto);
@@ -206,7 +212,7 @@ public class AvaliacaoService : IAvaliacaoService
         // mensagem do bloqueio em AtualizarAvaliacaoAsync.
         if (dto.StatusPublicacao == StatusPublicacao.Publicado)
         {
-            throw new InvalidOperationException("Adicione ao menos uma questao antes de publicar o quiz.");
+            throw new InvalidOperationException(MensagemPublicarSemQuestao(dto.TipoAvaliacao));
         }
 
         var avaliacao = new Avaliacao
@@ -236,13 +242,12 @@ public class AvaliacaoService : IAvaliacaoService
         var material = await ValidarMaterialAsync(dto.ConteudoDidaticoId, modulo);
         await _cursoService.GarantirCursoAbertoParaEdicaoAsync(cursoId);
 
-        // So bloqueia aqui (update), nao na criacao: o fluxo real sempre cria o quiz
-        // como Rascunho e so publica depois, pelo "Publicar" do menu ou do lote, que
-        // passam por aqui - checar na criacao tambem quebraria os testes que criam a
-        // avaliacao ja como Publicado so pra testar outra coisa (NovaAvaliacaoDto).
+        // Mesmo bloqueio da criacao (CriarAvaliacaoAsync): sem questao nao publica.
+        // E por aqui que passam o "Publicar" do menu, o do lote e a troca de
+        // status na etapa "Dados gerais" do assistente.
         if (dto.StatusPublicacao == StatusPublicacao.Publicado && avaliacao.Questoes.Count == 0)
         {
-            throw new InvalidOperationException("Adicione ao menos uma questao antes de publicar o quiz.");
+            throw new InvalidOperationException(MensagemPublicarSemQuestao(dto.TipoAvaliacao));
         }
 
         // So na passagem para Publicado: uma avaliacao que ja estava publicada com

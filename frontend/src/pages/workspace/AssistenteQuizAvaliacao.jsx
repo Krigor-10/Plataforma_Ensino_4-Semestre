@@ -26,6 +26,8 @@ const OPCOES_TIPO_AVALIACAO_SEM_QUIZ = OPCOES_TIPO_AVALIACAO.filter((opcao) => o
 // servidor aplica o mesmo limite (AvaliacaoService).
 const MAXIMO_TENTATIVAS_QUIZ = 10;
 
+const STATUS_PUBLICADO_AVALIACAO = 2;
+
 const OPCOES_STATUS_PUBLICACAO = [
   { value: "1", label: "Rascunho" },
   { value: "2", label: "Publicado" },
@@ -402,7 +404,22 @@ export function AssistenteQuizAvaliacao({
     };
   }
 
+  // Item 4 da auditoria de 28/11 (docs/auditorias/AUDITORIA-MELHORIAS-WEB-
+  // 2026-11-28.md): sem questao nao da pra publicar - o servidor ja recusa,
+  // mas a opcao "Publicado" aparecia livre na etapa "Dados gerais", antes de
+  // existir qualquer questao. Agora fica desabilitada, com a dica, ate a 1a
+  // questao. Enquanto as questoes de uma avaliacao existente carregam, nao
+  // trava (evita bloquear quem so abriu uma avaliacao ja publicada).
+  const semQuestoesParaPublicar = !carregandoQuestoes && questoesAvaliacao.length === 0;
+  const textoPublicarSemQuestao = modoExclusivoQuiz
+    ? "Adicione ao menos uma questão antes de publicar o quiz."
+    : "Adicione ao menos uma questão antes de publicar a avaliação.";
+
   function validarDadosGerais(dadosEnvio) {
+    if (dadosEnvio.statusPublicacao === STATUS_PUBLICADO_AVALIACAO && semQuestoesParaPublicar) {
+      return textoPublicarSemQuestao;
+    }
+
     if (!dadosEnvio.titulo) {
       return "Informe o titulo da avaliacao antes de salvar.";
     }
@@ -1058,11 +1075,18 @@ export function AssistenteQuizAvaliacao({
                           <label className="campo__rotulo" htmlFor="avaliacao-status">Status *</label>
                           <select className="campo__entrada" disabled={salvando} id="avaliacao-status" name="statusPublicacao" onChange={atualizarCampoFormulario} value={dadosFormulario.statusPublicacao}>
                             {OPCOES_STATUS_PUBLICACAO.map((opcao) => (
-                              <option key={opcao.value} value={opcao.value}>
+                              <option
+                                disabled={opcao.value === String(STATUS_PUBLICADO_AVALIACAO) && semQuestoesParaPublicar}
+                                key={opcao.value}
+                                value={opcao.value}
+                              >
                                 {opcao.label}
                               </option>
                             ))}
                           </select>
+                          {semQuestoesParaPublicar ? (
+                            <span className="campo__dica">Comece como Rascunho. Depois de adicionar as questões, volte aqui e publique.</span>
+                          ) : null}
                         </div>
                         <div className="campo">
                           <label className="campo__rotulo" htmlFor="avaliacao-tentativas-quiz">Tentativas permitidas *</label>
@@ -1087,11 +1111,18 @@ export function AssistenteQuizAvaliacao({
                           <label className="campo__rotulo" htmlFor="avaliacao-status">Status *</label>
                           <select className="campo__entrada" disabled={salvando} id="avaliacao-status" name="statusPublicacao" onChange={atualizarCampoFormulario} value={dadosFormulario.statusPublicacao}>
                             {OPCOES_STATUS_PUBLICACAO.map((opcao) => (
-                              <option key={opcao.value} value={opcao.value}>
+                              <option
+                                disabled={opcao.value === String(STATUS_PUBLICADO_AVALIACAO) && semQuestoesParaPublicar}
+                                key={opcao.value}
+                                value={opcao.value}
+                              >
                                 {opcao.label}
                               </option>
                             ))}
                           </select>
+                          {semQuestoesParaPublicar ? (
+                            <span className="campo__dica">Comece como Rascunho. Depois de adicionar as questões, volte aqui e publique.</span>
+                          ) : null}
                         </div>
                         <div className="campo">
                           <label className="campo__rotulo" htmlFor="avaliacao-abertura">Abertura</label>

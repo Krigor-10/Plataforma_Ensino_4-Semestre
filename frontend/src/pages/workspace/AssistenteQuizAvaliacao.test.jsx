@@ -89,3 +89,32 @@ describe("AssistenteQuizAvaliacao - tentativas do quiz", () => {
     expect(chamadasPut()).toHaveLength(0);
   });
 });
+
+// Item 4 da auditoria de 28/11 (docs/auditorias/AUDITORIA-MELHORIAS-WEB-
+// 2026-11-28.md): sem questao, "Publicado" fica desabilitado na etapa
+// "Dados gerais"; com questao, libera.
+describe("AssistenteQuizAvaliacao - publicar so com questao", () => {
+  afterEach(() => {
+    apiRequest.mockReset();
+  });
+
+  test("avaliacao nova: comeca em Rascunho e Publicado fica desabilitado com a dica", async () => {
+    apiRequest.mockResolvedValue([]);
+    renderizarQuiz(null);
+
+    const status = await screen.findByLabelText("Status *");
+    expect(status).toHaveValue("1");
+    expect(screen.getByRole("option", { name: "Publicado" })).toBeDisabled();
+    expect(screen.getByText(/Depois de adicionar as questões, volte aqui e publique/)).toBeInTheDocument();
+  });
+
+  test("avaliacao com questao: Publicado liberado e sem a dica", async () => {
+    apiRequest.mockImplementation((url) =>
+      Promise.resolve(url.endsWith("/questoes") ? [{ id: 1, enunciado: "Q1", tipoQuestao: 1, alternativas: [] }] : {})
+    );
+    renderizarQuiz(quizExistente());
+
+    await waitFor(() => expect(screen.getByRole("option", { name: "Publicado" })).not.toBeDisabled());
+    expect(screen.queryByText(/Depois de adicionar as questões, volte aqui e publique/)).not.toBeInTheDocument();
+  });
+});
