@@ -38,3 +38,23 @@ Ele aparece no print do professor em Acadêmico › Conteúdos › Fundamentos d
    - se a tela do módulo fica com a versão compacta (item 8);
    - onde ficam os botões de cada tela (no cartão ou acima).
 3. Escrever o prompt: um componente só (`CartaoCursoModulo`, talvez renomeado para algo como `CabecalhoCurso`), com a variante compacta e o selo e a % por perfil. Sem duplicar CSS.
+
+## 28/11/2026: tela do curso do Admin/Coordenador APROVADA
+
+Imagem aprovada: `cabecalho-curso-admin-proposta.png` (nesta pasta). Decidido:
+- `PainelCursoGestao.jsx` (Admin e Coordenador) usa `CartaoCursoModulo` variante `medio` com `kpis`: rótulo "CURSO · {modelo}", título, linha "coordenação · N professores · preço · código", barra = progresso médio dos alunos com legenda "N% de progresso dos alunos" e selo da situação ao lado; KPIs Alunos, Certificados e Média (o KPI "Progresso" sai, a barra já mostra).
+- Botões numa faixa abaixo do cartão: à esquerda "Próximo passo: …" (texto muda pela situação); à direita a ação principal da situação (primário) + no máximo uma secundária + `MenuAcoes` "Mais ações" (Editar curso, Foto de capa | Professores, Coordenador).
+- Lista sem módulos: quadro de estado vazio (ícone, título, explicação), não só a linha de texto.
+- Ainda falta: decidir as outras telas e escrever o prompt.
+- 28/11: usuário escolheu levar o cabeçalho também para as 4 telas: Professor › curso (lista de módulos), Aluno › trilha do curso, Avaliações do curso, Professor › Progresso. Falta mostrar a imagem de cada uma antes de fechar.
+- 28/11: imagens das 4 telas APROVADAS pelo usuário, `cabecalho-curso-{professor-curso,aluno-trilha,avaliacoes-curso,professor-progresso}-proposta.png`:
+  - Professor › curso: rótulo "CURSO · {modelo}", barra = % publicado, selo situação, KPIs Módulos/Conteúdos/Rascunhos; faixa "Próximo passo" + Visualizar como aluno, Novo módulo, Concluir curso (primário).
+  - Aluno › trilha: variante média no lugar da grande, KPIs Módulos concluídos/Conteúdos concluídos/Nota final (igual ao Progresso do aluno), selo certificado; "▶ Continuar" vai para a faixa abaixo do cartão; aviso de avaliação inalterado.
+  - Avaliações do curso: rótulo "AVALIAÇÕES DO CURSO", barra = % publicadas, selo "Edição travada", KPIs Avaliações/Publicadas/Não publicadas; o aviso grande vira linha de dica.
+  - Professor › Progresso: rótulo "PROGRESSO DO CURSO", barra = progresso médio, KPIs Alunos/Concluíram/Desempenho médio (substituem os 4 cartões); Exportar desempenho na faixa.
+- 28/11: PROMPT escrito (`PROMPT-agente-cabecalho-curso-5-telas.md`) e APLICADO na mesma sessão, sem commit. Testes web 438. Conferido no app real com Admin, Coordenador, Professor e Aluno.
+- 28/11: usuário apontou que faltava em Aluno › Avaliações › curso (`SecaoAvaliacoesAluno`, SecoesAluno.jsx): APLICADO o mesmo cartão (rótulo "Avaliações do curso", barra = respondidas, selo N disponíveis/Sem pendências, KPIs Avaliações/Disponíveis/Média das notas) + faixa com "Realizar/Refazer avaliação" na próxima disponível. Sem commit.
+- 28/11: Avaliações do aluno: botão/dica de "Refazer" REMOVIDOS a pedido; cada linha mostra o selo "N tentativas liberadas" quando já respondida e ainda com tentativa. Faixa só aparece para avaliação nunca respondida (Realizar avaliação). Corrigida também a borda laranja da grade de Cursos do Coordenador (pegava Pago concluído à venda; agora só situação AguardandoCoordenador). Sem commit.
+- 28/11 (rodada seguinte): Avaliações do aluno — selo grande trocado pela opção A ("· ↻ N tentativas" no texto cinza da linha) + check verde em Concluída. Cursos do coordenador — aviso laranja "N cursos aguardam você…" acima da grade (aba Ativos, só com curso aguardando) e, só para o coordenador, o selo vira "Concluído · aguardando seu encerramento" (grade e painel do curso). Sem commit.
+- 28/11: linha da avaliação do aluno ganhou a nota logo após o título (separador discreto, "Nota X" verde >= 7, vermelha < 7; só quando há melhor nota corrigida). Sem commit.
+- 28/11: quantidade de questões removida da linha da avaliação do aluno (fica no detalhe ao expandir). Sem commit.

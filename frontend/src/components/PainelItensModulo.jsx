@@ -1,4 +1,4 @@
-import { TbListCheck, TbLock } from "react-icons/tb";
+import { TbCheck, TbListCheck, TbLock } from "react-icons/tb";
 import MenuAcoes from "./MenuAcoes.jsx";
 import NumeroModulo from "./NumeroModulo.jsx";
 
@@ -62,6 +62,7 @@ export default function PainelItensModulo({
   onEntrarSelecao,
   onSelecionarItem,
   resumoModulo,
+  resumoPartes,
   totalItens,
   totalRascunhosModulo
 }) {
@@ -73,12 +74,27 @@ export default function PainelItensModulo({
           <span className="painel-itens-modulo__rotulo-modulo">Módulo {String(moduloIndice + 1).padStart(2, "0")}</span>
           <h2 className="painel-itens-modulo__titulo">
             {moduloTitulo}
-            <span className="painel-itens-modulo__resumo-inline"> · {resumoModulo}</span>
-            {totalRascunhosModulo > 0 ? (
+            {resumoPartes ? null : <span className="painel-itens-modulo__resumo-inline"> · {resumoModulo}</span>}
+            {!resumoPartes && totalRascunhosModulo > 0 ? (
               <span className="painel-itens-modulo__rascunhos-inline"> · {totalRascunhosModulo} rascunho{totalRascunhosModulo === 1 ? "" : "s"}</span>
             ) : null}
           </h2>
         </div>
+        {/* Quantidades a direita do cabecalho, com icone e separador (pedido
+            de 28/11) - cada tela monta as suas partes (conteudos, quizzes,
+            concluidos/rascunhos). Sem `resumoPartes`, fica o texto inline. */}
+        {resumoPartes ? (
+          <div className="painel-itens-modulo__resumo">
+            {resumoPartes.map((parte, indice) => (
+              <span className="painel-itens-modulo__resumo-grupo" key={parte.chave}>
+                {indice > 0 ? <span aria-hidden="true" className="painel-itens-modulo__resumo-sep" /> : null}
+                <span className={`painel-itens-modulo__resumo-parte${parte.tom ? ` painel-itens-modulo__resumo-parte--${parte.tom}` : ""}`}>
+                  {parte.icone} {parte.texto}
+                </span>
+              </span>
+            ))}
+          </div>
+        ) : null}
         <span className="painel-itens-modulo__pilula">{totalItens} {totalItens === 1 ? "item" : "itens"}</span>
         {mostrarSelecionar && !moduloVazio ? (
           <button className="painel-itens-modulo__selecionar" onClick={onEntrarSelecao} type="button">
@@ -138,6 +154,14 @@ export default function PainelItensModulo({
                     aria-hidden="true"
                   >
                     {linha.bloqueado ? <TbLock size="1.3rem" /> : linha.iconeTipo}
+                    {/* Check verde no canto (pedido de 28/11): com a cor do icone
+                        agora dizendo o TIPO, o estado concluido/publicado
+                        continua visivel a primeira vista. */}
+                    {linha.marcaOk && !linha.bloqueado ? (
+                      <span className="painel-itens-modulo__icone-ok">
+                        <TbCheck size="0.7rem" strokeWidth={3.5} />
+                      </span>
+                    ) : null}
                   </span>
 
                   <div className="painel-itens-modulo__texto">
@@ -161,9 +185,6 @@ export default function PainelItensModulo({
                   </div>
 
                   <div className="painel-itens-modulo__direita" onClick={(evento) => evento.stopPropagation()}>
-                    <span className="insignia insignia--neutro painel-itens-modulo__selo-tipo">
-                      {linha.seloTipo.icone} {linha.seloTipo.texto}
-                    </span>
                     {linha.acao ? linha.acao : linha.menuItens ? <MenuAcoes itens={linha.menuItens} rotulo={`Opções de ${linha.tituloReal}`} /> : null}
                   </div>
                 </div>

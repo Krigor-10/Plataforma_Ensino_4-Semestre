@@ -1682,6 +1682,42 @@
   padding: 18px;
 }
 
+/* EmptyState com icone + titulo (Primitives.jsx) - ex.: curso sem modulos
+   no painel do curso (PROMPT-agente-cabecalho-curso-5-telas.md, item 1.4). */
+.empty-state--destaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-sm);
+  margin-top: 14px;
+  padding: 34px 16px;
+  text-align: center;
+}
+
+.empty-state__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cor-marca) 22%, var(--cor-fundo-elevado));
+  color: var(--cor-marca-clara);
+}
+
+.empty-state__titulo {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  color: var(--cor-texto-forte);
+}
+
+.empty-state__texto {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cor-texto-suave);
+}
+
 .management-form,
 .management-form__actions,
 .table-actions {
@@ -4244,6 +4280,54 @@
 
 .tela-avaliacoes-aluno .conteudos-modulo__contagem {
   font-size: 0.82rem;
+}
+
+/* Linha da avaliacao do aluno (pedido de 28/11): check verde na concluida e
+   "↻ N tentativas" no proprio texto cinza quando ainda da pra refazer. */
+.avaliacao-aluno__concluida,
+.avaliacao-aluno__tentativas {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.avaliacao-aluno__concluida {
+  font-weight: 600;
+  color: var(--cor-sucesso);
+}
+
+.avaliacao-aluno__tentativas svg {
+  color: var(--cor-marca-clara);
+}
+
+/* Nota na linha da avaliacao do aluno (pedido de 28/11): linha separadora
+   discreta antes, verde >= 7, vermelha < 7. */
+.avaliacao-aluno__nota {
+  flex-shrink: 0;
+  padding-left: var(--espaco-sm);
+  border-left: 1px solid var(--cor-borda-forte);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.avaliacao-aluno__nota--aprovada {
+  color: var(--cor-sucesso);
+}
+
+.avaliacao-aluno__nota--abaixo {
+  color: var(--cor-erro);
+}
+
+/* Nota logo depois do titulo (como no rascunho do usuario): o titulo deixa
+   de esticar e a nota empurra a contagem para a direita. */
+.tela-avaliacoes-aluno .conteudos-modulo__titulo:has(+ .avaliacao-aluno__nota) {
+  flex: 0 1 auto;
+}
+
+.tela-avaliacoes-aluno .avaliacao-aluno__nota {
+  margin-right: auto;
 }
 
 /* Avaliacoes do PROFESSOR reaproveita o mesmo cartao --cartao de Conteudos e
@@ -7268,6 +7352,13 @@
   box-shadow: 0 6px 24px rgba(123, 47, 247, 0.35);
 }
 
+/* Pre-visualizacao do tipo escolhido na cor do tipo (pedido de 28/11) -
+   reaproveita a variavel --cor-tipo-atual das classes anexo-clip--tipo-*. */
+.novo-cont__preview[class*="anexo-clip--tipo-"] .novo-cont__icone {
+  background: color-mix(in srgb, var(--cor-tipo-atual) 85%, var(--cor-fundo-elevado));
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--cor-tipo-atual) 35%, transparent);
+}
+
 .novo-cont__icone--vazio {
   background: var(--cor-fundo-elevado);
   color: var(--cor-texto-suave);
@@ -7369,6 +7460,41 @@
 
 .anexo-clip--ativo .anexo-clip__icone {
   background: linear-gradient(135deg, #7b2ff7 0%, #a855f7 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Seletor "Tipo de conteudo": o circulo do icone ja aparece na cor do tipo
+   (suave); escolhido, fica cheio na cor do tipo. A borda roxa de selecao do
+   card nao muda. */
+.anexo-clip--tipo-texto {
+  --cor-tipo-atual: var(--cor-tipo-texto);
+}
+
+.anexo-clip--tipo-pdf {
+  --cor-tipo-atual: var(--cor-tipo-pdf);
+}
+
+.anexo-clip--tipo-video {
+  --cor-tipo-atual: var(--cor-tipo-video);
+}
+
+.anexo-clip--tipo-link {
+  --cor-tipo-atual: var(--cor-tipo-link);
+}
+
+.anexo-clip--tipo-imagem {
+  --cor-tipo-atual: var(--cor-tipo-imagem);
+}
+
+.anexo-clip[class*="anexo-clip--tipo-"] .anexo-clip__icone {
+  background: color-mix(in srgb, var(--cor-tipo-atual) 22%, var(--cor-fundo-elevado));
+  border-color: color-mix(in srgb, var(--cor-tipo-atual) 40%, transparent);
+  color: var(--cor-tipo-atual);
+}
+
+.anexo-clip--ativo[class*="anexo-clip--tipo-"] .anexo-clip__icone {
+  background: color-mix(in srgb, var(--cor-tipo-atual) 85%, var(--cor-fundo-elevado));
   border-color: transparent;
   color: #fff;
 }
@@ -8135,6 +8261,26 @@
 .catalogo-card--aguardando,
 .catalogo-card--aguardando:hover {
   border-color: var(--cor-aviso);
+}
+
+/* Aviso acima da grade do coordenador explicando a borda laranja (pedido de
+   28/11) - mesma cor de aviso da borda e do selo. */
+.aviso-aguardando-encerramento {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--espaco-md);
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--cor-aviso) 45%, transparent);
+  border-radius: var(--raio-md);
+  background: color-mix(in srgb, var(--cor-aviso) 10%, transparent);
+  font-size: 0.85rem;
+  color: var(--cor-texto-forte);
+}
+
+.aviso-aguardando-encerramento svg {
+  flex-shrink: 0;
+  color: var(--cor-aviso);
 }
 
 /* CodeRyse - melhorias administrativas (10/11): mesmo card de curso que o
@@ -9843,22 +9989,9 @@
   flex-shrink: 0;
 }
 
-/* Variante media (Professor), sem `kpis`: o selo e filho direto do cartao
-   (sem o wrapper __selo-e-extra, que so a variante grande usa) - continua
-   pinado no topo da linha, nao centralizado. */
+/* Variante media sem `kpis`: o selo fica pinado no topo da linha, nao
+   centralizado. */
 .cartao-curso-modulo--medio > .cartao-curso-modulo__selo {
-  align-self: flex-start;
-}
-
-/* Selo + `extra` (so Aluno, botao "Continuar") lado a lado, no canto
-   superior direito do cartao grande. */
-.cartao-curso-modulo__selo-e-extra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--espaco-sm);
-  flex-shrink: 0;
   align-self: flex-start;
 }
 
@@ -10181,6 +10314,59 @@
   }
 }
 
+/* Faixa de acoes abaixo do cartao do curso - components/FaixaAcoesCurso.jsx
+   (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md):
+   dica a esquerda, botoes a direita. */
+.faixa-acoes-curso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  margin: 14px 0 10px;
+}
+
+.faixa-acoes-curso--sem-dica {
+  justify-content: flex-end;
+}
+
+.faixa-acoes-curso__dica {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.faixa-acoes-curso__dica strong {
+  color: var(--cor-texto-forte);
+}
+
+.faixa-acoes-curso__icone {
+  flex-shrink: 0;
+  color: var(--cor-marca-clara);
+}
+
+.faixa-acoes-curso__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .faixa-acoes-curso {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .faixa-acoes-curso__botoes {
+    justify-content: flex-start;
+  }
+}
+
 /* ------------------------------------------------------------
    PAINEL DO MODULO — components/PainelItensModulo.jsx: cabecalho (icone
    redondo + titulo + contagens + pilula "N itens") e linhas grandes (uma
@@ -10257,6 +10443,51 @@
 .painel-itens-modulo__rascunhos-inline {
   font-size: 0.78rem;
   font-weight: 600;
+  color: var(--cor-aviso);
+}
+
+/* Quantidades a direita do cabecalho do modulo (pedido de 28/11): icone +
+   texto, separadas por linhas verticais finas. */
+.painel-itens-modulo__resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm);
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.painel-itens-modulo__resumo-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.painel-itens-modulo__resumo-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--cor-borda-forte);
+}
+
+.painel-itens-modulo__resumo-parte {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.painel-itens-modulo__resumo-parte svg {
+  color: var(--cor-marca-clara);
+}
+
+.painel-itens-modulo__resumo-parte--sucesso,
+.painel-itens-modulo__resumo-parte--sucesso svg {
+  color: var(--cor-sucesso);
+}
+
+.painel-itens-modulo__resumo-parte--aviso,
+.painel-itens-modulo__resumo-parte--aviso svg {
   color: var(--cor-aviso);
 }
 
@@ -10338,6 +10569,23 @@
   height: 3.625rem;
   border-radius: var(--raio-md);
   color: #fff;
+  position: relative;
+}
+
+/* Check verde no canto do icone: concluido (aluno) / publicado (professor). */
+.painel-itens-modulo__icone-ok {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cor-sucesso);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--cor-cartao, var(--cor-fundo-elevado));
 }
 
 .painel-itens-modulo__icone--verde {
@@ -10346,6 +10594,33 @@
 
 .painel-itens-modulo__icone--roxo {
   background: var(--cor-marca);
+}
+
+/* Cor por tipo de conteudo (opcao B, quadrado cheio - pedido de 28/11):
+   a cor diz o tipo; o estado (concluido/publicado/rascunho) fica no texto
+   da linha. */
+.painel-itens-modulo__icone--tipo-texto {
+  background: color-mix(in srgb, var(--cor-tipo-texto) 80%, var(--cor-fundo-elevado));
+}
+
+.painel-itens-modulo__icone--tipo-pdf {
+  background: color-mix(in srgb, var(--cor-tipo-pdf) 80%, var(--cor-fundo-elevado));
+}
+
+.painel-itens-modulo__icone--tipo-video {
+  background: color-mix(in srgb, var(--cor-tipo-video) 80%, var(--cor-fundo-elevado));
+}
+
+.painel-itens-modulo__icone--tipo-link {
+  background: color-mix(in srgb, var(--cor-tipo-link) 80%, var(--cor-fundo-elevado));
+}
+
+.painel-itens-modulo__icone--tipo-imagem {
+  background: color-mix(in srgb, var(--cor-tipo-imagem) 80%, var(--cor-fundo-elevado));
+}
+
+.painel-itens-modulo__icone--tipo-quiz {
+  background: color-mix(in srgb, var(--cor-tipo-quiz) 80%, var(--cor-fundo-elevado));
 }
 
 /* Linha bloqueada (so Aluno, docs/TelaConteudosAlunos/PROMPT-agente-trilha-
@@ -10508,13 +10783,6 @@
   gap: var(--espaco-sm);
 }
 
-.painel-itens-modulo__selo-tipo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  white-space: nowrap;
-}
-
 /* "Abrir ›" (so Aluno, material nao bloqueado) - texto simples, a linha
    inteira ja e clicavel, so reforça que ha uma acao ali. */
 .painel-itens-modulo__abrir {
@@ -10529,10 +10797,6 @@
   .painel-itens-modulo__icone {
     width: 2.75rem;
     height: 2.75rem;
-  }
-
-  .painel-itens-modulo__selo-tipo {
-    display: none;
   }
 
   /* Botao da linha ("Iniciar quiz"/"Ver revisao" do Aluno) desce pra baixo

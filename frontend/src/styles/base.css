@@ -37,6 +37,13 @@
   --realce-card-modulo: color-mix(in srgb, var(--cor-card-modulo), #fff 3%);
 
   --cor-marca: #7b2ff7;
+  /* Cor por tipo de conteudo (lib/tipoConteudo.js, pedido de 28/11). */
+  --cor-tipo-texto: #3b82f6;
+  --cor-tipo-pdf: #f97316;
+  --cor-tipo-video: #ec4899;
+  --cor-tipo-link: #94a3b8;
+  --cor-tipo-imagem: #06b6d4;
+  --cor-tipo-quiz: #7b2ff7;
   --cor-marca-profunda: #5b19cf;
   --cor-marca-clara: #b992ff;
   --cor-acento: #9d67ff;

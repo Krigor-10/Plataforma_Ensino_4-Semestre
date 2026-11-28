@@ -452,7 +452,8 @@ describe("SecaoAvaliacoesAluno (prompt metricas avaliacoes aluno e gestao)", () 
     await usuario.click(screen.getByRole("button", { name: /Prova Bloqueada/ }));
 
     expect(screen.getByText("Sua nota")).toBeInTheDocument();
-    expect(screen.getByText("—")).toBeInTheDocument();
+    // "—" tambem aparece no KPI "Média das notas" do cartao do curso - checa o do detalhe.
+    expect(screen.getByText("Sua nota").nextElementSibling).toHaveTextContent("—");
     expect(screen.queryByText("Última nota")).not.toBeInTheDocument();
     expect(screen.getByText(/Conclua todos os conteudos e quizzes do curso/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Iniciar avaliacao/ })).not.toBeInTheDocument();

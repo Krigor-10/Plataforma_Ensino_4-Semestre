@@ -107,3 +107,25 @@ describe("SecaoCursos - filtros do Admin (rodada 2)", () => {
     expect(selectCoordenador).toHaveDisplayValue("Coordenador: Todos");
   });
 });
+
+// Bug de 28/11: na grade do Coordenador, o Pago concluido ("A venda") ficava
+// com a borda laranja de "aguardando coordenador" e no topo da lista. A borda
+// vale so para a situacao AguardandoCoordenador do servidor.
+describe("SecaoCursos - destaque de aguardando coordenador", () => {
+  test("so o curso aguardando coordenador ganha a borda; Pago concluido a venda nao", () => {
+    const cursos = [
+      { id: 501, titulo: "Pago a venda", modeloCurso: 2, preco: 10, situacao: "AVenda", concluidoPeloProfessorEm: "2026-01-01", publicadoParaVendaEm: "2026-01-02", coordenadorId: 7 },
+      { id: 502, titulo: "Gratuito aguardando", modeloCurso: 1, preco: 0, situacao: "AguardandoCoordenador", concluidoPeloProfessorEm: "2026-01-01", coordenadorId: 7 }
+    ];
+
+    renderSecaoCursos({ cursos, ehAdmin: false, ehCoordenador: true });
+
+    expect(screen.getByText("Gratuito aguardando").closest("button")).toHaveClass("catalogo-card--aguardando");
+    expect(screen.getByText("Pago a venda").closest("button")).not.toHaveClass("catalogo-card--aguardando");
+
+    // Pedido de 28/11: aviso com a contagem e selo falando com o coordenador.
+    expect(screen.getByText("1 curso aguarda você.")).toBeInTheDocument();
+    expect(screen.getByText("Concluído · aguardando seu encerramento")).toBeInTheDocument();
+    expect(screen.queryByText("Concluído · aguardando coordenador")).not.toBeInTheDocument();
+  });
+});

@@ -246,7 +246,7 @@ describe("PainelCursoGestao", () => {
     expect(screen.queryByRole("tab", { name: /Avaliacoes do curso/ })).not.toBeInTheDocument();
   });
 
-  test("perfil Admin mostra Foto de capa e Coordenador, nao mostra Novo modulo nem Encerrar curso", async () => {
+  test("perfil Admin: Editar curso, Foto de capa e Coordenador ficam no menu Mais acoes; nao mostra Novo modulo nem Encerrar curso", async () => {
     mockApi(DESEMPENHO);
 
     const cursoAcompanhadoConcluido = { ...CURSO, modeloCurso: 3, concluidoPeloProfessorEm: "2026-01-01", coordenadorId: 7 };
@@ -261,12 +261,19 @@ describe("PainelCursoGestao", () => {
 
     await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
 
-    expect(screen.getByRole("button", { name: /Foto de capa/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Coordenador" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Editar curso/ })).toBeInTheDocument();
+    // docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md:
+    // acoes de cadastro saem da fila e vao para o menu "Mais acoes".
+    expect(screen.queryByRole("button", { name: /Foto de capa/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Mais ações/ }));
+    const menu = screen.getByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: /Foto de capa/ })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: /^Coordenador$/ })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: /Editar curso/ })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: /Professores \(/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Novo modulo/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Encerrar curso/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/Coordenacao: Coordenadora Teste/)).toBeInTheDocument();
+    expect(screen.getByText(/Coordenação: Coordenadora Teste/)).toBeInTheDocument();
+    expect(screen.getByText("Curso · Acompanhado")).toBeInTheDocument();
   });
 
   test("perfil Admin sem coordenador: botao vira 'Atribuir coordenador' e subtitulo mostra 'Sem coordenacao'", async () => {
@@ -281,8 +288,29 @@ describe("PainelCursoGestao", () => {
 
     await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
 
-    expect(screen.getByRole("button", { name: /Atribuir coordenador/ })).toBeInTheDocument();
-    expect(screen.getByText(/Sem coordenacao/)).toBeInTheDocument();
+    const atribuir = screen.getByRole("button", { name: /Atribuir coordenador/ });
+    // Atribuir coordenador e a acao primaria quando falta coordenador.
+    expect(atribuir.className).toContain("botao--primario");
+    expect(screen.getByText(/Sem coordenação/)).toBeInTheDocument();
+    expect(screen.getByText(/atribua um coordenador para o curso seguir/)).toBeInTheDocument();
+  });
+
+  test("perfil Admin, Gratuito encerrado: Publicar no catalogo e o primario e Preparar para venda o secundario", async () => {
+    mockApi(DESEMPENHO);
+
+    renderPainel({
+      coordenadores: [{ id: 7, nome: "Coordenadora Teste" }],
+      curso: { ...CURSO, modeloCurso: 1, preco: 0, coordenadorId: 7, concluidoPeloProfessorEm: "2026-01-01", encerradoEm: "2026-01-02" },
+      onAlterarFotoCurso: vi.fn(),
+      onAtribuirCoordenador: vi.fn(),
+      perfil: "Admin"
+    });
+
+    await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
+
+    expect(screen.getByRole("button", { name: /Publicar no catálogo/ }).className).toContain("botao--primario");
+    expect(screen.getByRole("button", { name: /Preparar para venda/ }).className).toContain("botao--secundario");
+    expect(screen.getByText(/Publique no catálogo ou prepare para venda/)).toBeInTheDocument();
   });
 
   test("perfil Coordenador (default) nao mostra as acoes exclusivas do Admin", async () => {
@@ -299,6 +327,9 @@ describe("PainelCursoGestao", () => {
     // docs/fluxo-coordenador/partes/PARTE-2: titulo/descricao viram texto de
     // venda, editar curso agora e exclusivo do Admin.
     expect(screen.queryByRole("button", { name: /Editar curso/ })).not.toBeInTheDocument();
+    // Com um item so (Professores), o "Mais acoes" vira botao direto.
+    expect(screen.queryByRole("button", { name: /Mais ações/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Professores \(/ })).toBeInTheDocument();
   });
 });
 
@@ -543,7 +574,9 @@ describe("PainelCursoGestao - tela do modulo (docs/fluxo-coordenador/PROMPT-agen
     const cabecalho = screen.getByRole("heading", { level: 2 }).closest("header");
     expect(cabecalho).toHaveClass("painel-itens-modulo__cabecalho");
     expect(within(cabecalho).getByText("Modulo A")).toBeInTheDocument();
-    expect(within(cabecalho).getByText("· 1 conteúdo · 1 quiz")).toBeInTheDocument();
+    // Quantidades a direita do cabecalho, com icone e separador (pedido de 28/11).
+    expect(within(cabecalho).getByText(/1 conteúdo$/)).toBeInTheDocument();
+    expect(within(cabecalho).getByText(/1 quiz$/)).toBeInTheDocument();
 
     // Sem coluna de modulos nem seletor (correcoes-1.md, item 7).
     expect(document.querySelector(".lista-modulos-cartoes")).not.toBeInTheDocument();

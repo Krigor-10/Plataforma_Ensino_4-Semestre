@@ -162,7 +162,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     const contagemDoModulo = container.querySelector(".conteudos-modulo__contagem");
     expect(contagemDoModulo.textContent).toMatch(/1 rascunho/);
 
-    const resumoPublicado = container.querySelector(".atividades-curso__resumo-publicado");
+    const resumoPublicado = container.querySelector(".cartao-curso-modulo__legenda-progresso");
     expect(resumoPublicado.textContent).toMatch(/50% publicado/);
 
     expect(screen.getByRole("button", { name: "Falta publicar: 1" })).toBeInTheDocument();
@@ -1367,7 +1367,7 @@ describe("TrilhaConteudosProfessor - edicao travada (curso concluido ou encerrad
     renderTrilha({ conteudos: [CONTEUDO], curso: CURSO_GRATUITO_CONCLUIDO, moduloIdSelecionado: null });
 
     expect(screen.getByText(/aguardando o encerramento pelo coordenador/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Novo modulo/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Novo m[oó]dulo/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Concluir curso/ })).not.toBeInTheDocument();
   });
 
@@ -1434,6 +1434,6 @@ describe("TrilhaConteudosProfessor - edicao travada (curso concluido ou encerrad
     renderTrilha({ conteudos: [CONTEUDO], curso: { modeloCurso: 1 }, moduloIdSelecionado: null });
 
     expect(screen.queryByText(/A edição está travada/)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Novo modulo/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Novo m[oó]dulo/ })).toBeInTheDocument();
   });
 });

@@ -25,6 +25,12 @@ const ROTULO_MODELO = {
   [MODELO_ACOMPANHADO]: "Acompanhado"
 };
 
+// "Gratuito" | "Pago" | "Acompanhado" ("" sem modelo) - rotulo pequeno do
+// cartao do curso ("Curso · Gratuito"), PROMPT-agente-cabecalho-curso-5-telas.md.
+export function rotuloModeloDoCurso(curso) {
+  return ROTULO_MODELO[Number(curso?.modeloCurso)] || "";
+}
+
 export function calcularSituacaoCurso(curso) {
   if (!curso) {
     return SITUACAO_CURSO.EM_ANDAMENTO;

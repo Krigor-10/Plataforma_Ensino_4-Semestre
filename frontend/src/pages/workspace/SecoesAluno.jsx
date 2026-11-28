@@ -33,6 +33,7 @@ import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import Insignia from "../../components/Insignia.jsx";
 import Modal from "../../components/Modal.jsx";
@@ -44,6 +45,7 @@ import { RevisaoTentativaAvaliacao } from "./RevisaoTentativaAvaliacao.jsx";
 import TelaModuloGestaoAluno, { encontrarProximoPassoAluno, montarItensOrdenadosAluno } from "./TelaModuloGestaoAluno.jsx";
 import { ApiError, apiRequest, resolverUrlArquivo } from "../../lib/api.js";
 import { mapById } from "../../lib/dashboard.js";
+import { rotuloModeloDoCurso } from "../../lib/situacaoCurso.js";
 import {
   clampPercent,
   formatDate,
@@ -366,6 +368,32 @@ export function SecaoCursosAluno({
   );
 }
 
+/* KPIs do cartao do curso do aluno (CartaoCursoModulo variante media) -
+   os mesmos na tela Progresso › curso e na trilha do curso (docs/
+   TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 2.3). */
+function montarKpisCursoAluno({ conteudosConcluidos, modulosConcluidos, notaTexto, totalConteudos, totalModulos }) {
+  return [
+    {
+      id: "modulos",
+      icone: <TbLayoutGrid aria-hidden="true" size={16} />,
+      rotulo: "Módulos concluídos",
+      valor: `${modulosConcluidos}/${totalModulos}`
+    },
+    {
+      id: "conteudos",
+      icone: <TbCircleCheck aria-hidden="true" size={16} />,
+      rotulo: "Conteúdos concluídos",
+      valor: `${conteudosConcluidos}/${totalConteudos}`
+    },
+    {
+      id: "nota",
+      icone: <TbAward aria-hidden="true" size={16} />,
+      rotulo: "Nota final",
+      valor: notaTexto || "—"
+    }
+  ];
+}
+
 function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar }) {
   const [moduloAbertoId, setModuloAbertoId] = useState(null);
   const percentual = clampPercent(detalhe.progresso);
@@ -398,26 +426,13 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar }) {
     certificadoRevogadoEm: detalhe.certificadoRevogadoEm,
     progresso: percentual
   });
-  const kpisCurso = [
-    {
-      id: "modulos",
-      icone: <TbLayoutGrid aria-hidden="true" size={16} />,
-      rotulo: "Módulos concluídos",
-      valor: `${modulosConcluidos}/${modulosComConteudo.length}`
-    },
-    {
-      id: "conteudos",
-      icone: <TbCircleCheck aria-hidden="true" size={16} />,
-      rotulo: "Conteúdos concluídos",
-      valor: `${conteudosConcluidos}/${totalConteudos}`
-    },
-    {
-      id: "nota",
-      icone: <TbAward aria-hidden="true" size={16} />,
-      rotulo: "Nota final",
-      valor: temAvaliacaoFormal ? formatGrade(detalhe.notaFinal) : "—"
-    }
-  ];
+  const kpisCurso = montarKpisCursoAluno({
+    conteudosConcluidos,
+    modulosConcluidos,
+    notaTexto: temAvaliacaoFormal ? formatGrade(detalhe.notaFinal) : null,
+    totalConteudos,
+    totalModulos: modulosComConteudo.length
+  });
 
   function alternarModulo(moduloId) {
     setModuloAbertoId((atual) => (atual === moduloId ? null : moduloId));
@@ -1399,6 +1414,26 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
     [avaliacoes, cursoAtivo]
   );
 
+  // Resumo do cartao do curso: respondidas (ao menos uma tentativa) na barra;
+  // media das melhores notas corrigidas (decisao F1) entre as que tem nota;
+  // "proxima" = 1a disponivel ainda sem nenhuma tentativa. Refazer nao vai
+  // para a faixa (pedido de 28/11): quem ainda tem tentativa liberada ganha
+  // um selo na propria linha da avaliacao (ListaAvaliacoesAluno).
+  const resumoAvaliacoes = useMemo(() => {
+    const notas = avaliacoesDoCursoAtivo
+      .map((avaliacao) => avaliacao.melhorNota)
+      .filter((nota) => nota !== null && nota !== undefined);
+    const disponiveis = avaliacoesDoCursoAtivo.filter((avaliacao) => obterDisponibilidadeAvaliacao(avaliacao).podeRealizar);
+
+    return {
+      total: avaliacoesDoCursoAtivo.length,
+      respondidas: avaliacoesDoCursoAtivo.filter((avaliacao) => Number(avaliacao.tentativasRealizadas || 0) > 0).length,
+      disponiveis: disponiveis.length,
+      media: notas.length ? formatScore(notas.reduce((total, nota) => total + Number(nota), 0) / notas.length) : "—",
+      proxima: disponiveis.find((avaliacao) => Number(avaliacao.tentativasRealizadas || 0) === 0) || null
+    };
+  }, [avaliacoesDoCursoAtivo]);
+
   function abrirCurso(cursoId) {
     setAvaliacaoAbertaId(null);
     onNavigate?.(`/app/avaliacoes/${cursoId}`);
@@ -1429,12 +1464,52 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
         <>
           <BotaoVoltar destino="Avaliações" onClick={voltarParaCursos} />
 
-          <header className="atividades-curso__cabecalho">
-            <div>
-              <h2 className="atividades-curso__titulo">Avaliacoes</h2>
-              <p className="atividades-curso__subtitulo">{cursoAtivo.cursoTitulo}</p>
-            </div>
-          </header>
+          {/* Mesmo cabecalho de curso das outras telas (docs/
+              TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md,
+              estendido a Avaliacoes do aluno em 28/11). */}
+          <CartaoCursoModulo
+            curso={{
+              ...(cursoPorId.get(cursoAtivo.cursoId) || { titulo: cursoAtivo.cursoTitulo, imagemUrl: "" }),
+              descricao: "Provas e exercícios do curso"
+            }}
+            kpis={[
+              { id: "avaliacoes", icone: <TbTrophy aria-hidden="true" size={16} />, rotulo: "Avaliações", valor: resumoAvaliacoes.total },
+              { id: "disponiveis", icone: <TbPlayerPlay aria-hidden="true" size={16} />, rotulo: "Disponíveis", valor: resumoAvaliacoes.disponiveis },
+              { id: "media", icone: <TbAward aria-hidden="true" size={16} />, rotulo: "Média das notas", valor: resumoAvaliacoes.media }
+            ]}
+            legendaProgresso={`${resumoAvaliacoes.respondidas} de ${resumoAvaliacoes.total} respondida${resumoAvaliacoes.total === 1 ? "" : "s"}`}
+            percentual={resumoAvaliacoes.total ? Math.round((resumoAvaliacoes.respondidas / resumoAvaliacoes.total) * 100) : 0}
+            rotulo="Avaliações do curso"
+            selo={
+              resumoAvaliacoes.disponiveis > 0
+                ? `${resumoAvaliacoes.disponiveis} disponíve${resumoAvaliacoes.disponiveis === 1 ? "l" : "is"}`
+                : "Sem pendências"
+            }
+            seloVariante={resumoAvaliacoes.disponiveis > 0 ? "sucesso" : "neutro"}
+            variante="medio"
+          />
+
+          <FaixaAcoesCurso
+            dica={
+              resumoAvaliacoes.proxima ? (
+                <>
+                  <strong>Próximo passo:</strong> responda “{resumoAvaliacoes.proxima.titulo}”.
+                </>
+              ) : null
+            }
+          >
+            {resumoAvaliacoes.proxima ? (
+              <Botao
+                className="linha-icone-texto"
+                disabled={carregandoQuestoes || enviandoRespostas}
+                onClick={() => abrirConfirmacaoAvaliacao(resumoAvaliacoes.proxima)}
+                tamanho="pequeno"
+                variante="primario"
+              >
+                <TbPlayerPlay aria-hidden="true" size="1rem" /> Realizar avaliação
+              </Botao>
+            ) : null}
+          </FaixaAcoesCurso>
 
           {mensagem.message ? <InlineMessage tone={mensagem.tone}>{mensagem.message}</InlineMessage> : null}
 
@@ -1452,6 +1527,9 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
     </div>
   );
 }
+
+// Corte de cor da nota na linha da avaliacao (pedido do usuario, 28/11).
+const NOTA_MINIMA_APROVACAO_LINHA = 7;
 
 function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRealizarAvaliacao, processando }) {
   if (avaliacoes.length === 0) {
@@ -1474,6 +1552,12 @@ function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRea
         const ehQuiz = Number(avaliacao.tipoAvaliacao) === 1;
         // Vale a melhor tentativa corrigida (decisao F1 da auditoria de 26/11).
         const temNota = !ehQuiz && avaliacao.melhorNota !== null && avaliacao.melhorNota !== undefined;
+        // Ja respondida, mas ainda com tentativa liberada (pedido de 28/11,
+        // opcao A): "· ↻ N tentativas" no proprio texto cinza da linha, no
+        // lugar do antigo botao "Refazer" (o selo grande ficava pesado).
+        const tentativasLiberadas = Number(avaliacao.tentativasRestantes || 0);
+        const mostrarTentativasLiberadas =
+          disponibilidade.podeRealizar && Number(avaliacao.tentativasRealizadas || 0) > 0 && tentativasLiberadas > 0;
 
         return (
           <section className="conteudos-modulo conteudos-modulo--cartao" key={avaliacao.id}>
@@ -1492,8 +1576,37 @@ function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRea
                     </span>
                     <span className="conteudos-modulo__eyebrow">Avaliacao {String(indice + 1).padStart(2, "0")}</span>
                     <span className="conteudos-modulo__titulo">{avaliacao.titulo}</span>
+                    {temNota ? (
+                      // Nota na propria linha (pedido de 28/11): separador
+                      // discreto + melhor nota corrigida, verde >= 7, vermelha < 7.
+                      <span
+                        className={`avaliacao-aluno__nota avaliacao-aluno__nota--${Number(avaliacao.melhorNota) >= NOTA_MINIMA_APROVACAO_LINHA ? "aprovada" : "abaixo"}`}
+                      >
+                        Nota {formatScore(avaliacao.melhorNota)}
+                      </span>
+                    ) : null}
+                    {/* Quantidade de questoes saiu da linha (pedido de 28/11): ja
+                        aparece no detalhe ao expandir. */}
                     <span className="conteudos-modulo__contagem">
-                      {avaliacao.totalQuestoes || 0} questa{avaliacao.totalQuestoes === 1 ? "o" : "oes"} · {statusLabel}
+                      {disponibilidade.label === "Concluida" && !emAndamento ? (
+                        // Check verde na avaliacao concluida (pedido de 28/11).
+                        <span className="avaliacao-aluno__concluida">
+                          <TbCircleCheck aria-hidden="true" size={14} /> {statusLabel}
+                        </span>
+                      ) : (
+                        statusLabel
+                      )}
+                      {mostrarTentativasLiberadas ? (
+                        <>
+                          {" · "}
+                          <span
+                            className="avaliacao-aluno__tentativas"
+                            title={`${tentativasLiberadas} tentativa${tentativasLiberadas === 1 ? " liberada" : "s liberadas"}`}
+                          >
+                            <TbRepeat aria-hidden="true" size={13} /> {tentativasLiberadas} tentativa{tentativasLiberadas === 1 ? "" : "s"}
+                          </span>
+                        </>
+                      ) : null}
                     </span>
                   </div>
                   <TbChevronDown
@@ -1700,6 +1813,9 @@ export function SecaoConteudosAluno({
         acento: acentoCurso,
         titulo: tituloCurso || (cursoId ? `Curso #${cursoId}` : "Curso sem titulo"),
         imagemUrl: cursoPorId.get(cursoId)?.imagemUrl || "",
+        descricao: cursoPorId.get(cursoId)?.descricao || "",
+        modeloCurso: cursoPorId.get(cursoId)?.modeloCurso ?? null,
+        notaFinal: null,
         turmas: new Set(),
         modulos: new Map(),
         totalConteudos: 0,
@@ -1740,6 +1856,7 @@ export function SecaoConteudosAluno({
       curso.matriculaId = matricula.id;
       curso.certificadoEmitidoEm = matricula.certificadoEmitidoEm || null;
       curso.certificadoRevogadoEm = matricula.certificadoRevogadoEm || null;
+      curso.notaFinal = matricula.notaFinal ?? null;
       curso.turmas.add(obterNomeTurmaMatricula(matricula, turmaPorId));
 
       (modulosPorCursoId.get(cursoId) || []).forEach((modulo) => {
@@ -2052,6 +2169,19 @@ function TelaCursoAluno({ avaliacaoLiberada, curso, modulosComEstado, onAbrirMod
   const selo = obterSeloCursoAluno(curso);
   const proximoItem = useMemo(() => obterProximoItemLiberado(modulosComEstado), [modulosComEstado]);
   const indiceEmAndamento = modulosComEstado.findIndex((item) => !item.bloqueado && !item.concluido);
+  // Nota: a trilha nao sabe se ha avaliacao formal (Prova/Exercicio) - so
+  // mostra a nota quando a matricula ja tem uma lancada (> 0); senao "—",
+  // para nao sugerir um "0,0" que nunca foi dado.
+  const kpisCurso = montarKpisCursoAluno({
+    conteudosConcluidos: modulosComEstado.reduce(
+      (total, { modulo }) => total + modulo.conteudos.filter((conteudo) => conteudo.concluido).length,
+      0
+    ),
+    modulosConcluidos: modulosComEstado.filter((item) => item.concluido).length,
+    notaTexto: Number(curso.notaFinal) > 0 ? formatGrade(curso.notaFinal) : null,
+    totalConteudos: modulosComEstado.reduce((total, { modulo }) => total + modulo.conteudos.length, 0),
+    totalModulos: modulosComEstado.length
+  });
 
   return (
     <div className="conteudos-aluno trilha-conteudos">
@@ -2059,16 +2189,21 @@ function TelaCursoAluno({ avaliacaoLiberada, curso, modulosComEstado, onAbrirMod
 
       <CartaoCursoModulo
         curso={curso}
-        extra={
-          proximoItem && onContinuar ? (
-            <Botao className="linha-icone-texto" onClick={() => onContinuar(proximoItem)} tamanho="pequeno" variante="primario">
-              <TbChevronRight aria-hidden="true" size="1rem" /> Continuar: {proximoItem.item.titulo}
-            </Botao>
-          ) : null
-        }
+        kpis={kpisCurso}
+        legendaProgresso={`${Math.round(percentualCurso)}% do curso concluído`}
         percentual={percentualCurso}
+        rotulo={rotuloModeloDoCurso(curso) ? `Curso · ${rotuloModeloDoCurso(curso)}` : "Curso"}
         selo={selo}
+        variante="medio"
       />
+
+      <FaixaAcoesCurso>
+        {proximoItem && onContinuar ? (
+          <Botao className="linha-icone-texto" onClick={() => onContinuar(proximoItem)} tamanho="pequeno" variante="primario">
+            <TbChevronRight aria-hidden="true" size="1rem" /> Continuar: {proximoItem.item.titulo}
+          </Botao>
+        ) : null}
+      </FaixaAcoesCurso>
 
       {avaliacaoLiberada ? (
         <AvisoAvaliacaoLiberada avaliacao={avaliacaoLiberada} onIrParaAvaliacao={onIrParaAvaliacao} />

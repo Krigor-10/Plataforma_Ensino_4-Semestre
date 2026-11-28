@@ -3,7 +3,9 @@ import {
   TbCircleCheck,
   TbCircleDot,
   TbEye,
+  TbFileText,
   TbListDetails,
+  TbPencil,
   TbPlus,
   TbSparkles,
   TbTrophy
@@ -29,6 +31,7 @@ import {
   STATUS_RASCUNHO,
   TITULO_LOTE_POR_ACAO
 } from "../../lib/trilhaConteudos.js";
+import { COR_ICONE_QUIZ, corIconeTipoConteudo } from "../../lib/tipoConteudo.js";
 
 const TIPO_AVALIACAO_QUIZ = 1;
 
@@ -495,7 +498,8 @@ export default function TelaModuloGestaoProfessor({
         tituloReal,
         tituloExibicao,
         descricao: item.conteudo.descricao || "",
-        corIcone: "verde",
+        corIcone: corIconeTipoConteudo(item.conteudo.tipoConteudo),
+        marcaOk: publicado,
         iconeTipo: obterIconeTipoConteudo(item.conteudo.tipoConteudo, "1.6rem"),
         dadosLinha: (
           <>
@@ -509,7 +513,6 @@ export default function TelaModuloGestaoProfessor({
             </span>
           </>
         ),
-        seloTipo: { icone: obterIconeTipoConteudo(item.conteudo.tipoConteudo, "0.85rem"), texto: tipoTexto },
         menuItens: [
           { chave: "visualizar", rotulo: "Visualizar", onSelecionar: () => setItemAbertoId(item.id) },
           ...itensMenuMaterial(item.conteudo, conteudosDoModulo.indexOf(item.conteudo))
@@ -526,7 +529,8 @@ export default function TelaModuloGestaoProfessor({
       tituloExibicao,
       vinculadoA: item.conteudoVinculado ? { id: item.conteudoVinculado.id, titulo: item.conteudoVinculado.titulo } : null,
       descricao: "",
-      corIcone: publicado ? "verde" : "roxo",
+      corIcone: COR_ICONE_QUIZ,
+      marcaOk: publicado,
       iconeTipo: <TbTrophy aria-hidden="true" size="1.6rem" />,
       dadosLinha: (
         <>
@@ -541,7 +545,6 @@ export default function TelaModuloGestaoProfessor({
           </span>
         </>
       ),
-      seloTipo: { icone: <TbTrophy aria-hidden="true" size="0.85rem" />, texto: "Quiz" },
       menuItens: [
         { chave: "visualizar", rotulo: "Visualizar", onSelecionar: () => setItemAbertoId(item.id) },
         ...itensMenuQuiz(item.quiz)
@@ -651,6 +654,28 @@ export default function TelaModuloGestaoProfessor({
           onEntrarSelecao={() => setModoSelecao(true)}
           onSelecionarItem={alternarSelecaoItem}
           resumoModulo={resumoModulo}
+          resumoPartes={[
+            {
+              chave: "conteudos",
+              icone: <TbFileText aria-hidden="true" size={14} />,
+              texto: `${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"}`
+            },
+            {
+              chave: "quizzes",
+              icone: <TbTrophy aria-hidden="true" size={14} />,
+              texto: `${totalQuizzes} quiz${totalQuizzes === 1 ? "" : "zes"}`
+            },
+            ...(totalRascunhosModulo > 0
+              ? [
+                  {
+                    chave: "rascunhos",
+                    tom: "aviso",
+                    icone: <TbPencil aria-hidden="true" size={14} />,
+                    texto: `${totalRascunhosModulo} rascunho${totalRascunhosModulo === 1 ? "" : "s"}`
+                  }
+                ]
+              : [])
+          ]}
           totalItens={totalItensModulo}
           totalRascunhosModulo={totalRascunhosModulo}
         />

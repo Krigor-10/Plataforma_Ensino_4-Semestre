@@ -33,3 +33,30 @@ describe("CartaoCursoModulo - variante media, selo em um lugar so", () => {
     expect(selos[0]).toHaveClass("cartao-curso-modulo__selo-inline");
   });
 });
+
+// docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 1.1.
+describe("CartaoCursoModulo - rotulo e seloElemento", () => {
+  test("rotulo padrao e 'Curso' e pode ser trocado", () => {
+    const { rerender } = render(<CartaoCursoModulo curso={CURSO} percentual={10} variante="medio" />);
+    expect(screen.getByText("Curso")).toHaveClass("cartao-curso-modulo__rotulo");
+
+    rerender(<CartaoCursoModulo curso={CURSO} percentual={10} rotulo="Avaliações do curso" variante="medio" />);
+    expect(screen.getByText("Avaliações do curso")).toHaveClass("cartao-curso-modulo__rotulo");
+  });
+
+  test("seloElemento aparece no lugar do selo de texto, na linha da barra quando ha kpis", () => {
+    render(
+      <CartaoCursoModulo
+        curso={CURSO}
+        kpis={[{ id: "alunos", icone: null, rotulo: "Alunos", valor: 3 }]}
+        percentual={10}
+        selo="Texto que nao deve aparecer"
+        seloElemento={<span>Selo pronto</span>}
+        variante="medio"
+      />
+    );
+
+    expect(screen.queryByText("Texto que nao deve aparecer")).not.toBeInTheDocument();
+    expect(screen.getByText("Selo pronto").parentElement).toHaveClass("cartao-curso-modulo__selo-inline");
+  });
+});

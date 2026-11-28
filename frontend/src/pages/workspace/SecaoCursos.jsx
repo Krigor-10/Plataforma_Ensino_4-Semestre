@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { TbPlus, TbSearch, TbTag, TbX } from "react-icons/tb";
+import { TbAlertTriangle, TbPlus, TbSearch, TbTag, TbX } from "react-icons/tb";
 import { MdSave } from "react-icons/md";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import Botao from "../../components/Botao.jsx";
@@ -16,7 +16,15 @@ import { getCourseCover } from "../../data/courseCovers.js";
 import { resolverImagemCurso } from "../../lib/courseImage.js";
 import PainelCursoGestao from "./PainelCursoGestao.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
-import { abaAdminDoCurso, cursoEmMontagem, erroPrecoDoModelo, textoOrigemConversao, vinculosOpcionais } from "../../lib/situacaoCurso.js";
+import {
+  abaAdminDoCurso,
+  cursoEmMontagem,
+  erroPrecoDoModelo,
+  SITUACAO_CURSO,
+  situacaoDoCurso,
+  textoOrigemConversao,
+  vinculosOpcionais
+} from "../../lib/situacaoCurso.js";
 
 const MODELO_GRATUITO = 1;
 const MODELO_PAGO_PACOTE = 2;
@@ -54,8 +62,12 @@ function categoriaSituacaoCoordenador(curso) {
   return curso.encerradoEm ? "encerrados" : "ativos";
 }
 
+// So a situacao "Concluido - aguardando coordenador" (servidor). Antes era
+// "concluido e nao encerrado", o que pegava tambem o Pago concluido (que nao
+// passa pelo coordenador e nunca e encerrado) - ex.: Pago "A venda" com
+// borda laranja e no topo da lista (bug visto em 28/11).
 function estaAguardandoEncerramento(curso) {
-  return Boolean(curso.concluidoPeloProfessorEm) && !curso.encerradoEm;
+  return situacaoDoCurso(curso) === SITUACAO_CURSO.AGUARDANDO_COORDENADOR;
 }
 
 // Dentro da aba Ativos do Coordenador, quem esta aguardando encerramento
@@ -213,6 +225,11 @@ export function SecaoCursos({
         : Number(filtroModelo) === MODELO_PAGO_PACOTE
           ? "Modelo: Pago"
           : "Modelo: Acompanhado";
+
+  const totalAguardandoEncerramento = useMemo(
+    () => (ehCoordenador ? cursos.filter((curso) => estaAguardandoEncerramento(curso)).length : 0),
+    [cursos, ehCoordenador]
+  );
 
   const cursosFiltrados = useMemo(() => {
     let proximosCursos = cursos;
@@ -953,6 +970,20 @@ export function SecaoCursos({
         </div>
       ) : null}
 
+      {/* Explica a borda laranja (pedido de 28/11, opcao B): so na aba Ativos
+          do coordenador e so quando ha curso aguardando o encerramento dele. */}
+      {ehCoordenador && abaCursoCoordenador === "ativos" && totalAguardandoEncerramento > 0 ? (
+        <p className="aviso-aguardando-encerramento" role="status">
+          <TbAlertTriangle aria-hidden="true" size={18} />
+          <span>
+            <strong>
+              {totalAguardandoEncerramento} curso{totalAguardandoEncerramento === 1 ? " aguarda" : "s aguardam"} você.
+            </strong>{" "}
+            O professor concluiu (borda laranja) — abra o curso para encerrar ou devolver ao professor.
+          </span>
+        </p>
+      ) : null}
+
       {cursosFiltrados.length === 0 ? (
         <p className="texto-vazio texto-vazio--central" role="status">
           {temFiltroAtivo ? "Nenhum curso encontrado com os filtros aplicados." : ehCoordenador ? "Nenhum curso ativo sob sua coordenacao." : "Nenhum curso encontrado."}
@@ -1020,7 +1051,7 @@ export function SecaoCursos({
                     <footer className="catalogo-card__rodape-aluno">
                       <span className="catalogo-card__codigo">{curso.codigoRegistro || "Sem codigo"}</span>
                       {ehAdmin ? <Insignia texto={`Media ${formatGrade(media)}`} /> : null}
-                      <SeloSituacaoCurso curso={curso} />
+                      <SeloSituacaoCurso curso={curso} visaoCoordenador={ehCoordenador} />
                     </footer>
                   </div>
                 </button>

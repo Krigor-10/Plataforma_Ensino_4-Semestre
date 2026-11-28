@@ -19,8 +19,22 @@ export function StatusPill({ children, tone }) {
   return <span className={`status-pill status-pill--${tomResolvido}`}>{children}</span>;
 }
 
-export function EmptyState({ message }) {
-  return <div className="empty-state">{message}</div>;
+export function EmptyState({ icone, message, titulo }) {
+  if (!titulo) {
+    return <div className="empty-state">{message}</div>;
+  }
+
+  return (
+    <div className="empty-state empty-state--destaque" role="status">
+      {icone ? (
+        <span aria-hidden="true" className="empty-state__icone">
+          {icone}
+        </span>
+      ) : null}
+      <h4 className="empty-state__titulo">{titulo}</h4>
+      {message ? <p className="empty-state__texto">{message}</p> : null}
+    </div>
+  );
 }
 
 export function PanelCard({ children, description, title }) {

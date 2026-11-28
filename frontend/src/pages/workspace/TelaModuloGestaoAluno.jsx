@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbCheck, TbCircle, TbCircleDot, TbListDetails, TbLock, TbTrophy } from "react-icons/tb";
+import {
+  TbCheck,
+  TbCircle,
+  TbCircleCheck,
+  TbCircleDot,
+  TbFileText,
+  TbListDetails,
+  TbLock,
+  TbTrophy
+} from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
@@ -9,6 +18,7 @@ import { obterIconeTipoConteudo } from "../../components/PreviaTrilhaAluno.jsx";
 import { normalizeContentType } from "../../lib/format.js";
 import { montarNomesExibicaoQuizzesVinculados } from "../../lib/trilhaConteudos.js";
 import { obterDisponibilidadeAvaliacao, obterSeloCursoAluno } from "./SecoesAluno.jsx";
+import { COR_ICONE_QUIZ, corIconeTipoConteudo } from "../../lib/tipoConteudo.js";
 
 export const MOTIVO_BLOQUEIO_CONTEUDO_ANTERIOR = "conteudo-anterior";
 export const MOTIVO_BLOQUEIO_QUIZ_ANTERIOR = "quiz-anterior";
@@ -259,7 +269,8 @@ export default function TelaModuloGestaoAluno({
         tituloReal: conteudo.titulo,
         tituloExibicao,
         descricao: conteudo.descricao || "",
-        corIcone: conteudo.concluido ? "verde" : "roxo",
+        corIcone: corIconeTipoConteudo(conteudo.tipoConteudo),
+        marcaOk: Boolean(conteudo.concluido),
         iconeTipo: obterIconeTipoConteudo(conteudo.tipoConteudo, "1.6rem"),
         dadosLinha: entrada.bloqueado ? (
           <DadosLinhaBloqueada motivoBloqueio={entrada.motivoBloqueio} />
@@ -274,7 +285,6 @@ export default function TelaModuloGestaoAluno({
             </span>
           </>
         ),
-        seloTipo: { icone: obterIconeTipoConteudo(conteudo.tipoConteudo, "0.85rem"), texto: tipoTexto },
         acao: entrada.bloqueado ? null : <span className="painel-itens-modulo__abrir">Abrir ›</span>,
         menuItens: null,
         onAbrir: processando ? () => {} : () => abrirMaterial(conteudo)
@@ -303,7 +313,8 @@ export default function TelaModuloGestaoAluno({
       tituloReal: quiz.titulo,
       tituloExibicao,
       descricao: "",
-      corIcone: quizConcluido ? "verde" : "roxo",
+      corIcone: COR_ICONE_QUIZ,
+      marcaOk: quizConcluido,
       iconeTipo: <TbTrophy aria-hidden="true" size="1.6rem" />,
       dadosLinha: entrada.bloqueado ? (
         <DadosLinhaBloqueada motivoBloqueio={entrada.motivoBloqueio} />
@@ -318,7 +329,6 @@ export default function TelaModuloGestaoAluno({
           </span>
         </>
       ),
-      seloTipo: { icone: <TbTrophy aria-hidden="true" size="0.85rem" />, texto: "Quiz" },
       acao: entrada.bloqueado ? null : quizConcluido ? (
         <Botao disabled={quizIndisponivel} onClick={() => onAbrirRevisao(quiz)} tamanho="pequeno" variante="fantasma">
           Ver revisão
@@ -384,6 +394,24 @@ export default function TelaModuloGestaoAluno({
           moduloVazio={totalItensModulo === 0}
           mostrarSelecionar={false}
           resumoModulo={`${resumoModulo} · ${totalConcluidos} de ${totalItensModulo} concluídos`}
+          resumoPartes={[
+            {
+              chave: "conteudos",
+              icone: <TbFileText aria-hidden="true" size={14} />,
+              texto: `${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"}`
+            },
+            {
+              chave: "quizzes",
+              icone: <TbTrophy aria-hidden="true" size={14} />,
+              texto: `${totalQuizzes} quiz${totalQuizzes === 1 ? "" : "zes"}`
+            },
+            {
+              chave: "concluidos",
+              tom: totalConcluidos >= totalItensModulo && totalItensModulo > 0 ? "sucesso" : null,
+              icone: <TbCircleCheck aria-hidden="true" size={14} />,
+              texto: `${totalConcluidos} de ${totalItensModulo} concluídos`
+            }
+          ]}
           totalItens={totalItensModulo}
         />
       </div>

@@ -4,9 +4,12 @@ import {
   TbAward,
   TbCheck,
   TbChevronDown,
+  TbCircleCheck,
   TbClock,
   TbDotsVertical,
+  TbFileText,
   TbHelpCircle,
+  TbLock,
   TbPencil,
   TbPlus,
   TbRepeat,
@@ -20,9 +23,12 @@ import { MdDelete, MdSave } from "react-icons/md";
 const MOLA_ICONE = { type: "spring", stiffness: 400, damping: 18 };
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import Insignia from "../../components/Insignia.jsx";
 import Modal from "../../components/Modal.jsx";
+import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest } from "../../lib/api.js";
@@ -461,23 +467,54 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
         <>
           <BotaoVoltar destino="Avaliações" onClick={voltarParaCursos} />
 
-          <header className="atividades-curso__cabecalho">
-            <h2 className="atividades-curso__titulo">{cursoAtivo.curso.titulo}</h2>
+          {/* Cabecalho do curso (PROMPT-agente-cabecalho-curso-5-telas.md,
+              item 2.4): cartao medio + faixa; o aviso de trava vira a dica. */}
+          <CartaoCursoModulo
+            curso={{ ...cursoAtivo.curso, descricao: "Provas e exercícios do curso" }}
+            kpis={[
+              { id: "avaliacoes", icone: <TbTrophy aria-hidden="true" size={16} />, rotulo: "Avaliações", valor: cursoAtivo.totalAvaliacoes },
+              { id: "publicadas", icone: <TbCircleCheck aria-hidden="true" size={16} />, rotulo: "Publicadas", valor: cursoAtivo.totalPublicadas },
+              {
+                id: "nao-publicadas",
+                icone: <TbFileText aria-hidden="true" size={16} />,
+                rotulo: "Não publicadas",
+                valor: cursoAtivo.totalAvaliacoes - cursoAtivo.totalPublicadas
+              }
+            ]}
+            legendaProgresso={
+              cursoAtivo.totalAvaliacoes
+                ? `${cursoAtivo.totalPublicadas} de ${cursoAtivo.totalAvaliacoes} publicada${cursoAtivo.totalAvaliacoes === 1 ? "" : "s"}`
+                : "Nenhuma avaliação ainda"
+            }
+            percentual={cursoAtivo.totalAvaliacoes ? Math.round((cursoAtivo.totalPublicadas / cursoAtivo.totalAvaliacoes) * 100) : 0}
+            rotulo="Avaliações do curso"
+            seloElemento={
+              edicaoTravadaCursoAtivo ? (
+                <Insignia
+                  texto={
+                    <>
+                      <TbLock aria-hidden="true" size={12} /> Edição travada
+                    </>
+                  }
+                  variante="aviso"
+                />
+              ) : (
+                <SeloSituacaoCurso curso={cursoAtivo.curso} />
+              )
+            }
+            variante="medio"
+          />
+
+          <FaixaAcoesCurso dica={edicaoTravadaCursoAtivo ? motivoTravaEdicao(cursoAtivo.curso) : null}>
             {!edicaoTravadaCursoAtivo ? (
-              <Botao onClick={abrirEscolhaNovaAvaliacao} variante="primario">
+              <Botao onClick={abrirEscolhaNovaAvaliacao} tamanho="pequeno" variante="primario">
                 <motion.span whileHover={{ rotate: 90 }} transition={{ type: "spring", stiffness: 400, damping: 18 }} style={{ display: "flex" }}>
-                  <TbPlus aria-hidden="true" size={18} />
+                  <TbPlus aria-hidden="true" size={16} />
                 </motion.span>{" "}
-                Nova avaliacao
+                Nova avaliação
               </Botao>
             ) : null}
-          </header>
-
-          {edicaoTravadaCursoAtivo ? (
-            <InlineMessage tone="warning">
-              {motivoTravaEdicao(cursoAtivo.curso)}
-            </InlineMessage>
-          ) : null}
+          </FaixaAcoesCurso>
 
           <SlideAvaliacoes
             avaliacoes={avaliacoesDoCursoAtivo}

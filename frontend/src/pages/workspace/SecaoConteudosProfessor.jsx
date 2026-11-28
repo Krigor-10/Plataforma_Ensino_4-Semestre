@@ -8,6 +8,8 @@ import {
   TbEye,
   TbFile,
   TbFileText,
+  TbListDetails,
+  TbPencil,
   TbPhoto,
   TbPlayerPlay,
   TbPlus,
@@ -18,6 +20,8 @@ import { MdSave } from "react-icons/md";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import MenuAcoes from "../../components/MenuAcoes.jsx";
@@ -30,7 +34,7 @@ import { useModaisModulo } from "../../hooks/useModaisModulo.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest, resolverUrlArquivo } from "../../lib/api.js";
 import { normalizeContentType } from "../../lib/format.js";
-import { cursoTravadoParaEdicao, motivoTravaEdicao } from "../../lib/situacaoCurso.js";
+import { cursoTravadoParaEdicao, motivoTravaEdicao, rotuloModeloDoCurso } from "../../lib/situacaoCurso.js";
 import {
   montarPayloadAvaliacao,
   montarPayloadConteudo,
@@ -41,6 +45,7 @@ import {
 import { AssistenteGeracaoIA } from "./AssistenteGeracaoIA.jsx";
 import { AssistenteQuizAvaliacao } from "./AssistenteQuizAvaliacao.jsx";
 import TelaModuloGestaoProfessor from "./TelaModuloGestaoProfessor.jsx";
+import { sufixoTipoConteudo } from "../../lib/tipoConteudo.js";
 
 const OPCOES_TIPO_CONTEUDO = [
   { value: "1", label: "Texto" },
@@ -909,7 +914,7 @@ export function SecaoConteudosProfessor({
               </select>
             </div>
 
-            <div className="novo-cont__preview">
+            <div className={`novo-cont__preview anexo-clip--tipo-${sufixoTipoConteudo(dadosFormulario.tipoConteudo)}`}>
               <AnimatePresence mode="wait">
                 <motion.span
                   animate={{ scale: 1, opacity: 1, rotate: 0 }}
@@ -935,7 +940,7 @@ export function SecaoConteudosProfessor({
                   return (
                     <button
                       aria-pressed={ativo}
-                      className={`anexo-clip${ativo ? " anexo-clip--ativo" : ""}`}
+                      className={`anexo-clip anexo-clip--tipo-${sufixoTipoConteudo(opcao.value)}${ativo ? " anexo-clip--ativo" : ""}`}
                       disabled={salvando}
                       key={opcao.value}
                       onClick={() => setDadosFormulario((current) => ({ ...current, tipoConteudo: opcao.value }))}
@@ -1240,71 +1245,78 @@ function ListaModulosProfessor({
   const percentualPublicado = itensCursoNaoArquivados.length
     ? Math.round((totalPublicadosCurso / itensCursoNaoArquivados.length) * 100)
     : 0;
+  const podeConcluir = cursoAceitaConclusao && !cursoJaConcluido && !cursoEncerrado;
+  const faltaCoordenadorParaConcluir = conclusaoExigeCoordenador && !cursoAtivo.curso.coordenadorId;
+  let dicaCurso = null;
+  if (edicaoTravada) {
+    dicaCurso = motivoTrava;
+  } else if (podeConcluir && faltaCoordenadorParaConcluir) {
+    dicaCurso = "Este curso ainda não tem coordenador. Peça ao Admin para atribuir um coordenador antes de concluir.";
+  } else if (totalRascunhosCurso > 0) {
+    dicaCurso = (
+      <>
+        <strong>Próximo passo:</strong> publique os rascunhos que faltam.{" "}
+        <button className="atividades-curso__falta-publicar" onClick={irParaPrimeiroRascunho} type="button">
+          Falta publicar: {totalRascunhosCurso}
+        </button>
+      </>
+    );
+  } else if (podeConcluir && itensCursoNaoArquivados.length > 0) {
+    dicaCurso = (
+      <>
+        <strong>Próximo passo:</strong> tudo publicado. Quando o curso estiver pronto, conclua e envie {conclusaoExigeCoordenador ? "ao coordenador" : "ao Admin"}.
+      </>
+    );
+  }
 
   return (
     <div className="conteudos-aluno trilha-conteudos trilha-conteudos--editavel">
       {onVoltar ? <BotaoVoltar destino="Cursos" onClick={onVoltar} /> : null}
 
-      <header className="atividades-curso__cabecalho">
-        <div className="atividades-curso__cabecalho-principal">
-          <h2 className="atividades-curso__titulo">{cursoAtivo.curso.titulo}</h2>
-          <p className="atividades-curso__resumo-texto">
-            <span className="atividades-curso__resumo-publicado">{percentualPublicado}% publicado</span>
-            {totalRascunhosCurso > 0 ? (
-              <button className="atividades-curso__falta-publicar" onClick={irParaPrimeiroRascunho} type="button">
-                Falta publicar: {totalRascunhosCurso}
-              </button>
-            ) : null}
-          </p>
-        </div>
-        <div className="atividades-curso__cabecalho-acoes">
-          {totalArquivadosCurso > 0 ? (
-            <Botao onClick={() => setModalArquivadosAberto(true)} tamanho="pequeno" variante="fantasma">
-              <TbArchive aria-hidden="true" size={15} /> Ver arquivados ({totalArquivadosCurso})
-            </Botao>
-          ) : null}
-          {!edicaoTravada ? (
-            <Botao onClick={() => modaisModulo.abrirFormularioNovoModulo(cursoAtivo.curso.id)} tamanho="pequeno" variante="sucesso">
-              <TbPlus aria-hidden="true" size={15} /> Novo modulo
-            </Botao>
-          ) : null}
-          {cursoAceitaConclusao && !cursoJaConcluido && !cursoEncerrado ? (
-            // Decisao D9 da auditoria de 26/11: sem coordenador o servidor
-            // recusa a conclusao (ninguem encerraria o curso depois).
-            <Botao
-              disabled={conclusaoExigeCoordenador && !cursoAtivo.curso.coordenadorId}
-              onClick={() => setConfirmandoConclusao(true)}
-              tamanho="pequeno"
-              title={
-                conclusaoExigeCoordenador && !cursoAtivo.curso.coordenadorId
-                  ? "Peça ao Admin para atribuir um coordenador antes de concluir."
-                  : undefined
-              }
-              variante="primario"
-            >
-              <TbCheck aria-hidden="true" size={15} /> Concluir curso
-            </Botao>
-          ) : null}
-          {cursoJaConcluido || cursoEncerrado || cursoAtivo.curso.publicadoParaVendaEm ? (
-            <SeloSituacaoCurso curso={cursoAtivo.curso} />
-          ) : null}
-          <Botao onClick={onVisualizarComoAluno} tamanho="pequeno" variante="fantasma">
-            <TbEye aria-hidden="true" size={15} /> Visualizar como aluno
+      <CartaoCursoModulo
+        curso={cursoAtivo.curso}
+        kpis={[
+          { id: "modulos", icone: <TbListDetails aria-hidden="true" size={16} />, rotulo: "Módulos", valor: modulosDoCurso.length },
+          { id: "conteudos", icone: <TbFileText aria-hidden="true" size={16} />, rotulo: "Conteúdos", valor: itensCursoNaoArquivados.length },
+          { id: "rascunhos", icone: <TbPencil aria-hidden="true" size={16} />, rotulo: "Rascunhos", valor: totalRascunhosCurso }
+        ]}
+        legendaProgresso={`${percentualPublicado}% publicado`}
+        percentual={percentualPublicado}
+        rotulo={rotuloModeloDoCurso(cursoAtivo.curso) ? `Curso · ${rotuloModeloDoCurso(cursoAtivo.curso)}` : "Curso"}
+        seloElemento={<SeloSituacaoCurso curso={cursoAtivo.curso} />}
+        variante="medio"
+      />
+
+      {/* Faixa de acoes (PROMPT-agente-cabecalho-curso-5-telas.md, item 2.2):
+          os avisos de trava/sem coordenador viram a dica da esquerda. */}
+      <FaixaAcoesCurso dica={dicaCurso}>
+        {totalArquivadosCurso > 0 ? (
+          <Botao onClick={() => setModalArquivadosAberto(true)} tamanho="pequeno" variante="secundario">
+            <TbArchive aria-hidden="true" size={15} /> Ver arquivados ({totalArquivadosCurso})
           </Botao>
-        </div>
-      </header>
-
-      {cursoAceitaConclusao && conclusaoExigeCoordenador && !cursoJaConcluido && !cursoEncerrado && !cursoAtivo.curso.coordenadorId ? (
-        <InlineMessage tone="warning">
-          Este curso ainda não tem coordenador. Peça ao Admin para atribuir um coordenador antes de concluir.
-        </InlineMessage>
-      ) : null}
-
-      {edicaoTravada ? (
-        <InlineMessage tone="warning">
-          {motivoTrava}
-        </InlineMessage>
-      ) : null}
+        ) : null}
+        <Botao onClick={onVisualizarComoAluno} tamanho="pequeno" variante="secundario">
+          <TbEye aria-hidden="true" size={15} /> Visualizar como aluno
+        </Botao>
+        {!edicaoTravada ? (
+          <Botao onClick={() => modaisModulo.abrirFormularioNovoModulo(cursoAtivo.curso.id)} tamanho="pequeno" variante="secundario">
+            <TbPlus aria-hidden="true" size={15} /> Novo módulo
+          </Botao>
+        ) : null}
+        {cursoAceitaConclusao && !cursoJaConcluido && !cursoEncerrado ? (
+          // Decisao D9 da auditoria de 26/11: sem coordenador o servidor
+          // recusa a conclusao (ninguem encerraria o curso depois).
+          <Botao
+            disabled={faltaCoordenadorParaConcluir}
+            onClick={() => setConfirmandoConclusao(true)}
+            tamanho="pequeno"
+            title={faltaCoordenadorParaConcluir ? "Peça ao Admin para atribuir um coordenador antes de concluir." : undefined}
+            variante="primario"
+          >
+            <TbCheck aria-hidden="true" size={15} /> Concluir curso
+          </Botao>
+        ) : null}
+      </FaixaAcoesCurso>
 
       {confirmandoConclusao ? (
         <Modal

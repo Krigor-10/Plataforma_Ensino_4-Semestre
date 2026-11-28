@@ -4,9 +4,9 @@ import {
   TbArrowBackUp,
   TbAward,
   TbBan,
+  TbBooks,
   TbCamera,
   TbCertificate,
-  TbChartBar,
   TbChevronRight,
   TbCircleCheck,
   TbDotsVertical,
@@ -25,13 +25,15 @@ import BarraProgresso from "../../components/BarraProgresso.jsx";
 import BlocoProfessoresCurso from "../../components/BlocoProfessoresCurso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
-import CartaoEstatistica from "../../components/CartaoEstatistica.jsx";
+import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
+import MenuAcoes from "../../components/MenuAcoes.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import ModaisModulo from "../../components/ModaisModulo.jsx";
 import Modal from "../../components/Modal.jsx";
 import ModalPrepararVenda from "../../components/ModalPrepararVenda.jsx";
 import NumeroModulo from "../../components/NumeroModulo.jsx";
-import { InlineMessage } from "../../components/Primitives.jsx";
+import { EmptyState, InlineMessage } from "../../components/Primitives.jsx";
 import TelaAvaliacaoGestao from "./TelaAvaliacaoGestao.jsx";
 import TelaModuloGestao from "./TelaModuloGestao.jsx";
 import { useIndicadorRolagemHorizontal } from "../../hooks/useIndicadorRolagemHorizontal.js";
@@ -39,8 +41,8 @@ import { useModaisModulo } from "../../hooks/useModaisModulo.js";
 import { useProfessoresCurso } from "../../hooks/useProfessoresCurso.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest } from "../../lib/api.js";
-import { formatDayMonth, formatGrade, formatMoney, formatPercent, normalizeTipoAvaliacao } from "../../lib/format.js";
-import { textoOrigemConversao } from "../../lib/situacaoCurso.js";
+import { formatDayMonth, formatGrade, formatMoney, normalizeTipoAvaliacao } from "../../lib/format.js";
+import { SITUACAO_CURSO, situacaoDoCurso, textoOrigemConversao } from "../../lib/situacaoCurso.js";
 
 const MODELO_GRATUITO = 1;
 const MODELO_PAGO_PACOTE = 2;
@@ -401,6 +403,220 @@ export default function PainelCursoGestao({
   const origemConversao = textoOrigemConversao(curso);
   const rotuloModeloCurso = `${ROTULOS_MODELO_CURSO[Number(curso.modeloCurso)] || "—"}${origemConversao ? ` (${origemConversao})` : ""}`;
 
+  // Cabecalho do curso (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-
+  // curso-5-telas.md, item 2.1): cartao medio + faixa de acoes. As condicoes
+  // de cada acao sao as mesmas de antes; muda so o lugar e o peso visual.
+  const situacaoCurso = situacaoDoCurso(curso);
+  const totalProfessores = professoresCurso.professoresDoCurso.length;
+  const textoProfessores = `${totalProfessores} professor${totalProfessores === 1 ? "" : "es"}`;
+  const descricaoCartao = ehAdmin
+    ? [
+        coordenadorDoCurso ? `Coordenação: ${coordenadorDoCurso.nome}` : "Sem coordenação",
+        textoProfessores,
+        formatMoney(curso.preco),
+        curso.codigoRegistro || "Sem código"
+      ].join(" · ")
+    : [textoProfessores, curso.codigoRegistro || "Sem código", curso.descricao].filter(Boolean).join(" · ");
+  const percentualProgressoAlunos = desempenho ? Math.round(Number(desempenho.progressoMedio) || 0) : 0;
+  const kpisCurso = [
+    { id: "alunos", icone: <TbUsers aria-hidden="true" size={16} />, rotulo: "Alunos", valor: desempenho ? desempenho.totalAlunos : "—" },
+    {
+      id: "certificados",
+      icone: <TbCertificate aria-hidden="true" size={16} />,
+      rotulo: "Certificados",
+      valor: desempenho ? `${desempenho.certificadosEmitidos} de ${desempenho.totalAlunos}` : "—"
+    },
+    {
+      id: "media",
+      icone: <TbAward aria-hidden="true" size={16} />,
+      rotulo: "Média",
+      valor: desempenho ? formatGrade(desempenho.desempenhoMedio) : "—"
+    }
+  ];
+
+  const podeEncerrar = !ehAdmin && temCicloDeEncerramento && Boolean(curso.concluidoPeloProfessorEm) && !curso.encerradoEm;
+  const podeReabrir = !ehAdmin && Boolean(curso.encerradoEm);
+  const faltaCoordenador = ehAdmin && !coordenadorDoCurso;
+  // Acoes de ciclo de vida. O botao primario e a 1a visivel marcada
+  // `primaria`, nesta ordem: Atribuir coordenador > Encerrar > Publicar no
+  // catalogo > Gerenciar venda (Pago). As demais visiveis ficam secundarias.
+  const acoesCiclo = [
+    faltaCoordenador
+      ? {
+          chave: "coordenador",
+          primaria: true,
+          conteudo: (
+            <>
+              <TbUserCheck aria-hidden="true" size={16} /> Atribuir coordenador
+            </>
+          ),
+          props: { onClick: onAtribuirCoordenador }
+        }
+      : null,
+    podeEncerrar
+      ? {
+          chave: "encerrar",
+          primaria: true,
+          conteudo: (
+            <>
+              <TbLock aria-hidden="true" size={16} /> Encerrar curso
+            </>
+          ),
+          props: { disabled: salvandoCurso, onClick: () => setConfirmandoEncerrar(true) }
+        }
+      : null,
+    podePublicarNoCatalogo
+      ? {
+          chave: "publicar",
+          primaria: true,
+          conteudo: (
+            <>
+              <TbEye aria-hidden="true" size={16} /> Publicar no catálogo
+            </>
+          ),
+          props: { onClick: () => setConfirmacaoCatalogo("publicar") }
+        }
+      : null,
+    podeGerenciarVenda
+      ? {
+          chave: "venda",
+          primaria: ehPagoPacote,
+          conteudo: (
+            <>
+              <TbTag aria-hidden="true" size={16} /> {ehPagoPacote ? "Gerenciar venda" : "Preparar para venda"}
+            </>
+          ),
+          props: { onClick: () => setModalPrepararVendaAberto(true) }
+        }
+      : null,
+    podeDevolverAoProfessor
+      ? {
+          chave: "devolver",
+          conteudo: (
+            <>
+              <TbArrowBackUp aria-hidden="true" size={16} /> Devolver ao professor
+            </>
+          ),
+          props: { disabled: salvandoCurso, onClick: () => setConfirmandoDevolver(true) }
+        }
+      : null,
+    podeTirarDoCatalogo
+      ? {
+          chave: "tirar",
+          conteudo: (
+            <>
+              <TbEyeOff aria-hidden="true" size={16} /> Tirar do catálogo
+            </>
+          ),
+          props: { onClick: () => setConfirmacaoCatalogo("despublicar") }
+        }
+      : null,
+    podeReabrir
+      ? {
+          chave: "reabrir",
+          conteudo: (
+            <>
+              <TbLockOpen aria-hidden="true" size={16} /> Reabrir curso
+            </>
+          ),
+          props: {
+            disabled: salvandoCurso || pacoteTravadoNaVenda,
+            onClick: () => setConfirmandoReabrir(true),
+            title: pacoteTravadoNaVenda ? "Peça ao Admin para tirar o curso da venda/do catálogo antes de reabrir." : undefined
+          }
+        }
+      : null
+  ].filter(Boolean);
+  const acaoPrimaria = acoesCiclo.find((acao) => acao.primaria) || null;
+  const botaoPrimario = acaoPrimaria ? (
+    <Botao key={acaoPrimaria.chave} tamanho="pequeno" variante="primario" {...acaoPrimaria.props}>
+      {acaoPrimaria.conteudo}
+    </Botao>
+  ) : null;
+  const botoesSecundarios = acoesCiclo
+    .filter((acao) => acao !== acaoPrimaria)
+    .map((acao) => (
+      <Botao key={acao.chave} tamanho="pequeno" variante="secundario" {...acao.props}>
+        {acao.conteudo}
+      </Botao>
+    ));
+  // Acoes de cadastro no "Mais acoes" (Admin: Editar, Foto | Professores,
+  // Coordenador). No Coordenador sobra so Professores, que vira botao direto.
+  const itensMaisAcoes = [
+    ehAdmin
+      ? {
+          chave: "editar",
+          rotulo: (
+            <>
+              <TbPencil aria-hidden="true" size={16} /> Editar curso
+            </>
+          ),
+          onSelecionar: onEditarCurso
+        }
+      : null,
+    ehAdmin
+      ? {
+          chave: "capa",
+          rotulo: (
+            <>
+              <TbCamera aria-hidden="true" size={16} /> Foto de capa
+            </>
+          ),
+          onSelecionar: onAlterarFotoCurso
+        }
+      : null,
+    ehAdmin ? { chave: "divisor", divisor: true } : null,
+    {
+      chave: "professores",
+      rotulo: (
+        <>
+          <TbUsers aria-hidden="true" size={16} /> Professores ({totalProfessores})
+        </>
+      ),
+      onSelecionar: () => setModalProfessoresAberto(true)
+    },
+    ehAdmin && !faltaCoordenador
+      ? {
+          chave: "coordenador-menu",
+          rotulo: (
+            <>
+              <TbUserCheck aria-hidden="true" size={16} /> Coordenador
+            </>
+          ),
+          onSelecionar: onAtribuirCoordenador
+        }
+      : null
+  ].filter(Boolean);
+
+  let dicaProximoPasso = null;
+  if (faltaCoordenador) {
+    dicaProximoPasso = (
+      <>
+        <strong>Próximo passo:</strong> atribua um coordenador para o curso seguir.
+      </>
+    );
+  } else if (situacaoCurso === SITUACAO_CURSO.AGUARDANDO_COORDENADOR) {
+    dicaProximoPasso = ehAdmin ? (
+      "Aguardando o coordenador encerrar o curso."
+    ) : (
+      <>
+        <strong>Próximo passo:</strong> o professor concluiu o curso. Revise e encerre, ou devolva ao professor.
+      </>
+    );
+  } else if (ehAdmin && situacaoCurso === SITUACAO_CURSO.ENCERRADO && ehGratuito) {
+    dicaProximoPasso = (
+      <>
+        <strong>Próximo passo:</strong> o curso foi encerrado. Publique no catálogo ou prepare para venda.
+      </>
+    );
+  } else if (ehAdmin && podeGerenciarVenda && (situacaoCurso === SITUACAO_CURSO.ENCERRADO || situacaoCurso === SITUACAO_CURSO.PRONTO_PARA_PUBLICAR)) {
+    dicaProximoPasso = (
+      <>
+        <strong>Próximo passo:</strong> prepare a venda do curso.
+      </>
+    );
+  }
+
   // Tela do modulo (Admin/Coordenador) substitui o conteudo normal do curso
   // enquanto houver moduloIdSelecionado - se o id nao pertencer a este curso,
   // o useEffect acima ja disparou a navegacao de volta pra lista de modulos.
@@ -451,91 +667,27 @@ export default function PainelCursoGestao({
     <div className="conteudos-aluno">
       <BotaoVoltar destino="Cursos" onClick={onVoltar} />
 
-      <header className="atividades-curso__cabecalho">
-        <div className="atividades-curso__cabecalho-principal">
-          <h2 className="atividades-curso__titulo">{curso.titulo}</h2>
-          <p className="atividades-curso__subtitulo">
-            {ehAdmin ? (
-              <>
-                {curso.codigoRegistro || "Sem codigo"}
-                {` · ${coordenadorDoCurso ? `Coordenacao: ${coordenadorDoCurso.nome}` : "Sem coordenacao"}`}
-                {` · ${rotuloModeloCurso}`}
-                {` · ${formatMoney(curso.preco)}`}
-              </>
-            ) : (
-              <>
-                {curso.codigoRegistro || "Sem codigo"}
-                {curso.descricao ? ` · ${curso.descricao}` : ""}
-              </>
-            )}
-          </p>
+      <CartaoCursoModulo
+        curso={{ ...curso, descricao: descricaoCartao }}
+        kpis={kpisCurso}
+        legendaProgresso={desempenho ? `${percentualProgressoAlunos}% de progresso dos alunos` : "—"}
+        percentual={percentualProgressoAlunos}
+        rotulo={`Curso · ${rotuloModeloCurso}`}
+        seloElemento={<SeloSituacaoCurso curso={curso} visaoCoordenador={!ehAdmin} />}
+        variante="medio"
+      />
 
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--espaco-sm)", marginTop: "var(--espaco-sm)" }}>
-            {ehAdmin ? (
-              <Botao onClick={onEditarCurso} tamanho="pequeno" variante="secundario">
-                <TbPencil aria-hidden="true" size={16} /> Editar curso
-              </Botao>
-            ) : null}
-            {ehAdmin ? (
-              <Botao onClick={onAlterarFotoCurso} tamanho="pequeno" variante="secundario">
-                <TbCamera aria-hidden="true" size={16} /> Foto de capa
-              </Botao>
-            ) : null}
-            <Botao onClick={() => setModalProfessoresAberto(true)} tamanho="pequeno" variante="secundario">
-              <TbUsers aria-hidden="true" size={16} /> Professores ({professoresCurso.professoresDoCurso.length})
-            </Botao>
-            {ehAdmin ? (
-              <Botao onClick={onAtribuirCoordenador} tamanho="pequeno" variante={coordenadorDoCurso ? "secundario" : "primario"}>
-                <TbUserCheck aria-hidden="true" size={16} /> {coordenadorDoCurso ? "Coordenador" : "Atribuir coordenador"}
-              </Botao>
-            ) : null}
-            {podePublicarNoCatalogo ? (
-              <Botao onClick={() => setConfirmacaoCatalogo("publicar")} tamanho="pequeno" variante="primario">
-                <TbEye aria-hidden="true" size={16} /> Publicar no catálogo
-              </Botao>
-            ) : null}
-            {podeTirarDoCatalogo ? (
-              <Botao onClick={() => setConfirmacaoCatalogo("despublicar")} tamanho="pequeno" variante="secundario">
-                <TbEyeOff aria-hidden="true" size={16} /> Tirar do catálogo
-              </Botao>
-            ) : null}
-            {podeGerenciarVenda ? (
-              <Botao onClick={() => setModalPrepararVendaAberto(true)} tamanho="pequeno" variante={ehPagoPacote ? "primario" : "secundario"}>
-                <TbTag aria-hidden="true" size={16} /> {ehPagoPacote ? "Gerenciar venda" : "Preparar para venda"}
-              </Botao>
-            ) : null}
-            {!ehAdmin && temCicloDeEncerramento && curso.concluidoPeloProfessorEm && !curso.encerradoEm ? (
-              <Botao disabled={salvandoCurso} onClick={() => setConfirmandoEncerrar(true)} tamanho="pequeno" variante="primario">
-                <TbLock aria-hidden="true" size={16} /> Encerrar curso
-              </Botao>
-            ) : null}
-            {podeDevolverAoProfessor ? (
-              <Botao disabled={salvandoCurso} onClick={() => setConfirmandoDevolver(true)} tamanho="pequeno" variante="secundario">
-                <TbArrowBackUp aria-hidden="true" size={16} /> Devolver ao professor
-              </Botao>
-            ) : null}
-            {!ehAdmin && curso.encerradoEm ? (
-              <Botao
-                disabled={salvandoCurso || pacoteTravadoNaVenda}
-                onClick={() => setConfirmandoReabrir(true)}
-                tamanho="pequeno"
-                variante="secundario"
-                title={pacoteTravadoNaVenda ? "Peça ao Admin para tirar o curso da venda/do catálogo antes de reabrir." : undefined}
-              >
-                <TbLockOpen aria-hidden="true" size={16} /> Reabrir curso
-              </Botao>
-            ) : null}
-            <SeloSituacaoCurso curso={curso} />
-          </div>
-        </div>
-
-        <div className="atividades-curso__kpis-compactos">
-          <CartaoEstatistica icone={<TbUsers size={20} />} rotulo="Alunos" valor={desempenho ? desempenho.totalAlunos : "—"} />
-          <CartaoEstatistica corBorda="var(--cor-info)" icone={<TbChartBar size={20} />} rotulo="Progresso" valor={desempenho ? formatPercent(desempenho.progressoMedio) : "—"} />
-          <CartaoEstatistica corBorda="var(--cor-marca)" icone={<TbCertificate size={20} />} rotulo="Certificados" valor={desempenho ? `${desempenho.certificadosEmitidos} de ${desempenho.totalAlunos}` : "—"} />
-          <CartaoEstatistica corBorda="var(--cor-sucesso)" icone={<TbAward size={20} />} rotulo="Media" valor={desempenho ? formatGrade(desempenho.desempenhoMedio) : "—"} />
-        </div>
-      </header>
+      <FaixaAcoesCurso dica={dicaProximoPasso}>
+        {botoesSecundarios}
+        {botaoPrimario}
+        {itensMaisAcoes.length > 1 ? (
+          <MenuAcoes itens={itensMaisAcoes} textoBotao="Mais ações" varianteBotao="secundario" />
+        ) : itensMaisAcoes.length === 1 ? (
+          <Botao onClick={itensMaisAcoes[0].onSelecionar} tamanho="pequeno" variante="secundario">
+            {itensMaisAcoes[0].rotulo}
+          </Botao>
+        ) : null}
+      </FaixaAcoesCurso>
 
       {erroDesempenho ? <InlineMessage tone="error">{erroDesempenho}</InlineMessage> : null}
 
@@ -570,7 +722,11 @@ export default function PainelCursoGestao({
       {abaAtiva === "modulos" ? (
         <div aria-label="Modulos do curso" role="tabpanel">
           {modulosOrdenados.length === 0 ? (
-            <p className="texto-vazio" role="status">Nenhum modulo cadastrado neste curso.</p>
+            <EmptyState
+              icone={<TbBooks size={26} />}
+              message="Os módulos são criados pelo professor do curso. Quando ele publicar o primeiro, ele aparece aqui com o progresso dos alunos."
+              titulo="Nenhum módulo neste curso"
+            />
           ) : (
             <div className="atividades-curso__lista-modulos">
               {modulosOrdenados.map((modulo, indice) => {

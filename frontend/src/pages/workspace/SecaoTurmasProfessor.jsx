@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbDownload } from "react-icons/tb";
+import { TbAward, TbCircleCheck, TbDownload, TbUsers } from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
-import IndicadoresDesempenhoCurso from "../../components/IndicadoresDesempenhoCurso.jsx";
+import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest, baixarArquivo } from "../../lib/api.js";
-import { formatGrade } from "../../lib/format.js";
+import { formatGrade, formatPercent } from "../../lib/format.js";
 import PainelModulosDesempenho from "./PainelModulosDesempenho.jsx";
 
 /* PROGRESSO DO PROFESSOR — Curso -> Modulos -> Materiais/Avaliacoes, via
@@ -68,6 +70,22 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
     () => cursosDesempenho.find((curso) => curso.cursoId === cursoSelecionadoId) || null,
     [cursoSelecionadoId, cursosDesempenho]
   );
+
+  // Cartao do curso (PROMPT-agente-cabecalho-curso-5-telas.md, 2.5): o curso
+  // completo (capa, situacao) vem de cursoPorId; sem ele, so o titulo.
+  const cursoDoProgresso = cursoSelecionado
+    ? cursoPorId.get(cursoSelecionado.cursoId) || { titulo: cursoSelecionado.cursoTitulo, imagemUrl: "" }
+    : null;
+  const totalModulosProgresso = cursoSelecionado?.modulos?.length ?? 0;
+  const descricaoProgresso = cursoSelecionado
+    ? [
+        cursoSelecionado.turmaNome || null,
+        `${totalModulosProgresso} módulo${totalModulosProgresso === 1 ? "" : "s"}`
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+  const percentualProgresso = cursoSelecionado ? Math.round(Number(cursoSelecionado.progressoMedio) || 0) : 0;
 
   function selecionarCurso(cursoId) {
     setCursoSelecionadoId(cursoId);
@@ -143,16 +161,39 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
         <>
           <BotaoVoltar destino="Progresso" onClick={voltarParaLista} />
 
-          <header className="atividades-curso__cabecalho">
-            <h2 className="atividades-curso__titulo">{cursoSelecionado.cursoTitulo}</h2>
-            <Botao disabled={exportando || !cursoSelecionado.turmaId} onClick={exportarDesempenho} variante="secundario">
+          {/* Cabecalho do curso (PROMPT-agente-cabecalho-curso-5-telas.md,
+              item 2.5): os 4 cartoes grandes viram KPIs dentro do cartao. */}
+          <CartaoCursoModulo
+            curso={{ ...cursoDoProgresso, descricao: descricaoProgresso }}
+            kpis={[
+              { id: "alunos", icone: <TbUsers aria-hidden="true" size={16} />, rotulo: "Alunos", valor: cursoSelecionado.totalAlunos },
+              {
+                id: "concluiram",
+                icone: <TbCircleCheck aria-hidden="true" size={16} />,
+                rotulo: "Concluíram",
+                valor: formatPercent(cursoSelecionado.percentualConclusao)
+              },
+              {
+                id: "desempenho",
+                icone: <TbAward aria-hidden="true" size={16} />,
+                rotulo: "Desempenho médio",
+                valor: formatGrade(cursoSelecionado.desempenhoMedio)
+              }
+            ]}
+            legendaProgresso={`${percentualProgresso}% de progresso médio dos alunos`}
+            percentual={percentualProgresso}
+            rotulo="Progresso do curso"
+            seloElemento={cursoDoProgresso.id ? <SeloSituacaoCurso curso={cursoDoProgresso} /> : null}
+            variante="medio"
+          />
+
+          <FaixaAcoesCurso>
+            <Botao disabled={exportando || !cursoSelecionado.turmaId} onClick={exportarDesempenho} tamanho="pequeno" variante="secundario">
               <TbDownload aria-hidden="true" size={16} /> {exportando ? "Gerando Excel..." : "Exportar desempenho"}
             </Botao>
-          </header>
+          </FaixaAcoesCurso>
 
           {erroExportacao ? <InlineMessage tone="error">{erroExportacao}</InlineMessage> : null}
-
-          <IndicadoresDesempenhoCurso curso={cursoSelecionado} />
 
           <PainelModulosDesempenho curso={cursoSelecionado} />
         </>

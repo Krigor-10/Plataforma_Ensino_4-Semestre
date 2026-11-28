@@ -25,10 +25,13 @@ import { resolverUrlArquivo } from "../lib/api.js";
    (sem brigar de espaco com os KPIs); sem `kpis`, o selo fica no canto
    superior direito (Professor).
 
-   `extra` (so variante grande, docs/TelaConteudosAlunos/PROMPT-agente-
-   trilha-aluno-modulo-em-tela-propria.md) e um no React opcional, ao lado
-   do selo - o botao "▶ Continuar: {proximo item}" do aluno. */
-export default function CartaoCursoModulo({ curso, extra, kpis, legendaProgresso, percentual, selo, seloVariante, variante }) {
+   `rotulo` e `seloElemento` (so variante media, docs/TelaConteudosProfessor/
+   PROMPT-agente-cabecalho-curso-5-telas.md): o rotulo pequeno acima do
+   titulo deixa de ser sempre "Curso" ("Curso · Gratuito", "Avaliações do
+   curso", "Progresso do curso"); `seloElemento` e um no pronto (ex.:
+   SeloSituacaoCurso, com cadeado e cor proprios) desenhado no lugar da
+   Insignia de `selo` - quando vierem os dois, vale o `seloElemento`. */
+export default function CartaoCursoModulo({ curso, kpis, legendaProgresso, percentual, rotulo = "Curso", selo, seloElemento, seloVariante, variante }) {
   const temImagemPropria = Boolean(String(curso.imagemUrl || "").trim());
   const medio = variante === "medio";
   const icone = temImagemPropria ? (
@@ -38,17 +41,24 @@ export default function CartaoCursoModulo({ curso, extra, kpis, legendaProgresso
   );
 
   if (medio) {
+    const seloMedio = (classe) =>
+      seloElemento ? (
+        <span className={classe}>{seloElemento}</span>
+      ) : selo ? (
+        <Insignia className={classe} texto={selo} variante={seloVariante} />
+      ) : null;
+
     return (
       <div className="cartao-curso-modulo cartao-curso-modulo--medio">
         <div className="cartao-curso-modulo__icone">{icone}</div>
         <div className="cartao-curso-modulo__corpo">
-          <span className="cartao-curso-modulo__rotulo">Curso</span>
+          <span className="cartao-curso-modulo__rotulo">{rotulo}</span>
           <h3 className="cartao-curso-modulo__titulo" title={curso.titulo}>{curso.titulo}</h3>
           {curso.descricao ? <p className="cartao-curso-modulo__descricao" title={curso.descricao}>{curso.descricao}</p> : null}
           <div className="cartao-curso-modulo__linha-progresso">
             <BarraProgresso mostrarTexto={false} percentual={percentual} rotuloAria={`${percentual}% concluído`} />
             {legendaProgresso ? <span className="cartao-curso-modulo__legenda-progresso">{legendaProgresso}</span> : null}
-            {kpis && selo ? <Insignia className="cartao-curso-modulo__selo-inline" texto={selo} variante={seloVariante} /> : null}
+            {kpis ? seloMedio("cartao-curso-modulo__selo-inline") : null}
           </div>
         </div>
         {kpis ? (
@@ -63,9 +73,9 @@ export default function CartaoCursoModulo({ curso, extra, kpis, legendaProgresso
               </span>
             ))}
           </div>
-        ) : selo ? (
-          <Insignia className="cartao-curso-modulo__selo" texto={selo} variante={seloVariante} />
-        ) : null}
+        ) : (
+          seloMedio("cartao-curso-modulo__selo")
+        )}
       </div>
     );
   }
@@ -78,12 +88,7 @@ export default function CartaoCursoModulo({ curso, extra, kpis, legendaProgresso
         {curso.descricao ? <p className="cartao-curso-modulo__descricao">{curso.descricao}</p> : null}
         <BarraProgresso percentual={percentual} rotuloAria={`${percentual}% concluído`} />
       </div>
-      {selo || extra ? (
-        <div className="cartao-curso-modulo__selo-e-extra">
-          {selo ? <Insignia className="cartao-curso-modulo__selo" texto={selo} variante={seloVariante} /> : null}
-          {extra}
-        </div>
-      ) : null}
+      {selo ? <Insignia className="cartao-curso-modulo__selo" texto={selo} variante={seloVariante} /> : null}
     </div>
   );
 }

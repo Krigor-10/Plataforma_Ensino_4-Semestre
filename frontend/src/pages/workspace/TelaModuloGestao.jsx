@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbAward, TbChartBar, TbCircleCheck, TbListDetails, TbTrophy } from "react-icons/tb";
+import {
+  TbAward,
+  TbChartBar,
+  TbCircleCheck,
+  TbFileText,
+  TbListDetails,
+  TbTrophy
+} from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
@@ -9,6 +16,7 @@ import { InlineMessage } from "../../components/Primitives.jsx";
 import { obterIconeTipoConteudo } from "../../components/PreviaTrilhaAluno.jsx";
 import { formatGrade, formatPercent, normalizeContentType } from "../../lib/format.js";
 import { obterSituacaoCurso, tituloQuizEhGenerico } from "../../lib/trilhaConteudos.js";
+import { COR_ICONE_QUIZ, corIconeTipoConteudo } from "../../lib/tipoConteudo.js";
 
 const TIPO_AVALIACAO_QUIZ = 1;
 const STATUS_PUBLICADO = 2;
@@ -135,6 +143,19 @@ export default function TelaModuloGestao({
   const totalConteudos = conteudos.length;
   const totalQuizzes = quizzes.length;
   const resumoModulo = `${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"} · ${totalQuizzes} quiz${totalQuizzes === 1 ? "" : "zes"}`;
+  // Partes do resumo a direita do cabecalho do modulo (pedido de 28/11).
+  const resumoPartes = [
+    {
+      chave: "conteudos",
+      icone: <TbFileText aria-hidden="true" size={14} />,
+      texto: `${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"}`
+    },
+    {
+      chave: "quizzes",
+      icone: <TbTrophy aria-hidden="true" size={14} />,
+      texto: `${totalQuizzes} quiz${totalQuizzes === 1 ? "" : "zes"}`
+    }
+  ];
 
   const desempenhoModulo = desempenho?.modulos?.find((modulo) => modulo.moduloId === moduloId) || null;
   const percentualProgressoMedio = desempenhoModulo ? Math.round(desempenhoModulo.progressoMedio) : 0;
@@ -169,14 +190,13 @@ export default function TelaModuloGestao({
         tituloReal,
         tituloExibicao: item.titulo,
         descricao: item.conteudo.descricao || "",
-        corIcone: "verde",
+        corIcone: corIconeTipoConteudo(item.conteudo.tipoConteudo),
         iconeTipo: obterIconeTipoConteudo(item.conteudo.tipoConteudo, "1.6rem"),
         dadosLinha: (
           <span className="painel-itens-modulo__item-dados-parte">
             {obterIconeTipoConteudo(item.conteudo.tipoConteudo, "0.85rem")} {tipoTexto}
           </span>
         ),
-        seloTipo: { icone: obterIconeTipoConteudo(item.conteudo.tipoConteudo, "0.85rem"), texto: tipoTexto },
         menuItens: null,
         onAbrir: () => setItemAbertoId(item.id)
       };
@@ -189,14 +209,13 @@ export default function TelaModuloGestao({
       tituloExibicao: item.titulo,
       vinculadoA: item.conteudoVinculado ? { id: item.conteudoVinculado.id, titulo: item.conteudoVinculado.titulo } : null,
       descricao: "",
-      corIcone: "verde",
+      corIcone: COR_ICONE_QUIZ,
       iconeTipo: <TbTrophy aria-hidden="true" size="1.6rem" />,
       dadosLinha: (
         <span className="painel-itens-modulo__item-dados-parte">
           <TbListDetails aria-hidden="true" size="0.85rem" /> {totalQuestoesQuiz} {totalQuestoesQuiz === 1 ? "questão" : "questões"}
         </span>
       ),
-      seloTipo: { icone: <TbTrophy aria-hidden="true" size="0.85rem" />, texto: "Quiz" },
       menuItens: null,
       onAbrir: () => setItemAbertoId(item.id)
     };
@@ -247,6 +266,7 @@ export default function TelaModuloGestao({
             moduloVazio={semConteudoPublicado}
             mostrarSelecionar={false}
             resumoModulo={resumoModulo}
+            resumoPartes={resumoPartes}
             totalItens={totalConteudos + totalQuizzes}
           />
         )}
