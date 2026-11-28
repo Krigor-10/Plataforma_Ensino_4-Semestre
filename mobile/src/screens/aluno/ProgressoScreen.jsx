@@ -38,13 +38,18 @@ export function obterSeloCurso(situacao, percentual) {
   if (situacao === "Revogado") {
     return { cor: cores.erro, fundo: cores.erroFundo, rotulo: "Certificado revogado" };
   }
+  // Item 3 da auditoria de 28/11: "nao fez ainda" separado de "esperando
+  // correcao", e "professor nao concluiu" separado de "falta o coordenador".
+  if (situacao === "AvaliacaoPendente") {
+    return { cor: cores.aviso, fundo: cores.avisoFundo, rotulo: "Falta avaliação" };
+  }
   if (situacao === "AguardandoCorrecao") {
     return { cor: cores.aviso, fundo: cores.avisoFundo, rotulo: "Aguardando correção" };
   }
   if (situacao === "NotaAbaixoDoMinimo") {
     return { cor: cores.erro, fundo: cores.erroFundo, rotulo: "Nota abaixo de 7,0" };
   }
-  if (situacao === "AguardandoEncerramento") {
+  if (situacao === "AguardandoEncerramento" || situacao === "AguardandoConclusaoProfessor") {
     return { cor: cores.informativo, fundo: cores.informativoFundo, rotulo: "Aguardando encerramento" };
   }
   if (percentual <= 0) {

@@ -19,3 +19,8 @@
 6. **Professor › Acadêmico › Cursos: falta a busca de cursos** — print: `2026-11-28-cursos-professor-busca.webp` (usuário marcou a linha do título "Cursos").
    - Colocar o campo "Pesquisar cursos" à direita do título, igual ao que já existe em Cursos do Admin/Coordenador e no Catálogo do aluno (`campo-busca`).
    - A mesma grade (`GradeCursosProfessor`) é usada em Avaliações e Progresso do professor — perguntar se a busca entra nas três.
+7. **Feedback do coordenador para o professor** (item 1 da auditoria `docs/auditorias/AUDITORIA-MELHORIAS-WEB-2026-11-28.md`), para **29/11**.
+   - Precisa de tabela nova + migration + script para o Azure.
+   - Perguntar antes as decisões G.1 e G.2, uma por vez.
+   - Corrigir junto o bug do motivo da devolução maior que ~450 caracteres, que derruba a notificação.
+8. **Build EAS do app** depois do item 3: o APK atual não conhece as situações novas de certificado.

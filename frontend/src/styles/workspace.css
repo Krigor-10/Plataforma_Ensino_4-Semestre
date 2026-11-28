@@ -10318,6 +10318,33 @@
   justify-content: flex-end;
 }
 
+/* Certificado recem-emitido: brilho discreto na faixa, uma vez por
+   matricula (FaixaSituacaoCertificado.jsx, item 3 da auditoria de 28/11). */
+.faixa-certificado-celebrar .faixa-acoes-curso {
+  border-radius: var(--raio-md);
+  animation: faixa-certificado-celebrar 1.8s ease-out 1;
+}
+
+@keyframes faixa-certificado-celebrar {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-sucesso) 55%, transparent);
+    transform: scale(0.985);
+  }
+  40% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--cor-sucesso) 18%, transparent);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa-certificado-celebrar .faixa-acoes-curso {
+    animation: none;
+  }
+}
+
 .faixa-acoes-curso__dica {
   display: flex;
   align-items: center;

@@ -207,6 +207,43 @@ public class AvaliacaoServiceTests
         Assert.Equal("Adicione ao menos uma questao antes de publicar o quiz.", excecao.Message);
     }
 
+    // Item 3 da auditoria de 28/11 (decisao G.3): Prova/Exercicio publicada
+    // avisa os alunos do curso; quiz nao.
+    [Theory]
+    [InlineData(TipoAvaliacao.Prova, true)]
+    [InlineData(TipoAvaliacao.Quiz, false)]
+    public async Task AtualizarAvaliacaoAsync_PassaParaPublicado_AvisaAlunosSoSeForAvaliacaoFormal(TipoAvaliacao tipo, bool deveAvisar)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var professor = CriarProfessor(context);
+        var aluno = CriarAluno(context);
+        var curso = CriarCurso(context);
+        var modulo = CriarModulo(context, curso.Id);
+        var turma = CriarTurma(context, curso.Id, professor.Id);
+        CriarMatriculaAprovada(context, aluno.Id, curso.Id, turma.Id);
+
+        var avaliacao = await service.CriarAvaliacaoAsync(professor.Id, NovaAvaliacaoDto(curso.Id, modulo.Id, tipoAvaliacao: tipo));
+        context.QuestoesPublicadas.Add(new QuestaoPublicada { AvaliacaoId = avaliacao.Id, Ordem = 1, TipoQuestao = TipoQuestao.MultiplaEscolha, Pontos = 1 });
+        context.SaveChanges();
+
+        await service.AtualizarAvaliacaoAsync(avaliacao.Id, professor.Id, new AtualizarAvaliacaoDto
+        {
+            Titulo = avaliacao.Titulo,
+            CursoId = curso.Id,
+            ModuloId = modulo.Id,
+            TipoAvaliacao = tipo,
+            StatusPublicacao = StatusPublicacao.Publicado,
+            TentativasPermitidas = 1,
+            NotaMaxima = 10,
+            PesoNota = 1,
+            PesoProgresso = 1
+        });
+
+        var avisou = context.Notificacoes.Any(n => n.UsuarioId == aluno.Id && n.Tipo == TipoNotificacao.AvaliacaoPublicada);
+        Assert.Equal(deveAvisar, avisou);
+    }
+
     [Fact]
     public async Task CriarAvaliacaoAsync_ProvaJaPublicadaSemQuestao_MensagemFalaEmAvaliacao()
     {

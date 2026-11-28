@@ -35,6 +35,7 @@ export default function PainelAssistente({
   contexto,
   onNavigate,
   perguntaInicial = null,
+  chamadoNovo = null,
   usuarioId = null,
   chamadoInicialId = null,
   onChamadoInicialConsumido
@@ -50,6 +51,7 @@ export default function PainelAssistente({
   const [abaAtiva, setAbaAtiva] = useState("conversa");
   const [mostrandoFormularioChamado, setMostrandoFormularioChamado] = useState(false);
   const [chamadoParaFocar, setChamadoParaFocar] = useState(null);
+  const [textoChamadoNovo, setTextoChamadoNovo] = useState(null);
   const refListaMensagens = useRef(null);
   const refUltimaPerguntaComErro = useRef("");
   const refUltimaChaveAutoEnviada = useRef(null);
@@ -107,7 +109,18 @@ export default function PainelAssistente({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chamadoInicialId]);
 
+  // "Falar com o suporte" vindo de fora do painel (faixa do certificado):
+  // abre direto o formulario, com o texto sugerido.
+  useEffect(() => {
+    if (!chamadoNovo) return;
+
+    setAbaAtiva("conversa");
+    setTextoChamadoNovo(chamadoNovo.texto);
+    setMostrandoFormularioChamado(true);
+  }, [chamadoNovo]);
+
   function lidarComChamadoCriado(chamado) {
+    setTextoChamadoNovo(null);
     setMostrandoFormularioChamado(false);
     setAbaAtiva("chamados");
     setChamadoParaFocar(chamado.id);
@@ -270,8 +283,11 @@ export default function PainelAssistente({
           <FormularioChamado
             contexto={contexto}
             conversaId={conversaId}
-            textoInicial={ultimaPerguntaDoAluno}
-            onCancelar={() => setMostrandoFormularioChamado(false)}
+            textoInicial={textoChamadoNovo ?? ultimaPerguntaDoAluno}
+            onCancelar={() => {
+              setTextoChamadoNovo(null);
+              setMostrandoFormularioChamado(false);
+            }}
             onCriado={lidarComChamadoCriado}
           />
         </div>

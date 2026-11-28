@@ -260,6 +260,8 @@ public class AvaliacaoService : IAvaliacaoService
                 "Esta avaliacao tem questao dissertativa. Troque por uma questao objetiva ou remova-a antes de publicar. " + MensagemSomenteQuestoesObjetivas);
         }
 
+        var estavaPublicada = avaliacao.StatusPublicacao == StatusPublicacao.Publicado;
+
         avaliacao.ModuloId = modulo?.Id;
         avaliacao.ConteudoDidaticoId = material?.Id;
         avaliacao.DefinirCurso(cursoId);
@@ -269,7 +271,44 @@ public class AvaliacaoService : IAvaliacaoService
         await _context.SaveChangesAsync();
         await _progressoAlunoService.RecalcularProgressoDoCursoAsync(cursoId);
 
+        // Item 3 da auditoria de 28/11 (decisao G.3): so Prova/Exercicio
+        // avisa os alunos ao passar para Publicado - quiz e parte do modulo.
+        if (!estavaPublicada &&
+            avaliacao.StatusPublicacao == StatusPublicacao.Publicado &&
+            avaliacao.TipoAvaliacao != TipoAvaliacao.Quiz)
+        {
+            await NotificarAvaliacaoPublicadaAsync(avaliacao);
+        }
+
         return await ObterDetalheAsync(id) ?? avaliacao;
+    }
+
+    private async Task NotificarAvaliacaoPublicadaAsync(Avaliacao avaliacao)
+    {
+        var tituloCurso = await _context.Cursos
+            .AsNoTracking()
+            .Where(curso => curso.Id == avaliacao.CursoId)
+            .Select(curso => curso.Titulo)
+            .FirstOrDefaultAsync() ?? "seu curso";
+
+        var alunoIds = await _context.Matriculas
+            .AsNoTracking()
+            .Where(matricula => matricula.CursoId == avaliacao.CursoId && matricula.Status == StatusMatricula.Aprovada)
+            .Select(matricula => matricula.AlunoId)
+            .Distinct()
+            .ToListAsync();
+
+        if (alunoIds.Count == 0)
+        {
+            return;
+        }
+
+        await _notificacaoService.NotificarVariosAsync(
+            alunoIds,
+            "Nova avaliação publicada",
+            $"A avaliação \"{avaliacao.Titulo}\" foi publicada no curso \"{tituloCurso}\".",
+            TipoNotificacao.AvaliacaoPublicada,
+            $"/app/avaliacoes/{avaliacao.CursoId}");
     }
 
     public async Task<bool> ExcluirAvaliacaoAsync(int id, int professorId)

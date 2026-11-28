@@ -409,6 +409,22 @@ public class CursoService : ICursoService
                 TipoNotificacao.CursoEncerrado,
                 $"/app/cursos/{cursoId}");
         }
+
+        // Item 3 da auditoria de 28/11 (decisao G.4): os alunos que ficaram
+        // SEM certificado no encerramento recebem "Curso encerrado" com o que
+        // falta - quem ganhou o certificado ja foi avisado por "Certificado
+        // emitido" (CertificadoService). Quando a pendencia for resolvida, a
+        // emissao automatica continua valendo (TentarEmitirAutomaticamenteAsync).
+        var alunosSemCertificado = await _certificadoService.ListarAlunosSemCertificadoDoCursoAsync(cursoId);
+        foreach (var aluno in alunosSemCertificado)
+        {
+            await _notificacaoService.NotificarAsync(
+                aluno.AlunoId,
+                "Curso encerrado",
+                $"O curso \"{curso.Titulo}\" foi encerrado. Para receber o certificado: {aluno.Pendencia}",
+                TipoNotificacao.CursoEncerrado,
+                $"/app/conteudos/{cursoId}");
+        }
     }
 
     public async Task ReabrirCursoAsync(int cursoId, int coordenadorId)

@@ -561,6 +561,36 @@ public class CursoServiceTests
         Assert.Equal(coordenador.Id, cursoAtualizado.EncerradoPorId);
     }
 
+    // Item 3 da auditoria de 28/11 (decisao G.4): quem fica sem certificado
+    // no encerramento recebe "Curso encerrado" com o que falta.
+    [Fact]
+    public async Task EncerrarCursoAsync_AlunoComPendencia_RecebeCursoEncerradoComOQueFalta()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var coordenador = CriarCoordenador(context);
+        var professor = CriarProfessor(context);
+        var curso = CriarCurso(context, ModeloCurso.Acompanhado, coordenador.Id);
+        VincularProfessorCurso(context, professor.Id, curso.Id);
+        var turma = CriarTurma(context, curso.Id);
+        var aluno = CriarAluno(context);
+        var matricula = CriarMatriculaAprovada(context, aluno, curso, turma);
+        // Pendencia real: o aluno ainda nao terminou o conteudo (60%).
+        context.ProgressosCursosAlunos.Single(p => p.MatriculaId == matricula.Id).PercentualConclusao = 60;
+        var alunoCompleto = CriarAluno(context);
+        var matriculaCompleta = CriarMatriculaAprovada(context, alunoCompleto, curso, turma);
+        context.SaveChanges();
+        await service.ConcluirCursoComoProfessorAsync(curso.Id, professor.Id);
+
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id);
+
+        // Quem cumpriu tudo ganha o certificado e NAO recebe "Curso encerrado".
+        Assert.DoesNotContain(context.Notificacoes, n => n.UsuarioId == alunoCompleto.Id && n.Tipo == TipoNotificacao.CursoEncerrado);
+        Assert.NotNull(context.Matriculas.Single(m => m.Id == matriculaCompleta.Id).CertificadoEmitidoEm);
+        var aviso = Assert.Single(context.Notificacoes.Where(n => n.UsuarioId == aluno.Id && n.Tipo == TipoNotificacao.CursoEncerrado));
+        Assert.Contains("Para receber o certificado:", aviso.Mensagem);
+    }
+
     [Fact]
     public async Task EncerrarCursoAsync_SemConclusaoDoProfessor_LancaInvalidOperation()
     {

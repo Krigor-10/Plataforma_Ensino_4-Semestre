@@ -443,7 +443,7 @@ public class CertificadoServiceTests
     }
 
     [Fact]
-    public async Task ListarStatusCertificadosDoAlunoAsync_AvaliacaoPublicadaSemCorrecao_SituacaoAguardandoCorrecao()
+    public async Task ListarStatusCertificadosDoAlunoAsync_AvaliacaoPublicadaNaoRealizada_SituacaoAvaliacaoPendente()
     {
         var context = TestContextFactory.Criar();
         var aluno = CriarAluno(context);
@@ -457,6 +457,35 @@ public class CertificadoServiceTests
         context.Avaliacoes.Add(avaliacao);
         context.SaveChanges();
         context.QuestoesPublicadas.Add(new QuestaoPublicada { AvaliacaoId = avaliacao.Id, Ordem = 1 });
+        context.SaveChanges();
+
+        var service = new CertificadoService(context, new AcessoAcademicoService(context));
+        var status = Assert.Single(await service.ListarStatusCertificadosDoAlunoAsync(aluno.Id));
+
+        // Item 3 da auditoria de 28/11: nao fez ainda != aguardando correcao.
+        Assert.Equal("AvaliacaoPendente", status.Situacao);
+        Assert.Equal("Falta 1 avaliação (prova/exercício) para concluir o curso.", status.Pendencias[0]);
+    }
+
+    [Fact]
+    public async Task ListarStatusCertificadosDoAlunoAsync_AvaliacaoEnviadaSemCorrecao_SituacaoAguardandoCorrecao()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var curso = CriarCurso(context);
+        var turma = CriarTurma(context, curso.Id);
+        var matricula = CriarMatriculaAprovada(context, aluno, curso, turma, percentualConclusao: 100);
+
+        var avaliacao = new Avaliacao { Titulo = "Prova Final", TurmaId = turma.Id, TipoAvaliacao = TipoAvaliacao.Prova };
+        avaliacao.DefinirCurso(curso.Id);
+        avaliacao.Publicar();
+        context.Avaliacoes.Add(avaliacao);
+        context.SaveChanges();
+        context.QuestoesPublicadas.Add(new QuestaoPublicada { AvaliacaoId = avaliacao.Id, Ordem = 1 });
+        var tentativa = new TentativaAvaliacao { AvaliacaoId = avaliacao.Id, MatriculaId = matricula.Id };
+        tentativa.Iniciar(1);
+        tentativa.MarcarEnvio();
+        context.TentativasAvaliacao.Add(tentativa);
         context.SaveChanges();
 
         var service = new CertificadoService(context, new AcessoAcademicoService(context));
@@ -495,7 +524,7 @@ public class CertificadoServiceTests
     }
 
     [Fact]
-    public async Task ListarStatusCertificadosDoAlunoAsync_AcompanhadoNaoEncerrado_SituacaoAguardandoEncerramento()
+    public async Task ListarStatusCertificadosDoAlunoAsync_AcompanhadoProfessorNaoConcluiu_SituacaoAguardandoConclusaoProfessor()
     {
         var context = TestContextFactory.Criar();
         var aluno = CriarAluno(context);
@@ -508,7 +537,27 @@ public class CertificadoServiceTests
         var service = new CertificadoService(context, new AcessoAcademicoService(context));
         var status = Assert.Single(await service.ListarStatusCertificadosDoAlunoAsync(aluno.Id));
 
+        Assert.Equal("AguardandoConclusaoProfessor", status.Situacao);
+        Assert.Contains("professor e o coordenador", Assert.Single(status.Pendencias));
+    }
+
+    [Fact]
+    public async Task ListarStatusCertificadosDoAlunoAsync_AcompanhadoConcluidoSemEncerrar_SituacaoAguardandoEncerramento()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var curso = CriarCurso(context);
+        curso.ModeloCurso = ModeloCurso.Acompanhado;
+        curso.ConcluirPeloProfessor(1);
+        context.SaveChanges();
+        var turma = CriarTurma(context, curso.Id);
+        CriarMatriculaAprovada(context, aluno, curso, turma, percentualConclusao: 100);
+
+        var service = new CertificadoService(context, new AcessoAcademicoService(context));
+        var status = Assert.Single(await service.ListarStatusCertificadosDoAlunoAsync(aluno.Id));
+
         Assert.Equal("AguardandoEncerramento", status.Situacao);
+        Assert.Equal("Este curso ainda não foi encerrado pelo coordenador.", Assert.Single(status.Pendencias));
     }
 
     [Fact]

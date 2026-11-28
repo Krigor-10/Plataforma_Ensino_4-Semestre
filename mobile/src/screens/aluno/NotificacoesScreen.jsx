@@ -13,6 +13,8 @@ const ICONE_TIPO = {
   MatriculaRejeitada: "close-circle",
   AvaliacaoCorrigida: "clipboard",
   ConteudoPublicado: "book",
+  AvaliacaoPublicada: "clipboard",
+  CursoEncerrado: "flag",
   PagamentoConfirmado: "card",
   CertificadoEmitido: "ribbon",
   ChamadoNovo: "chatbubbles",

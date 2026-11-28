@@ -58,6 +58,9 @@ import {
   progressStatusTone,
   timestampFromApiDate
 } from "../../lib/format.js";
+import FaixaSituacaoCertificado from "../../components/FaixaSituacaoCertificado.jsx";
+import { useAssistenteChatbotOpcional } from "../../hooks/useAssistenteChatbot.jsx";
+import { useStatusCertificados } from "../../hooks/useStatusCertificados.js";
 
 const ACADEMIC_ACCENTS = [
   { solid: "#22c55e", border: "rgba(143, 179, 154, 0.34)", soft: "rgba(143, 179, 154, 0.07)" },
@@ -108,33 +111,7 @@ export function SecaoCursosAluno({
   // nunca o percentual de progresso local (que nao sabe de avaliacao
   // formal/nota minima/curso Acompanhado ainda nao encerrado). Mesmo padrao
   // ja usado em SecaoCertificados.jsx.
-  const [statusCertificadoPorMatriculaId, setStatusCertificadoPorMatriculaId] = useState(new Map());
-
-  useEffect(() => {
-    let ignorar = false;
-
-    async function carregarStatusCertificado() {
-      try {
-        const resposta = await apiRequest("/Certificados/status");
-        if (!ignorar) {
-          setStatusCertificadoPorMatriculaId(new Map(resposta.map((item) => [Number(item.matriculaId), item])));
-        }
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 401) {
-          onSessionExpired?.();
-          return;
-        }
-        // Falha ao carregar status nao deve quebrar a tela - certificado so
-        // fica indisponivel (mais seguro que "liberado" por padrao).
-      }
-    }
-
-    carregarStatusCertificado();
-
-    return () => {
-      ignorar = true;
-    };
-  }, [onSessionExpired]);
+  const { porMatriculaId: statusCertificadoPorMatriculaId } = useStatusCertificados(onSessionExpired);
 
   const cursoPorId = useMemo(() => mapById(cursos), [cursos]);
   const turmaPorId = useMemo(() => mapById(turmas), [turmas]);
@@ -362,7 +339,13 @@ export function SecaoCursosAluno({
           onSelecionar={selecionarCurso}
         />
       ) : (
-        <DetalheProgressoCurso cursoPorId={cursoPorId} detalhe={detalheCursoSelecionado} onNavigate={onNavigate} onVoltar={voltarParaLista} />
+        <DetalheProgressoCurso
+          cursoPorId={cursoPorId}
+          detalhe={detalheCursoSelecionado}
+          onNavigate={onNavigate}
+          onVoltar={voltarParaLista}
+          statusCertificado={statusCertificadoPorMatriculaId.get(Number(detalheCursoSelecionado.id)) || null}
+        />
       )}
     </div>
   );
@@ -394,7 +377,8 @@ function montarKpisCursoAluno({ conteudosConcluidos, modulosConcluidos, notaText
   ];
 }
 
-function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar }) {
+function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, statusCertificado = null }) {
+  const assistente = useAssistenteChatbotOpcional();
   const [moduloAbertoId, setModuloAbertoId] = useState(null);
   const percentual = clampPercent(detalhe.progresso);
   // Modulo so com quiz (sem nenhum conteudo) tambem entra - mesmo criterio da
@@ -449,6 +433,19 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar }) {
         percentual={percentual}
         selo={selo}
         variante="medio"
+      />
+
+      {/* Faixa de situacao do certificado (item 3 da auditoria de 28/11).
+          "Emitido" ja tem o cartao do certificado no fim desta tela. */}
+      <FaixaSituacaoCertificado
+        ocultarEmitido
+        onFalarComSuporte={
+          assistente
+            ? () => assistente.abrirChamadoNoAssistente(`Minha nota final no curso ${curso.titulo} ficou abaixo de 7,00 e não tenho mais tentativas. Quais são as opções?`)
+            : null
+        }
+        onIrParaAvaliacoes={onNavigate ? () => onNavigate(`/app/avaliacoes/${detalhe.cursoId}`) : null}
+        status={statusCertificado}
       />
 
       {modulosComConteudo.length === 0 ? (
@@ -1362,6 +1359,8 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
    SecaoAvaliacoesProfessor.jsx para o padrao original. Avaliacoes ja vem
    pre-filtradas pra turmas aprovadas do aluno (endpoint /Avaliacoes/aluno). */
 export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cursos = [], onNavigate, onRefresh, onSessionExpired }) {
+  const { porCursoId: statusCertificadoPorCursoId } = useStatusCertificados(onSessionExpired);
+  const assistente = useAssistenteChatbotOpcional();
   const { abrirConfirmacaoAvaliacao, carregandoQuestoes, enviandoRespostas, mensagem, modaisExecucaoAvaliacao } = useExecucaoAvaliacao({
     onRefresh,
     onSessionExpired
@@ -1488,6 +1487,24 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
             seloVariante={resumoAvaliacoes.disponiveis > 0 ? "sucesso" : "neutro"}
             variante="medio"
           />
+
+          {/* Sem avaliacao nova para responder, a faixa mostra a situacao do
+              certificado (item 3 da auditoria de 28/11). */}
+          {!resumoAvaliacoes.proxima ? (
+            <FaixaSituacaoCertificado
+              onFalarComSuporte={
+                assistente
+                  ? () =>
+                      assistente.abrirChamadoNoAssistente(
+                        `Minha nota final no curso ${cursoAtivo.cursoTitulo} ficou abaixo de 7,00 e não tenho mais tentativas. Quais são as opções?`
+                      )
+                  : null
+              }
+              onVerCertificado={onNavigate ? () => onNavigate("/app/certificados") : null}
+              status={statusCertificadoPorCursoId.get(Number(cursoAtivo.cursoId)) || null}
+              temTentativaLiberada={resumoAvaliacoes.disponiveis > 0}
+            />
+          ) : null}
 
           <FaixaAcoesCurso
             dica={
@@ -1710,6 +1727,7 @@ export function SecaoConteudosAluno({
   turmas = []
 }) {
   const { mostrarToast } = useToast();
+  const { porCursoId: statusCertificadoPorCursoId } = useStatusCertificados(onSessionExpired);
   const { abrirConfirmacaoAvaliacao, abrirRevisaoTentativa, carregandoQuestoes, enviandoRespostas, mensagem: mensagemQuiz, modaisExecucaoAvaliacao } = useExecucaoAvaliacao({
     onRefresh,
     onSessionExpired
@@ -2110,7 +2128,15 @@ export function SecaoConteudosAluno({
           onAbrirModulo={onNavigate ? abrirModulo : null}
           onContinuar={onNavigate ? continuarParaProximoItem : null}
           onIrParaAvaliacao={onNavigate ? () => onNavigate(`/app/avaliacoes/${cursoAtivo.id}`) : null}
+          onVerCertificado={onNavigate ? () => onNavigate("/app/certificados") : null}
           onVoltarConteudos={onNavigate ? abrirListaConteudos : null}
+          statusCertificado={statusCertificadoPorCursoId.get(Number(cursoAtivo.id)) || null}
+          temTentativaLiberada={avaliacoes.some(
+            (avaliacao) =>
+              Number(avaliacao.cursoId) === Number(cursoAtivo.id) &&
+              Number(avaliacao.tipoAvaliacao) !== 1 &&
+              obterDisponibilidadeAvaliacao(avaliacao).podeRealizar
+          )}
         />
       ) : (
         <ul aria-label="Cursos ativos" className="catalogo-grade" role="list">
@@ -2164,7 +2190,25 @@ function obterProximoItemLiberado(modulosComEstado) {
    obterSeloCursoAluno) e o botao "▶ Continuar: {proximo item}"
    (obterProximoItemLiberado) quando sobra algo nao concluido. Aviso de
    avaliacao liberada, igual a hoje, logo abaixo do cartao. */
-function TelaCursoAluno({ avaliacaoLiberada, curso, modulosComEstado, onAbrirModulo, onContinuar, onIrParaAvaliacao, onVoltarConteudos }) {
+function TelaCursoAluno({
+  avaliacaoLiberada,
+  curso: cursoBase,
+  modulosComEstado,
+  onAbrirModulo,
+  onContinuar,
+  onIrParaAvaliacao,
+  onVerCertificado,
+  onVoltarConteudos,
+  statusCertificado = null,
+  temTentativaLiberada = false
+}) {
+  const assistente = useAssistenteChatbotOpcional();
+  // Selo "Certificado emitido" ja com o status recarregado (chegou a
+  // notificacao), mesmo antes de a lista de matriculas ser buscada de novo.
+  const curso =
+    statusCertificado?.certificadoEmitidoEm && !cursoBase.certificadoEmitidoEm
+      ? { ...cursoBase, certificadoEmitidoEm: statusCertificado.certificadoEmitidoEm }
+      : cursoBase;
   const percentualCurso = clampPercent(curso.progresso);
   const selo = obterSeloCursoAluno(curso);
   const proximoItem = useMemo(() => obterProximoItemLiberado(modulosComEstado), [modulosComEstado]);
@@ -2197,13 +2241,27 @@ function TelaCursoAluno({ avaliacaoLiberada, curso, modulosComEstado, onAbrirMod
         variante="medio"
       />
 
-      <FaixaAcoesCurso>
+      {/* "Continuar" + situacao do certificado (item 3 da auditoria de
+          28/11). Com o aviso verde de avaliacao liberada logo abaixo, a faixa
+          nao repete "falta avaliacao" (o aviso ja tem o botao). */}
+      <FaixaSituacaoCertificado
+        ocultarAvaliacaoPendente={Boolean(avaliacaoLiberada)}
+        onFalarComSuporte={
+          assistente
+            ? () => assistente.abrirChamadoNoAssistente(`Minha nota final no curso ${curso.titulo} ficou abaixo de 7,00 e não tenho mais tentativas. Quais são as opções?`)
+            : null
+        }
+        onIrParaAvaliacoes={onIrParaAvaliacao}
+        onVerCertificado={onVerCertificado}
+        status={statusCertificado}
+        temTentativaLiberada={temTentativaLiberada}
+      >
         {proximoItem && onContinuar ? (
           <Botao className="linha-icone-texto" onClick={() => onContinuar(proximoItem)} tamanho="pequeno" variante="primario">
             <TbChevronRight aria-hidden="true" size="1rem" /> Continuar: {proximoItem.item.titulo}
           </Botao>
         ) : null}
-      </FaixaAcoesCurso>
+      </FaixaSituacaoCertificado>
 
       {avaliacaoLiberada ? (
         <AvisoAvaliacaoLiberada avaliacao={avaliacaoLiberada} onIrParaAvaliacao={onIrParaAvaliacao} />

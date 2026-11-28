@@ -20,6 +20,7 @@ import { getSectionMeta } from "../../data/appConfig.js";
 import { corPorTipo } from "./BarraLateral.jsx";
 import { apiRequest } from "../../lib/api.js";
 import { formatDate } from "../../lib/format.js";
+import { avisarNotificacoesNovas } from "../../hooks/useStatusCertificados.js";
 
 const INTERVALO_POLL_NOTIFICACOES_MS = 30000;
 
@@ -98,11 +99,21 @@ export default function BarraTopo({
   useEffect(() => {
     let cancelado = false;
 
+    let contagemAnterior = null;
+
     async function buscarContagem() {
       try {
         const resposta = await apiRequest("/Notificacoes/nao-lidas/contagem");
         if (!cancelado) {
-          setNotificacoesNaoLidas(resposta.total || 0);
+          const total = resposta.total || 0;
+          // Item 3 da auditoria de 28/11: chegou notificacao nova (ex.:
+          // "Certificado emitido") - as telas do aluno recarregam o status do
+          // certificado sozinhas (hooks/useStatusCertificados.js).
+          if (contagemAnterior !== null && total > contagemAnterior) {
+            avisarNotificacoesNovas();
+          }
+          contagemAnterior = total;
+          setNotificacoesNaoLidas(total);
         }
       } catch {
         // silencioso: badge de notificacao nao e critico o suficiente pra interromper a navegacao

@@ -22,6 +22,7 @@ export function AssistenteChatbotProvider({
 }) {
   const [aberto, setAberto] = useState(false);
   const [perguntaInicial, setPerguntaInicial] = useState(null);
+  const [chamadoNovo, setChamadoNovo] = useState(null);
 
   const perguntarAoAssistente = useCallback((texto) => {
     setAberto(true);
@@ -35,7 +36,18 @@ export function AssistenteChatbotProvider({
     if (chamadoInicialId) setAberto(true);
   }, [chamadoInicialId]);
 
-  const valorContexto = useMemo(() => ({ perguntarAoAssistente }), [perguntarAoAssistente]);
+  // Item 3 da auditoria de 28/11 (decisao G.6): "Falar com o suporte" da
+  // faixa do certificado abre o painel direto no formulario de chamado, ja
+  // com o texto preenchido (o aluno revisa e envia).
+  const abrirChamadoNoAssistente = useCallback((texto) => {
+    setAberto(true);
+    setChamadoNovo({ texto, chave: Date.now() });
+  }, []);
+
+  const valorContexto = useMemo(
+    () => ({ abrirChamadoNoAssistente, perguntarAoAssistente }),
+    [abrirChamadoNoAssistente, perguntarAoAssistente]
+  );
 
   return (
     <AssistenteChatbotContext.Provider value={valorContexto}>
@@ -49,6 +61,7 @@ export function AssistenteChatbotProvider({
             contexto={contexto}
             onNavigate={onNavigate}
             perguntaInicial={perguntaInicial}
+            chamadoNovo={chamadoNovo}
             usuarioId={usuarioId}
             chamadoInicialId={chamadoInicialId}
             onChamadoInicialConsumido={onChamadoInicialConsumido}
@@ -57,6 +70,12 @@ export function AssistenteChatbotProvider({
       ) : null}
     </AssistenteChatbotContext.Provider>
   );
+}
+
+// Versao que nao exige o provider (telas renderizadas sozinhas nos testes):
+// sem provider, devolve null e quem chama esconde o botao.
+export function useAssistenteChatbotOpcional() {
+  return useContext(AssistenteChatbotContext);
 }
 
 export function useAssistenteChatbot() {

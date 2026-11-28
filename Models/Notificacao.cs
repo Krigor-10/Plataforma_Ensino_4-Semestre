@@ -19,7 +19,9 @@ public enum TipoNotificacao
     ChamadoNovaMensagem = 8,
     ChatbotTetoAtingido = 9,
     CursoDevolvidoAoProfessor = 10,
-    CertificadoEmitido = 11
+    CertificadoEmitido = 11,
+    // Item 3 da auditoria de 28/11: Prova/Exercicio publicada (quiz nao avisa).
+    AvaliacaoPublicada = 12
 }
 
 public class Notificacao

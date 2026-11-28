@@ -20,8 +20,10 @@ export function construirMapaStatusCertificados(statusLista) {
  *
  * `situacao` (desde docs/certificados-mobile/PROMPT-agente-certificados-
  * mobile.md) e a string calculada pelo servidor - "Emitido",
- * "AguardandoPagamento", "EmAndamento", "AguardandoCorrecao",
- * "NotaAbaixoDoMinimo", "AguardandoEncerramento" ou "Disponivel". Sem
+ * "AguardandoPagamento", "EmAndamento", "AvaliacaoPendente",
+ * "AguardandoCorrecao", "NotaAbaixoDoMinimo", "AguardandoConclusaoProfessor",
+ * "AguardandoEncerramento" ou "Disponivel" (AvaliacaoPendente e
+ * AguardandoConclusaoProfessor desde o item 3 da auditoria de 28/11). Sem
  * entrada no Map, cai em "EmAndamento" (mesmo "bloqueado por padrao" do
  * `desbloqueado` acima).
  */
@@ -36,7 +38,14 @@ export function obterStatusCertificado(mapaStatus, matriculaId) {
   };
 }
 
-const SITUACOES_EM_ANDAMENTO = ["EmAndamento", "AguardandoCorrecao", "NotaAbaixoDoMinimo", "AguardandoEncerramento"];
+const SITUACOES_EM_ANDAMENTO = [
+  "EmAndamento",
+  "AvaliacaoPendente",
+  "AguardandoCorrecao",
+  "NotaAbaixoDoMinimo",
+  "AguardandoConclusaoProfessor",
+  "AguardandoEncerramento"
+];
 const PAGAMENTO_PENDENTE = 1;
 
 /**
@@ -100,7 +109,9 @@ export function agruparAguardandoPagamento(matriculas, mapaStatus, pagamentos) {
 }
 
 const ROTULOS_SITUACAO = {
+  AvaliacaoPendente: "Falta avaliação",
   AguardandoCorrecao: "Aguardando correção",
+  AguardandoConclusaoProfessor: "Aguardando encerramento",
   AguardandoEncerramento: "Aguardando encerramento",
   NotaAbaixoDoMinimo: "Nota abaixo de 7,0",
   EmAndamento: "Em andamento"

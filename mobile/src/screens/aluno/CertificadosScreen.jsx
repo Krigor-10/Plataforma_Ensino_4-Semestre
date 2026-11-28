@@ -25,7 +25,9 @@ import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
 import { useAlturaBarraAbas } from "../../lib/useAlturaBarraAbas.js";
 
 const SELO_COR_POR_SITUACAO = {
+  AvaliacaoPendente: { cor: cores.aviso, fundo: cores.avisoFundo },
   AguardandoCorrecao: { cor: cores.aviso, fundo: cores.avisoFundo },
+  AguardandoConclusaoProfessor: { cor: cores.informativo, fundo: cores.informativoFundo },
   AguardandoEncerramento: { cor: cores.informativo, fundo: cores.informativoFundo },
   NotaAbaixoDoMinimo: { cor: cores.erro, fundo: cores.erroFundo },
   EmAndamento: { cor: cores.textoSuave, fundo: cores.bordaCartao }

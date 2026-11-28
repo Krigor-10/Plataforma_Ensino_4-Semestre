@@ -195,6 +195,29 @@ public class CertificadoService : ICertificadoService
         return new ResultadoEmissaoLoteCertificados(emitidos, bloqueados);
     }
 
+    public async Task<IReadOnlyList<PendenciaCertificadoAluno>> ListarAlunosSemCertificadoDoCursoAsync(int cursoId)
+    {
+        var matriculas = await _context.Matriculas
+            .AsNoTracking()
+            .Include(m => m.Aluno)
+            .Include(m => m.Curso)
+            .Include(m => m.ProgressosCurso)
+            .Where(m => m.CursoId == cursoId && m.Status == StatusMatricula.Aprovada && m.CertificadoEmitidoEm == null)
+            .ToListAsync();
+
+        var resultado = new List<PendenciaCertificadoAluno>(matriculas.Count);
+        foreach (var matricula in matriculas)
+        {
+            var pendencias = await ObterPendenciasAsync(matricula);
+            if (pendencias.Count > 0)
+            {
+                resultado.Add(new PendenciaCertificadoAluno(matricula.AlunoId, pendencias[0].Mensagem));
+            }
+        }
+
+        return resultado;
+    }
+
     public async Task<IReadOnlyList<string>> VerificarRequisitosAsync(Matricula matricula)
     {
         ArgumentNullException.ThrowIfNull(matricula);
@@ -239,14 +262,26 @@ public class CertificadoService : ICertificadoService
     /// (ObterPendenciasAsync) quanto pra calcular a Situacao de uma unica vez
     /// so (CalcularSituacao) - sem repetir as consultas ao banco pros dois.
     /// </summary>
+    // Item 3 da auditoria de 28/11 (docs/auditorias/AUDITORIA-MELHORIAS-WEB-
+    // 2026-11-28.md): "avaliacao sem lancamento" deixou de ser um sinal so
+    // ("pendente de correcao") - agora separa a que o aluno AINDA NAO FEZ
+    // (AvaliacoesNaoRealizadas, contagem) da que ele ja enviou e espera
+    // correcao; e o Acompanhado nao encerrado separa "professor ainda nao
+    // concluiu" de "aguardando o coordenador". A REGRA de emissao nao muda:
+    // qualquer um desses continua bloqueando o certificado.
     private sealed record SinaisCertificado(
         bool CertificadoJaEmitido,
         bool AcessoLiberado,
         bool CursoConcluido,
-        bool AvaliacaoPendenteCorrecao,
+        int AvaliacoesNaoRealizadas,
+        bool AvaliacaoAguardandoCorrecao,
         bool PossuiAvaliacaoFormalPublicada,
         bool NotaAbaixoDoMinimoBloqueante,
-        bool AcompanhadoNaoEncerrado);
+        bool AcompanhadoNaoEncerrado,
+        bool ProfessorNaoConcluiu)
+    {
+        public bool AvaliacaoPendente => AvaliacoesNaoRealizadas > 0 || AvaliacaoAguardandoCorrecao;
+    }
 
     private async Task<SinaisCertificado> ObterSinaisAsync(Matricula matricula)
     {
@@ -256,7 +291,7 @@ public class CertificadoService : ICertificadoService
         // mobile.md, item 1/Causa 1). Nenhum outro sinal importa nesse caso.
         if (matricula.CertificadoEmitidoEm is not null)
         {
-            return new SinaisCertificado(true, true, true, false, false, false, false);
+            return new SinaisCertificado(true, true, true, 0, false, false, false, false, false);
         }
 
         var acessoLiberado = await _acessoAcademicoService.TemAcessoLiberadoAsync(matricula);
@@ -267,19 +302,36 @@ public class CertificadoService : ICertificadoService
         // PercentualConclusao so conta conteudo+quiz (ver ProgressoAlunoService.RecalcularCursoAsync);
         // Prova/Exercicio nao entra no progresso, entao precisa ser checado a parte aqui
         // pra impedir certificado com avaliacao somativa publicada e ainda sem correcao.
-        var avaliacaoPendenteCorrecao = await _context.Avaliacoes
+        var avaliacoesSemLancamento = await _context.Avaliacoes
             .AsNoTracking()
             .Where(avaliacao =>
                 avaliacao.StatusPublicacao == StatusPublicacao.Publicado &&
                 avaliacao.TipoAvaliacao != TipoAvaliacao.Quiz &&
                 avaliacao.CursoId == matricula.CursoId &&
-                // Defesa pra dados antigos: avaliacao publicada sem questao
-                // (brecha ja fechada na criacao) e tratada como nao publicada.
                 avaliacao.Questoes.Count > 0)
             .Select(avaliacao => avaliacao.Id)
             .Where(avaliacaoId => !_context.LancamentosNotasAlunos
                 .Any(lancamento => lancamento.MatriculaId == matricula.Id && lancamento.AvaliacaoId == avaliacaoId))
-            .AnyAsync();
+            .ToListAsync();
+
+        // Das sem lancamento, quais o aluno ja ENVIOU (esperando correcao) -
+        // o resto ele ainda nao fez.
+        var avaliacoesEnviadas = avaliacoesSemLancamento.Count == 0
+            ? new List<int>()
+            : await _context.TentativasAvaliacao
+                .AsNoTracking()
+                .Where(tentativa =>
+                    tentativa.MatriculaId == matricula.Id &&
+                    avaliacoesSemLancamento.Contains(tentativa.AvaliacaoId) &&
+                    (tentativa.StatusTentativa == StatusTentativaAvaliacao.Enviada ||
+                     tentativa.StatusTentativa == StatusTentativaAvaliacao.Corrigida))
+                .Select(tentativa => tentativa.AvaliacaoId)
+                .Distinct()
+                .ToListAsync();
+
+        var avaliacoesNaoRealizadas = avaliacoesSemLancamento.Count - avaliacoesEnviadas.Count;
+        var avaliacaoAguardandoCorrecao = avaliacoesEnviadas.Count > 0;
+        var avaliacaoPendente = avaliacoesNaoRealizadas > 0 || avaliacaoAguardandoCorrecao;
 
         // Nota minima de aprovacao: so se aplica a cursos com avaliacao formal
         // publicada (Prova/Exercicio) - cursos so com quiz/conteudo nunca calculam
@@ -299,10 +351,10 @@ public class CertificadoService : ICertificadoService
         {
             // Aprovacao simulada (modo de teste, ver AprovacaoCertificadoSimuladaHabilitada)
             // so vale depois que a avaliacao formal foi realmente corrigida
-            // (!avaliacaoPendenteCorrecao, checado acima) - nunca aprova quem
+            // (!avaliacaoPendente, checado acima) - nunca aprova quem
             // ainda nem fez a prova. A nota real (matricula.NotaFinal) nao e
             // alterada, so essa pendencia especifica deixa de bloquear.
-            if (!avaliacaoPendenteCorrecao && AprovacaoCertificadoSimuladaHabilitada())
+            if (!avaliacaoPendente && AprovacaoCertificadoSimuladaHabilitada())
             {
                 _logger?.LogWarning(
                     "[MODO DE TESTE] Aprovacao simulada aplicada na matricula {MatriculaId} (aluno {AlunoId}, curso {CursoId}): nota real {NotaFinal} fica abaixo do minimo 7,00, mas RecursosTeste:AprovacaoCertificadoSimulada esta habilitada em ambiente nao-producao - pendencia de nota minima ignorada so pra este fluxo de homologacao.",
@@ -321,15 +373,18 @@ public class CertificadoService : ICertificadoService
         var acompanhadoNaoEncerrado = matricula.Curso is not null
             && matricula.Curso.ModeloCurso == ModeloCurso.Acompanhado
             && !matricula.Curso.EncerradoEm.HasValue;
+        var professorNaoConcluiu = acompanhadoNaoEncerrado && !matricula.Curso!.ConcluidoPeloProfessorEm.HasValue;
 
         return new SinaisCertificado(
             false,
             acessoLiberado,
             cursoConcluido,
-            avaliacaoPendenteCorrecao,
+            avaliacoesNaoRealizadas,
+            avaliacaoAguardandoCorrecao,
             possuiAvaliacaoFormalPublicada,
             notaAbaixoDoMinimoBloqueante,
-            acompanhadoNaoEncerrado);
+            acompanhadoNaoEncerrado,
+            professorNaoConcluiu);
     }
 
     private static List<Pendencia> MontarPendencias(Matricula matricula, SinaisCertificado sinais)
@@ -354,7 +409,15 @@ public class CertificadoService : ICertificadoService
             pendencias.Add(new Pendencia(mensagem, () => new ArgumentException(mensagem)));
         }
 
-        if (sinais.AvaliacaoPendenteCorrecao)
+        if (sinais.AvaliacoesNaoRealizadas > 0)
+        {
+            var mensagem = sinais.AvaliacoesNaoRealizadas == 1
+                ? "Falta 1 avaliação (prova/exercício) para concluir o curso."
+                : $"Faltam {sinais.AvaliacoesNaoRealizadas} avaliações (prova/exercício) para concluir o curso.";
+            pendencias.Add(new Pendencia(mensagem, () => new ArgumentException(mensagem)));
+        }
+
+        if (sinais.AvaliacaoAguardandoCorrecao)
         {
             const string mensagem = "Há avaliações (prova/exercício) pendentes de correção para concluir o curso.";
             pendencias.Add(new Pendencia(mensagem, () => new ArgumentException(mensagem)));
@@ -368,7 +431,9 @@ public class CertificadoService : ICertificadoService
 
         if (sinais.AcompanhadoNaoEncerrado)
         {
-            const string mensagem = "Este curso ainda não foi encerrado pelo coordenador.";
+            var mensagem = sinais.ProfessorNaoConcluiu
+                ? "O curso ainda está em andamento com o professor. O certificado é emitido quando o professor e o coordenador encerrarem o curso."
+                : "Este curso ainda não foi encerrado pelo coordenador.";
             pendencias.Add(new Pendencia(mensagem, () => new ArgumentException(mensagem)));
         }
 
@@ -398,7 +463,12 @@ public class CertificadoService : ICertificadoService
             return "EmAndamento";
         }
 
-        if (sinais.AvaliacaoPendenteCorrecao)
+        if (sinais.AvaliacoesNaoRealizadas > 0)
+        {
+            return "AvaliacaoPendente";
+        }
+
+        if (sinais.AvaliacaoAguardandoCorrecao)
         {
             return "AguardandoCorrecao";
         }
@@ -410,7 +480,7 @@ public class CertificadoService : ICertificadoService
 
         if (sinais.AcompanhadoNaoEncerrado)
         {
-            return "AguardandoEncerramento";
+            return sinais.ProfessorNaoConcluiu ? "AguardandoConclusaoProfessor" : "AguardandoEncerramento";
         }
 
         return "Disponivel";

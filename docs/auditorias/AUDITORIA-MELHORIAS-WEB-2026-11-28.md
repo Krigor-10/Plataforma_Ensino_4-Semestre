@@ -332,3 +332,20 @@ Só o que as regras atuais não definem:
 5. **Avisar o aluno quando o professor concluir** o curso (antes do coordenador)? Ou só no encerramento?
 6. **Nota abaixo de 7 sem tentativas restantes:** que texto mostrar ("procure o professor"?)? Não existe regra de recuperação definida.
 7. **Rolagem:** o cabeçalho do módulo fica **grudado** ao rolar a página, ou rola junto?
+
+---
+
+## Decisões do usuário (28/11)
+
+- **Item 4:** APLICADO (`c7eb6a8`). "Publicado" fica desabilitado, com dica, enquanto não há questão.
+- **Item 2:** APLICADO (`7fd8626`). Página rola inteira, **sem a caixa** em volta dos itens, cabeçalho do módulo **grudado** em telas ≥ 768px (no celular rola junto). Logout → Home: não reproduziu bloqueio.
+- **G.3:** notificar "Nova avaliação publicada" **só para Prova e Exercício** (quiz não).
+- **G.4:** "Curso encerrado" vai **só para quem ficou com pendência**. Quem recebe o certificado no encerramento já é avisado por "Certificado emitido".
+- **G.5:** **não** avisar o aluno quando o professor conclui; só no encerramento. A faixa na tela mostra a espera.
+- **G.6:** nota final < 7 sem tentativas → faixa orienta a **abrir um chamado** ("Fale com o suporte"), com botão.
+- **G.1, G.2 e G.7** (feedback e rolagem): G.7 decidido (grudado). G.1 e G.2 ficam para o item 1.
+- **Item 3:** APLICADO (commit seguinte a `7fd8626`).
+  - **Servidor:** situações novas `AvaliacaoPendente` e `AguardandoConclusaoProfessor` (a regra de emissão não mudou); aviso "Nova avaliação publicada" (só Prova e Exercício); "Curso encerrado" para quem ficou sem certificado.
+  - **Site:** faixa de situação na trilha, em Avaliações e no Progresso do aluno; "Falar com o suporte" abre o chamado já preenchido; o status se atualiza quando chega notificação nova; brilho discreto na 1ª vez do certificado emitido.
+  - **App:** rótulos das situações novas e ícones das notificações novas. **Precisa de build EAS**: o APK atual (versionCode 8) não conhece as situações novas, e o curso nessas situações some da seção "Em andamento" da tela Certificados até o app ser atualizado.
+- **Item 1 (feedback do coordenador): PENDENTE para 29/11**, a pedido do usuário. Antes de codar, perguntar G.1 (quando registrar; obrigatório para encerrar?) e G.2 (quem vê; o professor vê a nota?; pode editar?).

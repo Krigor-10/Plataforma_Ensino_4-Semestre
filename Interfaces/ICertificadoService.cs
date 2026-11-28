@@ -9,6 +9,9 @@ namespace PlataformaEnsino.API.Interfaces;
 /// </summary>
 public record ResultadoEmissaoLoteCertificados(int Emitidos, int Bloqueados);
 
+/// <summary>Aluno sem certificado e a 1a pendencia dele (aviso de curso encerrado).</summary>
+public record PendenciaCertificadoAluno(int AlunoId, string Pendencia);
+
 /// <summary>
 /// Resultado da checagem de requisitos de certificacao pra uma matricula:
 /// Matricula (com Curso/Turma/ProgressosCurso carregados), se o certificado
@@ -37,6 +40,13 @@ public interface ICertificadoService
     /// publica, marcado como revogado (sem o motivo).
     /// </summary>
     Task<Matricula> RevogarCertificadoAsync(int matriculaId, int adminId, string motivo);
+
+    /// <summary>
+    /// Alunos com matricula aprovada no curso que continuam SEM certificado,
+    /// cada um com a 1a pendencia (mesmo texto da tela) - usado no aviso
+    /// "Curso encerrado" (item 3 da auditoria de 28/11, decisao G.4).
+    /// </summary>
+    Task<IReadOnlyList<PendenciaCertificadoAluno>> ListarAlunosSemCertificadoDoCursoAsync(int cursoId);
 
     /// <summary>
     /// Checa os requisitos de emissao de certificado pra uma matricula sem
