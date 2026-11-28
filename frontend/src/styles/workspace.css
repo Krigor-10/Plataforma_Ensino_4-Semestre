@@ -9864,21 +9864,10 @@
   border-top: 1px solid var(--cor-borda);
 }
 
-@media (min-width: 768px) {
-  .modulo-gestao {
-    height: calc(100dvh - var(--altura-topbar) - (var(--espaco-xl) * 2));
-  }
-
-  /* Secoes com abas (ex.: Conteudos do Professor, dentro do grupo
-     "Academico") somam mais 44px de altura fixa acima do conteudo
-     (.layout-principal--com-tabs, layout.css) - sem descontar isso aqui, o
-     conteudo passava da altura visivel da tela. A tela do modulo do
-     Coordenador/Admin (Cursos, sem abas) nao tem essa classe no ancestral,
-     entao nao e afetada. */
-  .layout-principal--com-tabs .modulo-gestao {
-    height: calc(100dvh - var(--altura-topbar) - 44px - (var(--espaco-xl) * 2));
-  }
-}
+/* Item 2 da auditoria de 28/11 (docs/auditorias/AUDITORIA-MELHORIAS-WEB-
+   2026-11-28.md): a tela do modulo tinha altura fixa (100dvh - topo) em
+   telas >= 768px e so o painel de itens rolava, numa caixa propria. Agora
+   sem altura fixa: a PAGINA rola inteira, nos 4 perfis. */
 
 /* ------------------------------------------------------------
    TELA DO MODULO — "lista + janela" (docs/TelaConteudosProfessor/PROMPT-
@@ -10378,18 +10367,32 @@
    deixar o `overflow-y: auto` daqui rolar a lista, em vez de empurrar a
    pagina inteira.
    ------------------------------------------------------------ */
+/* Sem caixa (pedido de 28/11, imagens em docs/pendencias/modulo-*.png): os
+   itens ja sao cartoes, e a caixa em volta virava "cartao dentro de
+   cartao", com a lista presa numa rolagem interna. Agora os itens ficam
+   direto na pagina e o cabecalho do modulo e um titulo de secao. */
 .painel-itens-modulo {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--espaco-md);
-  min-height: 0;
-  padding: var(--espaco-lg);
-  border: 1px solid var(--borda-card-modulo);
-  border-radius: var(--raio-lg);
-  background: var(--cor-fundo-alt);
-  box-shadow: var(--relevo-card-base);
-  overflow-y: auto;
+}
+
+/* Cabecalho do modulo GRUDADO logo abaixo do topo (e das abas, quando a
+   secao tem abas) ao rolar a pagina, em telas >= 768px - as quantidades e
+   o "Selecionar"/acoes em lote ficam sempre a vista numa lista longa
+   (decisao de 28/11). No celular rola junto, como antes. */
+@media (min-width: 768px) {
+  .painel-itens-modulo__cabecalho {
+    position: sticky;
+    top: var(--altura-topbar);
+    z-index: 5;
+    padding-top: var(--espaco-sm);
+    background: var(--cor-fundo);
+  }
+
+  .layout-principal--com-tabs .painel-itens-modulo__cabecalho {
+    top: calc(var(--altura-topbar) + 44px);
+  }
 }
 
 .painel-itens-modulo__cabecalho {
