@@ -1,7 +1,7 @@
 # Pendências para a próxima sessão (registradas em 28/11/2026)
 
-1. **Tela Progresso › curso do aluno — redesign** (v2 pediu ajustes ainda não ditos). Detalhes: `docs/progresso-aluno/PENDENTE-progresso-aluno.md`.
-2. **KPI "Conteúdos concluídos" do cartão do aluno não conta quiz** (4/4 vs módulos 5+3): contar quizzes no mesmo KPI ou criar "Quizzes concluídos". Detalhes no mesmo arquivo do item 1 (PENDENTE 2).
+1. ~~**Tela Progresso › curso do aluno — redesign**~~ — **FEITO em 29/11** (v3 aprovada: `docs/progresso-aluno/progresso-aluno-proposta-v3.png`), sem commit.
+2. ~~**KPI "Conteúdos concluídos" não conta quiz**~~ — **FEITO em 29/11** junto com o item 1: virou "Itens concluídos" (conteúdos + quizzes) na trilha e no Progresso.
 3. **Quiz vinculado a um material, na tela do módulo do aluno** — print: `2026-11-28-quiz-vinculado-conector.png` (nesta pasta; curso Desenvolvimento Web › Módulo 1, aluno).
    - O usuário circulou o grupo "1 - Material Didático" + "2 - Quiz" + "3 - Quiz" (os dois quizzes "Quiz sobre 1 - Material Didático") e marcou o encaixe do conector entre eles.
    - Leitura provável: o traço de vínculo não sai do material nem liga os quizzes num traço contínuo — cada quiz tem o seu "└" solto, com espaço entre o card do material e o 1º quiz, e quebra entre o 2º e o 3º. Esperado: um traço só, saindo do material e descendo até o último quiz vinculado (ou o grupo inteiro num mesmo bloco).

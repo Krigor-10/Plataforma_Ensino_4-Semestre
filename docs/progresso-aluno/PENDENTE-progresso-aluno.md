@@ -22,3 +22,11 @@ v2 (aguardando aprovação):
 - Problema (print do usuário): mostra "4/4 Conteúdos concluídos", mas os módulos dizem "5 de 5" e "3 de 3" (8 itens = conteúdos + quizzes). O KPI só soma `modulo.conteudos`.
 - Decidir na próxima sessão (uma pergunta): (a) o KPI passa a contar quizzes também ("Itens concluídos 8/8"), ou (b) um 4º KPI "Quizzes concluídos" com a soma dos quizzes dos módulos. Quiz conta como concluído quando enviado (`tentativasRealizadas > 0`, mesma regra da trilha).
 - Ligado ao redesign desta tela (v2 tinha "Itens concluídos 8/8").
+
+## APLICADO em 29/11 (v3, sem commit)
+- Ajustes pedidos sobre a v2: ícone dos itens na **cor do tipo** com **check verde no canto** (igual à tela do módulo); **sem o ✓ à direita das aulas** (o quiz respondido mantém "✓ Respondido").
+- Imagem aprovada: `progresso-aluno-proposta-v3.png`.
+- Código: `DetalheProgressoCurso` em `frontend/src/pages/workspace/SecoesAluno.jsx` (abas Módulos | Avaliações, linha do módulo "N aulas · N quizzes" + barra + % + ✓, itens compactos, faixa do certificado no lugar do cartão do fim, botão "Continuar curso" enquanto < 100%); linha da avaliação extraída em `InfoLinhaAvaliacaoAluno` (reusada pela tela Avaliações); CSS `progresso-modulo-aluno__*` / `progresso-itens-aluno__*` em `workspace.css`.
+- PENDENTE 2 resolvido com a opção (a): KPI **"Itens concluídos"** (conteúdos + quizzes enviados) na trilha e no Progresso; nota final verde ≥ 7 / vermelha < 7.
+- App do celular não mudou.
+- Ajuste depois de ver no app (29/11): aula concluída também mostra **"✓ Concluído" à direita** (como o "✓ Respondido" do quiz), para a linha não ficar vazia.

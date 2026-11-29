@@ -11645,3 +11645,126 @@
   align-self: flex-start;
   margin-top: 4px;
 }
+
+/* Progresso › curso do aluno - proposta v3 aprovada em 29/11 (docs/
+   progresso-aluno/progresso-aluno-proposta-v3.png): linha do modulo com
+   "N aulas · N quizzes", barra, % e ✓; itens em uma linha, icone na cor do
+   tipo com check verde no canto (mesmo modelo da tela do modulo). */
+.progresso-aluno__abas {
+  margin: 6px 0 12px;
+}
+
+.progresso-modulo-aluno__resumo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.progresso-modulo-aluno__barra {
+  display: block;
+  width: 9rem;
+}
+
+.progresso-modulo-aluno__percentual {
+  min-width: 2.5rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--cor-texto-forte);
+}
+
+.progresso-modulo-aluno__ok {
+  color: var(--cor-sucesso);
+}
+
+.progresso-itens-aluno {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 16px 12px 62px;
+  list-style: none;
+}
+
+.progresso-itens-aluno__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.progresso-itens-aluno__item:first-child {
+  border-top: none;
+}
+
+.progresso-itens-aluno__icone {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+}
+
+.progresso-itens-aluno__icone .painel-itens-modulo__icone-ok {
+  width: 15px;
+  height: 15px;
+}
+
+.progresso-itens-aluno__titulo {
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--cor-texto-forte);
+}
+
+.progresso-itens-aluno__tipo {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.progresso-itens-aluno__respondido {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-sucesso);
+}
+
+@media (max-width: 767px) {
+  .progresso-modulo-aluno__contagem,
+  .progresso-modulo-aluno__barra {
+    display: none;
+  }
+
+  .progresso-itens-aluno {
+    padding-left: 16px;
+  }
+
+  .progresso-itens-aluno__tipo {
+    display: none;
+  }
+}
+
+/* Nota final colorida no KPI do cartao do aluno (v3 de 29/11): o span da
+   nota fica dentro do <strong> e nao pode herdar o estilo do rotulo. */
+.cartao-curso-modulo__kpi-texto strong > span {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.cartao-curso-modulo__kpi-texto strong > .avaliacao-aluno__nota--aprovada {
+  color: var(--cor-sucesso);
+}
+
+.cartao-curso-modulo__kpi-texto strong > .avaliacao-aluno__nota--abaixo {
+  color: var(--cor-erro);
+}

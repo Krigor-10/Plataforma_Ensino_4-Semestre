@@ -200,7 +200,9 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
     expect(screen.queryByText(/Parabens! Certificado disponivel/i)).not.toBeInTheDocument();
   });
 
-  test("mostra o card de certificado quando o backend confirma a liberacao real", async () => {
+  // v3 de 29/11: o cartao do fim saiu; a faixa de situacao mostra o
+  // certificado emitido com "Ver meu certificado".
+  test("mostra a faixa do certificado emitido quando o backend confirma", async () => {
     const { avaliacoes, conteudos, cursos, modulos, turmas } = montarCenario();
     const matriculas = [{ id: 5, cursoId: 10, turmaId: null, status: "Aprovada", notaFinal: 8 }];
     const progressos = {
@@ -208,7 +210,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       modulos: [],
       cursos: [{ matriculaId: 5, percentualConclusao: 100 }]
     };
-    apiRequest.mockResolvedValue([{ matriculaId: 5, cursoId: 10, certificadoDisponivel: true, pendenciasCertificado: [] }]);
+    apiRequest.mockResolvedValue([{ matriculaId: 5, cursoId: 10, situacao: "Emitido", certificadoDisponivel: true, pendenciasCertificado: [] }]);
 
     render(
       <SecaoCursosAluno
@@ -224,7 +226,12 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       />
     );
 
-    expect(await screen.findByText(/Parabens! Certificado disponivel/i)).toBeInTheDocument();
+    // A faixa ganha o brilho da 1a vez logo depois de aparecer (troca o
+    // invólucro), entao espera estabilizar antes de olhar o texto.
+    await waitFor(() => expect(document.querySelector(".faixa-certificado-celebrar")).not.toBeNull());
+    expect(screen.getByText(/Certificado emitido!/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Ver meu certificado/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Parabens! Certificado disponivel/i)).not.toBeInTheDocument();
   });
 
   // docs/TelaConteudosAlunos/PROMPT-agente-progresso-aluno-cabecalho-curso.md:
@@ -278,11 +285,55 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       expect(screen.getByText("100% do curso concluído")).toBeInTheDocument();
 
       const kpiModulos = screen.getByText("Módulos concluídos").closest(".cartao-curso-modulo__kpi");
-      const kpiConteudos = screen.getByText("Conteúdos concluídos").closest(".cartao-curso-modulo__kpi");
+      const kpiItens = screen.getByText("Itens concluídos").closest(".cartao-curso-modulo__kpi");
       const kpiNota = screen.getByText("Nota final").closest(".cartao-curso-modulo__kpi");
       expect(within(kpiModulos).getByText("1/1")).toBeInTheDocument();
-      expect(within(kpiConteudos).getByText("2/2")).toBeInTheDocument();
-      expect(within(kpiNota).getByText("8,5")).toBeInTheDocument();
+      expect(within(kpiItens).getByText("2/2")).toBeInTheDocument();
+      // Nota final colorida (v3 de 29/11): verde >= 7.
+      expect(within(kpiNota).getByText("8,5")).toHaveClass("avaliacao-aluno__nota--aprovada");
+    });
+
+    test("v3: abas Modulos | Avaliacoes, linha do modulo compacta e itens com cor do tipo", async () => {
+      const cenario = montarCenarioComAvaliacaoFormal({ notaFinal: 5 });
+      const avaliacoes = [
+        ...cenario.avaliacoes,
+        { id: 901, cursoId: 40, moduloId: 400, moduloTitulo: "Modulo 1", titulo: "Quiz 1", tipoAvaliacao: 1, statusPublicacao: 2, tentativasRealizadas: 1 }
+      ];
+
+      render(
+        <SecaoCursosAluno
+          avaliacoes={avaliacoes}
+          conteudos={cenario.conteudos}
+          cursoIdSelecionado={40}
+          cursos={cenario.cursos}
+          matriculas={cenario.matriculas}
+          modulos={cenario.modulos}
+          onNavigate={vi.fn()}
+          progressos={cenario.progressos}
+          turmas={[]}
+        />
+      );
+
+      // Itens = 2 aulas + 1 quiz respondido; nota < 7 em vermelho.
+      expect(within(screen.getByText("Itens concluídos").closest(".cartao-curso-modulo__kpi")).getByText("3/3")).toBeInTheDocument();
+      expect(within(screen.getByText("Nota final").closest(".cartao-curso-modulo__kpi")).getByText("5,0")).toHaveClass("avaliacao-aluno__nota--abaixo");
+
+      expect(screen.getByRole("tab", { name: /Módulos/ })).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByText("2 aulas · 1 quiz")).toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole("button", { name: /Modulo 1/ }));
+      const itens = screen.getByRole("list", { name: /Itens de Modulo 1/ });
+      expect(within(itens).getByText("Aula 1")).toBeInTheDocument();
+      expect(within(itens).getByText("Respondido")).toBeInTheDocument();
+      expect(within(itens).getAllByText("Concluído")).toHaveLength(2);
+      expect(itens.querySelectorAll(".painel-itens-modulo__icone--tipo-quiz")).toHaveLength(1);
+      expect(itens.querySelectorAll(".painel-itens-modulo__icone-ok")).toHaveLength(3);
+      // A Prova nao e item do modulo: fica na aba Avaliacoes.
+      expect(within(itens).queryByText("Prova Final")).not.toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole("tab", { name: /Avaliações/ }));
+      expect(screen.getByText("Prova Final")).toBeInTheDocument();
+      expect(screen.queryByText("Aula 1")).not.toBeInTheDocument();
     });
 
     test("selo 'Certificado emitido' quando a matricula tem certificadoEmitidoEm", () => {
