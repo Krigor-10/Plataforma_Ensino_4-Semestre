@@ -1,0 +1,112 @@
+using Microsoft.EntityFrameworkCore;
+using PlataformaEnsino.API.Data;
+using PlataformaEnsino.API.DTOs;
+using PlataformaEnsino.API.Interfaces;
+using PlataformaEnsino.API.Models;
+
+namespace PlataformaEnsino.API.Services;
+
+/// <summary>
+/// Item 1 da auditoria de 28/11 (decisoes de 29/11): o professor e o Admin
+/// veem a avaliacao do coordenador com a nota; so o autor edita. Ver
+/// Models/FeedbackCurso.cs.
+/// </summary>
+public class FeedbackCursoService : IFeedbackCursoService
+{
+    private readonly PlataformaContext _context;
+    private readonly INotificacaoService _notificacaoService;
+
+    public FeedbackCursoService(PlataformaContext context, INotificacaoService notificacaoService)
+    {
+        _context = context;
+        _notificacaoService = notificacaoService;
+    }
+
+    public async Task<IReadOnlyList<FeedbackCursoResponseDto>?> ListarAsync(int cursoId, int usuarioId, string perfil)
+    {
+        var curso = await _context.Cursos.AsNoTracking()
+            .Where(c => c.Id == cursoId)
+            .Select(c => new { c.Id, c.CoordenadorId })
+            .FirstOrDefaultAsync()
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
+
+        var podeVer = perfil switch
+        {
+            "Admin" => true,
+            "Coordenador" => curso.CoordenadorId == usuarioId
+                || await _context.FeedbacksCurso.AnyAsync(f => f.CursoId == cursoId && f.AutorId == usuarioId),
+            "Professor" => await _context.ProfessoresCursos.AnyAsync(v => v.CursoId == cursoId && v.ProfessorId == usuarioId),
+            _ => false
+        };
+
+        if (!podeVer)
+        {
+            return null;
+        }
+
+        var feedbacks = await _context.FeedbacksCurso.AsNoTracking()
+            .Include(f => f.Autor)
+            .Where(f => f.CursoId == cursoId)
+            .OrderByDescending(f => f.CriadoEm)
+            .ThenByDescending(f => f.Id)
+            .ToListAsync();
+
+        return feedbacks.Select(f => ParaDto(f, usuarioId)).ToList();
+    }
+
+    public async Task<FeedbackCursoResponseDto> AtualizarAsync(int cursoId, int feedbackId, int usuarioId, AtualizarFeedbackCursoDto dto)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
+
+        var feedback = await _context.FeedbacksCurso
+            .Include(f => f.Autor)
+            .Include(f => f.Curso)
+            .FirstOrDefaultAsync(f => f.Id == feedbackId && f.CursoId == cursoId)
+            ?? throw new KeyNotFoundException("Avaliação não encontrada.");
+
+        if (feedback.AutorId != usuarioId)
+        {
+            throw new InvalidOperationException("Só quem escreveu a avaliação pode editá-la.");
+        }
+
+        feedback.Atualizar(dto.Nota, dto.PontosPositivos, dto.PontosMelhoria, dto.Observacoes, dto.MotivoDevolucao);
+        await _context.SaveChangesAsync();
+
+        // Fora da gravacao, como nos outros avisos: falha ao notificar nao
+        // desfaz a edicao.
+        var professorIds = await _context.ProfessoresCursos
+            .Where(v => v.CursoId == cursoId)
+            .Select(v => v.ProfessorId)
+            .ToListAsync();
+
+        var titulo = feedback.Curso?.Titulo ?? "do curso";
+        foreach (var professorId in professorIds)
+        {
+            await _notificacaoService.NotificarAsync(
+                professorId,
+                "Avaliação do coordenador atualizada",
+                $"A avaliação do curso \"{titulo}\" foi atualizada. Veja na tela do curso.",
+                TipoNotificacao.FeedbackCoordenador,
+                $"/app/conteudos/{cursoId}");
+        }
+
+        return ParaDto(feedback, usuarioId);
+    }
+
+    private static FeedbackCursoResponseDto ParaDto(FeedbackCurso feedback, int usuarioId) => new()
+    {
+        Id = feedback.Id,
+        CursoId = feedback.CursoId,
+        Momento = feedback.Momento.ToString(),
+        AutorNome = feedback.Autor?.Nome ?? string.Empty,
+        AutorPerfil = feedback.Autor?.TipoUsuario ?? string.Empty,
+        Nota = feedback.Nota,
+        PontosPositivos = feedback.PontosPositivos,
+        PontosMelhoria = feedback.PontosMelhoria,
+        Observacoes = feedback.Observacoes,
+        MotivoDevolucao = feedback.MotivoDevolucao,
+        CriadoEm = feedback.CriadoEm,
+        AtualizadoEm = feedback.AtualizadoEm,
+        PodeEditar = feedback.AutorId == usuarioId
+    };
+}

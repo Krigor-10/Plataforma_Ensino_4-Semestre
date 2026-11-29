@@ -21,7 +21,10 @@ public enum TipoNotificacao
     CursoDevolvidoAoProfessor = 10,
     CertificadoEmitido = 11,
     // Item 3 da auditoria de 28/11: Prova/Exercicio publicada (quiz nao avisa).
-    AvaliacaoPublicada = 12
+    AvaliacaoPublicada = 12,
+    // Item 1 da auditoria de 28/11: avaliacao do curso pelo coordenador
+    // registrada ou editada (vai para os professores do curso).
+    FeedbackCoordenador = 13
 }
 
 public class Notificacao

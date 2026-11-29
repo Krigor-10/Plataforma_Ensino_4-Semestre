@@ -348,4 +348,24 @@ Só o que as regras atuais não definem:
   - **Servidor:** situações novas `AvaliacaoPendente` e `AguardandoConclusaoProfessor` (a regra de emissão não mudou); aviso "Nova avaliação publicada" (só Prova e Exercício); "Curso encerrado" para quem ficou sem certificado.
   - **Site:** faixa de situação na trilha, em Avaliações e no Progresso do aluno; "Falar com o suporte" abre o chamado já preenchido; o status se atualiza quando chega notificação nova; brilho discreto na 1ª vez do certificado emitido.
   - **App:** rótulos das situações novas e ícones das notificações novas. **Precisa de build EAS**: o APK atual (versionCode 8) não conhece as situações novas, e o curso nessas situações some da seção "Em andamento" da tela Certificados até o app ser atualizado.
-- **Item 1 (feedback do coordenador): PENDENTE para 29/11**, a pedido do usuário. Antes de codar, perguntar G.1 (quando registrar; obrigatório para encerrar?) e G.2 (quem vê; o professor vê a nota?; pode editar?).
+- **Item 1 (feedback do coordenador):** ficou para 29/11 a pedido do usuário. Ver abaixo.
+
+## Decisões do usuário (29/11)
+
+- **G.1 — quando:** no **Encerrar curso** e no **Devolver ao professor**. A avaliação é **opcional** nos dois; se o coordenador preencher algum texto, a **nota (0 a 10) passa a ser obrigatória**.
+- **G.2 — quem vê:** o **professor do curso e o Admin** veem tudo, **com a nota** (o coordenador do curso também). O aluno nunca vê.
+- **G.2 — edição:** **só o autor** pode editar; o professor é avisado de novo e aparece "editada em".
+- **Item 1:** APLICADO (commit seguinte a `7b0ce97`).
+  - **Servidor:**
+    - tabela nova `FeedbacksCurso` (entidade `FeedbackCurso`: autor, momento Encerramento/Devolução, nota 0–10, pontos positivos, pontos de melhoria, observações e motivo da devolução, até 2000 caracteres cada);
+    - gravada no mesmo `SaveChanges` do encerrar/devolver;
+    - rotas novas `GET /Cursos/{id}/feedbacks` e `PUT /Cursos/{id}/feedbacks/{feedbackId}`;
+    - notificação nova `FeedbackCoordenador = 13` (sem migration, é int).
+  - **Motivo da devolução:** passa a ser **gravado** (também o do Admin ao devolver um Pago, sem nota). A notificação ficou curta ("Veja o motivo… na tela do curso"), o que acaba com o erro do motivo longo. Limite do motivo: 500 → 2000.
+  - **Link da notificação ao professor:** era `/app/cursos/{id}`, que não existe no menu do professor. Passou a `/app/conteudos/{id}` (vale também para "Curso reaberto para ajustes").
+  - **Site:**
+    - botão "Avaliar o curso para o professor (opcional)" nos modais de Encerrar e Devolver;
+    - se der erro, a janela fica aberta com o que foi digitado;
+    - bloco "Avaliação do coordenador" na tela do curso do professor e na do coordenador/Admin, com a mais nova aberta, "Ver anteriores (N)" e "Editar" só para o autor.
+  - **App do celular:** não muda (é só do aluno).
+  - **Azure:** aplicar `docs/producao/SCRIPT-azure-feedback-coordenador-2026-11-29.sql` **antes do push** (testado duas vezes no LocalDB; a segunda execução não faz nada).

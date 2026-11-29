@@ -20,6 +20,7 @@ import { MdSave } from "react-icons/md";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import BlocoAvaliacaoCoordenador from "../../components/BlocoAvaliacaoCoordenador.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
 import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
@@ -1317,6 +1318,14 @@ function ListaModulosProfessor({
           </Botao>
         ) : null}
       </FaixaAcoesCurso>
+
+      {/* Item 1 da auditoria de 28/11: o professor ve a avaliacao do
+          coordenador (encerramento/devolucao) com a nota e o motivo. */}
+      <BlocoAvaliacaoCoordenador
+        chaveRecarga={`${cursoAtivo.curso.encerradoEm || ""}|${cursoAtivo.curso.concluidoPeloProfessorEm || ""}`}
+        cursoId={cursoAtivo.curso.id}
+        onSessionExpired={onSessionExpired}
+      />
 
       {confirmandoConclusao ? (
         <Modal

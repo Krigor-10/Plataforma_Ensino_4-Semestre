@@ -15,6 +15,7 @@ import {
   TbInfoCircle,
   TbLock,
   TbLockOpen,
+  TbMessageStar,
   TbPencil,
   TbTag,
   TbTrophy,
@@ -22,9 +23,11 @@ import {
   TbUsers
 } from "react-icons/tb";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
+import BlocoAvaliacaoCoordenador from "../../components/BlocoAvaliacaoCoordenador.jsx";
 import BlocoProfessoresCurso from "../../components/BlocoProfessoresCurso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import CamposAvaliacaoCoordenador from "../../components/CamposAvaliacaoCoordenador.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
 import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import MenuAcoes from "../../components/MenuAcoes.jsx";
@@ -42,6 +45,12 @@ import { useProfessoresCurso } from "../../hooks/useProfessoresCurso.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest } from "../../lib/api.js";
 import { formatDayMonth, formatGrade, formatMoney, normalizeTipoAvaliacao } from "../../lib/format.js";
+import {
+  AVALIACAO_COORDENADOR_VAZIA,
+  TAMANHO_MAXIMO_TEXTO_AVALIACAO,
+  montarAvaliacaoParaEnvio,
+  validarAvaliacaoCoordenador
+} from "../../lib/avaliacaoCoordenador.js";
 import { SITUACAO_CURSO, situacaoDoCurso, textoOrigemConversao } from "../../lib/situacaoCurso.js";
 
 const MODELO_GRATUITO = 1;
@@ -114,6 +123,11 @@ export default function PainelCursoGestao({
   const [confirmacaoCatalogo, setConfirmacaoCatalogo] = useState(null);
   const [processandoCatalogo, setProcessandoCatalogo] = useState(false);
   const [motivoDevolucao, setMotivoDevolucao] = useState("");
+  // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador para o
+  // professor, no Encerrar e no Devolver (fica escondida ate pedir).
+  const [avaliacaoAberta, setAvaliacaoAberta] = useState(false);
+  const [avaliacaoCurso, setAvaliacaoCurso] = useState(AVALIACAO_COORDENADOR_VAZIA);
+  const [erroAvaliacaoCurso, setErroAvaliacaoCurso] = useState("");
   const [processandoConfirmacaoCiclo, setProcessandoConfirmacaoCiclo] = useState(false);
   const refAbas = useRef(null);
   const abasTemConteudoEscondido = useIndicadorRolagemHorizontal(refAbas);
@@ -304,11 +318,34 @@ export default function PainelCursoGestao({
   // nunca rejeitam a promise, ja tratam sucesso/erro com toast proprio
   // (executarAcaoCurso); por isso a janela sempre fecha ao final dos dois
   // casos, sem precisar saber o resultado.
+  function limparAvaliacaoCurso() {
+    setAvaliacaoAberta(false);
+    setAvaliacaoCurso(AVALIACAO_COORDENADOR_VAZIA);
+    setErroAvaliacaoCurso("");
+  }
+
+  // Valida antes de enviar: com erro, a janela fica aberta e nada se perde.
+  function lerAvaliacaoCurso() {
+    if (!avaliacaoAberta) {
+      return { ok: true, avaliacao: null };
+    }
+    const erro = validarAvaliacaoCoordenador(avaliacaoCurso);
+    setErroAvaliacaoCurso(erro);
+    return erro ? { ok: false } : { ok: true, avaliacao: montarAvaliacaoParaEnvio(avaliacaoCurso) };
+  }
+
   async function confirmarEncerramento() {
+    const { ok, avaliacao } = lerAvaliacaoCurso();
+    if (!ok) {
+      return;
+    }
     setProcessandoConfirmacaoCiclo(true);
-    await onEncerrarCurso();
+    const sucesso = await onEncerrarCurso(avaliacao);
     setProcessandoConfirmacaoCiclo(false);
-    setConfirmandoEncerrar(false);
+    if (sucesso !== false) {
+      setConfirmandoEncerrar(false);
+      limparAvaliacaoCurso();
+    }
   }
 
   async function confirmarReabertura() {
@@ -319,11 +356,18 @@ export default function PainelCursoGestao({
   }
 
   async function confirmarDevolucao() {
+    const { ok, avaliacao } = lerAvaliacaoCurso();
+    if (!ok) {
+      return;
+    }
     setProcessandoConfirmacaoCiclo(true);
-    await onDevolverAoProfessor(motivoDevolucao.trim());
+    const sucesso = await onDevolverAoProfessor(motivoDevolucao.trim(), avaliacao);
     setProcessandoConfirmacaoCiclo(false);
-    setConfirmandoDevolver(false);
-    setMotivoDevolucao("");
+    if (sucesso !== false) {
+      setConfirmandoDevolver(false);
+      setMotivoDevolucao("");
+      limparAvaliacaoCurso();
+    }
   }
 
   function fecharConfirmacaoEncerrar() {
@@ -332,6 +376,7 @@ export default function PainelCursoGestao({
     }
 
     setConfirmandoEncerrar(false);
+    limparAvaliacaoCurso();
   }
 
   function fecharConfirmacaoReabrir() {
@@ -372,7 +417,38 @@ export default function PainelCursoGestao({
 
     setConfirmandoDevolver(false);
     setMotivoDevolucao("");
+    limparAvaliacaoCurso();
   }
+
+  // Campos da avaliacao (so o coordenador avalia; o Admin devolve o Pago so
+  // com motivo).
+  const secaoAvaliacaoCurso = ehAdmin ? null : avaliacaoAberta ? (
+    <div className="campo">
+      <p className="campo__rotulo" style={{ marginBottom: "0.25rem" }}>
+        Avaliação do curso para o professor (opcional)
+      </p>
+      <CamposAvaliacaoCoordenador
+        desabilitado={processandoConfirmacaoCiclo}
+        idPrefixo="ciclo-avaliacao"
+        onChange={(novo) => {
+          setAvaliacaoCurso(novo);
+          setErroAvaliacaoCurso("");
+        }}
+        valor={avaliacaoCurso}
+      />
+      {erroAvaliacaoCurso ? <InlineMessage tone="error">{erroAvaliacaoCurso}</InlineMessage> : null}
+    </div>
+  ) : (
+    <Botao
+      className="avaliacao-coordenador-toggle linha-icone-texto"
+      disabled={processandoConfirmacaoCiclo}
+      onClick={() => setAvaliacaoAberta(true)}
+      tamanho="pequeno"
+      variante="secundario"
+    >
+      <TbMessageStar aria-hidden="true" size={15} /> Avaliar o curso para o professor (opcional)
+    </Botao>
+  );
 
   const ehAcompanhado = Number(curso.modeloCurso) === MODELO_ACOMPANHADO;
   const ehGratuito = Number(curso.modeloCurso) === MODELO_GRATUITO;
@@ -691,6 +767,14 @@ export default function PainelCursoGestao({
 
       {erroDesempenho ? <InlineMessage tone="error">{erroDesempenho}</InlineMessage> : null}
 
+      {/* Item 1 da auditoria de 28/11: avaliacoes do coordenador para o
+          professor (Admin ve; o coordenador autor edita). */}
+      <BlocoAvaliacaoCoordenador
+        chaveRecarga={`${curso.encerradoEm || ""}|${curso.concluidoPeloProfessorEm || ""}`}
+        cursoId={curso.id}
+        onSessionExpired={onSessionExpired}
+      />
+
       <nav
         aria-label="Secoes do curso"
         className={`abas-matriculas${abasTemConteudoEscondido ? " abas-matriculas--mais-a-direita" : ""}`}
@@ -944,6 +1028,8 @@ export default function PainelCursoGestao({
               Dá para <strong>reabrir depois</strong>, enquanto o curso não estiver à venda.
             </InlineMessage>
           )}
+
+          {secaoAvaliacaoCurso}
         </Modal>
       ) : null}
 
@@ -1004,13 +1090,14 @@ export default function PainelCursoGestao({
               className="campo__entrada"
               disabled={processandoConfirmacaoCiclo}
               id="devolver-curso-motivo"
-              maxLength={500}
+              maxLength={TAMANHO_MAXIMO_TEXTO_AVALIACAO}
               onChange={(event) => setMotivoDevolucao(event.target.value)}
               placeholder="O que precisa ser ajustado antes de concluir de novo?"
               rows={3}
               value={motivoDevolucao}
             />
           </div>
+          {secaoAvaliacaoCurso}
         </Modal>
       ) : null}
 

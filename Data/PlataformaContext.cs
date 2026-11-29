@@ -42,6 +42,7 @@ public class PlataformaContext : DbContext
     public DbSet<ChamadoSuporte> ChamadosSuporte { get; set; }
     public DbSet<MensagemChamado> MensagensChamado { get; set; }
     public DbSet<ConfiguracaoChatbot> ConfiguracoesChatbot { get; set; }
+    public DbSet<FeedbackCurso> FeedbacksCurso { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

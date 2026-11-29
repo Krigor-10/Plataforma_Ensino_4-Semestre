@@ -19,6 +19,7 @@ public class CursosController : ControllerBase
     private readonly ICursoAutorizacaoService _cursoAutorizacaoService;
     private readonly ITaxaAdesaoService _taxaAdesaoService;
     private readonly ICursoRevisaoConteudoService _cursoRevisaoConteudoService;
+    private readonly IFeedbackCursoService _feedbackCursoService;
 
     public CursosController(
         ICursoService cursoService,
@@ -27,7 +28,8 @@ public class CursosController : ControllerBase
         ICursoInscricoesService cursoInscricoesService,
         ICursoAutorizacaoService cursoAutorizacaoService,
         ITaxaAdesaoService taxaAdesaoService,
-        ICursoRevisaoConteudoService cursoRevisaoConteudoService)
+        ICursoRevisaoConteudoService cursoRevisaoConteudoService,
+        IFeedbackCursoService feedbackCursoService)
     {
         _cursoService = cursoService;
         _cursoDesempenhoService = cursoDesempenhoService;
@@ -36,6 +38,7 @@ public class CursosController : ControllerBase
         _cursoAutorizacaoService = cursoAutorizacaoService;
         _taxaAdesaoService = taxaAdesaoService;
         _cursoRevisaoConteudoService = cursoRevisaoConteudoService;
+        _feedbackCursoService = feedbackCursoService;
     }
 
     [HttpPost]
@@ -167,7 +170,7 @@ public class CursosController : ControllerBase
     // cumpriu os requisitos.
     [HttpPost("{id:int}/encerrar")]
     [Authorize(Roles = "Coordenador")]
-    public async Task<IActionResult> EncerrarCurso(int id)
+    public async Task<IActionResult> EncerrarCurso(int id, [FromBody] EncerrarCursoDto? dto)
     {
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
@@ -175,7 +178,8 @@ public class CursosController : ControllerBase
             return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
         }
 
-        await _cursoService.EncerrarCursoAsync(id, coordenadorId.Value);
+        // Item 1 da auditoria de 28/11: avaliacao opcional para o professor.
+        await _cursoService.EncerrarCursoAsync(id, coordenadorId.Value, dto?.Avaliacao);
         return Ok(new { mensagem = "Curso encerrado com sucesso." });
     }
 
@@ -203,7 +207,7 @@ public class CursosController : ControllerBase
     {
         if (User.IsInRole("Admin"))
         {
-            await _cursoService.DevolverPagoAoProfessorComoAdminAsync(id, dto?.Motivo);
+            await _cursoService.DevolverPagoAoProfessorComoAdminAsync(id, dto?.Motivo, User.ObterUsuarioId());
             return Ok(new { mensagem = "Curso devolvido ao professor para ajustes." });
         }
 
@@ -213,8 +217,46 @@ public class CursosController : ControllerBase
             return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
         }
 
-        await _cursoService.DevolverAoProfessorAsync(id, coordenadorId.Value, dto?.Motivo);
+        await _cursoService.DevolverAoProfessorAsync(id, coordenadorId.Value, dto?.Motivo, dto?.Avaliacao);
         return Ok(new { mensagem = "Curso devolvido ao professor para ajustes." });
+    }
+
+    // Item 1 da auditoria de 28/11: avaliacoes do curso pelo coordenador
+    // (encerramento/devolucao), mais nova primeiro. Professor do curso, Admin
+    // e o coordenador veem; aluno nunca.
+    [HttpGet("{id:int}/feedbacks")]
+    [Authorize(Roles = "Admin,Coordenador,Professor")]
+    public async Task<IActionResult> ListarFeedbacks(int id)
+    {
+        var usuarioId = User.ObterUsuarioId();
+        if (!usuarioId.HasValue)
+        {
+            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+        }
+
+        var perfil = User.IsInRole("Admin") ? "Admin" : User.IsInRole("Coordenador") ? "Coordenador" : "Professor";
+        var feedbacks = await _feedbackCursoService.ListarAsync(id, usuarioId.Value, perfil);
+        if (feedbacks is null)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Voce nao tem permissao para ver as avaliacoes deste curso." });
+        }
+
+        return Ok(feedbacks);
+    }
+
+    // So o autor edita (decisao de 29/11); o professor e avisado de novo.
+    [HttpPut("{id:int}/feedbacks/{feedbackId:int}")]
+    [Authorize(Roles = "Admin,Coordenador")]
+    public async Task<IActionResult> AtualizarFeedback(int id, int feedbackId, [FromBody] AtualizarFeedbackCursoDto dto)
+    {
+        var usuarioId = User.ObterUsuarioId();
+        if (!usuarioId.HasValue)
+        {
+            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+        }
+
+        var feedback = await _feedbackCursoService.AtualizarAsync(id, feedbackId, usuarioId.Value, dto);
+        return Ok(feedback);
     }
 
     // Preco/descricao do pacote (venda) sao responsabilidade exclusiva do

@@ -555,6 +555,61 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.ToTable("Cursos");
                 });
 
+            modelBuilder.Entity("PlataformaEnsino.API.Models.FeedbackCurso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AtualizadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("AutorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CursoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Momento")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MotivoDevolucao")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<decimal?>("Nota")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("PontosMelhoria")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("PontosPositivos")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AutorId");
+
+                    b.HasIndex("CursoId");
+
+                    b.ToTable("FeedbacksCurso", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FeedbacksCurso_Nota", "[Nota] IS NULL OR ([Nota] >= 0 AND [Nota] <= 10)");
+                        });
+                });
+
             modelBuilder.Entity("PlataformaEnsino.API.Models.LancamentoNotaAluno", b =>
                 {
                     b.Property<int>("Id")
@@ -1717,6 +1772,25 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.Navigation("EncerradoPor");
 
                     b.Navigation("ProfessorConclusao");
+                });
+
+            modelBuilder.Entity("PlataformaEnsino.API.Models.FeedbackCurso", b =>
+                {
+                    b.HasOne("PlataformaEnsino.API.Models.Usuario", "Autor")
+                        .WithMany()
+                        .HasForeignKey("AutorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlataformaEnsino.API.Models.Curso", "Curso")
+                        .WithMany()
+                        .HasForeignKey("CursoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Autor");
+
+                    b.Navigation("Curso");
                 });
 
             modelBuilder.Entity("PlataformaEnsino.API.Models.LancamentoNotaAluno", b =>

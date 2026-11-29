@@ -17,10 +17,10 @@ public interface ICursoService
     Task GarantirCursoAbertoParaEdicaoAsync(int cursoId);
     Task GarantirCursoAbertoParaMatriculaAsync(int cursoId);
     Task ConcluirCursoComoProfessorAsync(int cursoId, int professorId);
-    Task EncerrarCursoAsync(int cursoId, int coordenadorId);
+    Task EncerrarCursoAsync(int cursoId, int coordenadorId, AvaliacaoCursoCoordenadorDto? avaliacao = null);
     Task ReabrirCursoAsync(int cursoId, int coordenadorId);
-    Task DevolverAoProfessorAsync(int cursoId, int coordenadorId, string? motivo);
-    Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo);
+    Task DevolverAoProfessorAsync(int cursoId, int coordenadorId, string? motivo, AvaliacaoCursoCoordenadorDto? avaliacao = null);
+    Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo, int? adminId = null);
     Task AdicionarModuloAsync(int cursoId, Modulo novoModulo);
     Task AtribuirCoordenadorAsync(int cursoId, int coordenadorId);
     Task<Curso> DefinirImagemAsync(int cursoId, string imagemUrl);

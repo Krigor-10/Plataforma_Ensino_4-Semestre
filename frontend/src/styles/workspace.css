@@ -11521,3 +11521,127 @@
     text-align: left;
   }
 }
+
+/* Avaliacao do curso pelo coordenador (item 1 da auditoria de 28/11):
+   BlocoAvaliacaoCoordenador (tela do curso do professor, do coordenador e
+   do Admin) e os campos nos modais de Encerrar/Devolver. */
+.avaliacao-coordenador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  margin: 4px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-cartao);
+}
+
+.avaliacao-coordenador__titulo {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacao-coordenador__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avaliacao-coordenador__item + .avaliacao-coordenador__item,
+.avaliacao-coordenador__ver-anteriores + .avaliacao-coordenador__item {
+  padding-top: 10px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.avaliacao-coordenador__item-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+}
+
+.avaliacao-coordenador__meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.avaliacao-coordenador__momento {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-acento);
+}
+
+.avaliacao-coordenador__autor {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacao-coordenador__nota {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.avaliacao-coordenador__nota small {
+  margin-left: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cor-texto-mudo);
+}
+
+.avaliacao-coordenador__nota--boa {
+  color: var(--cor-sucesso);
+}
+
+.avaliacao-coordenador__nota--baixa {
+  color: var(--cor-erro);
+}
+
+.avaliacao-coordenador__secao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.avaliacao-coordenador__rotulo {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacao-coordenador__texto {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacao-coordenador__ver-anteriores {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--cor-acento);
+  cursor: pointer;
+}
+
+.avaliacao-coordenador__ver-anteriores:hover,
+.avaliacao-coordenador__ver-anteriores:focus-visible {
+  text-decoration: underline;
+}
+
+.campos-avaliacao-coordenador__nota .campo__entrada {
+  max-width: 9rem;
+}
+
+.avaliacao-coordenador-toggle {
+  align-self: flex-start;
+  margin-top: 4px;
+}

@@ -988,7 +988,14 @@ public class CursoServiceTests
 
         var notificacoes = context.Notificacoes.Where(n => n.UsuarioId == professor.Id).ToList();
         var notificacaoDevolucao = Assert.Single(notificacoes, n => n.Tipo == TipoNotificacao.CursoDevolvidoAoProfessor);
-        Assert.Contains("Falta corrigir o modulo 2.", notificacaoDevolucao.Mensagem);
+        // Item 1 da auditoria de 28/11: o motivo e gravado (FeedbackCurso) e a
+        // notificacao so manda ver na tela do curso do professor.
+        Assert.Contains("Veja o motivo na tela do curso", notificacaoDevolucao.Mensagem);
+        Assert.Equal($"/app/conteudos/{curso.Id}", notificacaoDevolucao.Link);
+        var feedback = Assert.Single(context.FeedbacksCurso.Where(f => f.CursoId == curso.Id));
+        Assert.Equal("Falta corrigir o modulo 2.", feedback.MotivoDevolucao);
+        Assert.Equal(MomentoFeedbackCurso.Devolucao, feedback.Momento);
+        Assert.Null(feedback.Nota);
     }
 
     [Fact]
@@ -1573,5 +1580,221 @@ public class CursoServiceTests
 
         await Assert.ThrowsAsync<KeyNotFoundException>(
             () => service.ListarProfessoresVinculadosAsync(999));
+    }
+
+    // ---- Item 1 da auditoria de 28/11: avaliacao do coordenador (FeedbackCurso) ----
+
+    private static FeedbackCursoService CriarFeedbackService(PlataformaContext context) => new(
+        context,
+        new NotificacaoService(context, NullLogger<NotificacaoService>.Instance));
+
+    private static async Task<(Curso Curso, Coordenador Coordenador, Professor Professor)> CriarCursoConcluidoAsync(
+        PlataformaContext context, CursoService service, ModeloCurso modelo = ModeloCurso.Acompanhado)
+    {
+        var coordenador = CriarCoordenador(context);
+        var professor = CriarProfessor(context);
+        var curso = CriarCurso(context, modelo, coordenador.Id);
+        VincularProfessorCurso(context, professor.Id, curso.Id);
+        await service.ConcluirCursoComoProfessorAsync(curso.Id, professor.Id);
+        return (curso, coordenador, professor);
+    }
+
+    [Theory]
+    [InlineData(ModeloCurso.Acompanhado)]
+    [InlineData(ModeloCurso.Gratuito)]
+    public async Task EncerrarCursoAsync_ComAvaliacao_GravaENotificaProfessor(ModeloCurso modelo)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service, modelo);
+
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto
+        {
+            Nota = 8.5m,
+            PontosPositivos = "  Materiais claros.  ",
+            PontosMelhoria = "Mais exercicios.",
+            Observacoes = null
+        });
+
+        var feedback = Assert.Single(context.FeedbacksCurso.Where(f => f.CursoId == curso.Id));
+        Assert.Equal(8.5m, feedback.Nota);
+        Assert.Equal("Materiais claros.", feedback.PontosPositivos);
+        Assert.Equal(MomentoFeedbackCurso.Encerramento, feedback.Momento);
+        Assert.Equal(coordenador.Id, feedback.AutorId);
+        Assert.Null(feedback.MotivoDevolucao);
+
+        var aviso = Assert.Single(context.Notificacoes.Where(n => n.UsuarioId == professor.Id && n.Tipo == TipoNotificacao.FeedbackCoordenador));
+        Assert.Equal($"/app/conteudos/{curso.Id}", aviso.Link);
+        Assert.NotNull(context.Cursos.AsNoTracking().Single(c => c.Id == curso.Id).EncerradoEm);
+    }
+
+    [Fact]
+    public async Task EncerrarCursoAsync_SemAvaliacao_NaoGravaNemAvisaProfessor()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service);
+
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto { PontosPositivos = "   " });
+
+        Assert.Empty(context.FeedbacksCurso);
+        Assert.DoesNotContain(context.Notificacoes, n => n.UsuarioId == professor.Id && n.Tipo == TipoNotificacao.FeedbackCoordenador);
+    }
+
+    [Theory]
+    [InlineData(null, "Bom curso.")]
+    [InlineData(10.5, null)]
+    [InlineData(-1.0, null)]
+    public async Task EncerrarCursoAsync_AvaliacaoInvalida_NaoEncerra(double? nota, string? positivos)
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, _) = await CriarCursoConcluidoAsync(context, service);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.EncerrarCursoAsync(
+            curso.Id,
+            coordenador.Id,
+            new AvaliacaoCursoCoordenadorDto { Nota = nota.HasValue ? (decimal)nota.Value : null, PontosPositivos = positivos }));
+
+        Assert.Null(context.Cursos.AsNoTracking().Single(c => c.Id == curso.Id).EncerradoEm);
+        Assert.Empty(context.FeedbacksCurso);
+    }
+
+    [Fact]
+    public async Task EncerrarCursoAsync_ComAvaliacao_AcompanhadoEmiteCertificadosIgual()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var coordenador = CriarCoordenador(context);
+        var professor = CriarProfessor(context);
+        var curso = CriarCurso(context, ModeloCurso.Acompanhado, coordenador.Id);
+        VincularProfessorCurso(context, professor.Id, curso.Id);
+        var aluno = CriarAluno(context);
+        var turma = CriarTurma(context, curso.Id);
+        var matricula = CriarMatriculaAprovada(context, aluno, curso, turma);
+        await service.ConcluirCursoComoProfessorAsync(curso.Id, professor.Id);
+
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto { Nota = 6m, Observacoes = "Ok." });
+
+        Assert.NotNull(context.Matriculas.AsNoTracking().Single(m => m.Id == matricula.Id).CertificadoEmitidoEm);
+        Assert.Single(context.FeedbacksCurso);
+    }
+
+    [Fact]
+    public async Task DevolverAoProfessorAsync_ComMotivoLongoEAvaliacao_GravaTudoENotificacaoCabe()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service, ModeloCurso.Gratuito);
+        var motivoLongo = new string('a', 1500);
+
+        await service.DevolverAoProfessorAsync(curso.Id, coordenador.Id, motivoLongo, new AvaliacaoCursoCoordenadorDto
+        {
+            Nota = 5m,
+            PontosMelhoria = "Revisar o modulo 3."
+        });
+
+        var feedback = Assert.Single(context.FeedbacksCurso);
+        Assert.Equal(motivoLongo, feedback.MotivoDevolucao);
+        Assert.Equal(5m, feedback.Nota);
+
+        // Antes: motivo > ~450 caracteres estourava Notificacao.Mensagem (500)
+        // e o professor ficava sem aviso.
+        var aviso = Assert.Single(context.Notificacoes.Where(n => n.UsuarioId == professor.Id && n.Tipo == TipoNotificacao.CursoDevolvidoAoProfessor));
+        Assert.Contains("o motivo e a avaliação do coordenador", aviso.Mensagem);
+        Assert.True(aviso.Mensagem.Length <= 500);
+    }
+
+    [Fact]
+    public async Task DevolverAoProfessorAsync_MotivoAcimaDe2000_Recusa()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, _) = await CriarCursoConcluidoAsync(context, service, ModeloCurso.Gratuito);
+
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => service.DevolverAoProfessorAsync(curso.Id, coordenador.Id, new string('a', 2001)));
+
+        Assert.NotNull(context.Cursos.AsNoTracking().Single(c => c.Id == curso.Id).ConcluidoPeloProfessorEm);
+    }
+
+    [Fact]
+    public async Task FeedbackCurso_ProfessorDoCursoEAdminLeem_OutroProfessorEAlunoNao()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var feedbackService = CriarFeedbackService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service);
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto { Nota = 9m });
+
+        var doProfessor = await feedbackService.ListarAsync(curso.Id, professor.Id, "Professor");
+        var item = Assert.Single(doProfessor!);
+        Assert.Equal(9m, item.Nota);
+        Assert.Equal("Encerramento", item.Momento);
+        Assert.False(item.PodeEditar);
+
+        var admin = CriarAdmin(context);
+        Assert.Single((await feedbackService.ListarAsync(curso.Id, admin.Id, "Admin"))!);
+
+        var doCoordenador = await feedbackService.ListarAsync(curso.Id, coordenador.Id, "Coordenador");
+        Assert.True(Assert.Single(doCoordenador!).PodeEditar);
+
+        var outroProfessor = CriarProfessor(context);
+        Assert.Null(await feedbackService.ListarAsync(curso.Id, outroProfessor.Id, "Professor"));
+        var outroCoordenador = CriarCoordenador(context);
+        Assert.Null(await feedbackService.ListarAsync(curso.Id, outroCoordenador.Id, "Coordenador"));
+        var aluno = CriarAluno(context);
+        Assert.Null(await feedbackService.ListarAsync(curso.Id, aluno.Id, "Aluno"));
+    }
+
+    [Fact]
+    public async Task FeedbackCurso_AutorEdita_ProfessorEAvisadoDeNovo_OutroNaoEdita()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var feedbackService = CriarFeedbackService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service, ModeloCurso.Gratuito);
+        await service.DevolverAoProfessorAsync(curso.Id, coordenador.Id, "Ajustar a aula 1.");
+        var feedbackId = context.FeedbacksCurso.Single().Id;
+
+        var outroCoordenador = CriarCoordenador(context);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => feedbackService.AtualizarAsync(
+            curso.Id, feedbackId, outroCoordenador.Id, new AtualizarFeedbackCursoDto { Nota = 3m }));
+
+        var atualizado = await feedbackService.AtualizarAsync(curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto
+        {
+            Nota = 7m,
+            PontosPositivos = "Boa estrutura.",
+            MotivoDevolucao = "Ajustar a aula 1 e a 2."
+        });
+
+        Assert.Equal(7m, atualizado.Nota);
+        Assert.Equal("Ajustar a aula 1 e a 2.", atualizado.MotivoDevolucao);
+        Assert.NotNull(atualizado.AtualizadoEm);
+        Assert.Single(context.Notificacoes.Where(n => n.UsuarioId == professor.Id && n.Tipo == TipoNotificacao.FeedbackCoordenador));
+
+        // Texto sem nota continua recusado na edicao.
+        await Assert.ThrowsAsync<ArgumentException>(() => feedbackService.AtualizarAsync(
+            curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto { PontosPositivos = "So texto." }));
+    }
+
+    [Fact]
+    public async Task DevolverPagoAoProfessorComoAdminAsync_GravaMotivoComAutorAdmin()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var admin = CriarAdmin(context);
+        var professor = CriarProfessor(context);
+        var curso = CriarCurso(context, ModeloCurso.PagoPacote);
+        VincularProfessorCurso(context, professor.Id, curso.Id);
+        curso.ConcluirPeloProfessor(professor.Id);
+        context.SaveChanges();
+
+        await service.DevolverPagoAoProfessorComoAdminAsync(curso.Id, "Corrigir a aula 2.", admin.Id);
+
+        var feedback = Assert.Single(context.FeedbacksCurso);
+        Assert.Equal(admin.Id, feedback.AutorId);
+        Assert.Equal("Corrigir a aula 2.", feedback.MotivoDevolucao);
+        Assert.Null(feedback.Nota);
     }
 }

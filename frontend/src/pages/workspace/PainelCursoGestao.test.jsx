@@ -528,8 +528,66 @@ describe("PainelCursoGestao - devolver ao professor", () => {
     await userEvent.type(within(dialog).getByLabelText(/Motivo \(opcional\)/), "Falta corrigir o modulo 2.");
     await userEvent.click(within(dialog).getByRole("button", { name: /Devolver ao professor/ }));
 
-    expect(onDevolverAoProfessor).toHaveBeenCalledWith("Falta corrigir o modulo 2.");
+    expect(onDevolverAoProfessor).toHaveBeenCalledWith("Falta corrigir o modulo 2.", null);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador.
+  test("devolver com avaliacao: envia nota e textos junto do motivo", async () => {
+    mockApi(DESEMPENHO);
+    const onDevolverAoProfessor = vi.fn().mockResolvedValue(true);
+
+    renderPainel({ curso: CURSO_GRATUITO_CONCLUIDO, onDevolverAoProfessor });
+    await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
+    await userEvent.click(screen.getByRole("button", { name: /Devolver ao professor/ }));
+
+    const dialog = screen.getByRole("dialog");
+    await userEvent.type(within(dialog).getByLabelText(/Motivo \(opcional\)/), "Ajustar a aula 1.");
+    await userEvent.click(within(dialog).getByRole("button", { name: /Avaliar o curso para o professor/ }));
+    await userEvent.type(within(dialog).getByLabelText(/Nota do curso/), "6.5");
+    await userEvent.type(within(dialog).getByLabelText(/Pontos de melhoria/), "Mais exemplos.");
+    await userEvent.click(within(dialog).getByRole("button", { name: /^Devolver ao professor$/ }));
+
+    expect(onDevolverAoProfessor).toHaveBeenCalledWith("Ajustar a aula 1.", {
+      nota: 6.5,
+      pontosPositivos: null,
+      pontosMelhoria: "Mais exemplos.",
+      observacoes: null
+    });
+  });
+
+  test("texto da avaliacao sem nota: avisa e nao envia", async () => {
+    mockApi(DESEMPENHO);
+    const onDevolverAoProfessor = vi.fn().mockResolvedValue(true);
+
+    renderPainel({ curso: CURSO_GRATUITO_CONCLUIDO, onDevolverAoProfessor });
+    await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
+    await userEvent.click(screen.getByRole("button", { name: /Devolver ao professor/ }));
+
+    const dialog = screen.getByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: /Avaliar o curso para o professor/ }));
+    await userEvent.type(within(dialog).getByLabelText(/Pontos positivos/), "Boa estrutura.");
+    await userEvent.click(within(dialog).getByRole("button", { name: /^Devolver ao professor$/ }));
+
+    expect(onDevolverAoProfessor).not.toHaveBeenCalled();
+    expect(within(dialog).getByText(/Informe a nota do curso/)).toBeInTheDocument();
+  });
+
+  test("erro no servidor: a janela fica aberta com o que foi digitado", async () => {
+    mockApi(DESEMPENHO);
+    const onDevolverAoProfessor = vi.fn().mockResolvedValue(false);
+
+    renderPainel({ curso: CURSO_GRATUITO_CONCLUIDO, onDevolverAoProfessor });
+    await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
+    await userEvent.click(screen.getByRole("button", { name: /Devolver ao professor/ }));
+
+    const dialog = screen.getByRole("dialog");
+    await userEvent.type(within(dialog).getByLabelText(/Motivo \(opcional\)/), "Ajustar.");
+    await userEvent.click(within(dialog).getByRole("button", { name: /^Devolver ao professor$/ }));
+
+    expect(onDevolverAoProfessor).toHaveBeenCalled();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(within(screen.getByRole("dialog")).getByLabelText(/Motivo \(opcional\)/)).toHaveValue("Ajustar.");
   });
 
   test("Reabrir Gratuito: o texto explica que o curso volta pro professor e precisa concluir de novo", async () => {

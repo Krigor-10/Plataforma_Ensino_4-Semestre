@@ -376,31 +376,40 @@ export function SecaoCursos({
       });
       mostrarToast(mensagemSucesso, "sucesso");
       onRefresh?.();
+      return true;
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         onSessionExpired?.();
-        return;
+        return false;
       }
 
       mostrarToast(err.message || mensagemErroPadrao, "erro");
+      return false;
     } finally {
       setSalvando(false);
     }
   }
 
-  const encerrarCurso = (curso) =>
-    executarAcaoCurso(curso, "encerrar", "Curso encerrado com sucesso.", "Nao foi possivel encerrar o curso agora.");
+  // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador vai junto.
+  const encerrarCurso = (curso, avaliacao) =>
+    executarAcaoCurso(
+      curso,
+      "encerrar",
+      "Curso encerrado com sucesso.",
+      "Nao foi possivel encerrar o curso agora.",
+      avaliacao ? { avaliacao } : undefined
+    );
 
   const reabrirCurso = (curso) =>
     executarAcaoCurso(curso, "reabrir", "Curso reaberto com sucesso.", "Nao foi possivel reabrir o curso agora.");
 
-  const devolverAoProfessor = (curso, motivo) =>
+  const devolverAoProfessor = (curso, motivo, avaliacao) =>
     executarAcaoCurso(
       curso,
       "devolver-ao-professor",
       "Curso devolvido ao professor para ajustes.",
       "Nao foi possivel devolver o curso agora.",
-      { motivo: motivo || undefined }
+      { motivo: motivo || undefined, avaliacao: avaliacao || undefined }
     );
 
   function abrirModalEdicao(curso) {
@@ -791,8 +800,8 @@ export function SecaoCursos({
           onAlterarFotoCurso={() => abrirModalImagem(cursoSelecionado)}
           onAtribuirCoordenador={() => abrirModalCoordenadorCurso(cursoSelecionado)}
           onEditarCurso={() => abrirModalEdicao(cursoSelecionado)}
-          onDevolverAoProfessor={(motivo) => devolverAoProfessor(cursoSelecionado, motivo)}
-          onEncerrarCurso={() => encerrarCurso(cursoSelecionado)}
+          onDevolverAoProfessor={(motivo, avaliacao) => devolverAoProfessor(cursoSelecionado, motivo, avaliacao)}
+          onEncerrarCurso={(avaliacao) => encerrarCurso(cursoSelecionado, avaliacao)}
           onNavigate={onNavigate}
           onReabrirCurso={() => reabrirCurso(cursoSelecionado)}
           onRefresh={onRefresh}

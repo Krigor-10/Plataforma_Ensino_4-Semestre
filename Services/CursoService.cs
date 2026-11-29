@@ -345,7 +345,7 @@ public class CursoService : ICursoService
         }
     }
 
-    public async Task EncerrarCursoAsync(int cursoId, int coordenadorId)
+    public async Task EncerrarCursoAsync(int cursoId, int coordenadorId, AvaliacaoCursoCoordenadorDto? avaliacao = null)
     {
         var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
             ?? throw new KeyNotFoundException("Curso não encontrado.");
@@ -376,10 +376,28 @@ public class CursoService : ICursoService
             throw new InvalidOperationException("Este curso ja esta encerrado.");
         }
 
+        // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador para
+        // o professor. Validada antes de abrir a transacao (nota fora de 0-10
+        // ou texto sem nota recusa o encerramento inteiro) e gravada no mesmo
+        // SaveChanges do encerramento.
+        var feedback = FeedbackCurso.Criar(
+            cursoId,
+            coordenadorId,
+            MomentoFeedbackCurso.Encerramento,
+            avaliacao?.Nota,
+            avaliacao?.PontosPositivos,
+            avaliacao?.PontosMelhoria,
+            avaliacao?.Observacoes,
+            motivoDevolucao: null);
+
         await using var transaction = await _context.Database.BeginTransactionAsync();
 
         curso.Encerrar(coordenadorId);
         _cursoRepository.Atualizar(curso);
+        if (feedback is not null)
+        {
+            _context.FeedbacksCurso.Add(feedback);
+        }
         await _cursoRepository.SalvarAlteracoesAsync();
 
         if (curso.ModeloCurso == ModeloCurso.Acompanhado)
@@ -424,6 +442,15 @@ public class CursoService : ICursoService
                 $"O curso \"{curso.Titulo}\" foi encerrado. Para receber o certificado: {aluno.Pendencia}",
                 TipoNotificacao.CursoEncerrado,
                 $"/app/conteudos/{cursoId}");
+        }
+
+        if (feedback is not null)
+        {
+            await NotificarProfessoresDoCursoAsync(
+                cursoId,
+                "Avaliação do coordenador",
+                $"O coordenador encerrou o curso \"{curso.Titulo}\" e deixou uma avaliação para você. Veja na tela do curso.",
+                TipoNotificacao.FeedbackCoordenador);
         }
     }
 
@@ -484,7 +511,7 @@ public class CursoService : ICursoService
     /// reabrir so pra isso. So Gratuito/Acompanhado tem esse ciclo; pacote
     /// nao tem conclusao de professor "em andamento" pra devolver.
     /// </summary>
-    public async Task DevolverAoProfessorAsync(int cursoId, int coordenadorId, string? motivo)
+    public async Task DevolverAoProfessorAsync(int cursoId, int coordenadorId, string? motivo, AvaliacaoCursoCoordenadorDto? avaliacao = null)
     {
         var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
             ?? throw new KeyNotFoundException("Curso não encontrado.");
@@ -509,7 +536,7 @@ public class CursoService : ICursoService
             throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
         }
 
-        await ConcluirDevolucaoAsync(curso, motivo);
+        await ConcluirDevolucaoAsync(curso, motivo, coordenadorId, avaliacao);
     }
 
     /// <summary>
@@ -517,7 +544,7 @@ public class CursoService : ICursoService
     /// nem ter um (D12). Concluido e tirado da venda, ninguem conseguia devolve-lo
     /// ao professor - o Admin passa a poder, so para curso Pago.
     /// </summary>
-    public async Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo)
+    public async Task DevolverPagoAoProfessorComoAdminAsync(int cursoId, string? motivo, int? adminId = null)
     {
         var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
             ?? throw new KeyNotFoundException("Curso não encontrado.");
@@ -542,29 +569,75 @@ public class CursoService : ICursoService
             throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
         }
 
-        await ConcluirDevolucaoAsync(curso, motivo);
+        // O Admin so devolve o Pago com motivo (sem nota): o curso Pago nao
+        // passa pelo coordenador.
+        await ConcluirDevolucaoAsync(curso, motivo, adminId, avaliacao: null);
     }
 
-    private async Task ConcluirDevolucaoAsync(Curso curso, string? motivo)
+    /// <summary>
+    /// Item 1 da auditoria de 28/11: o motivo (e a avaliacao opcional do
+    /// coordenador) agora e GRAVADO em FeedbackCurso, no mesmo SaveChanges da
+    /// devolucao. Antes o motivo so ia no texto da notificacao, e um motivo
+    /// longo estourava os 500 caracteres de Notificacao.Mensagem - a
+    /// notificacao falhava em silencio e o professor ficava sem aviso. A
+    /// notificacao agora e curta e manda ver o motivo na tela do curso.
+    /// </summary>
+    private async Task ConcluirDevolucaoAsync(Curso curso, string? motivo, int? autorId, AvaliacaoCursoCoordenadorDto? avaliacao)
     {
         var motivoTratado = string.IsNullOrWhiteSpace(motivo) ? null : motivo.Trim();
-        if (motivoTratado is { Length: > 500 })
+        if (motivoTratado is { Length: > FeedbackCurso.TamanhoMaximoTexto })
         {
-            throw new ArgumentException("O motivo deve ter no maximo 500 caracteres.");
+            throw new ArgumentException($"O motivo deve ter no maximo {FeedbackCurso.TamanhoMaximoTexto} caracteres.");
         }
+
+        var feedback = autorId.HasValue
+            ? FeedbackCurso.Criar(
+                curso.Id,
+                autorId.Value,
+                MomentoFeedbackCurso.Devolucao,
+                avaliacao?.Nota,
+                avaliacao?.PontosPositivos,
+                avaliacao?.PontosMelhoria,
+                avaliacao?.Observacoes,
+                motivoTratado)
+            : null;
 
         curso.DesfazerConclusao();
         _cursoRepository.Atualizar(curso);
+        if (feedback is not null)
+        {
+            _context.FeedbacksCurso.Add(feedback);
+        }
         await _cursoRepository.SalvarAlteracoesAsync();
 
-        var mensagem = motivoTratado is null
-            ? $"O curso \"{curso.Titulo}\" foi devolvido para ajustes."
-            : $"O curso \"{curso.Titulo}\" foi devolvido para ajustes. Motivo: {motivoTratado}";
+        string mensagem;
+        if (feedback is null)
+        {
+            mensagem = motivoTratado is null
+                ? $"O curso \"{curso.Titulo}\" foi devolvido para ajustes."
+                : $"O curso \"{curso.Titulo}\" foi devolvido para ajustes. Veja o motivo na tela do curso.";
+        }
+        else
+        {
+            var oQueVer = (feedback.MotivoDevolucao is not null, feedback.TemAvaliacao) switch
+            {
+                (true, true) => "o motivo e a avaliação do coordenador",
+                (false, true) => "a avaliação do coordenador",
+                _ => "o motivo"
+            };
+            mensagem = $"O curso \"{curso.Titulo}\" foi devolvido para ajustes. Veja {oQueVer} na tela do curso.";
+        }
 
         await NotificarProfessoresDoCursoAsync(curso.Id, "Curso devolvido para ajustes", mensagem);
     }
 
-    private async Task NotificarProfessoresDoCursoAsync(int cursoId, string titulo, string mensagem)
+    // Item 1 da auditoria de 28/11: o link ia para /app/cursos/{id}, que nao
+    // existe no menu do professor (o "Cursos" dele e a secao "conteudos").
+    private async Task NotificarProfessoresDoCursoAsync(
+        int cursoId,
+        string titulo,
+        string mensagem,
+        TipoNotificacao tipo = TipoNotificacao.CursoDevolvidoAoProfessor)
     {
         var professorIds = await _context.ProfessoresCursos
             .Where(vinculo => vinculo.CursoId == cursoId)
@@ -577,8 +650,8 @@ public class CursoService : ICursoService
                 professorId,
                 titulo,
                 mensagem,
-                TipoNotificacao.CursoDevolvidoAoProfessor,
-                $"/app/cursos/{cursoId}");
+                tipo,
+                $"/app/conteudos/{cursoId}");
         }
     }
 
