@@ -25,7 +25,8 @@ import { agruparConteudosPorCurso, MOTIVO_BLOQUEIO_CONTEUDO_ANTERIOR, MOTIVO_BLO
 import { obterRotuloAcaoPrincipal, obterSituacaoCurso, obterVarianteAcaoPrincipalBotao, temAcessoLiberado } from "../../lib/cursosVitrine.js";
 import { abrirArquivoSeguro } from "../../lib/abrirArquivoSeguro";
 import { ehArquivoProprio, extrairNomeArquivo, resolverUrlArquivo, resolverUrlArquivoAbsoluta } from "../../lib/arquivos.js";
-import { obterDisponibilidadeAvaliacao, TIPO_AVALIACAO_PROVA, VISUAL_TIPO_AVALIACAO } from "../../lib/avaliacoes.js";
+import { obterDisponibilidadeAvaliacao } from "../../lib/avaliacoes.js";
+import { VISUAL_TIPO_QUIZ, visualTipoConteudo } from "../../lib/tipoConteudo.js";
 import { formatQuestoes, normalizeContentType, normalizeStatus } from "../../lib/format.js";
 import { hapticErro, hapticSucesso } from "../../lib/haptics.js";
 import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
@@ -96,16 +97,9 @@ const ICONE_TIPO_CONTEUDO = {
   5: "image-outline"
 };
 
-// Conteudos com cara de clicavel (docs/redesign-mobile/PROMPT-agente-
-// trilha-curso-compacta.md, item 5): icone verde pra material (os 5 tipos
-// acima), roxo pra quiz - reaproveitando VISUAL_TIPO_AVALIACAO (Prova),
-// criado pro mesmo fim na aba Avaliacoes.
-const VISUAL_MATERIAL_CONTEUDO = {
-  gradiente: ["rgba(34, 197, 94, 0.3)", "rgba(34, 197, 94, 0.08)"],
-  corBorda: "rgba(74, 222, 128, 0.4)",
-  corIcone: "#86efac"
-};
-const VISUAL_QUIZ_CONTEUDO = VISUAL_TIPO_AVALIACAO[TIPO_AVALIACAO_PROVA];
+// Cor do quadrado pelo TIPO do conteudo (29/11, igual ao site - ver
+// lib/tipoConteudo.js): antes todo material era verde e o quiz usava o roxo
+// claro da Prova. O check verde no canto continua dizendo "concluido".
 
 // Motivo do cadeado na linha do conteudo (ordem estrita, mesmo texto da web).
 const TEXTO_MOTIVO_BLOQUEIO_CONTEUDO = {
@@ -877,8 +871,8 @@ function AvisoAvaliacaoLiberada({ avaliacao, onIrParaAvaliacao }) {
 // vira um checkbox proprio a direita (nao some quando a linha tambem abre
 // arquivo — sao duas acoes reais e distintas, nao da pra fundir em uma so
 // sem perder a capacidade de marcar concluido em conteudo sem arquivo).
-// Quadrado de icone com gradiente (verde = material, roxo = quiz, cinza =
-// bloqueado) + selinho de check sobreposto no canto quando concluido (item 5
+// Quadrado de icone com gradiente (cor do tipo do conteudo, roxo = quiz,
+// cinza = bloqueado) + selinho de check sobreposto no canto quando concluido (item 5
 // do prompt) - substitui o icone cinza solto + a pilula grande "Concluido".
 function QuadradoIconeConteudo({ bloqueado, concluido, estiloCheck, icone, visual }) {
   if (bloqueado) {
@@ -923,7 +917,7 @@ function LinhaConteudo({ abrirConteudo, conteudoProcessando, linha, marcarConclu
           concluido={conteudo.concluido}
           estiloCheck={estiloCheck}
           icone={ICONE_TIPO_CONTEUDO[conteudo.tipoConteudo] || "document-outline"}
-          visual={VISUAL_MATERIAL_CONTEUDO}
+          visual={visualTipoConteudo(conteudo.tipoConteudo)}
         />
         <View style={estilos.linhaTextos}>
           <Text numberOfLines={2} style={estilos.linhaTitulo}>{conteudo.titulo}</Text>
@@ -995,7 +989,7 @@ function LinhaConteudo({ abrirConteudo, conteudoProcessando, linha, marcarConclu
         concluido={concluidoQuiz}
         estiloCheck={estiloCheck}
         icone="clipboard-outline"
-        visual={VISUAL_QUIZ_CONTEUDO}
+        visual={VISUAL_TIPO_QUIZ}
       />
       <View style={estilos.linhaTextos}>
         <Text numberOfLines={2} style={estilos.linhaTitulo}>{quiz.titulo}</Text>
