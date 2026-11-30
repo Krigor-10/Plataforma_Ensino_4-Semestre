@@ -20,7 +20,8 @@ import { MdSave } from "react-icons/md";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
-import BlocoAvaliacaoCoordenador from "../../components/BlocoAvaliacaoCoordenador.jsx";
+import AvaliacoesCursoCoordenador from "../../components/AvaliacoesCursoCoordenador.jsx";
+import useFeedbacksCurso from "../../hooks/useFeedbacksCurso.js";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
 import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
@@ -1126,6 +1127,14 @@ function ListaModulosProfessor({
   const [confirmandoConclusao, setConfirmandoConclusao] = useState(false);
   const [concluindoCurso, setConcluindoCurso] = useState(false);
   const [mensagemConclusao, setMensagemConclusao] = useState("");
+  // Item 18 (30/11): o professor consulta as avaliacoes do coordenador num
+  // botao + painel (sem editar), no lugar do bloco sempre aberto.
+  const { feedbacks: feedbacksCurso } = useFeedbacksCurso({
+    chaveRecarga: `${cursoAtivo.curso.encerradoEm || ""}|${cursoAtivo.curso.concluidoPeloProfessorEm || ""}`,
+    cursoId: cursoAtivo.curso.id,
+    onSessionExpired
+  });
+
   // "Novo modulo" (rodada 2 "tela do curso do Coordenador", item 6): criar
   // modulo passou do Coordenador pro Professor - mesmo hook/modal
   // compartilhado com PainelCursoGestao.jsx (Admin/Coordenador).
@@ -1292,6 +1301,15 @@ function ListaModulosProfessor({
       {/* Faixa de acoes (PROMPT-agente-cabecalho-curso-5-telas.md, item 2.2):
           os avisos de trava/sem coordenador viram a dica da esquerda. */}
       <FaixaAcoesCurso dica={dicaCurso}>
+        {feedbacksCurso.length > 0 ? (
+          <AvaliacoesCursoCoordenador
+            cursoId={cursoAtivo.curso.id}
+            cursoSubtitulo={cursoAtivo.curso.codigoRegistro || ""}
+            cursoTitulo={cursoAtivo.curso.titulo}
+            feedbacks={feedbacksCurso}
+            onSessionExpired={onSessionExpired}
+          />
+        ) : null}
         {totalArquivadosCurso > 0 ? (
           <Botao onClick={() => setModalArquivadosAberto(true)} tamanho="pequeno" variante="secundario">
             <TbArchive aria-hidden="true" size={15} /> Ver arquivados ({totalArquivadosCurso})
@@ -1319,14 +1337,6 @@ function ListaModulosProfessor({
           </Botao>
         ) : null}
       </FaixaAcoesCurso>
-
-      {/* Item 1 da auditoria de 28/11: o professor ve a avaliacao do
-          coordenador (encerramento/devolucao) com a nota e o motivo. */}
-      <BlocoAvaliacaoCoordenador
-        chaveRecarga={`${cursoAtivo.curso.encerradoEm || ""}|${cursoAtivo.curso.concluidoPeloProfessorEm || ""}`}
-        cursoId={cursoAtivo.curso.id}
-        onSessionExpired={onSessionExpired}
-      />
 
       {confirmandoConclusao ? (
         <Modal

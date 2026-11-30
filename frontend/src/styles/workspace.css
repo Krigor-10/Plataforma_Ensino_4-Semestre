@@ -11514,121 +11514,10 @@
   }
 }
 
-/* Avaliacao do curso pelo coordenador (item 1 da auditoria de 28/11):
-   BlocoAvaliacaoCoordenador (tela do curso do professor, do coordenador e
-   do Admin) e os campos nos modais de Encerrar/Devolver. */
-.avaliacao-coordenador {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-sm);
-  margin: 4px 0 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-md);
-  background: var(--cor-cartao);
-}
-
-.avaliacao-coordenador__titulo {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--cor-texto-forte);
-}
-
-.avaliacao-coordenador__item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.avaliacao-coordenador__item + .avaliacao-coordenador__item,
-.avaliacao-coordenador__ver-anteriores + .avaliacao-coordenador__item {
-  padding-top: 10px;
-  border-top: 1px solid var(--cor-borda);
-}
-
-.avaliacao-coordenador__item-topo {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-md);
-}
-
-.avaliacao-coordenador__meta {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.avaliacao-coordenador__momento {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cor-acento);
-}
-
-.avaliacao-coordenador__autor {
-  font-size: 0.85rem;
-  color: var(--cor-texto-suave);
-}
-
-.avaliacao-coordenador__nota {
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.avaliacao-coordenador__nota small {
-  margin-left: 2px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--cor-texto-mudo);
-}
-
-.avaliacao-coordenador__nota--boa {
-  color: var(--cor-sucesso);
-}
-
-.avaliacao-coordenador__nota--baixa {
-  color: var(--cor-erro);
-}
-
-.avaliacao-coordenador__secao {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.avaliacao-coordenador__rotulo {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--cor-texto-suave);
-}
-
-.avaliacao-coordenador__texto {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--cor-texto-forte);
-}
-
-.avaliacao-coordenador__ver-anteriores {
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--cor-acento);
-  cursor: pointer;
-}
-
-.avaliacao-coordenador__ver-anteriores:hover,
-.avaliacao-coordenador__ver-anteriores:focus-visible {
-  text-decoration: underline;
-}
-
+/* Avaliacao do curso pelo coordenador (item 1 da auditoria de 28/11): os
+   campos nos modais de Encerrar/Devolver. O painel antigo sempre aberto
+   (BlocoAvaliacaoCoordenador) virou o botao + painel .avaliacoes-curso
+   (item 18, 30/11) - ver mais abaixo. */
 .campos-avaliacao-coordenador__nota .campo__entrada {
   max-width: 9rem;
 }
@@ -11636,6 +11525,484 @@
 .avaliacao-coordenador-toggle {
   align-self: flex-start;
   margin-top: 4px;
+}
+
+/* "Avaliacoes do curso" (item 18 das pendencias, 30/11; modelo
+   docs/pendencias/painel modelo feedback.png): botao + media no cabecalho do
+   curso e painel suspenso a direita (AvaliacoesCursoCoordenador.jsx). */
+.avaliacoes-curso {
+  position: relative;
+}
+
+.avaliacoes-curso__gatilhos {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+}
+
+.avaliacoes-curso__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 2.25rem;
+  padding: 0 14px;
+  border: 1px solid rgba(157, 103, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(123, 47, 247, 0.12);
+  color: var(--cor-texto-forte);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.avaliacoes-curso__botao:hover,
+.avaliacoes-curso__botao:focus-visible,
+.avaliacoes-curso__botao[aria-expanded="true"] {
+  background: rgba(123, 47, 247, 0.22);
+  border-color: var(--cor-marca-clara);
+}
+
+.avaliacoes-curso__contagem {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--cor-marca);
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.avaliacoes-curso__botao--novo {
+  border-color: var(--cor-aviso);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+.avaliacoes-curso__botao--novo .avaliacoes-curso__contagem {
+  background: var(--cor-aviso);
+  color: #2b1a02;
+}
+
+.avaliacoes-curso__media {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: var(--espaco-md);
+  border-left: 1px solid var(--cor-borda);
+}
+
+.avaliacoes-curso__media span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.avaliacoes-curso__media strong {
+  font-size: 1rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__media small {
+  font-size: 0.72rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__estrela {
+  color: #fbbf24;
+}
+
+.avaliacoes-curso__painel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 2rem));
+  max-height: min(72vh, 640px);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  background: var(--cor-fundo-elevado);
+  box-shadow: var(--sombra-lg);
+  text-align: left;
+}
+
+.avaliacoes-curso__painel-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.avaliacoes-curso__painel-topo h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__fechar {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: var(--raio-sm);
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.avaliacoes-curso__fechar:hover,
+.avaliacoes-curso__fechar:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+}
+
+.avaliacoes-curso__curso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.avaliacoes-curso__curso div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.avaliacoes-curso__curso strong {
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__curso small {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__registros {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--cor-sucesso);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.avaliacoes-curso__destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.avaliacoes-curso__destaque--devolvido {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.avaliacoes-curso__destaque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__destaque--aprovada .avaliacoes-curso__destaque-titulo svg {
+  color: var(--cor-sucesso);
+}
+
+.avaliacoes-curso__destaque--devolvido .avaliacoes-curso__destaque-titulo svg {
+  color: var(--cor-aviso);
+}
+
+.avaliacoes-curso__destaque-titulo .avaliacoes-curso__selo {
+  margin-left: auto;
+}
+
+.avaliacoes-curso__autor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avaliacoes-curso__autor > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.avaliacoes-curso__autor strong {
+  font-size: 0.88rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__autor small {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--cor-marca);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.avaliacoes-curso__nota {
+  margin-left: auto;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.avaliacoes-curso__nota small {
+  margin-left: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__nota--boa {
+  color: var(--cor-sucesso);
+}
+
+.avaliacoes-curso__nota--baixa {
+  color: var(--cor-erro);
+}
+
+.avaliacoes-curso__motivo p,
+.avaliacoes-curso__bloco p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--cor-texto-forte);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.avaliacoes-curso__blocos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.avaliacoes-curso__bloco {
+  min-width: 0;
+  padding: 0 12px;
+  border-left: 1px solid var(--cor-borda);
+}
+
+.avaliacoes-curso__bloco:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.avaliacoes-curso__bloco-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__bloco-icone {
+  color: var(--cor-marca-clara);
+}
+
+.avaliacoes-curso__bloco-icone--positivo {
+  color: #fbbf24;
+}
+
+.avaliacoes-curso__bloco-icone--melhoria {
+  color: #fcd34d;
+}
+
+.avaliacoes-curso__acoes-destaque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.avaliacoes-curso__link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--cor-marca-clara);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.avaliacoes-curso__link:hover,
+.avaliacoes-curso__link:focus-visible {
+  text-decoration: underline;
+}
+
+.avaliacoes-curso__versoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avaliacoes-curso__versao {
+  padding: 10px;
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-sm);
+}
+
+.avaliacoes-curso__versao-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__versao-texto {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__historico h4 {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.avaliacoes-curso__historico ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avaliacoes-curso__historico li + li {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.avaliacoes-curso__historico-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 4px;
+  border: none;
+  border-radius: var(--raio-sm);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.avaliacoes-curso__historico-item:hover,
+.avaliacoes-curso__historico-item:focus-visible {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.avaliacoes-curso__historico-icone--aprovada {
+  color: var(--cor-sucesso);
+}
+
+.avaliacoes-curso__historico-icone--devolvido {
+  color: var(--cor-aviso);
+}
+
+.avaliacoes-curso__historico-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.avaliacoes-curso__historico-texto strong {
+  font-size: 0.82rem;
+  color: var(--cor-texto-forte);
+}
+
+.avaliacoes-curso__historico-texto small {
+  overflow: hidden;
+  font-size: 0.74rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.avaliacoes-curso__texto--aprovada {
+  color: var(--cor-sucesso);
+}
+
+.avaliacoes-curso__texto--devolvido {
+  color: var(--cor-aviso);
+}
+
+.avaliacoes-curso__selo {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.avaliacoes-curso__selo--aprovada {
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--cor-sucesso);
+}
+
+.avaliacoes-curso__selo--devolvido {
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--cor-aviso);
+}
+
+@media (max-width: 767px) {
+  .avaliacoes-curso__painel {
+    position: fixed;
+    top: auto;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    max-height: 80vh;
+  }
+
+  .avaliacoes-curso__blocos {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .avaliacoes-curso__bloco {
+    padding: 0;
+    border-left: none;
+  }
 }
 
 /* Progresso › curso do aluno - proposta v3 aprovada em 29/11 (docs/

@@ -57,6 +57,11 @@ public class FeedbackCurso
     [ValidateNever]
     public Usuario? Autor { get; set; }
 
+    /// <summary>Versoes anteriores (cada edicao guarda o que estava valendo).</summary>
+    [JsonIgnore]
+    [ValidateNever]
+    public List<FeedbackCursoVersao> Versoes { get; set; } = new();
+
     public bool TemAvaliacao => Nota.HasValue;
 
     /// <summary>

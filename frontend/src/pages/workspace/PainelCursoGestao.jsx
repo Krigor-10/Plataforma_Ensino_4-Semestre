@@ -23,7 +23,8 @@ import {
   TbUsers
 } from "react-icons/tb";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
-import BlocoAvaliacaoCoordenador from "../../components/BlocoAvaliacaoCoordenador.jsx";
+import AvaliacoesCursoCoordenador from "../../components/AvaliacoesCursoCoordenador.jsx";
+import useFeedbacksCurso from "../../hooks/useFeedbacksCurso.js";
 import BlocoProfessoresCurso from "../../components/BlocoProfessoresCurso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
@@ -206,6 +207,13 @@ export default function PainelCursoGestao({
   });
 
   const professoresCurso = useProfessoresCurso({ cursoId: curso.id, mostrarToast, onRefresh, onSessionExpired, professores });
+  // Item 18 (30/11): avaliacoes do coordenador num botao + painel, no lugar
+  // do bloco que ficava sempre aberto.
+  const { feedbacks: feedbacksCurso, recarregar: recarregarFeedbacks } = useFeedbacksCurso({
+    chaveRecarga: `${curso.encerradoEm || ""}|${curso.concluidoPeloProfessorEm || ""}`,
+    cursoId: curso.id,
+    onSessionExpired
+  });
 
   // Tela do modulo (docs/fluxo-coordenador/PROMPT-agente-modulo-tela-propria.md):
   // a lista de conteudos/quizzes de cada modulo vem de GET /Cursos/{id}/
@@ -754,6 +762,16 @@ export default function PainelCursoGestao({
       />
 
       <FaixaAcoesCurso dica={dicaProximoPasso}>
+        {feedbacksCurso.length > 0 ? (
+          <AvaliacoesCursoCoordenador
+            cursoId={curso.id}
+            cursoSubtitulo={[curso.codigoRegistro, rotuloModeloCurso].filter(Boolean).join(" · ")}
+            cursoTitulo={curso.titulo}
+            feedbacks={feedbacksCurso}
+            onAtualizado={recarregarFeedbacks}
+            onSessionExpired={onSessionExpired}
+          />
+        ) : null}
         {botoesSecundarios}
         {botaoPrimario}
         {itensMaisAcoes.length > 1 ? (
@@ -766,14 +784,6 @@ export default function PainelCursoGestao({
       </FaixaAcoesCurso>
 
       {erroDesempenho ? <InlineMessage tone="error">{erroDesempenho}</InlineMessage> : null}
-
-      {/* Item 1 da auditoria de 28/11: avaliacoes do coordenador para o
-          professor (Admin ve; o coordenador autor edita). */}
-      <BlocoAvaliacaoCoordenador
-        chaveRecarga={`${curso.encerradoEm || ""}|${curso.concluidoPeloProfessorEm || ""}`}
-        cursoId={curso.id}
-        onSessionExpired={onSessionExpired}
-      />
 
       <nav
         aria-label="Seções do curso"

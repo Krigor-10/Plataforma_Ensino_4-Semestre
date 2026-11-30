@@ -1778,6 +1778,50 @@ public class CursoServiceTests
             curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto { PontosPositivos = "So texto." }));
     }
 
+    // Item 18 das pendencias (30/11): editar nao apaga o que estava escrito.
+    [Fact]
+    public async Task FeedbackCurso_Edicao_GuardaVersaoAnterior_ESoQuandoMuda()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var feedbackService = CriarFeedbackService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service);
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto
+        {
+            Nota = 6m,
+            PontosPositivos = "Bom começo."
+        });
+        var feedbackId = context.FeedbacksCurso.Single().Id;
+
+        var primeiraEdicao = await feedbackService.AtualizarAsync(curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto
+        {
+            Nota = 8m,
+            PontosPositivos = "Bom começo, melhorou."
+        });
+
+        var versao = Assert.Single(primeiraEdicao.Versoes);
+        Assert.Equal(6m, versao.Nota);
+        Assert.Equal("Bom começo.", versao.PontosPositivos);
+        Assert.Equal(8m, primeiraEdicao.Nota);
+
+        // Salvar de novo sem mudar nada nao cria versao.
+        var semMudanca = await feedbackService.AtualizarAsync(curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto
+        {
+            Nota = 8m,
+            PontosPositivos = "Bom começo, melhorou."
+        });
+        Assert.Single(semMudanca.Versoes);
+
+        await feedbackService.AtualizarAsync(curso.Id, feedbackId, coordenador.Id, new AtualizarFeedbackCursoDto { Nota = 9m });
+
+        // O professor ve todas as versoes, da mais nova para a mais antiga.
+        var lista = await feedbackService.ListarAsync(curso.Id, professor.Id, "Professor");
+        var feedback = Assert.Single(lista!);
+        Assert.Equal(9m, feedback.Nota);
+        Assert.Equal(new decimal?[] { 8m, 6m }, feedback.Versoes.Select(v => v.Nota).ToArray());
+        Assert.Equal(2, context.FeedbacksCursoVersoes.Count(v => v.FeedbackCursoId == feedbackId));
+    }
+
     [Fact]
     public async Task DevolverPagoAoProfessorComoAdminAsync_GravaMotivoComAutorAdmin()
     {

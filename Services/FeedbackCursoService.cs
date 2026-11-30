@@ -46,6 +46,7 @@ public class FeedbackCursoService : IFeedbackCursoService
 
         var feedbacks = await _context.FeedbacksCurso.AsNoTracking()
             .Include(f => f.Autor)
+            .Include(f => f.Versoes)
             .Where(f => f.CursoId == cursoId)
             .OrderByDescending(f => f.CriadoEm)
             .ThenByDescending(f => f.Id)
@@ -69,8 +70,18 @@ public class FeedbackCursoService : IFeedbackCursoService
             throw new InvalidOperationException("Só quem escreveu a avaliação pode editá-la.");
         }
 
+        // Item 18 (30/11): antes de editar, o conteudo que estava valendo vira
+        // uma versao guardada - so quando algo de fato muda.
+        var versaoAnterior = FeedbackCursoVersao.DoConteudoAtual(feedback, DateTime.UtcNow);
         feedback.Atualizar(dto.Nota, dto.PontosPositivos, dto.PontosMelhoria, dto.Observacoes, dto.MotivoDevolucao);
+        if (MudouConteudo(versaoAnterior, feedback))
+        {
+            _context.FeedbacksCursoVersoes.Add(versaoAnterior);
+        }
+
         await _context.SaveChangesAsync();
+
+        await _context.Entry(feedback).Collection(f => f.Versoes).LoadAsync();
 
         // Fora da gravacao, como nos outros avisos: falha ao notificar nao
         // desfaz a edicao.
@@ -107,6 +118,28 @@ public class FeedbackCursoService : IFeedbackCursoService
         MotivoDevolucao = feedback.MotivoDevolucao,
         CriadoEm = feedback.CriadoEm,
         AtualizadoEm = feedback.AtualizadoEm,
-        PodeEditar = feedback.AutorId == usuarioId
+        PodeEditar = feedback.AutorId == usuarioId,
+        Versoes = feedback.Versoes
+            .OrderByDescending(v => v.SubstituidaEm)
+            .ThenByDescending(v => v.Id)
+            .Select(v => new FeedbackCursoVersaoResponseDto
+            {
+                Id = v.Id,
+                Nota = v.Nota,
+                PontosPositivos = v.PontosPositivos,
+                PontosMelhoria = v.PontosMelhoria,
+                Observacoes = v.Observacoes,
+                MotivoDevolucao = v.MotivoDevolucao,
+                ValidaDesde = v.ValidaDesde,
+                SubstituidaEm = v.SubstituidaEm
+            })
+            .ToList()
     };
+
+    private static bool MudouConteudo(FeedbackCursoVersao anterior, FeedbackCurso atual) =>
+        anterior.Nota != atual.Nota
+        || anterior.PontosPositivos != atual.PontosPositivos
+        || anterior.PontosMelhoria != atual.PontosMelhoria
+        || anterior.Observacoes != atual.Observacoes
+        || anterior.MotivoDevolucao != atual.MotivoDevolucao;
 }

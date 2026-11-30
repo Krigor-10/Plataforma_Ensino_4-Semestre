@@ -613,6 +613,50 @@ namespace Sistema_Academico_Integrado.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PlataformaEnsino.API.Models.FeedbackCursoVersao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FeedbackCursoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MotivoDevolucao")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<decimal?>("Nota")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("PontosMelhoria")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("PontosPositivos")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("SubstituidaEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ValidaDesde")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeedbackCursoId");
+
+                    b.ToTable("FeedbacksCursoVersoes", (string)null);
+                });
+
             modelBuilder.Entity("PlataformaEnsino.API.Models.LancamentoNotaAluno", b =>
                 {
                     b.Property<int>("Id")
@@ -1833,6 +1877,17 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.Navigation("Curso");
                 });
 
+            modelBuilder.Entity("PlataformaEnsino.API.Models.FeedbackCursoVersao", b =>
+                {
+                    b.HasOne("PlataformaEnsino.API.Models.FeedbackCurso", "FeedbackCurso")
+                        .WithMany("Versoes")
+                        .HasForeignKey("FeedbackCursoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FeedbackCurso");
+                });
+
             modelBuilder.Entity("PlataformaEnsino.API.Models.LancamentoNotaAluno", b =>
                 {
                     b.HasOne("PlataformaEnsino.API.Models.Avaliacao", "Avaliacao")
@@ -2218,6 +2273,11 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.Navigation("ProgressosAlunos");
 
                     b.Navigation("Turmas");
+                });
+
+            modelBuilder.Entity("PlataformaEnsino.API.Models.FeedbackCurso", b =>
+                {
+                    b.Navigation("Versoes");
                 });
 
             modelBuilder.Entity("PlataformaEnsino.API.Models.Matricula", b =>

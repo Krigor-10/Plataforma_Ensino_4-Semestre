@@ -52,4 +52,21 @@ public class FeedbackCursoResponseDto
     public DateTime? AtualizadoEm { get; set; }
     /// <summary>So o autor edita (decisao de 29/11).</summary>
     public bool PodeEditar { get; set; }
+    /// <summary>
+    /// Versoes anteriores, da mais nova para a mais antiga (item 18, 30/11:
+    /// editar nao apaga o que estava escrito).
+    /// </summary>
+    public List<FeedbackCursoVersaoResponseDto> Versoes { get; set; } = new();
+}
+
+public class FeedbackCursoVersaoResponseDto
+{
+    public int Id { get; set; }
+    public decimal? Nota { get; set; }
+    public string? PontosPositivos { get; set; }
+    public string? PontosMelhoria { get; set; }
+    public string? Observacoes { get; set; }
+    public string? MotivoDevolucao { get; set; }
+    public DateTime ValidaDesde { get; set; }
+    public DateTime SubstituidaEm { get; set; }
 }
