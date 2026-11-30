@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { obterIniciais } from "../lib/format.js";
 import { cores, espacamentos, raios, sombra, tipografia } from "../lib/theme.js";
 import { ROUTES } from "../lib/routes.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const LARGURA_MENU = Math.min(320, Dimensions.get("window").width * 0.8);
 
@@ -39,6 +40,7 @@ const GRUPOS = [
    esquerda (onde o painel deve nascer quando aberto) e a 2a preenche o
    resto (onde o overlay cobre o conteudo). */
 export default function MenuLateral({ aberto, onFechar, onNavegar, onSolicitarSair, rotaAtiva, usuario }) {
+  usePausaRecarga(aberto);
   const insets = useSafeAreaInsets();
   // eslint-disable-next-line react-hooks/refs -- padrao idiomatico useRef(valorInicial).current pra extrair um Animated.Value estavel (mesma instancia em todo render); nao ha mutacao aqui, so leitura do valor ja criado.
   const deslocamento = useRef(new Animated.Value(-LARGURA_MENU)).current;

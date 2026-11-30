@@ -29,6 +29,7 @@ import {
   rotaDoAppParaAcao
 } from "../../lib/chatbot.js";
 import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
+import { usePausaRecarga } from "../../lib/recargaAutomatica.js";
 
 const ABA_CONVERSA = "conversa";
 const ABA_CHAMADOS = "chamados";
@@ -61,6 +62,7 @@ export default function AssistenteModal({
   usuarioId = null,
   visivel
 }) {
+  usePausaRecarga(visivel);
   const insets = useSafeAreaInsets();
   const [aba, setAba] = useState(ABA_CONVERSA);
   const [mensagens, setMensagens] = useState([]);

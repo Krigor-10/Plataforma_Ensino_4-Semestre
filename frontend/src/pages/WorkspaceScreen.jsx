@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { TbRefresh, TbX } from "react-icons/tb";
 import Botao from "../components/Botao.jsx";
@@ -6,6 +6,7 @@ import ErrorBoundary from "../components/ErrorBoundary.jsx";
 import { InlineMessage, PanelCard } from "../components/Primitives.jsx";
 import { useFocusTrap } from "../hooks/useFocusTrap.js";
 import { useBloqueioScroll } from "../hooks/useBloqueioScroll.js";
+import { useRecargaAutomatica } from "../hooks/useRecargaAutomatica.js";
 import LayoutWorkspace from "./workspace/LayoutWorkspace.jsx";
 import { SecaoAlunos } from "./workspace/SecaoAlunos.jsx";
 import { SecaoAvaliacoesProfessor } from "./workspace/SecaoAvaliacoesProfessor.jsx";
@@ -46,6 +47,10 @@ export default function WorkspaceScreen({
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
+  // Recarga automatica (pendencia 16 de 30/11): quando true, a proxima
+  // carga do painel e silenciosa - sem "carregando", e se falhar mantem os
+  // dados atuais em vez de mostrar erro.
+  const recargaSilenciosaRef = useRef(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [abaPerfilInicial, setAbaPerfilInicial] = useState("informacoes");
   const [confirmacaoSessao, setConfirmacaoSessao] = useState(null);
@@ -202,9 +207,14 @@ export default function WorkspaceScreen({
     let ignore = false;
 
     async function loadWorkspace() {
+      const silenciosa = recargaSilenciosaRef.current;
+      recargaSilenciosaRef.current = false;
+
       try {
-        setStatus("loading");
-        setError("");
+        if (!silenciosa) {
+          setStatus("loading");
+          setError("");
+        }
 
         const nextSnapshot = await loadWorkspaceSnapshot(usuario);
 
@@ -212,8 +222,11 @@ export default function WorkspaceScreen({
           return;
         }
 
-        setSnapshot(nextSnapshot);
+        // Sem mudanca, mantem o mesmo objeto: as telas nao re-renderizam a
+        // cada minuto a toa.
+        setSnapshot((atual) => (JSON.stringify(atual) === JSON.stringify(nextSnapshot) ? atual : nextSnapshot));
         setStatus("ready");
+        setError("");
       } catch (err) {
         if (ignore) {
           return;
@@ -221,6 +234,10 @@ export default function WorkspaceScreen({
 
         if (err instanceof ApiError && err.status === 401) {
           onSessionExpired();
+          return;
+        }
+
+        if (silenciosa) {
           return;
         }
 
@@ -235,6 +252,13 @@ export default function WorkspaceScreen({
       ignore = true;
     };
   }, [onSessionExpired, refreshKey, role, usuario]);
+
+  const recarregarSilenciosamente = useCallback(() => {
+    recargaSilenciosaRef.current = true;
+    setRefreshKey((current) => current + 1);
+  }, []);
+
+  useRecargaAutomatica({ ativo: status === "ready" && !isDemoMode, onRecarregar: recarregarSilenciosamente });
 
   const cursoById = useMemo(() => mapById(snapshot.cursos), [snapshot.cursos]);
   const alunoById = useMemo(() => mapById(snapshot.alunos), [snapshot.alunos]);

@@ -12,6 +12,7 @@ import { formatarTempoRestante, formatPercent, formatScore, normalizeEvaluationT
 import { hapticErro, hapticSelecao, hapticSucesso } from "../lib/haptics.js";
 import { rascunhoAvaliacaoValido, removerRascunhoAvaliacao, salvarRascunhoAvaliacao } from "../lib/quizRascunho.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const TIPO_QUIZ = 1;
 
@@ -34,6 +35,7 @@ function ehErroDeRede(err) {
  * (useExecucaoAvaliacao em SecoesAluno.jsx), portado pra React Native.
  */
 export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionExpired, visivel }) {
+  usePausaRecarga(visivel);
   const [fase, setFase] = useState("confirmar");
   const [questoes, setQuestoes] = useState([]);
   const [respostas, setRespostas] = useState({});

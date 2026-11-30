@@ -8,6 +8,7 @@ import Toast from "./Toast.jsx";
 import { apiRequest, ApiError } from "../lib/api.js";
 import { formatDayMonth, formatMoney } from "../lib/format.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const MODELO_ACOMPANHADO = 3;
 
@@ -20,6 +21,7 @@ const MODELO_ACOMPANHADO = 3;
    QuizModal chama a API de avaliacoes - a tela que abre este painel so
    precisa fornecer o curso e os callbacks de recarregar/navegar. */
 export default function ConfirmacaoCompraSheet({ curso, matriculaId, onCompraConfirmada, onDesistirConfirmado, onFechar, onIrParaCurso, onSessionExpired, valorTotal, venceEm, visivel }) {
+  usePausaRecarga(visivel);
   const [fase, setFase] = useState("confirmar");
   const [erro, setErro] = useState("");
   const [confirmandoDesistencia, setConfirmandoDesistencia] = useState(false);

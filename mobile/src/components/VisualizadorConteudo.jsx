@@ -9,6 +9,7 @@ import { abrirArquivoSeguro } from "../lib/abrirArquivoSeguro";
 import { extrairNomeArquivo, resolverUrlArquivoAbsoluta } from "../lib/arquivos.js";
 import { obterTokenValido } from "../lib/api.js";
 import { cores, espacamentos, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const TIPO_TEXTO = 1;
 const TIPO_PDF = 2;
@@ -24,6 +25,7 @@ const TIPO_IMAGEM = 5;
  * do projeto, item B.
  */
 export default function VisualizadorConteudo({ conteudo, jaConcluido, onConcluir, onErroVideo, onFechar, url, visivel }) {
+  usePausaRecarga(visivel);
   const insets = useSafeAreaInsets();
   const tipo = conteudo?.tipoConteudo;
   const concluidoRef = useRef(false);

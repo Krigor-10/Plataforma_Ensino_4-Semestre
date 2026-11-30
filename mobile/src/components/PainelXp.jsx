@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XP_POR_CONTEUDO, XP_POR_CURSO, XP_POR_MODULO } from "../../../shared/xp.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const COMO_GANHAR_XP = [
   { rotulo: "Conteúdo concluído", valor: XP_POR_CONTEUDO },
@@ -19,6 +20,7 @@ const COMO_GANHAR_XP = [
    por shared/xp.js, nunca hardcoded aqui. Mesmo padrao de sheet (Modal +
    alca + overlay) do ConfirmacaoCompraSheet.jsx/DetalheCursoSheet.jsx. */
 export default function PainelXp({ onFechar, visivel, xp }) {
+  usePausaRecarga(visivel);
   const insets = useSafeAreaInsets();
 
   if (!xp) {

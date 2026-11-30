@@ -6,6 +6,7 @@ import Botao from "./Botao.jsx";
 import { apiRequest, ApiError } from "../lib/api.js";
 import { formatScore } from "../lib/format.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 /* Revisao (gabarito) de um quiz ja concluido - mobile nunca teve essa tela
    (achado da auditoria mobile, 2026-10-23): reabrir um quiz ja respondido
@@ -18,6 +19,7 @@ import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
    quiz esta concluido), nunca aberta automaticamente. O backend recusa com
    422 se a tentativa ainda nao foi corrigida. */
 export default function RevisaoQuizModal({ avaliacaoId, onFechar, onSessionExpired, tentativaId, visivel }) {
+  usePausaRecarga(visivel);
   const [revisao, setRevisao] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");

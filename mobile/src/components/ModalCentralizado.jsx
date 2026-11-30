@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 /* Dialogo centralizado generico — extraido do modal de pre-avaliacao do
    QuizModal.jsx (fase "confirmar") pra ser reaproveitado tambem pelo modal
@@ -15,6 +16,7 @@ import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
    scroll+rodape pra telas com campos de texto (ex.: edicao de perfil) sem
    afetar quem nao tem nenhum TextInput (ex.: confirmacao de avaliacao). */
 export default function ModalCentralizado({ children, onFechar, rodape, titulo, visivel }) {
+  usePausaRecarga(visivel);
   const insets = useSafeAreaInsets();
 
   return (

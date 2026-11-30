@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Botao from "./Botao.jsx";
 import CapaCurso from "./CapaCurso.jsx";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const MODELO_ACOMPANHADO = 3;
 
@@ -19,6 +20,7 @@ const MODELO_ACOMPANHADO = 3;
    nenhuma, so capa + descricao + botao. Mesmo padrao de Modal/alca/overlay
    do ConfirmacaoCompraSheet.jsx. */
 export default function DetalheCursoSheet({ acaoPrincipal, curso, etiqueta, onFechar, visivel }) {
+  usePausaRecarga(visivel);
   const insets = useSafeAreaInsets();
 
   if (!curso) {

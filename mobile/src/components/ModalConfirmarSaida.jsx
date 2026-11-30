@@ -1,6 +1,7 @@
 import { Modal, StyleSheet, Text, View } from "react-native";
 import Botao from "./Botao.jsx";
 import { cores, espacamentos, raios, sombra, tipografia } from "../lib/theme.js";
+import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 /* Dialogo de confirmacao generico (nao so de logout) — nasceu extraido de
    PerfilScreen.jsx (unico lugar que tinha "Sair" antes do menu lateral) e
@@ -22,6 +23,7 @@ export default function ModalConfirmarSaida({
   varianteConfirmar = "sucesso",
   visivel
 }) {
+  usePausaRecarga(visivel);
   return (
     <Modal animationType="fade" onRequestClose={onCancelar} transparent visible={visivel}>
       <View style={estilos.fundo}>

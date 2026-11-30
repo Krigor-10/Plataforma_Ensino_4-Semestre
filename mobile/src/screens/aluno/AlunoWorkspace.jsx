@@ -18,6 +18,7 @@ import NotificacoesScreen from "./NotificacoesScreen.jsx";
 import { ApiError } from "../../lib/api.js";
 import { montarContextoTela } from "../../lib/chatbot.js";
 import { EMPTY_SNAPSHOT, loadAlunoSnapshot } from "../../lib/dashboard.js";
+import { useRecargaAutomatica } from "../../lib/recargaAutomatica.js";
 import { cores } from "../../lib/theme.js";
 import { ROUTES } from "../../lib/routes.js";
 import { calcularXp } from "../../../../shared/xp.js";
@@ -74,14 +75,22 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
     onSessionExpiredRef.current = onSessionExpired;
   });
 
-  const recarregar = useCallback(async () => {
+  // `silenciosa` (recarga automatica, pendencia 16 de 30/11): se falhar,
+  // mantem os dados que ja estao na tela em vez de trocar por erro.
+  const recarregar = useCallback(async ({ silenciosa = false } = {}) => {
     try {
       const proximoSnapshot = await loadAlunoSnapshot(usuario);
-      setSnapshot(proximoSnapshot);
+      // Sem mudanca, mantem o mesmo objeto: as telas nao re-renderizam a
+      // cada minuto a toa.
+      setSnapshot((atual) => (JSON.stringify(atual) === JSON.stringify(proximoSnapshot) ? atual : proximoSnapshot));
       setErro("");
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         onSessionExpiredRef.current?.();
+        return;
+      }
+
+      if (silenciosa) {
         return;
       }
 
@@ -95,6 +104,11 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
     // eslint-disable-next-line react-hooks/set-state-in-effect -- busca inicial dos dados do Aluno ao montar o workspace; e o padrao recomendado de fetch-on-mount, nao ha estado derivado alternativo aqui.
     recarregar();
   }, [recarregar]);
+
+  // Busca de novo ao voltar para o app e a cada 1 minuto, para o aluno ver o
+  // que o professor publicou/editou sem fechar o app (pausa com janela aberta).
+  const recarregarSilenciosamente = useCallback(() => recarregar({ silenciosa: true }), [recarregar]);
+  useRecargaAutomatica({ ativo: !carregando && !erro, onRecarregar: recarregarSilenciosamente });
 
   function tentarNovamente() {
     setCarregando(true);
