@@ -409,6 +409,22 @@ describe("ConteudosScreen - ordem estrita + quiz vinculado", () => {
     expect(screen.getByText(/Responda o quiz acima para liberar/)).toBeTruthy();
   });
 
+  // Pendencia de 28/11: 2 quizzes do mesmo conteudo = um traco so (o 1o
+  // continua ate o 2o; o ultimo fecha o "L").
+  test("dois quizzes vinculados ao mesmo conteudo: traco continuo so no primeiro", async () => {
+    await renderizarModulo(
+      montarSnapshotCurso({
+        avaliacoes: [quizVinculadoAoPdf1000(), quizVinculadoAoPdf1000({ id: 7001, titulo: "Revisão 2" })],
+        conteudos: [conteudoPdf(1000), conteudoPdf(1001)],
+        modulos: [MODULO],
+        progressoConteudos: [{ conteudoDidaticoId: 1000, percentualConclusao: 100 }]
+      })
+    );
+
+    expect(screen.getAllByTestId("conector-quiz-vinculado")).toHaveLength(2);
+    expect(screen.getAllByTestId("conector-quiz-vinculado-continua")).toHaveLength(1);
+  });
+
   test("quiz enviado: conteudo 2 libera", async () => {
     await renderizarModulo(
       montarSnapshotCurso({

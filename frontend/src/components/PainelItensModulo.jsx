@@ -39,12 +39,20 @@ function rotuloAcessivelLinha(linha) {
   return linha.bloqueado ? undefined : `Ver ${linha.tituloReal}`;
 }
 
-function classesItem(linha) {
+// Pendencia de 28/11 (print docs/pendencias/2026-11-28-quiz-vinculado-
+// conector.png): com 2+ quizzes vinculados ao mesmo conteudo, o "L" de cada
+// um parava no meio da linha e o seguinte so comecava na borda de baixo -
+// ficava um buraco. Quem tem outro quiz do mesmo conteudo logo abaixo ganha
+// --vinculado-continua: o traco segue ate o proximo (um traco so).
+function classesItem(linha, proxima) {
+  const continuaVinculo = Boolean(linha.vinculadoA && proxima?.vinculadoA && proxima.vinculadoA.id === linha.vinculadoA.id);
+
   return [
     "painel-itens-modulo__item",
     linha.destaque ? "painel-itens-modulo__item--destaque" : "",
     linha.proximoPasso ? "painel-itens-modulo__item--proximo-passo" : "",
-    linha.vinculadoA ? "painel-itens-modulo__item--vinculado" : ""
+    linha.vinculadoA ? "painel-itens-modulo__item--vinculado" : "",
+    continuaVinculo ? "painel-itens-modulo__item--vinculado-continua" : ""
   ]
     .filter(Boolean)
     .join(" ");
@@ -113,11 +121,11 @@ export default function PainelItensModulo({
         </div>
       ) : (
         <ul className="painel-itens-modulo__lista">
-          {linhas.map((linha) => {
+          {linhas.map((linha, indice) => {
             const selecionado = itensSelecionados?.has(linha.id);
             const indisponivel = modoSelecao ? false : Boolean(linha.bloqueado);
             return (
-              <li className={classesItem(linha)} id={linha.ancoraId} key={linha.id}>
+              <li className={classesItem(linha, linhas[indice + 1])} id={linha.ancoraId} key={linha.id}>
                 {linha.vinculadoA ? <span aria-hidden="true" className="painel-itens-modulo__conector-vinculo" /> : null}
                 <div
                   aria-label={rotuloAcessivelLinha(linha)}

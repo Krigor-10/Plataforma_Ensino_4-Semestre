@@ -2,7 +2,7 @@
 
 1. ~~**Tela Progresso › curso do aluno — redesign**~~ — **FEITO em 29/11** (v3 aprovada: `docs/progresso-aluno/progresso-aluno-proposta-v3.png`), sem commit.
 2. ~~**KPI "Conteúdos concluídos" não conta quiz**~~ — **FEITO em 29/11** junto com o item 1: virou "Itens concluídos" (conteúdos + quizzes) na trilha e no Progresso.
-3. **Quiz vinculado a um material, na tela do módulo do aluno** — print: `2026-11-28-quiz-vinculado-conector.png` (nesta pasta; curso Desenvolvimento Web › Módulo 1, aluno).
+3. ~~**Quiz vinculado a um material, na tela do módulo do aluno**~~ — **FEITO em 29/11**, sem commit: com 2+ quizzes do mesmo conteúdo o traço agora é contínuo até o último quiz (site: `PainelItensModulo` + `--vinculado-continua`; app: `conectorVinculoContinua`). Antes/depois aprovado: `quiz-vinculado-conector-antes-depois.png`. Print original: `2026-11-28-quiz-vinculado-conector.png`.
    - O usuário circulou o grupo "1 - Material Didático" + "2 - Quiz" + "3 - Quiz" (os dois quizzes "Quiz sobre 1 - Material Didático") e marcou o encaixe do conector entre eles.
    - Leitura provável: o traço de vínculo não sai do material nem liga os quizzes num traço contínuo — cada quiz tem o seu "└" solto, com espaço entre o card do material e o 1º quiz, e quebra entre o 2º e o 3º. Esperado: um traço só, saindo do material e descendo até o último quiz vinculado (ou o grupo inteiro num mesmo bloco).
    - **Confirmar com o usuário o que exatamente corrigir antes de mexer** (mostrar imagem antes/depois). Código: `PainelItensModulo.jsx` (`painel-itens-modulo__conector-vinculo`, `--vinculado`) e o CSS em `styles/workspace.css`.

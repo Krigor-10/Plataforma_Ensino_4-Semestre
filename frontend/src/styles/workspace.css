@@ -10719,6 +10719,19 @@
   min-height: 4.25rem;
 }
 
+/* Outro quiz do mesmo conteudo logo abaixo (pendencia de 28/11): o traco
+   vertical continua do meio desta linha ate o vao de baixo, onde o "L" do
+   proximo quiz ja comeca - vira um traco so ate o ultimo quiz. */
+.painel-itens-modulo__item--vinculado-continua::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  bottom: calc(-1 * var(--espaco-sm));
+  left: var(--inicio-conector-vinculo);
+  border-left: 2px solid rgba(157, 103, 255, 0.55);
+  pointer-events: none;
+}
+
 .painel-itens-modulo__item--vinculado .painel-itens-modulo__icone {
   width: 2.125rem;
   height: 2.125rem;

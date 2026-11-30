@@ -743,6 +743,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
                     <LinhaConteudo
                       abrirConteudo={abrirConteudo}
                       conteudoProcessando={conteudoProcessando}
+                      continuaVinculo={Boolean(linha.conteudoPai && linhas[indice + 1]?.conteudoPai?.id === linha.conteudoPai.id)}
                       key={linha.chave}
                       linha={linha}
                       marcarConcluido={marcarConcluido}
@@ -897,7 +898,7 @@ function QuadradoIconeConteudo({ bloqueado, concluido, estiloCheck, icone, visua
   );
 }
 
-function LinhaConteudo({ abrirConteudo, conteudoProcessando, linha, marcarConcluido, mostrarDivisor, onAbrirQuiz }) {
+function LinhaConteudo({ abrirConteudo, conteudoProcessando, continuaVinculo = false, linha, marcarConcluido, mostrarDivisor, onAbrirQuiz }) {
   const estiloLinha = [estilos.linha, linha.recuado ? estilos.linhaRecuada : null, mostrarDivisor ? estilos.linhaDivisor : null];
   const estiloCheck = useAnimacaoConclusao(linha.tipo === "conteudo" && linha.dado.concluido);
 
@@ -984,6 +985,12 @@ function LinhaConteudo({ abrirConteudo, conteudoProcessando, linha, marcarConclu
   const corpoQuiz = (
     <>
       {linha.conteudoPai ? <View pointerEvents="none" style={estilos.conectorVinculo} testID="conector-quiz-vinculado" /> : null}
+      {/* Outro quiz do mesmo conteudo logo abaixo (pendencia de 28/11): o
+          traco segue ate a borda de baixo, onde o "L" do proximo comeca -
+          sem buraco entre os quizzes. */}
+      {continuaVinculo ? (
+        <View pointerEvents="none" style={estilos.conectorVinculoContinua} testID="conector-quiz-vinculado-continua" />
+      ) : null}
       <QuadradoIconeConteudo
         bloqueado={!disponibilidade.podeRealizar && !concluidoQuiz}
         concluido={concluidoQuiz}
@@ -1189,6 +1196,14 @@ const estilos = StyleSheet.create({
     borderLeftWidth: 2,
     borderBottomWidth: 2,
     borderBottomLeftRadius: 10,
+    borderColor: "rgba(157, 103, 255, 0.55)"
+  },
+  conectorVinculoContinua: {
+    position: "absolute",
+    top: "50%",
+    bottom: 0,
+    left: 14 + 17,
+    borderLeftWidth: 2,
     borderColor: "rgba(157, 103, 255, 0.55)"
   },
   linhaPressionada: { backgroundColor: "rgba(123, 47, 247, 0.08)" },
