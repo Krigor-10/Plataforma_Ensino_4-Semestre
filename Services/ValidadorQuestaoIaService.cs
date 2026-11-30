@@ -39,12 +39,12 @@ public class ValidadorQuestaoIaService : IValidadorQuestaoIaService
 
         if (dto.Alternativas.Count > QuantidadeMaximaItens)
         {
-            throw new ArgumentException($"A IA gerou mais alternativas do que o permitido (maximo {QuantidadeMaximaItens}).");
+            throw new ArgumentException($"A IA gerou mais alternativas do que o permitido (máximo {QuantidadeMaximaItens}).");
         }
 
         if (dto.Afirmativas.Count > QuantidadeMaximaItens)
         {
-            throw new ArgumentException($"A IA gerou mais afirmativas do que o permitido (maximo {QuantidadeMaximaItens}).");
+            throw new ArgumentException($"A IA gerou mais afirmativas do que o permitido (máximo {QuantidadeMaximaItens}).");
         }
 
         foreach (var alternativa in dto.Alternativas)
@@ -74,7 +74,7 @@ public class ValidadorQuestaoIaService : IValidadorQuestaoIaService
             .Any(grupo => grupo.Count() > 1);
         if (numerosDuplicados)
         {
-            throw new ArgumentException("A IA gerou afirmativas com numeros repetidos.");
+            throw new ArgumentException("A IA gerou afirmativas com números repetidos.");
         }
     }
 
@@ -82,7 +82,7 @@ public class ValidadorQuestaoIaService : IValidadorQuestaoIaService
     {
         if (!string.IsNullOrEmpty(valor) && valor.Length > TamanhoMaximoTextoLivre)
         {
-            throw new ArgumentException($"O campo '{nomeCampo}' gerado pela IA excede o tamanho maximo permitido ({TamanhoMaximoTextoLivre} caracteres).");
+            throw new ArgumentException($"O campo '{nomeCampo}' gerado pela IA excede o tamanho máximo permitido ({TamanhoMaximoTextoLivre} caracteres).");
         }
     }
 }

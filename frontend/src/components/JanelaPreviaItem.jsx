@@ -106,7 +106,7 @@ function CorpoQuiz({ carregando, erro, indiceQuestao, mostrarGabarito, onMudarMo
           Não foi possível carregar as questões.
         </p>
         <Botao onClick={onTentarNovamente} tamanho="pequeno" variante="secundario">
-          Tentar de novo
+          Tentar novamente
         </Botao>
       </div>
     );

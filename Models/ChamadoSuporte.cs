@@ -57,12 +57,12 @@ public class ChamadoSuporte
     {
         if (alunoId <= 0)
         {
-            throw new ArgumentException("O aluno informado e invalido.");
+            throw new ArgumentException("O aluno informado é inválido.");
         }
 
         if (string.IsNullOrWhiteSpace(resumo))
         {
-            throw new ArgumentException("O resumo do chamado nao pode ser vazio.");
+            throw new ArgumentException("O resumo do chamado não pode ser vazio.");
         }
 
         var agora = DateTime.UtcNow;
@@ -105,13 +105,13 @@ public class ChamadoSuporte
     {
         if (Status != StatusChamadoSuporte.Resolvido || ResolvidoEm is null)
         {
-            throw new InvalidOperationException("So e possivel reabrir um chamado resolvido.");
+            throw new InvalidOperationException("Só é possível reabrir um chamado resolvido.");
         }
 
         var agora = momento ?? DateTime.UtcNow;
         if ((agora - ResolvidoEm.Value).TotalDays > 7)
         {
-            throw new InvalidOperationException("O prazo de 7 dias para reabrir este chamado ja passou.");
+            throw new InvalidOperationException("O prazo de 7 dias para reabrir este chamado já passou.");
         }
 
         Status = StatusChamadoSuporte.Aberto;

@@ -124,7 +124,7 @@ public class ChatbotController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var conversa = await _chatbotService.ObterConversaAtualAsync(alunoId.Value);
@@ -138,7 +138,7 @@ public class ChatbotController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         await _chatbotService.RegistrarFeedbackAsync(alunoId.Value, id, dto.Util);

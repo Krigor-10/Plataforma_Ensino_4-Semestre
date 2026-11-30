@@ -31,7 +31,7 @@ public class CursoRevisaoConteudoService : ICursoRevisaoConteudoService
         var curso = await _context.Cursos
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == cursoId)
-            ?? throw new KeyNotFoundException("Curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
 
         var modulos = await _context.Modulos
             .AsNoTracking()

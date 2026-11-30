@@ -17,31 +17,31 @@ function buildAchievements({ modulosConcluidos, percentualGeral, totalCertificad
     {
       id: "primeiro-passo",
       titulo: "Primeiro passo",
-      descricao: "Concluiu o 1o conteudo de um curso.",
+      descricao: "Concluiu o 1o conteúdo de um curso.",
       desbloqueada: totalConteudosConcluidos >= 1
     },
     {
       id: "em-ritmo",
       titulo: "Em ritmo",
-      descricao: "5 conteudos concluidos.",
+      descricao: "5 conteúdos concluídos.",
       desbloqueada: totalConteudosConcluidos >= 5
     },
     {
       id: "modulo-completo",
-      titulo: "Modulo completo",
-      descricao: "Finalizou um modulo inteiro.",
+      titulo: "Módulo completo",
+      descricao: "Finalizou um módulo inteiro.",
       desbloqueada: modulosConcluidos >= 1
     },
     {
       id: "metade-caminho",
       titulo: "Metade do caminho",
-      descricao: "50% de progresso medio nos seus cursos.",
+      descricao: "50% de progresso médio nos seus cursos.",
       desbloqueada: percentualGeral >= 50
     },
     {
       id: "primeiro-diploma",
       titulo: "Primeiro diploma",
-      descricao: "Conquistou o primeiro certificado de conclusao.",
+      descricao: "Conquistou o primeiro certificado de conclusão.",
       desbloqueada: totalCertificados >= 1
     }
   ];
@@ -195,7 +195,7 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
         return;
       }
 
-      setErroEmissao(err.message || "Nao foi possivel emitir o certificado agora.");
+      setErroEmissao(err.message || "Não foi possível emitir o certificado agora.");
     } finally {
       setEmitindo(false);
     }
@@ -216,11 +216,11 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
           </div>
 
           <div className="banner-certificados__texto">
-            <h2 className="banner-certificados__titulo">Meus Certificados</h2>
+            <h2 className="banner-certificados__titulo">Meus certificados</h2>
             <p className="banner-certificados__subtitulo">Conclua seus cursos e conquiste seus diplomas digitais.</p>
           </div>
 
-          <div className="banner-certificados__stats" aria-label="Estatisticas de certificados">
+          <div className="banner-certificados__stats" aria-label="Estatísticas de certificados">
             <div className="banner-certificados__stat">
               <span className="banner-certificados__stat-valor">{certificadosDesbloqueados.length}</span>
               <span className="banner-certificados__stat-rotulo">Conquistados</span>
@@ -235,7 +235,7 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
       </header>
 
       {certificados.length === 0 ? (
-        <EmptyState message="Assim que uma matricula for aprovada e o curso concluido, o certificado aparece aqui." />
+        <EmptyState message="Assim que uma inscrição for aprovada e o curso concluído, o certificado aparece aqui." />
       ) : (
         <ul aria-label="Lista de certificados" className="lista-certificados" role="list">
           {certificados.map((certificado) => (
@@ -254,7 +254,7 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
               ) : (
                 <div className="item-certificado__status">
                   <span className="item-certificado__nota" style={{ color: "var(--cor-texto-mudo)" }}>
-                    {certificado.pendencia || `${formatPercent(certificado.percentual)} concluido`}
+                    {certificado.pendencia || `${formatPercent(certificado.percentual)} concluído`}
                   </span>
                   {certificado.revogadoEm ? null : (
                     <AtalhoAssistente pergunta={`O que falta para eu tirar o certificado de ${certificado.curso}?`} />
@@ -329,11 +329,11 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
         <Modal
           className="modal-caixa--certificado"
           onFechar={fecharCertificado}
-          titulo="Certificado de Conclusao"
+          titulo="Certificado de conclusão"
           rodape={
             <footer className="modal-rodape">
               <Botao disabled={!certificadoEmitido} onClick={imprimirCertificado} type="button" variante="primario">
-                <TbDownload aria-hidden="true" size={16} /> Baixar / Imprimir
+                <TbDownload aria-hidden="true" size={16} /> Baixar / imprimir
               </Botao>
             </footer>
           }

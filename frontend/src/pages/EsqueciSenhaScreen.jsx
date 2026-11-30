@@ -16,7 +16,7 @@ export default function EsqueciSenhaScreen({ onNavigate }) {
     event.preventDefault();
     setStatus("pending");
     setTone("info");
-    setMessage("Enviando instrucoes...");
+    setMessage("Enviando instruções...");
 
     try {
       const resposta = await apiRequest("/Auth/esqueci-senha", {
@@ -26,11 +26,11 @@ export default function EsqueciSenhaScreen({ onNavigate }) {
 
       setStatus("enviado");
       setTone("success");
-      setMessage(resposta.mensagem || "Se o e-mail informado estiver cadastrado, enviaremos as instrucoes de recuperacao.");
+      setMessage(resposta.mensagem || "Se o e-mail informado estiver cadastrado, enviaremos as instruções de recuperação.");
     } catch (err) {
       setStatus("idle");
       setTone("error");
-      setMessage(err.message || "Nao foi possivel processar a solicitacao agora.");
+      setMessage(err.message || "Não foi possível processar a solicitação agora.");
     }
   }
 
@@ -47,7 +47,7 @@ export default function EsqueciSenhaScreen({ onNavigate }) {
           </div>
           <ul className="login-aluno__destaques">
             <li>Recupere o acesso a sua conta em poucos passos</li>
-            <li>Enviamos um link seguro e temporario para o seu e-mail</li>
+            <li>Enviamos um link seguro e temporário para o seu e-mail</li>
           </ul>
         </div>
       </aside>
@@ -84,7 +84,7 @@ export default function EsqueciSenhaScreen({ onNavigate }) {
               </div>
 
               <Botao variante="primario" tamanho="grande" className="botao--bloco" disabled={status === "pending"} type="submit">
-                {status === "pending" ? "Enviando..." : "Enviar instrucoes"}
+                {status === "pending" ? "Enviando..." : "Enviar instruções"}
               </Botao>
 
               {message ? <InlineMessage tone={tone}>{message}</InlineMessage> : null}

@@ -48,7 +48,7 @@ public class CursosController : ControllerBase
         var criadoPorId = User.ObterUsuarioId();
         if (!criadoPorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var novoCurso = await _cursoService.CriarCursoAsync(dto, criadoPorId.Value);
@@ -69,7 +69,7 @@ public class CursosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var cursos = await _cursoService.ListarCursosPorProfessorAsync(professorId.Value);
@@ -157,11 +157,11 @@ public class CursosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         await _cursoService.ConcluirCursoComoProfessorAsync(id, professorId.Value);
-        return Ok(new { mensagem = "Curso marcado como concluido. O coordenador foi notificado." });
+        return Ok(new { mensagem = "Curso marcado como concluído. O coordenador foi notificado." });
     }
 
     // So o coordenador responsavel pelo curso pode encerrar — nao o Admin
@@ -175,7 +175,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         // Item 1 da auditoria de 28/11: avaliacao opcional para o professor.
@@ -190,7 +190,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         await _cursoService.ReabrirCursoAsync(id, coordenadorId.Value);
@@ -214,7 +214,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         await _cursoService.DevolverAoProfessorAsync(id, coordenadorId.Value, dto?.Motivo, dto?.Avaliacao);
@@ -231,14 +231,14 @@ public class CursosController : ControllerBase
         var usuarioId = User.ObterUsuarioId();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var perfil = User.IsInRole("Admin") ? "Admin" : User.IsInRole("Coordenador") ? "Coordenador" : "Professor";
         var feedbacks = await _feedbackCursoService.ListarAsync(id, usuarioId.Value, perfil);
         if (feedbacks is null)
         {
-            return StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Voce nao tem permissao para ver as avaliacoes deste curso." });
+            return StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Você não tem permissão para ver as avaliações deste curso." });
         }
 
         return Ok(feedbacks);
@@ -252,7 +252,7 @@ public class CursosController : ControllerBase
         var usuarioId = User.ObterUsuarioId();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var feedback = await _feedbackCursoService.AtualizarAsync(id, feedbackId, usuarioId.Value, dto);
@@ -318,7 +318,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         var taxaAdesaoCoordenador = await _taxaAdesaoService.ObterParaCoordenadorAsync(coordenadorId.Value, dataInicio, dataFim, agrupamento);
@@ -352,7 +352,7 @@ public class CursosController : ControllerBase
             var professorId = ObterProfessorId();
             if (!professorId.HasValue)
             {
-                return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+                return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
             }
 
             var desempenhoProfessor = await _cursoDesempenhoService.ObterDesempenhoPorProfessorAsync(professorId.Value);
@@ -362,7 +362,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         var desempenho = await _cursoDesempenhoService.ObterDesempenhoPorCoordenadorAsync(coordenadorId.Value);
@@ -382,7 +382,7 @@ public class CursosController : ControllerBase
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o coordenador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
         var desempenho = await _cursoDesempenhoService.ObterDesempenhoPorCursoAsync(id, coordenadorId.Value);
@@ -411,5 +411,5 @@ public class CursosController : ControllerBase
     private int? ObterCoordenadorId() => User.ObterUsuarioId();
 
     private ObjectResult MensagemAcessoNegado() =>
-        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Voce nao tem permissao para gerenciar este curso." });
+        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Você não tem permissão para gerenciar este curso." });
 }

@@ -55,12 +55,12 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
     const tituloNormalizado = dadosFormulario.titulo.trim();
 
     if (!tituloNormalizado) {
-      setMensagemFormulario({ tone: "error", message: "Informe o titulo do modulo antes de salvar." });
+      setMensagemFormulario({ tone: "error", message: "Informe o título do módulo antes de salvar." });
       return;
     }
 
     if (!dadosFormulario.cursoId) {
-      setMensagemFormulario({ tone: "error", message: "Selecione um curso para vincular o modulo." });
+      setMensagemFormulario({ tone: "error", message: "Selecione um curso para vincular o módulo." });
       return;
     }
 
@@ -80,7 +80,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
         });
       }
 
-      mostrarToast(moduloEmEdicaoId ? "Modulo atualizado com sucesso." : "Modulo criado com sucesso.", "sucesso");
+      mostrarToast(moduloEmEdicaoId ? "Módulo atualizado com sucesso." : "Módulo criado com sucesso.", "sucesso");
       fecharFormulario();
       onSalvo?.();
     } catch (err) {
@@ -89,7 +89,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
         return;
       }
 
-      setMensagemFormulario({ tone: "error", message: err.message || "Nao foi possivel salvar o modulo agora." });
+      setMensagemFormulario({ tone: "error", message: err.message || "Não foi possível salvar o módulo agora." });
     } finally {
       setSalvando(false);
     }
@@ -104,7 +104,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
       const resultado = await apiRequest(`/Modulos/${modulo.id}/bloqueios-exclusao`);
       setBloqueioExclusao({ podeExcluir: resultado.podeExcluir, temItemArquivado: resultado.temItemArquivado });
       if (!resultado.podeExcluir) {
-        setMensagemExclusao(resultado.motivo || "Nao e possivel excluir este modulo agora.");
+        setMensagemExclusao(resultado.motivo || "Não é possível excluir este módulo agora.");
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -137,7 +137,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
     try {
       await apiRequest(`/Modulos/${moduloParaExcluir.id}`, { method: "DELETE" });
       setModuloParaExcluir(null);
-      mostrarToast("Modulo excluido com sucesso.", "sucesso");
+      mostrarToast("Módulo excluído com sucesso.", "sucesso");
       onSalvo?.();
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -145,7 +145,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
         return;
       }
 
-      const motivo = err.message || "Nao foi possivel excluir o modulo agora.";
+      const motivo = err.message || "Não foi possível excluir o módulo agora.";
       setMensagemExclusao(motivo);
       setBloqueioExclusao({ podeExcluir: false, temItemArquivado: /arquivad/i.test(motivo) });
     } finally {

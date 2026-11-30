@@ -180,11 +180,11 @@ public class AvaliacaoService : IAvaliacaoService
         await ValidarProfessorAsync(professorId);
 
         var avaliacao = await ObterDetalheAsync(id)
-            ?? throw new KeyNotFoundException("Avaliacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Avaliação não encontrada.");
 
         if (avaliacao.ProfessorAutorId != professorId)
         {
-            throw new KeyNotFoundException("Avaliacao nao encontrada.");
+            throw new KeyNotFoundException("Avaliação não encontrada.");
         }
 
         return avaliacao;
@@ -257,7 +257,7 @@ public class AvaliacaoService : IAvaliacaoService
             avaliacao.Questoes.Any(questao => questao.TipoQuestao == TipoQuestao.Dissertativa))
         {
             throw new InvalidOperationException(
-                "Esta avaliacao tem questao dissertativa. Troque por uma questao objetiva ou remova-a antes de publicar. " + MensagemSomenteQuestoesObjetivas);
+                "Esta avaliação tem questão dissertativa. Troque por uma questão objetiva ou remova-a antes de publicar. " + MensagemSomenteQuestoesObjetivas);
         }
 
         var estavaPublicada = avaliacao.StatusPublicacao == StatusPublicacao.Publicado;
@@ -430,7 +430,7 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (questaoPublicada is null)
         {
-            throw new InvalidOperationException("Nao foi possivel definir a ordem da questao agora. Tente novamente.");
+            throw new InvalidOperationException("Não foi possível definir a ordem da questão agora. Tente novamente.");
         }
 
         return await _context.QuestoesPublicadas
@@ -447,7 +447,7 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (dto.Questoes.Count == 0)
         {
-            throw new ArgumentException("Informe ao menos uma questao para adicionar.");
+            throw new ArgumentException("Informe ao menos uma questão para adicionar.");
         }
 
         var avaliacaoDoLote = await ObterAvaliacaoPorProfessorAsync(avaliacaoId, professorId);
@@ -536,7 +536,7 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (questoesPublicadas is null)
         {
-            throw new InvalidOperationException("Nao foi possivel definir a ordem das questoes agora. Tente novamente.");
+            throw new InvalidOperationException("Não foi possível definir a ordem das questões agora. Tente novamente.");
         }
 
         var idsGerados = questoesPublicadas.Select(questao => questao.Id).ToList();
@@ -570,7 +570,7 @@ public class AvaliacaoService : IAvaliacaoService
             .Include(questao => questao.QuestaoBanco!).ThenInclude(banco => banco.Alternativas)
             .Include(questao => questao.QuestaoBanco!).ThenInclude(banco => banco.Afirmativas)
             .FirstOrDefaultAsync(questao => questao.Id == questaoId && questao.AvaliacaoId == avaliacaoId)
-            ?? throw new KeyNotFoundException("Questao da avaliacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Questão da avaliação não encontrada.");
 
         // Mesma guarda ja usada em ExcluirAvaliacaoAsync: depois que um aluno
         // respondeu, a questao nao pode mudar de baixo dos pes de uma correcao ja
@@ -578,11 +578,11 @@ public class AvaliacaoService : IAvaliacaoService
         var possuiTentativas = await _context.TentativasAvaliacao.AnyAsync(tentativa => tentativa.AvaliacaoId == avaliacaoId);
         if (possuiTentativas)
         {
-            throw new InvalidOperationException("Esta avaliacao ja possui tentativas de alunos registradas e as questoes nao podem mais ser editadas.");
+            throw new InvalidOperationException("Esta avaliação já possui tentativas de alunos registradas e as questões não podem mais ser editadas.");
         }
 
         var questaoBanco = questaoPublicada.QuestaoBanco
-            ?? throw new InvalidOperationException("Questao de origem nao encontrada.");
+            ?? throw new InvalidOperationException("Questão de origem não encontrada.");
 
         questaoBanco.TituloInterno = dto.TituloInterno.Trim();
         questaoBanco.Contexto = (dto.Contexto ?? string.Empty).Trim();
@@ -649,13 +649,13 @@ public class AvaliacaoService : IAvaliacaoService
         var questaoIds = dto.Posicoes.Select(posicao => posicao.QuestaoId).ToList();
         if (questaoIds.Count != questaoIds.Distinct().Count())
         {
-            throw new ArgumentException("Cada questao so pode aparecer uma vez na nova ordenacao.");
+            throw new ArgumentException("Cada questão só pode aparecer uma vez na nova ordenação.");
         }
 
         var novasOrdens = dto.Posicoes.Select(posicao => posicao.NovaOrdem).ToList();
         if (novasOrdens.Count != novasOrdens.Distinct().Count())
         {
-            throw new ArgumentException("As novas posicoes nao podem se repetir.");
+            throw new ArgumentException("As novas posições não podem se repetir.");
         }
 
         var questoes = await _context.QuestoesPublicadas
@@ -664,18 +664,18 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (questoes.Count != questaoIds.Count)
         {
-            throw new KeyNotFoundException("Uma ou mais questoes informadas nao pertencem a esta avaliacao.");
+            throw new KeyNotFoundException("Uma ou mais questões informadas não pertencem a esta avaliação.");
         }
 
         var totalQuestoes = await _context.QuestoesPublicadas.CountAsync(questao => questao.AvaliacaoId == avaliacaoId);
         if (questaoIds.Count != totalQuestoes)
         {
-            throw new ArgumentException("Informe a nova posicao de todas as questoes da avaliacao.");
+            throw new ArgumentException("Informe a nova posição de todas as questões da avaliação.");
         }
 
         if (!novasOrdens.OrderBy(ordem => ordem).SequenceEqual(Enumerable.Range(1, totalQuestoes)))
         {
-            throw new ArgumentException("As novas posicoes devem formar uma sequencia de 1 a N sem repeticoes nem lacunas.");
+            throw new ArgumentException("As novas posições devem formar uma sequência de 1 a N sem repetições nem lacunas.");
         }
 
         // Offset temporario antes de aplicar a ordem final - sem isso, trocar duas
@@ -714,7 +714,7 @@ public class AvaliacaoService : IAvaliacaoService
         var questao = await _context.QuestoesPublicadas
             .Include(item => item.Alternativas)
             .FirstOrDefaultAsync(item => item.Id == questaoId && item.AvaliacaoId == avaliacaoId)
-            ?? throw new KeyNotFoundException("Questao da avaliacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Questão da avaliação não encontrada.");
 
         _context.QuestoesPublicadas.Remove(questao);
         await _context.SaveChangesAsync();
@@ -730,13 +730,13 @@ public class AvaliacaoService : IAvaliacaoService
         var questoes = avaliacao.Questoes.OrderBy(questao => questao.Ordem).ToList();
         if (questoes.Count == 0)
         {
-            throw new InvalidOperationException("A avaliacao ainda nao possui questoes publicadas.");
+            throw new InvalidOperationException("A avaliação ainda não possui questões publicadas.");
         }
 
         var respostasDto = dto.Respostas ?? new List<RespostaAvaliacaoAlunoDto>();
         if (respostasDto.Count == 0)
         {
-            throw new ArgumentException("Envie as respostas da avaliacao.");
+            throw new ArgumentException("Envie as respostas da avaliação.");
         }
 
         var questaoIds = questoes.Select(questao => questao.Id).ToHashSet();
@@ -745,7 +745,7 @@ public class AvaliacaoService : IAvaliacaoService
             .Any(grupo => grupo.Count() > 1);
         if (respostasDuplicadas || respostasDto.Count != questoes.Count)
         {
-            throw new ArgumentException("Responda exatamente uma vez cada questao publicada.");
+            throw new ArgumentException("Responda exatamente uma vez cada questão publicada.");
         }
 
         // Com a mesma quantidade de respostas e questoes (checado acima), so
@@ -758,14 +758,14 @@ public class AvaliacaoService : IAvaliacaoService
             throw new ErroEnvioAvaliacaoException(
                 HttpStatusCode.Conflict,
                 "AVALIACAO_ALTERADA",
-                "O professor alterou as questoes desta avaliacao enquanto voce respondia.");
+                "O professor alterou as questões desta avaliação enquanto você respondia.");
         }
 
         var tentativasRealizadas = await _context.TentativasAvaliacao
             .CountAsync(tentativa => tentativa.AvaliacaoId == avaliacaoId && tentativa.MatriculaId == matricula.Id);
         if (tentativasRealizadas >= avaliacao.TentativasPermitidas)
         {
-            throw new InvalidOperationException("O limite de tentativas para esta avaliacao ja foi atingido.");
+            throw new InvalidOperationException("O limite de tentativas para esta avaliação já foi atingido.");
         }
 
         var respostasPorQuestao = respostasDto.ToDictionary(resposta => resposta.QuestaoId);
@@ -807,11 +807,11 @@ public class AvaliacaoService : IAvaliacaoService
             {
                 if (!respostaDto.AlternativaId.HasValue)
                 {
-                    throw new ArgumentException("Selecione uma alternativa para cada questao objetiva.");
+                    throw new ArgumentException("Selecione uma alternativa para cada questão objetiva.");
                 }
 
                 var alternativa = questao.Alternativas.FirstOrDefault(item => item.Id == respostaDto.AlternativaId.Value)
-                    ?? throw new ArgumentException("Alternativa selecionada nao pertence a questao informada.");
+                    ?? throw new ArgumentException("Alternativa selecionada não pertence a questão informada.");
                 var correta = alternativa.EhCorreta;
                 var pontos = correta ? questao.Pontos : 0m;
 
@@ -841,7 +841,7 @@ public class AvaliacaoService : IAvaliacaoService
         }
         catch (DbUpdateException)
         {
-            throw new InvalidOperationException("O limite de tentativas para esta avaliacao ja foi atingido.");
+            throw new InvalidOperationException("O limite de tentativas para esta avaliação já foi atingido.");
         }
 
         if (avaliacao.TipoAvaliacao == TipoAvaliacao.Quiz)
@@ -857,8 +857,8 @@ public class AvaliacaoService : IAvaliacaoService
 
             await _notificacaoService.NotificarAsync(
                 alunoId,
-                "Avaliacao corrigida",
-                $"Sua avaliacao \"{avaliacao.Titulo}\" foi corrigida. Nota: {tentativa.NotaBruta:0.##}.",
+                "Avaliação corrigida",
+                $"Sua avaliação \"{avaliacao.Titulo}\" foi corrigida. Nota: {tentativa.NotaBruta:0.##}.",
                 TipoNotificacao.AvaliacaoCorrigida,
                 "/app/avaliacoes");
         }
@@ -885,20 +885,20 @@ public class AvaliacaoService : IAvaliacaoService
                     .ThenInclude(questao => questao.QuestaoBanco!)
                         .ThenInclude(banco => banco!.Anexos)
             .FirstOrDefaultAsync(item => item.Id == tentativaId)
-            ?? throw new KeyNotFoundException("Tentativa nao encontrada.");
+            ?? throw new KeyNotFoundException("Tentativa não encontrada.");
 
         if (tentativa.Matricula is null || tentativa.Matricula.AlunoId != alunoId)
         {
-            throw new InvalidOperationException("Esta tentativa nao pertence ao aluno autenticado.");
+            throw new InvalidOperationException("Esta tentativa não pertence ao aluno autenticado.");
         }
 
         if (tentativa.StatusTentativa != StatusTentativaAvaliacao.Corrigida)
         {
-            throw new InvalidOperationException("Esta tentativa ainda nao foi corrigida.");
+            throw new InvalidOperationException("Esta tentativa ainda não foi corrigida.");
         }
 
         var avaliacao = tentativa.Avaliacao
-            ?? throw new InvalidOperationException("Avaliacao da tentativa nao encontrada.");
+            ?? throw new InvalidOperationException("Avaliação da tentativa não encontrada.");
 
         var questoes = tentativa.Respostas
             .OrderBy(resposta => resposta.QuestaoPublicada!.Ordem)
@@ -996,7 +996,7 @@ public class AvaliacaoService : IAvaliacaoService
                 .ThenInclude(questao => questao.QuestaoBanco)
                     .ThenInclude(banco => banco!.Anexos)
             .FirstOrDefaultAsync()
-            ?? throw new KeyNotFoundException("Avaliacao publicada nao encontrada.");
+            ?? throw new KeyNotFoundException("Avaliação publicada não encontrada.");
 
         var matricula = await _context.Matriculas
             .AsNoTracking()
@@ -1005,19 +1005,19 @@ public class AvaliacaoService : IAvaliacaoService
                 item.AlunoId == alunoId &&
                 item.Status == StatusMatricula.Aprovada &&
                 item.CursoId == avaliacao.CursoId)
-            ?? throw new InvalidOperationException("Esta avaliacao nao esta liberada para a matricula do aluno.");
+            ?? throw new InvalidOperationException("Esta avaliação não está liberada para a inscrição do aluno.");
 
         if (!await _acessoAcademicoService.TemAcessoLiberadoAsync(matricula))
         {
-            throw new InvalidOperationException("O pagamento deste curso ainda nao foi confirmado.");
+            throw new InvalidOperationException("O pagamento deste curso ainda não foi confirmado.");
         }
 
         if (!await AvaliacaoLiberadaPorProgressoAsync(avaliacao, matricula.Id))
         {
             throw new InvalidOperationException(
                 avaliacao.ModuloId.HasValue
-                    ? "Conclua todos os conteudos deste modulo para liberar esta avaliacao."
-                    : "Conclua todos os conteudos e quizzes do curso para liberar a avaliacao final.");
+                    ? "Conclua todos os conteúdos deste módulo para liberar esta avaliação."
+                    : "Conclua todos os conteúdos e quizzes do curso para liberar a avaliação final.");
         }
 
         return (avaliacao, matricula);
@@ -1053,7 +1053,7 @@ public class AvaliacaoService : IAvaliacaoService
             ?? throw new ErroEnvioAvaliacaoException(
                 HttpStatusCode.NotFound,
                 "AVALIACAO_REMOVIDA",
-                "O professor removeu esta avaliacao enquanto voce respondia.");
+                "O professor removeu esta avaliação enquanto você respondia.");
 
         ValidarIniciadaEm(iniciadaEm, avaliacao);
 
@@ -1069,19 +1069,19 @@ public class AvaliacaoService : IAvaliacaoService
                 item.AlunoId == alunoId &&
                 item.Status == StatusMatricula.Aprovada &&
                 item.CursoId == avaliacao.CursoId)
-            ?? throw new InvalidOperationException("Esta avaliacao nao esta liberada para a matricula do aluno.");
+            ?? throw new InvalidOperationException("Esta avaliação não está liberada para a inscrição do aluno.");
 
         if (!await _acessoAcademicoService.TemAcessoLiberadoAsync(matricula))
         {
-            throw new InvalidOperationException("O pagamento deste curso ainda nao foi confirmado.");
+            throw new InvalidOperationException("O pagamento deste curso ainda não foi confirmado.");
         }
 
         if (!await AvaliacaoLiberadaPorProgressoAsync(avaliacao, matricula.Id))
         {
             throw new InvalidOperationException(
                 avaliacao.ModuloId.HasValue
-                    ? "Conclua todos os conteudos deste modulo para liberar esta avaliacao."
-                    : "Conclua todos os conteudos e quizzes do curso para liberar a avaliacao final.");
+                    ? "Conclua todos os conteúdos deste módulo para liberar esta avaliação."
+                    : "Conclua todos os conteúdos e quizzes do curso para liberar a avaliação final.");
         }
 
         return (avaliacao, matricula);
@@ -1103,12 +1103,12 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (iniciadaEm.Value > DateTime.UtcNow.AddMinutes(5))
         {
-            throw new ArgumentException("Data de inicio da avaliacao invalida.");
+            throw new ArgumentException("Data de início da avaliação inválida.");
         }
 
         if (avaliacao.PublicadoEm.HasValue && iniciadaEm.Value < avaliacao.PublicadoEm.Value)
         {
-            throw new ArgumentException("Data de inicio da avaliacao invalida.");
+            throw new ArgumentException("Data de início da avaliação inválida.");
         }
     }
 
@@ -1142,7 +1142,7 @@ public class AvaliacaoService : IAvaliacaoService
             throw new ErroEnvioAvaliacaoException(
                 HttpStatusCode.Conflict,
                 "AVALIACAO_INDISPONIVEL",
-                "Esta avaliacao foi retirada do ar pelo professor e nao aceita mais envios.");
+                "Esta avaliação foi retirada do ar pelo professor e não aceita mais envios.");
         }
     }
 
@@ -1189,7 +1189,7 @@ public class AvaliacaoService : IAvaliacaoService
         var existe = await _context.Professores.AsNoTracking().AnyAsync(professor => professor.Id == professorId);
         if (!existe)
         {
-            throw new KeyNotFoundException("Professor nao encontrado.");
+            throw new KeyNotFoundException("Professor não encontrado.");
         }
     }
 
@@ -1198,7 +1198,7 @@ public class AvaliacaoService : IAvaliacaoService
         var existe = await _context.Alunos.AsNoTracking().AnyAsync(aluno => aluno.Id == alunoId);
         if (!existe)
         {
-            throw new KeyNotFoundException("Aluno nao encontrado.");
+            throw new KeyNotFoundException("Aluno não encontrado.");
         }
     }
 
@@ -1212,12 +1212,12 @@ public class AvaliacaoService : IAvaliacaoService
     {
         if (modulo is not null && modulo.CursoId != cursoId)
         {
-            throw new InvalidOperationException("O modulo selecionado nao pertence ao curso informado.");
+            throw new InvalidOperationException("O módulo selecionado não pertence ao curso informado.");
         }
 
         if (!await _cursoService.ProfessorPertenceAoCursoAsync(professorId, cursoId))
         {
-            throw new InvalidOperationException("O curso informado nao esta vinculado ao professor autenticado.");
+            throw new InvalidOperationException("O curso informado não está vinculado ao professor autenticado.");
         }
 
         return cursoId;
@@ -1238,7 +1238,7 @@ public class AvaliacaoService : IAvaliacaoService
         var extensao = Path.GetExtension(arquivo.FileName).ToLowerInvariant();
         if (extensao != ".pdf" && extensao != ".docx")
         {
-            throw new ArgumentException("Apenas arquivos PDF ou DOCX sao aceitos para geracao por IA.");
+            throw new ArgumentException("Apenas arquivos PDF ou DOCX são aceitos para geração por IA.");
         }
 
         ResultadoExtracaoMaterial resultadoExtracao;
@@ -1300,11 +1300,11 @@ public class AvaliacaoService : IAvaliacaoService
         var conteudo = await _context.ConteudosDidaticos
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == conteudoDidaticoId, cancellationToken)
-            ?? throw new KeyNotFoundException("Conteudo nao encontrado.");
+            ?? throw new KeyNotFoundException("Conteúdo não encontrado.");
 
         if (conteudo.CursoId != avaliacao.CursoId)
         {
-            throw new InvalidOperationException("O conteudo informado nao pertence ao mesmo curso da avaliacao.");
+            throw new InvalidOperationException("O conteúdo informado não pertence ao mesmo curso da avaliação.");
         }
 
         MaterialParaIaDto material;
@@ -1314,7 +1314,7 @@ public class AvaliacaoService : IAvaliacaoService
         {
             if (string.IsNullOrWhiteSpace(conteudo.CorpoTexto))
             {
-                throw new ArgumentException("Este conteudo nao tem texto suficiente para gerar questoes.");
+                throw new ArgumentException("Este conteúdo não tem texto suficiente para gerar questões.");
             }
 
             material = MaterialParaIaDto.DeTexto(conteudo.CorpoTexto);
@@ -1323,13 +1323,13 @@ public class AvaliacaoService : IAvaliacaoService
         {
             if (string.IsNullOrWhiteSpace(conteudo.ArquivoUrl))
             {
-                throw new ArgumentException("Este conteudo nao tem arquivo associado.");
+                throw new ArgumentException("Este conteúdo não tem arquivo associado.");
             }
 
             var (subpasta, nomeArquivo) = ExtrairSubpastaENomeArquivo(conteudo.ArquivoUrl);
 
             var primeiraAbertura = await _armazenamentoService.AbrirArquivoAsync(subpasta, nomeArquivo)
-                ?? throw new KeyNotFoundException("Arquivo do conteudo nao encontrado no armazenamento.");
+                ?? throw new KeyNotFoundException("Arquivo do conteúdo não encontrado no armazenamento.");
 
             ResultadoExtracaoMaterial resultadoExtracao;
             await using (primeiraAbertura.Conteudo)
@@ -1352,7 +1352,7 @@ public class AvaliacaoService : IAvaliacaoService
                 // de visao nativa usado no fluxo de upload (GerarQuestoesComIaAsync).
                 // Precisa reabrir o arquivo: o stream da extracao ja foi consumido.
                 var segundaAbertura = await _armazenamentoService.AbrirArquivoAsync(subpasta, nomeArquivo)
-                    ?? throw new KeyNotFoundException("Arquivo do conteudo nao encontrado no armazenamento.");
+                    ?? throw new KeyNotFoundException("Arquivo do conteúdo não encontrado no armazenamento.");
                 using var buffer = new MemoryStream();
                 await using (segundaAbertura.Conteudo)
                 {
@@ -1369,7 +1369,7 @@ public class AvaliacaoService : IAvaliacaoService
         }
         else
         {
-            throw new ArgumentException("Este tipo de conteudo nao pode ser usado como fonte para geracao de questoes por IA.");
+            throw new ArgumentException("Este tipo de conteúdo não pode ser usado como fonte para geração de questões por IA.");
         }
 
         var resultado = await _avaliacaoIAService.GerarQuestoesAsync(material, configuracao, cancellationToken);
@@ -1387,7 +1387,7 @@ public class AvaliacaoService : IAvaliacaoService
         var partes = arquivoUrl.TrimStart('/').Split('/', 3);
         if (partes.Length < 3 || partes[0] != "uploads")
         {
-            throw new ArgumentException("URL de arquivo invalida.");
+            throw new ArgumentException("URL de arquivo inválida.");
         }
 
         return (partes[1], partes[2]);
@@ -1402,7 +1402,7 @@ public class AvaliacaoService : IAvaliacaoService
             TipoConteudoDidatico.Imagem => (new[] { ".jpg", ".jpeg", ".png", ".webp", ".gif" }, 5_000_000L),
             TipoConteudoDidatico.Pdf => (new[] { ".pdf" }, 20_000_000L),
             TipoConteudoDidatico.Video => (new[] { ".mp4", ".webm", ".mov" }, 100_000_000L),
-            _ => throw new ArgumentException("Tipo de anexo nao aceita upload de arquivo.")
+            _ => throw new ArgumentException("Tipo de anexo não aceita upload de arquivo.")
         };
 
         var arquivoUrl = await _armazenamentoService.SalvarArquivoAsync(arquivo, "questoes", extensoesPermitidas, tamanhoMaximoBytes);
@@ -1432,7 +1432,7 @@ public class AvaliacaoService : IAvaliacaoService
 
         var anexo = await _context.AnexosQuestoesBanco
             .FirstOrDefaultAsync(item => item.Id == anexoId && item.QuestaoBancoId == questaoBancoId)
-            ?? throw new KeyNotFoundException("Anexo nao encontrado.");
+            ?? throw new KeyNotFoundException("Anexo não encontrado.");
 
         _context.AnexosQuestoesBanco.Remove(anexo);
         await _context.SaveChangesAsync();
@@ -1465,11 +1465,11 @@ public class AvaliacaoService : IAvaliacaoService
         var questaoBanco = await _context.QuestoesBanco
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == questaoBancoId)
-            ?? throw new KeyNotFoundException("Questao nao encontrada.");
+            ?? throw new KeyNotFoundException("Questão não encontrada.");
 
         if (questaoBanco.ProfessorAutorId != professorId)
         {
-            throw new InvalidOperationException("A questao informada nao pertence ao professor autenticado.");
+            throw new InvalidOperationException("A questão informada não pertence ao professor autenticado.");
         }
     }
 
@@ -1485,7 +1485,7 @@ public class AvaliacaoService : IAvaliacaoService
         {
             if (tipoAvaliacao == TipoAvaliacao.Quiz)
             {
-                throw new ArgumentException("Selecione um modulo para o quiz.");
+                throw new ArgumentException("Selecione um módulo para o quiz.");
             }
 
             return null;
@@ -1494,7 +1494,7 @@ public class AvaliacaoService : IAvaliacaoService
         return await _context.Modulos
             .AsNoTracking()
             .FirstOrDefaultAsync(modulo => modulo.Id == moduloId.Value)
-            ?? throw new KeyNotFoundException("Modulo nao encontrado.");
+            ?? throw new KeyNotFoundException("Módulo não encontrado.");
     }
 
     /// <summary>
@@ -1512,17 +1512,17 @@ public class AvaliacaoService : IAvaliacaoService
 
         if (modulo is null)
         {
-            throw new InvalidOperationException("So e possivel vincular um material a uma avaliacao que tenha modulo definido.");
+            throw new InvalidOperationException("Só é possível vincular um material a uma avaliação que tenha módulo definido.");
         }
 
         var material = await _context.ConteudosDidaticos
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == conteudoDidaticoId.Value)
-            ?? throw new KeyNotFoundException("Material nao encontrado.");
+            ?? throw new KeyNotFoundException("Material não encontrado.");
 
         if (material.ModuloId != modulo.Id)
         {
-            throw new InvalidOperationException("O material informado nao pertence ao modulo da avaliacao.");
+            throw new InvalidOperationException("O material informado não pertence ao módulo da avaliação.");
         }
 
         return material;
@@ -1575,7 +1575,7 @@ public class AvaliacaoService : IAvaliacaoService
         var tituloNormalizado = (titulo ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(tituloNormalizado))
         {
-            throw new ArgumentException("O titulo da avaliacao e obrigatorio.");
+            throw new ArgumentException("O título da avaliação é obrigatório.");
         }
 
         if (dataAbertura.HasValue && dataFechamento.HasValue && dataFechamento.Value <= dataAbertura.Value)
@@ -1629,7 +1629,7 @@ public class AvaliacaoService : IAvaliacaoService
                 avaliacao.Arquivar(agora);
                 break;
             default:
-                throw new ArgumentException("Status de publicacao invalido.");
+                throw new ArgumentException("Status de publicação inválido.");
         }
     }
 
@@ -1639,22 +1639,22 @@ public class AvaliacaoService : IAvaliacaoService
     {
         if (string.IsNullOrWhiteSpace(dto.TituloInterno))
         {
-            throw new ArgumentException("Informe um titulo interno para a questao.");
+            throw new ArgumentException("Informe um título interno para a questão.");
         }
 
         if (string.IsNullOrWhiteSpace(dto.Enunciado))
         {
-            throw new ArgumentException("Informe o enunciado da questao.");
+            throw new ArgumentException("Informe o enunciado da questão.");
         }
 
         if (dto.Pontos <= 0)
         {
-            throw new ArgumentException("A pontuacao da questao deve ser maior que zero.");
+            throw new ArgumentException("A pontuação da questão deve ser maior que zero.");
         }
 
         if (!Enum.IsDefined(dto.TipoQuestao))
         {
-            throw new ArgumentException("Tipo de questao invalido.");
+            throw new ArgumentException("Tipo de questão inválido.");
         }
 
         if (dto.TipoQuestao == TipoQuestao.Dissertativa)
@@ -1686,7 +1686,7 @@ public class AvaliacaoService : IAvaliacaoService
 
             if (dto.Afirmativas.Any(afirmativa => string.IsNullOrWhiteSpace(afirmativa.Numero) || string.IsNullOrWhiteSpace(afirmativa.Texto)))
             {
-                throw new ArgumentException("Todas as afirmativas precisam de numero e texto.");
+                throw new ArgumentException("Todas as afirmativas precisam de número e texto.");
             }
         }
     }
@@ -1764,12 +1764,12 @@ public class AvaliacaoService : IAvaliacaoService
         var agora = DateTime.UtcNow;
         if (avaliacao.DataAbertura.HasValue && avaliacao.DataAbertura.Value > agora)
         {
-            throw new InvalidOperationException("Esta avaliacao ainda nao esta aberta para resposta.");
+            throw new InvalidOperationException("Esta avaliação ainda não está aberta para resposta.");
         }
 
         if (avaliacao.DataFechamento.HasValue && avaliacao.DataFechamento.Value < agora)
         {
-            throw new InvalidOperationException("O periodo para responder esta avaliacao ja foi encerrado.");
+            throw new InvalidOperationException("O período para responder esta avaliação já foi encerrado.");
         }
     }
 

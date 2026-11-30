@@ -21,7 +21,7 @@ public class ArmazenamentoArquivoBlobService : ArmazenamentoArquivoServiceBase
         if (string.IsNullOrWhiteSpace(nomeContainer))
         {
             throw new InvalidOperationException(
-                "AzureStorage:ContainerName nao foi configurado. Defina via variavel de ambiente AzureStorage__ContainerName.");
+                "AzureStorage:ContainerName não foi configurado. Defina via variavel de ambiente AzureStorage__ContainerName.");
         }
 
         _containerCliente = blobServiceClient.GetBlobContainerClient(nomeContainer);

@@ -532,7 +532,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
               {souAdmin ? (
                 <th scope="col">
                   <input
-                    aria-label="Selecionar todos os alunos desta pagina"
+                    aria-label="Selecionar todos os alunos desta página"
                     checked={todosSelecionadosNaPagina}
                     disabled={itensPagina.length === 0}
                     onChange={alternarSelecaoPagina}
@@ -547,7 +547,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
                 </button>
               </th>
               <th scope="col">Cadastro</th>
-              <th scope="col">Cursos matriculados</th>
+              <th scope="col">Cursos inscritos</th>
               <th scope="col">Status</th>
               <th className="tabela-dados__col-acoes" scope="col" />
             </tr>
@@ -587,7 +587,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
                       </div>
                     </td>
                     <td data-label="Cadastro">{formatDate(aluno.dataCadastro)}</td>
-                    <td data-label="Cursos matriculados">
+                    <td data-label="Cursos inscritos">
                       {cursosDoAluno.length === 0 ? (
                         <span className="tabela-matricula__vazio">Nenhum curso</span>
                       ) : (
@@ -622,7 +622,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
       </div>
 
       {totalPaginas > 1 ? (
-        <nav aria-label="Paginacao de alunos" className="paginacao">
+        <nav aria-label="Paginação de alunos" className="paginacao">
           <span className="paginacao__info">
             {inicio + 1}-{Math.min(inicio + ITENS_POR_PAGINA, alunosFiltrados.length)} de {alunosFiltrados.length}
           </span>
@@ -642,7 +642,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
               </button>
             ))}
             <Botao disabled={paginaSegura === totalPaginas} onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))} tamanho="pequeno" variante="fantasma">
-              Proxima <TbChevronRight aria-hidden="true" size={14} />
+              Próxima <TbChevronRight aria-hidden="true" size={14} />
             </Botao>
           </div>
         </nav>
@@ -766,9 +766,9 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
               </dl>
 
               <section>
-                <h4 className="detalhe-usuario__secao-titulo">Cursos matriculados</h4>
+                <h4 className="detalhe-usuario__secao-titulo">Cursos inscritos</h4>
                 {(matriculasPorAluno.get(Number(alunoDetalhe.id)) || []).length === 0 ? (
-                  <p className="texto-vazio">Nenhuma matricula registrada.</p>
+                  <p className="texto-vazio">Nenhuma inscrição registrada.</p>
                 ) : (
                   <ul className="detalhe-usuario__lista" role="list">
                     {(matriculasPorAluno.get(Number(alunoDetalhe.id)) || []).map((matricula) => (
@@ -815,7 +815,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
           }
         >
           <p className="texto-confirmacao-exclusao">
-            O aluno sai da plataforma imediatamente e não consegue entrar até ser reativado. Matrículas, progresso e certificados ficam guardados.
+            O aluno sai da plataforma imediatamente e não consegue entrar até ser reativado. Inscrições, progresso e certificados ficam guardados.
           </p>
           <div className="campo">
             <label className="campo__rotulo" htmlFor="motivo-inativar-aluno">Motivo *</label>
@@ -920,7 +920,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
           <p className="texto-confirmacao-exclusao">
             {confirmacaoLote === "reativar"
               ? `Reativar ${selecionados.size} aluno${selecionados.size === 1 ? "" : "s"} selecionado${selecionados.size === 1 ? "" : "s"}?`
-              : `Inativar ${selecionados.size} aluno${selecionados.size === 1 ? "" : "s"} selecionado${selecionados.size === 1 ? "" : "s"}? Eles saem da plataforma imediatamente. Matrículas, progresso e certificados ficam guardados.`}
+              : `Inativar ${selecionados.size} aluno${selecionados.size === 1 ? "" : "s"} selecionado${selecionados.size === 1 ? "" : "s"}? Eles saem da plataforma imediatamente. Inscrições, progresso e certificados ficam guardados.`}
           </p>
           {confirmacaoLote === "inativar" ? (
             <div className="campo">

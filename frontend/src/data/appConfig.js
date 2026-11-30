@@ -13,26 +13,26 @@ export const APP_SECTIONS = [
   // texto muda - a chave/rota continua "conteudos" (/app/conteudos), porque
   // "cursos" (/app/cursos) ja e a secao do Admin/Coordenador.
   { key: "conteudos", label: "Cursos", roles: ["Professor", "Aluno"] },
-  { key: "avaliacoes", label: "Avaliacoes", roles: ["Professor", "Aluno"] },
-  { key: "matriculas", label: "Matriculas", roles: ["Admin", "Aluno"] },
+  { key: "avaliacoes", label: "Avaliações", roles: ["Professor", "Aluno"] },
+  { key: "matriculas", label: "Inscrições", roles: ["Admin", "Aluno"] },
   { key: "turmas", label: "Turmas", roles: ["Professor"] },
   { key: "meus-cursos", label: "Progresso", roles: ["Aluno"] },
-  { key: "cursos-matriculados", label: "Meus Cursos", roles: ["Aluno"], showInSidebar: false },
+  { key: "cursos-matriculados", label: "Meus cursos", roles: ["Aluno"], showInSidebar: false },
   { key: "certificados", label: "Certificados", roles: ["Aluno"], showInSidebar: false }
 ];
 
 export const PUBLIC_PILLARS = [
   {
     title: "Cursos orientados a projeto",
-    text: "Trilhas praticas com materiais e progresso por turma."
+    text: "Trilhas práticas com conteúdos e progresso por turma."
   },
   {
-    title: "Matricula acompanhada",
-    text: "Solicitacao online com status visivel no painel."
+    title: "Inscrição acompanhada",
+    text: "Solicitação online com status visível no painel."
   },
   {
     title: "Sala digital por perfil",
-    text: "Aluno, professor e coordenacao com acessos proprios."
+    text: "Aluno, professor e coordenação com acessos próprios."
   }
 ];
 
@@ -43,20 +43,20 @@ export const PUBLIC_NAV_LINKS = [
 export const CURATED_COURSES = [
   {
     id: "programacao",
-    titulo: "Programacao Aplicada",
-    descricao: "Projetos guiados, fundamentos solidos e pratica com problemas reais.",
+    titulo: "Programação Aplicada",
+    descricao: "Projetos guiados, fundamentos sólidos e prática com problemas reais.",
     preco: 189.9
   },
   {
     id: "dados",
     titulo: "Banco de Dados",
-    descricao: "Modelagem, SQL e estruturacao de consultas para produtos de verdade.",
+    descricao: "Modelagem, SQL e estruturação de consultas para produtos de verdade.",
     preco: 169.9
   },
   {
     id: "analytics",
-    titulo: "Analise de Dados",
-    descricao: "Indicadores, leitura de cenarios e decisao apoiada por evidencias.",
+    titulo: "Análise de Dados",
+    descricao: "Indicadores, leitura de cenários e decisão apoiada por evidências.",
     preco: 209.9
   }
 ];
@@ -103,65 +103,65 @@ export function getSectionMeta(section, role) {
     },
     "meus-cursos": {
       title: "Progresso",
-      description: "Acompanhe o andamento dos seus cursos ativos, modulo a modulo."
+      description: "Acompanhe o andamento dos seus cursos ativos, módulo a módulo."
     },
     "cursos-matriculados": {
-      title: "Meus Cursos",
-      description: "Cursos em que voce esta efetivamente matriculado."
+      title: "Meus cursos",
+      description: "Cursos em que você está efetivamente inscrito."
     },
     alunos: {
       title: "Gestao de alunos",
-      description: "Consulta rapida da base academica para operacao e apoio."
+      description: "Consulta rápida da base acadêmica para operação e apoio."
     },
     professores: {
       title: "Corpo docente",
-      description: "Visao dos professores disponiveis para o ecossistema de cursos e turmas."
+      description: "Visão dos professores disponíveis para o ecossistema de cursos e turmas."
     },
     coordenadores: {
       title: "Coordenadores",
-      description: "Consulta dos coordenadores responsaveis pela supervisao academica dos cursos."
+      description: "Consulta dos coordenadores responsaveis pela supervisão acadêmica dos cursos."
     },
     cursos: {
-      title: role === "Coordenador" || role === "Admin" ? "Cursos" : "Catalogo academico",
+      title: role === "Coordenador" || role === "Admin" ? "Cursos" : "Catálogo acadêmico",
       description:
         role === "Coordenador"
-          ? "Cursos ativos sob sua coordenacao - escolha um pra ver modulos, avaliacoes e professores."
+          ? "Cursos ativos sob sua coordenação - escolha um para ver módulos, avaliações e professores."
           : role === "Admin"
-            ? "Escolha um curso pra ver modulos, avaliacoes, professores e coordenador."
+            ? "Escolha um curso para ver módulos, avaliações, professores e coordenador."
             : "A mesma base de cursos alimenta a home, o cadastro e o painel."
     },
     conteudos: {
       title: "Cursos",
       description:
         role === "Professor"
-          ? "Escolha um curso para estruturar e gerenciar materiais por modulo."
-          : "Materiais, quizzes e progresso organizados por curso."
+          ? "Escolha um curso para estruturar e gerenciar conteúdos por módulo."
+          : "Conteúdos, quizzes e progresso organizados por curso."
     },
     avaliacoes: {
-      title: role === "Aluno" ? "Realizar avaliacao" : "Avaliacoes",
+      title: "Avaliações",
       description:
         role === "Aluno"
-          ? "Avaliacoes publicadas pelos professores para os seus cursos aprovados."
-          : "Escolha um curso para preparar provas, quizzes e exercicios."
+          ? "Avaliações publicadas pelos professores para os seus cursos aprovados."
+          : "Escolha um curso para preparar provas, quizzes e exercícios."
     },
     matriculas: {
       // PROMPT-agente-tela-inscricoes.md: "Matriculas" vira "Inscricoes" so
       // pra quem o Admin ve - aluno continua igual.
-      title: role === "Aluno" ? "Catalogo de Cursos" : "Inscrições",
+      title: role === "Aluno" ? "Catálogo de cursos" : "Inscrições",
       description:
         role === "Aluno"
-          ? "Cursos disponiveis para matricula, ainda nao cursados por voce."
+          ? "Cursos disponíveis para inscrição, ainda não cursados por você."
           : "O aluno entra no curso sozinho, de graca ou comprando. Acompanhe quem entrou, quem terminou e o que foi vendido."
     },
     turmas: {
       title: "Progresso",
-      description: "Acompanhe o desempenho dos seus cursos e avaliacoes."
+      description: "Acompanhe o desempenho dos seus cursos e avaliações."
     },
     chamados: {
       title: "Chamados de suporte",
       description:
         role === "Coordenador"
-          ? "Chamados do Assistente CodeRyse encaminhados para os cursos que voce coordena."
+          ? "Chamados do Assistente CodeRyse encaminhados para os cursos que você coordena."
           : "Todos os chamados abertos pelos alunos pelo Assistente CodeRyse."
     },
     certificados: {

@@ -68,15 +68,15 @@ export function DashboardCoordenador({ cursos = [], matriculas = [], onAbrirCurs
     <main className="dashboard-coordenador">
       <header className="cabecalho-pagina">
         <div>
-          <h1 className="cabecalho-pagina__titulo">Ola, {(usuario.nome ?? "").split(" ")[0]}</h1>
-          <p className="cabecalho-pagina__subtitulo">Acompanhe turmas, cursos e indicadores academicos.</p>
+          <h1 className="cabecalho-pagina__titulo">Olá, {(usuario.nome ?? "").split(" ")[0]}</h1>
+          <p className="cabecalho-pagina__subtitulo">Acompanhe turmas, cursos e indicadores acadêmicos.</p>
         </div>
       </header>
 
       <section aria-labelledby="titulo-stats-coord">
-        <h2 className="visualmente-oculto" id="titulo-stats-coord">Indicadores academicos</h2>
+        <h2 className="visualmente-oculto" id="titulo-stats-coord">Indicadores acadêmicos</h2>
         <div className="grade-estatisticas grade-estatisticas--horizontal">
-          <CartaoEstatistica icone={<MdMenuBook size={22} />} rotulo="Cursos sob coordenacao" valor={meusCursos.length} />
+          <CartaoEstatistica icone={<MdMenuBook size={22} />} rotulo="Cursos sob coordenação" valor={meusCursos.length} />
           <CartaoEstatistica
             corBorda="var(--cor-sucesso)"
             icone={<MdGroups size={22} />}
@@ -96,7 +96,7 @@ export function DashboardCoordenador({ cursos = [], matriculas = [], onAbrirCurs
         <section aria-labelledby="titulo-grafico-coord" className="painel-secao" style={{ marginTop: "var(--espaco-xl)" }}>
           <header className="painel-secao__cabecalho">
             <h2 className="painel-secao__titulo" id="titulo-grafico-coord">Alunos aprovados por curso</h2>
-            <span className="admin-grafico-subtitulo">matriculas com status aprovada</span>
+            <span className="admin-grafico-subtitulo">inscrições com status aprovada</span>
           </header>
           <div className="painel-secao__conteudo admin-grafico-wrapper">
             <ResponsiveContainer height={Math.max(120, dadosGrafico.length * 40)} width="100%">
@@ -145,7 +145,7 @@ export function DashboardCoordenador({ cursos = [], matriculas = [], onAbrirCurs
               ))}
             </ul>
           ) : (
-            <EmptyState message="Nenhum curso acompanhado sob sua coordenacao ainda." />
+            <EmptyState message="Nenhum curso acompanhado sob sua coordenação ainda." />
           )}
         </div>
       </section>

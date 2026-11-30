@@ -31,7 +31,7 @@ public class TentativaAvaliacao
     {
         if (numeroTentativa <= 0)
         {
-            throw new ArgumentException("O numero da tentativa deve ser maior que zero.");
+            throw new ArgumentException("O número da tentativa deve ser maior que zero.");
         }
 
         NumeroTentativa = numeroTentativa;
@@ -52,7 +52,7 @@ public class TentativaAvaliacao
     {
         if (notaBruta < 0)
         {
-            throw new ArgumentException("A nota bruta nao pode ser negativa.");
+            throw new ArgumentException("A nota bruta não pode ser negativa.");
         }
 
         NotaBruta = notaBruta;

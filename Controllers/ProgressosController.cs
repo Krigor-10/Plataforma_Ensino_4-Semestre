@@ -35,7 +35,7 @@ public class ProgressosController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var snapshot = await _progressoService.MarcarConteudoConcluidoAsync(alunoId.Value, conteudoId);

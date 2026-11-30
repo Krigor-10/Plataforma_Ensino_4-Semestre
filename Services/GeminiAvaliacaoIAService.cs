@@ -43,7 +43,7 @@ public class GeminiAvaliacaoIAService : IAvaliacaoIAService
         var apiKey = _configuration["Gemini:ApiKey"];
         if (string.IsNullOrWhiteSpace(apiKey))
         {
-            throw new InvalidOperationException("A geracao de avaliacoes por IA nao esta configurada neste ambiente.");
+            throw new InvalidOperationException("A geração de avaliações por IA não está configurada neste ambiente.");
         }
 
         object[] partes;
@@ -67,7 +67,7 @@ public class GeminiAvaliacaoIAService : IAvaliacaoIAService
         {
             if (string.IsNullOrWhiteSpace(material.TextoFonte))
             {
-                throw new ArgumentException("Nao ha texto extraido do material para gerar questoes.");
+                throw new ArgumentException("Não há texto extraido do material para gerar questões.");
             }
 
             var textoTruncado = material.TextoFonte.Length > TamanhoMaximoTextoFonte
@@ -101,19 +101,19 @@ public class GeminiAvaliacaoIAService : IAvaliacaoIAService
         catch (HttpRequestException ex)
         {
             _logger.LogWarning(ex, "Falha de rede ao chamar o provedor de IA (Gemini).");
-            throw new InvalidOperationException("O servico de geracao por IA esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O serviço de geração por IA está indisponível agora. Tente novamente em alguns minutos.");
         }
         catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
             _logger.LogWarning(ex, "Timeout ao chamar o provedor de IA (Gemini).");
-            throw new InvalidOperationException("O servico de geracao por IA demorou demais para responder. Tente novamente.");
+            throw new InvalidOperationException("O serviço de geração por IA demorou demais para responder. Tente novamente.");
         }
 
         if (!resposta.IsSuccessStatusCode)
         {
             var corpoErro = await RespostaIaUtil.LerCorpoSeguramenteAsync(resposta, cancellationToken);
             _logger.LogWarning("Provedor de IA (Gemini) retornou {StatusCode}: {Corpo}", resposta.StatusCode, corpoErro);
-            throw new InvalidOperationException("O servico de geracao por IA esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O serviço de geração por IA está indisponível agora. Tente novamente em alguns minutos.");
         }
 
         var textoResposta = await ExtrairTextoDaRespostaAsync(resposta, cancellationToken);

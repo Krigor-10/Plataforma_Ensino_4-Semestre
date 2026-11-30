@@ -78,7 +78,7 @@ export default function BuscaScreen({ navigation, onVoltar, snapshot }) {
     <View style={estilos.container}>
       <View style={[estilos.cabecalho, { paddingTop: insets.top + espacamentos.md }]}>
         <TouchableOpacity
-          accessibilityHint="Fecha a busca e volta pra tela anterior"
+          accessibilityHint="Fecha a busca e volta para a tela anterior"
           accessibilityLabel="Voltar"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           onPress={onVoltar}
@@ -89,7 +89,7 @@ export default function BuscaScreen({ navigation, onVoltar, snapshot }) {
         <View style={estilos.campoBusca}>
           <Ionicons color={cores.textoSuave} name="search" size={18} />
           <TextInput
-            accessibilityHint="Digite pra filtrar cursos, conteúdos e avaliações"
+            accessibilityHint="Digite para filtrar cursos, conteúdos e avaliações"
             accessibilityLabel="Buscar cursos, conteúdos, avaliações"
             autoFocus
             onChangeText={setTermo}
@@ -115,7 +115,7 @@ export default function BuscaScreen({ navigation, onVoltar, snapshot }) {
       {!termoNormalizado ? (
         <View style={estilos.estadoVazio}>
           <Ionicons color={cores.textoSuave} name="search-outline" size={32} />
-          <Text style={estilos.estadoVazioTexto}>Digite pra buscar nos seus cursos, conteúdos e avaliações.</Text>
+          <Text style={estilos.estadoVazioTexto}>Digite para buscar nos seus cursos, conteúdos e avaliações.</Text>
         </View>
       ) : totalResultados === 0 ? (
         <View style={estilos.estadoVazio}>

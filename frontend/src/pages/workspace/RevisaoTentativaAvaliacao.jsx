@@ -246,7 +246,7 @@ export function RevisaoTentativaAvaliacao({ avaliacaoId, tentativaId, tituloAval
           return;
         }
 
-        setMensagem({ tone: "error", message: err.message || "Nao foi possivel carregar a revisao agora." });
+        setMensagem({ tone: "error", message: err.message || "Não foi possível carregar a revisão agora." });
       } finally {
         if (!cancelado) {
           setCarregando(false);
@@ -332,11 +332,11 @@ export function RevisaoTentativaAvaliacao({ avaliacaoId, tentativaId, tituloAval
       }
     >
       {carregando ? (
-        <EmptyState message="Carregando revisao da avaliacao." />
+        <EmptyState message="Carregando revisão da avaliação." />
       ) : mensagem.message ? (
         <InlineMessage tone={mensagem.tone}>{mensagem.message}</InlineMessage>
       ) : !questaoAtual ? (
-        <EmptyState message="Esta tentativa nao tem questoes." />
+        <EmptyState message="Esta tentativa não tem questões." />
       ) : (
         <div className="janela-previa-item__quiz">
           <nav aria-label="Questões" className="janela-previa-item__quiz-lista">

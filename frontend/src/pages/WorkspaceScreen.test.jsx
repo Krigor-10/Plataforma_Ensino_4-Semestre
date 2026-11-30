@@ -244,7 +244,7 @@ describe("WorkspaceScreen - 'Conteudos' aparece como 'Cursos' para Professor e A
       fireEvent.click(grupoAcademico);
     }
     expect(within(barraLateral).getByTitle("Cursos")).toBeInTheDocument();
-    expect(within(barraLateral).queryByTitle("Conteudos")).not.toBeInTheDocument();
+    expect(within(barraLateral).queryByTitle("Conteúdos")).not.toBeInTheDocument();
     expect(screen.queryByText("Trilha de conteudos")).not.toBeInTheDocument();
   });
 });

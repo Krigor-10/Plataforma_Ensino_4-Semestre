@@ -25,7 +25,7 @@ const GRUPOS = [
   {
     titulo: "Explorar",
     itens: [
-      { chave: ROUTES.CATALOGO, dica: "Abre o catalogo de cursos disponiveis", icone: "storefront-outline", rotulo: "Catálogo de cursos" }
+      { chave: ROUTES.CATALOGO, dica: "Abre o catálogo de cursos disponíveis", icone: "storefront-outline", rotulo: "Catálogo de cursos" }
     ]
   }
 ];
@@ -127,7 +127,7 @@ export default function MenuLateral({ aberto, onFechar, onNavegar, onSolicitarSa
           </ScrollView>
 
           <TouchableOpacity
-            accessibilityHint="Abre a confirmação pra sair da conta"
+            accessibilityHint="Abre a confirmação para sair da conta"
             accessibilityLabel="Sair da conta"
             accessibilityRole="button"
             onPress={onSolicitarSair}

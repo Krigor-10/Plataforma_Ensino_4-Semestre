@@ -57,7 +57,7 @@ public class ValidadorQuestaoIaServiceTests
         questao.Enunciado = new string('a', 4001);
 
         var excecao = Assert.Throws<ArgumentException>(() => _service.ValidarOuLancar(questao));
-        Assert.Contains("tamanho maximo", excecao.Message);
+        Assert.Contains("tamanho máximo", excecao.Message);
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class ValidadorQuestaoIaServiceTests
         };
 
         var excecao = Assert.Throws<ArgumentException>(() => _service.ValidarOuLancar(questao));
-        Assert.Contains("numeros repetidos", excecao.Message);
+        Assert.Contains("números repetidos", excecao.Message);
     }
 
     [Fact]

@@ -33,21 +33,21 @@ public class TurmaService : ITurmaService
 
         if (turma.CursoId <= 0)
         {
-            throw new ArgumentException("Selecione um curso valido.");
+            throw new ArgumentException("Selecione um curso válido.");
         }
 
         if (turma.ProfessorId <= 0)
         {
-            throw new ArgumentException("Selecione um professor valido.");
+            throw new ArgumentException("Selecione um professor válido.");
         }
 
         var curso = await _context.Cursos
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == turma.CursoId)
-            ?? throw new KeyNotFoundException("Curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
 
         var professor = await _professorRepository.ObterPorIdAsync(turma.ProfessorId)
-            ?? throw new KeyNotFoundException("Professor nao encontrado.");
+            ?? throw new KeyNotFoundException("Professor não encontrado.");
 
         var turmaPadraoExistente = await _context.Turmas
             .AsNoTracking()
@@ -58,7 +58,7 @@ public class TurmaService : ITurmaService
         if (turmaPadraoExistente is not null)
         {
             throw new InvalidOperationException(
-                "Este curso ja possui uma turma padrao. Use a turma existente para alterar professor ou acompanhar a operacao.");
+                "Este curso já possui uma turma padrão. Use a turma existente para alterar professor ou acompanhar a operação.");
         }
 
         turma.NomeTurma = MontarNomeTurmaPadrao(curso.Titulo);
@@ -75,7 +75,7 @@ public class TurmaService : ITurmaService
     public async Task<Turma> ObterTurmaPorIdAsync(int id)
     {
         return await _turmaRepository.ObterPorIdAsync(id)
-            ?? throw new KeyNotFoundException("Turma nao encontrada.");
+            ?? throw new KeyNotFoundException("Turma não encontrada.");
     }
 
     public async Task<IEnumerable<Turma>> ListarTurmasAsync()
@@ -92,14 +92,14 @@ public class TurmaService : ITurmaService
     {
         if (professorId <= 0)
         {
-            throw new ArgumentException("Selecione um professor valido.");
+            throw new ArgumentException("Selecione um professor válido.");
         }
 
         var turma = await _turmaRepository.ObterPorIdAsync(turmaId)
-            ?? throw new KeyNotFoundException("Turma nao encontrada.");
+            ?? throw new KeyNotFoundException("Turma não encontrada.");
 
         var professor = await _professorRepository.ObterPorIdAsync(professorId)
-            ?? throw new KeyNotFoundException("Professor nao encontrado.");
+            ?? throw new KeyNotFoundException("Professor não encontrado.");
 
         turma.DefinirProfessor(professor);
         _turmaRepository.Atualizar(turma);
@@ -111,11 +111,11 @@ public class TurmaService : ITurmaService
     {
         if (string.IsNullOrWhiteSpace(nomeTurma))
         {
-            throw new ArgumentException("Informe um nome valido para a turma.");
+            throw new ArgumentException("Informe um nome válido para a turma.");
         }
 
         var turma = await _turmaRepository.ObterPorIdAsync(turmaId)
-            ?? throw new KeyNotFoundException("Turma nao encontrada.");
+            ?? throw new KeyNotFoundException("Turma não encontrada.");
 
         turma.NomeTurma = nomeTurma.Trim();
         _turmaRepository.Atualizar(turma);
@@ -127,14 +127,14 @@ public class TurmaService : ITurmaService
     public async Task ExcluirTurmaAsync(int turmaId)
     {
         var turma = await _turmaRepository.ObterPorIdAsync(turmaId)
-            ?? throw new KeyNotFoundException("Turma nao encontrada.");
+            ?? throw new KeyNotFoundException("Turma não encontrada.");
 
         var possuiConteudoOuAvaliacao = await _context.ConteudosDidaticos.AnyAsync(conteudo => conteudo.TurmaId == turmaId)
             || await _context.Avaliacoes.AnyAsync(avaliacao => avaliacao.TurmaId == turmaId);
 
         if (possuiConteudoOuAvaliacao)
         {
-            throw new InvalidOperationException("Nao e possivel excluir a turma pois ela possui conteudos ou avaliacoes vinculados.");
+            throw new InvalidOperationException("Não é possível excluir a turma pois ela possui conteúdos ou avaliações vinculados.");
         }
 
         _turmaRepository.Deletar(turma);
@@ -145,7 +145,7 @@ public class TurmaService : ITurmaService
         }
         catch (DbUpdateException)
         {
-            throw new InvalidOperationException("Nao e possivel excluir a turma pois ela possui matriculas vinculadas.");
+            throw new InvalidOperationException("Não é possível excluir a turma pois ela possui inscrições vinculadas.");
         }
     }
 
@@ -156,7 +156,7 @@ public class TurmaService : ITurmaService
     {
         var resultado = await ObterDesempenhoInternoAsync(professorId, turmaId);
         return resultado.FirstOrDefault()
-            ?? throw new KeyNotFoundException("Turma nao encontrada.");
+            ?? throw new KeyNotFoundException("Turma não encontrada.");
     }
 
     private async Task<IEnumerable<TurmaDesempenhoResponseDto>> ObterDesempenhoInternoAsync(int professorId, int? turmaIdFiltro)

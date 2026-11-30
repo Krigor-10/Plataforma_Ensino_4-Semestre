@@ -95,7 +95,7 @@ describe("FormularioChamado", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Abrir chamado" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/Nao foi possivel abrir o chamado/);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Não foi possível abrir o chamado/);
   });
 
   test("Voltar chama onCancelar", async () => {

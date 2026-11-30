@@ -92,7 +92,7 @@ public class FeedbackCurso
 
         if (EstaVazio())
         {
-            throw new ArgumentException("Preencha a nota ou algum texto da avaliacao.");
+            throw new ArgumentException("Preencha a nota ou algum texto da avaliação.");
         }
 
         AtualizadoEm = DateTime.UtcNow;
@@ -112,7 +112,7 @@ public class FeedbackCurso
 
         if (!nota.HasValue && (positivos is not null || melhoria is not null || obs is not null))
         {
-            throw new ArgumentException("Informe a nota do curso (0 a 10) para enviar a avaliacao.");
+            throw new ArgumentException("Informe a nota do curso (0 a 10) para enviar a avaliação.");
         }
 
         Nota = nota.HasValue ? Math.Round(nota.Value, 2) : null;
@@ -134,7 +134,7 @@ public class FeedbackCurso
         var tratado = texto.Trim();
         if (tratado.Length > TamanhoMaximoTexto)
         {
-            throw new ArgumentException($"O campo \"{nomeCampo}\" pode ter no maximo {TamanhoMaximoTexto} caracteres.");
+            throw new ArgumentException($"O campo \"{nomeCampo}\" pode ter no máximo {TamanhoMaximoTexto} caracteres.");
         }
 
         return tratado;

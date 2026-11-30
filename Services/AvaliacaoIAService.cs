@@ -42,7 +42,7 @@ public class AvaliacaoIAService : IAvaliacaoIAService
         {
             // Degrada graciosamente (molde de EmailService): feature opcional, nao
             // derruba o boot da aplicacao - so fica indisponivel quando chamada.
-            throw new InvalidOperationException("A geracao de avaliacoes por IA nao esta configurada neste ambiente.");
+            throw new InvalidOperationException("A geração de avaliações por IA não está configurada neste ambiente.");
         }
 
         object conteudoMensagem;
@@ -68,7 +68,7 @@ public class AvaliacaoIAService : IAvaliacaoIAService
         {
             if (string.IsNullOrWhiteSpace(material.TextoFonte))
             {
-                throw new ArgumentException("Nao ha texto extraido do material para gerar questoes.");
+                throw new ArgumentException("Não há texto extraido do material para gerar questões.");
             }
 
             var textoTruncado = material.TextoFonte.Length > TamanhoMaximoTextoFonte
@@ -114,19 +114,19 @@ public class AvaliacaoIAService : IAvaliacaoIAService
         catch (HttpRequestException ex)
         {
             _logger.LogWarning(ex, "Falha de rede ao chamar o provedor de IA.");
-            throw new InvalidOperationException("O servico de geracao por IA esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O serviço de geração por IA está indisponível agora. Tente novamente em alguns minutos.");
         }
         catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
             _logger.LogWarning(ex, "Timeout ao chamar o provedor de IA.");
-            throw new InvalidOperationException("O servico de geracao por IA demorou demais para responder. Tente novamente.");
+            throw new InvalidOperationException("O serviço de geração por IA demorou demais para responder. Tente novamente.");
         }
 
         if (!resposta.IsSuccessStatusCode)
         {
             var corpoErro = await RespostaIaUtil.LerCorpoSeguramenteAsync(resposta, cancellationToken);
             _logger.LogWarning("Provedor de IA retornou {StatusCode}: {Corpo}", resposta.StatusCode, corpoErro);
-            throw new InvalidOperationException("O servico de geracao por IA esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O serviço de geração por IA está indisponível agora. Tente novamente em alguns minutos.");
         }
 
         var json = await resposta.Content.ReadAsStringAsync(cancellationToken);
@@ -145,12 +145,12 @@ public class AvaliacaoIAService : IAvaliacaoIAService
         // em nenhum dos dois faz sentido tentar desserializar o que veio em "content".
         if (stopReason == "refusal")
         {
-            throw new InvalidOperationException("A IA nao pode gerar questoes para este material. Tente outro texto.");
+            throw new InvalidOperationException("A IA não pode gerar questões para este material. Tente outro texto.");
         }
 
         if (stopReason == "max_tokens")
         {
-            throw new InvalidOperationException("Resposta da IA incompleta. Tente gerar menos questoes.");
+            throw new InvalidOperationException("Resposta da IA incompleta. Tente gerar menos questões.");
         }
 
         var textoResposta = ExtrairTextoDaResposta(raiz);

@@ -25,7 +25,7 @@ public class CertificadosController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var matricula = await _certificadoService.EmitirCertificadoAsync(alunoId.Value, matriculaId);
@@ -39,7 +39,7 @@ public class CertificadosController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var certificados = await _certificadoService.ListarCertificadosDoAlunoAsync(alunoId.Value);
@@ -53,7 +53,7 @@ public class CertificadosController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var status = await _certificadoService.ListarStatusCertificadosDoAlunoAsync(alunoId.Value);
@@ -76,7 +76,7 @@ public class CertificadosController : ControllerBase
         var adminId = User.ObterUsuarioId();
         if (!adminId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o administrador autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o administrador autenticado." });
         }
 
         var matricula = await _certificadoService.RevogarCertificadoAsync(matriculaId, adminId.Value, dto?.Motivo ?? string.Empty);

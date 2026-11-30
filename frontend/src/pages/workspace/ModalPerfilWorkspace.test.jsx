@@ -62,7 +62,7 @@ describe("ModalPerfilWorkspace - Configuracoes do Assistente", () => {
   test.each(["Professor", "Coordenador", "Aluno"])("%s nao ve 'Assistente CodeRyse' na aba Configuracoes", async (perfil) => {
     renderModal({ perfil, ehAluno: perfil === "Aluno" });
 
-    await screen.findByRole("heading", { name: "Configuracoes" });
+    await screen.findByRole("heading", { name: "Configurações" });
     expect(screen.queryByText("Assistente CodeRyse")).not.toBeInTheDocument();
     expect(obterConfiguracaoChatbot).not.toHaveBeenCalled();
   });

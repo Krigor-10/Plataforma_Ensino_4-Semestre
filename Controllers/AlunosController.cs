@@ -83,8 +83,8 @@ namespace PlataformaEnsino.API.Controllers
             var cursoEhGratuito = await _alunoService.CadastrarAlunoCompletoAsync(dto);
 
             var mensagem = cursoEhGratuito
-                ? "Cadastro realizado com sucesso. Sua matrícula foi aprovada e seu acesso está liberado."
-                : "Cadastro realizado com sucesso. Sua matrícula foi aprovada — confirme o pagamento pendente em \"Meus Cursos\" para liberar o acesso.";
+                ? "Cadastro realizado com sucesso. Sua inscrição foi aprovada e seu acesso está liberado."
+                : "Cadastro realizado com sucesso. Sua inscrição foi aprovada — confirme o pagamento pendente em \"Meus cursos\" para liberar o acesso.";
 
             return Ok(new { mensagem });
         }

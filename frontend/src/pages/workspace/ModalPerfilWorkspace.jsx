@@ -114,7 +114,7 @@ export function ModalPerfilWorkspace({
     }
 
     if (onlyDigits(dadosPerfil.cep).length !== 8) {
-      return "Informe um CEP com 8 digitos.";
+      return "Informe um CEP com 8 dígitos.";
     }
 
     if (dadosPerfil.estado.trim().length !== 2) {
@@ -160,7 +160,7 @@ export function ModalPerfilWorkspace({
         return;
       }
 
-      setMensagemPerfil({ tone: "error", message: err.message || "Nao foi possivel salvar seu perfil agora." });
+      setMensagemPerfil({ tone: "error", message: err.message || "Não foi possível salvar seu perfil agora." });
     } finally {
       setSalvandoPerfil(false);
     }
@@ -175,7 +175,7 @@ export function ModalPerfilWorkspace({
     }
 
     if (dadosSenha.novaSenha !== dadosSenha.confirmarNovaSenha) {
-      setMensagemSenha({ tone: "error", message: "As senhas nao coincidem." });
+      setMensagemSenha({ tone: "error", message: "As senhas não coincidem." });
       return;
     }
 
@@ -199,7 +199,7 @@ export function ModalPerfilWorkspace({
         return;
       }
 
-      setMensagemSenha({ tone: "error", message: err.message || "Nao foi possivel atualizar sua senha agora." });
+      setMensagemSenha({ tone: "error", message: err.message || "Não foi possível atualizar sua senha agora." });
     } finally {
       setSalvandoSenha(false);
     }
@@ -214,7 +214,7 @@ export function ModalPerfilWorkspace({
         aba === "editar" ? (
           <footer className="modal-rodape">
             <Botao disabled={salvandoPerfil} form="form-perfil-editar" type="submit" variante="primario">
-              <MdSave aria-hidden="true" size={17} /> {salvandoPerfil ? "Salvando..." : "Salvar alteracoes"}
+              <MdSave aria-hidden="true" size={17} /> {salvandoPerfil ? "Salvando..." : "Salvar alterações"}
             </Botao>
           </footer>
         ) : aba === "configuracoes" ? (
@@ -253,7 +253,7 @@ export function ModalPerfilWorkspace({
 
         <div className="perfil-painel">
           <nav
-            aria-label="Secoes do perfil"
+            aria-label="Seções do perfil"
             className={`abas-matriculas${abasTemConteudoEscondido ? " abas-matriculas--mais-a-direita" : ""}`}
             ref={refAbas}
             role="tablist"
@@ -267,7 +267,7 @@ export function ModalPerfilWorkspace({
               type="button"
             >
               <TbUserCircle aria-hidden="true" size={16} />
-              Informacoes
+              Informações
             </button>
             <button
               aria-selected={aba === "editar"}
@@ -287,7 +287,7 @@ export function ModalPerfilWorkspace({
               type="button"
             >
               <TbSettings aria-hidden="true" size={16} />
-              Configuracoes
+              Configurações
             </button>
           </nav>
 
@@ -295,7 +295,7 @@ export function ModalPerfilWorkspace({
             <section aria-labelledby="titulo-resumo-perfil" className="painel-secao">
               <header className="painel-secao__cabecalho">
                 <h3 className="painel-secao__titulo" id="titulo-resumo-perfil">
-                  {ehAluno ? "Resumo academico" : "Resumo atual"}
+                  {ehAluno ? "Resumo acadêmico" : "Resumo atual"}
                 </h3>
               </header>
               <div className="painel-secao__conteudo">
@@ -310,9 +310,9 @@ export function ModalPerfilWorkspace({
                 {ehAluno ? (
                   <>
                     <h4 style={{ marginTop: "var(--espaco-lg)", marginBottom: "var(--espaco-sm)", fontSize: "0.85rem", color: "var(--cor-texto-suave)" }}>
-                      Cursos com matricula aprovada
+                      Cursos com inscrição aprovada
                     </h4>
-                    <MiniList emptyMessage="Assim que suas matriculas forem aprovadas, elas aparecerao aqui." items={itensCursos} />
+                    <MiniList emptyMessage="Assim que suas inscrições forem aprovadas, elas aparecerão aqui." items={itensCursos} />
                   </>
                 ) : null}
               </div>
@@ -350,7 +350,7 @@ export function ModalPerfilWorkspace({
                       <input autoComplete="address-line1" className="campo__entrada" disabled={salvandoPerfil} id="perfil-rua" maxLength={200} name="rua" onChange={atualizarCampoPerfil} value={dadosPerfil.rua} />
                     </div>
                     <div className="campo">
-                      <label className="campo__rotulo" htmlFor="perfil-numero">Numero *</label>
+                      <label className="campo__rotulo" htmlFor="perfil-numero">Número *</label>
                       <input autoComplete="address-line2" className="campo__entrada" disabled={salvandoPerfil} id="perfil-numero" maxLength={20} name="numero" onChange={atualizarCampoPerfil} value={dadosPerfil.numero} />
                     </div>
                     <div className="campo">
@@ -377,7 +377,7 @@ export function ModalPerfilWorkspace({
             <section aria-labelledby="titulo-config-perfil" className="painel-secao">
               <header className="painel-secao__cabecalho">
                 <h3 className="painel-secao__titulo" id="titulo-config-perfil">
-                  Configuracoes
+                  Configurações
                 </h3>
               </header>
               <div className="painel-secao__conteudo">
@@ -385,7 +385,7 @@ export function ModalPerfilWorkspace({
                   <div className="perfil-seguranca-item__info">
                     {temaClaro ? <TbSun aria-hidden="true" size={22} /> : <TbMoon aria-hidden="true" size={22} />}
                     <div>
-                      <strong>Aparencia</strong>
+                      <strong>Aparência</strong>
                       <p>{temaClaro ? "Tema claro ativado" : "Tema escuro ativado"}</p>
                     </div>
                   </div>

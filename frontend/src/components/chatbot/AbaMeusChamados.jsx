@@ -41,7 +41,7 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
         if (efeitoAtivo) setChamados(lista);
       })
       .catch(() => {
-        if (efeitoAtivo) setErro("Nao foi possivel carregar seus chamados agora.");
+        if (efeitoAtivo) setErro("Não foi possível carregar seus chamados agora.");
       })
       .finally(() => {
         if (efeitoAtivo) setCarregando(false);
@@ -83,7 +83,7 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
       atualizarChamadoNaLista(chamadoAtualizado);
       setTextoResposta("");
     } catch {
-      setErroResposta("Nao foi possivel enviar sua resposta agora.");
+      setErroResposta("Não foi possível enviar sua resposta agora.");
     } finally {
       setEnviandoResposta(false);
     }
@@ -100,7 +100,7 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
       const listaAtualizada = await listarMeusChamados();
       setChamados(listaAtualizada);
     } catch {
-      setErroResposta("Nao foi possivel reabrir este chamado agora.");
+      setErroResposta("Não foi possível reabrir este chamado agora.");
     } finally {
       setReabrindo(false);
     }

@@ -31,7 +31,7 @@ public class ExtratorTextoMaterialService : IExtratorTextoMaterialService
         {
             ".pdf" => Task.FromResult(ExtrairDePdf(conteudo)),
             ".docx" => Task.FromResult(ExtrairDeDocx(conteudo)),
-            _ => throw new ArgumentException($"Extensao '{extensao}' nao suportada para extracao de texto.")
+            _ => throw new ArgumentException($"Extensão '{extensao}' não suportada para extração de texto.")
         };
     }
 

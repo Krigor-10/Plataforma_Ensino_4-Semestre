@@ -66,7 +66,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       />
     );
 
-    expect(screen.queryByText(/ainda nao possui modulos publicados/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ainda não possui módulos publicados/i)).not.toBeInTheDocument();
     expect(screen.getByText("Fundamentos")).toBeInTheDocument();
   });
 
@@ -89,7 +89,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       />
     );
 
-    expect(screen.getByText(/ainda nao possui modulos publicados/i)).toBeInTheDocument();
+    expect(screen.getByText(/ainda não possui módulos publicados/i)).toBeInTheDocument();
   });
 
   // PROMPT-agente-progresso-e-trava-ao-concluir.md, Parte B, item 7: modulo
@@ -122,7 +122,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       />
     );
 
-    expect(screen.queryByText(/ainda nao possui modulos publicados/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ainda não possui módulos publicados/i)).not.toBeInTheDocument();
     expect(screen.getByText("Fundamentos de Quiz")).toBeInTheDocument();
     expect(screen.getByText("1/1")).toBeInTheDocument();
   });
@@ -319,7 +319,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
       expect(within(screen.getByText("Nota final").closest(".cartao-curso-modulo__kpi")).getByText("5,0")).toHaveClass("avaliacao-aluno__nota--abaixo");
 
       expect(screen.getByRole("tab", { name: /Módulos/ })).toHaveAttribute("aria-selected", "true");
-      expect(screen.getByText("2 aulas · 1 quiz")).toBeInTheDocument();
+      expect(screen.getByText("2 conteúdos · 1 quiz")).toBeInTheDocument();
 
       await userEvent.click(screen.getByRole("button", { name: /Modulo 1/ }));
       const itens = screen.getByRole("list", { name: /Itens de Modulo 1/ });
@@ -472,14 +472,14 @@ describe("SecaoAvaliacoesAluno (prompt metricas avaliacoes aluno e gestao)", () 
 
     await usuario.click(screen.getByRole("button", { name: /Prova Final/ }));
 
-    expect(screen.getByText("Disponivel")).toBeInTheDocument();
+    expect(screen.getByText("Disponível")).toBeInTheDocument();
     expect(screen.getByText("Questões")).toBeInTheDocument();
     expect(screen.getByText("5")).toBeInTheDocument();
     expect(screen.getByText("Tentativas")).toBeInTheDocument();
     expect(screen.getByText("1/2")).toBeInTheDocument();
     expect(screen.getByText("Sua nota")).toBeInTheDocument();
     expect(screen.getByText("7,5 de 10")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Iniciar avaliacao/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Iniciar avaliação/ })).toBeInTheDocument();
   });
 
   test("avaliacao bloqueada: 'Sua nota' sem valor e a mensagem de bloqueio no lugar do botao", async () => {
@@ -506,8 +506,8 @@ describe("SecaoAvaliacoesAluno (prompt metricas avaliacoes aluno e gestao)", () 
     // "—" tambem aparece no KPI "Média das notas" do cartao do curso - checa o do detalhe.
     expect(screen.getByText("Sua nota").nextElementSibling).toHaveTextContent("—");
     expect(screen.queryByText("Última nota")).not.toBeInTheDocument();
-    expect(screen.getByText(/Conclua todos os conteudos e quizzes do curso/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Iniciar avaliacao/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/Conclua todos os conteúdos e quizzes do curso/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Iniciar avaliação/ })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Por quê\? Pergunte ao assistente/ })).toBeInTheDocument();
   });
 });
@@ -730,7 +730,7 @@ describe("TelaCursoAluno / TelaModuloGestaoAluno (SecaoConteudosAluno, trilha no
 
     await usuario.click(botoesIniciar[0]);
 
-    expect(screen.getByRole("dialog", { name: "Antes de comecar" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Antes de começar" })).toBeInTheDocument();
   });
 
   test("item bloqueado na tela do módulo fica inerte com cadeado, e o quiz vinculado a ele tambem aparece bloqueado", async () => {

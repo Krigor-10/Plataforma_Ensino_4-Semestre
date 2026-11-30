@@ -13,7 +13,7 @@ const MAXIMO_CURSOS_NO_RANKING = 10;
 
 const ATALHOS_PERIODO = [
   { valor: "esteMes", rotulo: "Este mes" },
-  { valor: "ultimoTrimestre", rotulo: "Ultimo trimestre" },
+  { valor: "ultimoTrimestre", rotulo: "Último trimestre" },
   { valor: "esteSemestre", rotulo: "Este semestre" },
   { valor: "esteAno", rotulo: "Este ano" },
   { valor: "personalizado", rotulo: "Personalizado" }
@@ -120,7 +120,7 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
           return;
         }
 
-        setErro(err.message || "Nao foi possivel carregar a taxa de adesao agora.");
+        setErro(err.message || "Não foi possível carregar a taxa de adesão agora.");
       } finally {
         if (ativo) {
           setCarregando(false);
@@ -176,10 +176,10 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
   return (
     <section aria-labelledby="titulo-taxa-adesao" className="painel-secao" style={{ marginTop: "var(--espaco-xl)" }}>
       <header className="painel-secao__cabecalho" style={{ alignItems: "flex-end", flexWrap: "wrap", gap: "var(--espaco-sm)" }}>
-        <h2 className="painel-secao__titulo" id="titulo-taxa-adesao">Taxa de adesao por curso</h2>
+        <h2 className="painel-secao__titulo" id="titulo-taxa-adesao">Taxa de adesão por curso</h2>
         <div style={{ alignItems: "flex-end", display: "flex", flexWrap: "wrap", gap: "var(--espaco-sm)" }}>
           <div className="campo" style={{ minWidth: "9rem" }}>
-            <label className="campo__rotulo" htmlFor="taxa-adesao-atalho">Periodo</label>
+            <label className="campo__rotulo" htmlFor="taxa-adesao-atalho">Período</label>
             <SelectSimples id="taxa-adesao-atalho" onChange={setAtalho} opcoes={ATALHOS_PERIODO} value={atalho} />
           </div>
           {atalho === "personalizado" ? (
@@ -195,7 +195,7 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
                 />
               </div>
               <div className="campo" style={{ minWidth: 0 }}>
-                <label className="campo__rotulo" htmlFor="taxa-adesao-data-fim">Ate</label>
+                <label className="campo__rotulo" htmlFor="taxa-adesao-data-fim">Até</label>
                 <input
                   className="campo__entrada"
                   id="taxa-adesao-data-fim"
@@ -215,7 +215,7 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
 
       <div className="painel-secao__conteudo">
         {precisaDatasPersonalizadas ? (
-          <p className="texto-vazio">Selecione a data inicial e final do periodo personalizado.</p>
+          <p className="texto-vazio">Selecione a data inicial e final do período personalizado.</p>
         ) : carregando ? (
           <p className="texto-vazio">Carregando...</p>
         ) : erro ? (
@@ -227,10 +227,10 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
           <p className="texto-vazio">Carregando...</p>
         ) : semCursoVinculado ? (
           <EmptyState
-            message={papel === "Coordenador" ? "Nenhum curso vinculado a sua coordenacao." : "Nenhum curso cadastrado ainda."}
+            message={papel === "Coordenador" ? "Nenhum curso vinculado a sua coordenação." : "Nenhum curso cadastrado ainda."}
           />
         ) : semDadosNoPeriodo ? (
-          <EmptyState message="Sem dados no periodo selecionado." />
+          <EmptyState message="Sem dados no período selecionado." />
         ) : (
           <>
             {dados.destaque ? (
@@ -238,14 +238,14 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
                 <CartaoEstatistica
                   corBorda="var(--cor-sucesso)"
                   icone={<MdTrendingUp size={22} />}
-                  rotulo="Curso com mais adesao no periodo"
-                  valor={`${dados.destaque.cursoTitulo} — ${dados.destaque.matriculasConfirmadas} matricula(s)`}
+                  rotulo="Curso com mais adesão no período"
+                  valor={`${dados.destaque.cursoTitulo} — ${dados.destaque.matriculasConfirmadas} inscrição(ões)`}
                 />
               </div>
             ) : null}
 
             <h3 className="admin-grafico-subtitulo" style={{ marginBottom: "var(--espaco-sm)" }}>
-              Ranking por matriculas confirmadas
+              Ranking por inscrições confirmadas
               {ranking.length > MAXIMO_CURSOS_NO_RANKING ? ` (10 primeiros de ${ranking.length})` : ""}
             </h3>
             <ResponsiveContainer height={Math.max(220, rankingExibido.length * 36)} width="100%">
@@ -255,7 +255,7 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
                 <Tooltip
                   contentStyle={ChartTooltipStyle()}
                   cursor={{ fill: "rgba(157,103,255,0.08)" }}
-                  formatter={(valor, _nome, item) => [`${valor} matricula(s)`, item.payload.cursoTitulo]}
+                  formatter={(valor, _nome, item) => [`${valor} inscrição(ões)`, item.payload.cursoTitulo]}
                 />
                 <Bar dataKey="matriculasConfirmadas" maxBarSize={LARGURA_MAXIMA_BARRA_DEITADA} radius={[0, 4, 4, 0]}>
                   {rankingExibido.map((curso, indice) => (
@@ -271,7 +271,7 @@ export default function GraficoTaxaAdesao({ onSessionExpired, papel }) {
             {dadosEvolucao.length > 0 ? (
               <>
                 <h3 className="admin-grafico-subtitulo" style={{ margin: "var(--espaco-lg) 0 var(--espaco-sm)" }}>
-                  Evolucao (top {evolucao.length} curso{evolucao.length > 1 ? "s" : ""})
+                  Evolução (top {evolucao.length} curso{evolucao.length > 1 ? "s" : ""})
                 </h3>
                 <ResponsiveContainer height={240} width="100%">
                   <LineChart data={dadosEvolucao} margin={{ bottom: 0, left: -12, right: 16, top: 8 }}>

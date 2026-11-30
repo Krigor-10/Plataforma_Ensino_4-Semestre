@@ -154,7 +154,7 @@ describe("PainelCursoGestao", () => {
     const onNavigate = vi.fn();
     const { container } = renderPainel({ onNavigate });
 
-    await waitFor(() => expect(container.textContent).toContain("1 conteudo · 1 quiz"));
+    await waitFor(() => expect(container.textContent).toContain("1 conteúdo · 1 quiz"));
 
     expect(screen.queryByText("Quiz arquivado")).not.toBeInTheDocument();
     expect(screen.queryByText("Prova do modulo A")).not.toBeInTheDocument();
@@ -162,7 +162,7 @@ describe("PainelCursoGestao", () => {
     await userEvent.click(screen.getByText("Modulo A"));
     expect(onNavigate).toHaveBeenCalledWith("/app/cursos/10/modulos/1");
 
-    await userEvent.click(screen.getByRole("tab", { name: /Avaliacoes do curso/ }));
+    await userEvent.click(screen.getByRole("tab", { name: /Avaliações do curso/ }));
 
     expect(screen.getByText("Prova do modulo A")).toBeInTheDocument();
     expect(screen.getByText("Prova solta do curso")).toBeInTheDocument();
@@ -176,7 +176,7 @@ describe("PainelCursoGestao", () => {
     renderPainel({ onNavigate });
 
     await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
-    await userEvent.click(screen.getByRole("tab", { name: /Avaliacoes do curso/ }));
+    await userEvent.click(screen.getByRole("tab", { name: /Avaliações do curso/ }));
 
     expect(screen.queryByText("Participantes")).not.toBeInTheDocument();
 
@@ -228,10 +228,10 @@ describe("PainelCursoGestao", () => {
 
     expect(screen.getByText("Modulo A")).toBeInTheDocument();
     expect(screen.getByText("Modulo B")).toBeInTheDocument();
-    expect(screen.getByText("2 conteudos · 1 quiz")).toBeInTheDocument();
+    expect(screen.getByText("2 conteúdos · 1 quiz")).toBeInTheDocument();
     expect(screen.getAllByText("—").length).toBeGreaterThanOrEqual(3);
 
-    await userEvent.click(screen.getByLabelText("Opcoes para Modulo A"));
+    await userEvent.click(screen.getByLabelText("Opções para Modulo A"));
     expect(screen.getByRole("button", { name: "Editar" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Excluir" })).toBeInTheDocument();
   });
@@ -243,7 +243,7 @@ describe("PainelCursoGestao", () => {
 
     await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
 
-    expect(screen.queryByRole("tab", { name: /Avaliacoes do curso/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Avaliações do curso/ })).not.toBeInTheDocument();
   });
 
   test("perfil Admin: Editar curso, Foto de capa e Coordenador ficam no menu Mais acoes; nao mostra Novo modulo nem Encerrar curso", async () => {
@@ -270,7 +270,7 @@ describe("PainelCursoGestao", () => {
     expect(within(menu).getByRole("menuitem", { name: /^Coordenador$/ })).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: /Editar curso/ })).toBeInTheDocument();
     expect(within(menu).getByRole("menuitem", { name: /Professores \(/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Novo modulo/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Novo módulo/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Encerrar curso/ })).not.toBeInTheDocument();
     expect(screen.getByText(/Coordenação: Coordenadora Teste/)).toBeInTheDocument();
     expect(screen.getByText("Curso · Acompanhado")).toBeInTheDocument();
@@ -323,7 +323,7 @@ describe("PainelCursoGestao", () => {
     expect(screen.queryByRole("button", { name: /Foto de capa/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Atribuir coordenador/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Coordenador" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Novo modulo/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Novo módulo/ })).not.toBeInTheDocument();
     // docs/fluxo-coordenador/partes/PARTE-2: titulo/descricao viram texto de
     // venda, editar curso agora e exclusivo do Admin.
     expect(screen.queryByRole("button", { name: /Editar curso/ })).not.toBeInTheDocument();
@@ -355,7 +355,7 @@ describe("PainelCursoGestao - confirmacao ao encerrar e reabrir curso", () => {
 
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText(/10\/01/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/5 alunos matriculados continuam/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/5 alunos inscritos continuam/)).toBeInTheDocument();
     expect(within(dialog).getByText(/Admin é avisado/)).toBeInTheDocument();
     expect(within(dialog).getByText(/reabrir depois/)).toBeInTheDocument();
 
@@ -753,7 +753,7 @@ describe("PainelCursoGestao - tela do modulo (docs/fluxo-coordenador/PROMPT-agen
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith("/app/cursos/10", { replace: true }));
   });
 
-  test("erro ao carregar o modulo mostra mensagem com 'Tentar de novo'", async () => {
+  test("erro ao carregar o modulo mostra mensagem com 'Tentar novamente'", async () => {
     apiRequest.mockImplementation((url) => {
       if (url === "/Cursos/10/desempenho") return Promise.resolve(DESEMPENHO);
       if (url === "/Cursos/10/revisao-conteudo") return Promise.reject(new Error("Falha ao carregar modulo"));
@@ -763,7 +763,7 @@ describe("PainelCursoGestao - tela do modulo (docs/fluxo-coordenador/PROMPT-agen
     renderPainel({ moduloIdSelecionado: 1 });
 
     expect(await screen.findByText("Falha ao carregar modulo")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tentar novamente" })).toBeInTheDocument();
   });
 });
 
@@ -1020,8 +1020,8 @@ describe("PainelCursoGestao - tela da avaliacao (docs/fluxo-coordenador/PROMPT-a
 
     rerender(painelJsx({ avaliacaoIdSelecionada: null }));
 
-    const abaAvaliacoes = await screen.findByRole("tab", { name: /Avaliacoes do curso/ });
+    const abaAvaliacoes = await screen.findByRole("tab", { name: /Avaliações do curso/ });
     expect(abaAvaliacoes).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: /^Modulos/ })).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByRole("tab", { name: /^Módulos/ })).toHaveAttribute("aria-selected", "false");
   });
 });

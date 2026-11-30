@@ -360,7 +360,7 @@ export default function TelaModuloGestaoProfessor({
     if (contagem.excluidos > 0) partes.push(`${contagem.excluidos} excluído${contagem.excluidos === 1 ? "" : "s"}`);
     if (contagem.arquivados > 0) partes.push(`${contagem.arquivados} arquivado${contagem.arquivados === 1 ? "" : "s"}`);
     if (contagem.publicados > 0) partes.push(`${contagem.publicados} publicado${contagem.publicados === 1 ? "" : "s"}`);
-    if (contagem.rascunhos > 0) partes.push(`${contagem.rascunhos} voltou pra rascunho`);
+    if (contagem.rascunhos > 0) partes.push(`${contagem.rascunhos} voltou para rascunho`);
     if (contagem.ignorados > 0) partes.push(`${contagem.ignorados} já estava nesse status`);
     if (falhas.length > 0) partes.push(`${falhas.length} falhou`);
     mostrarToast(partes.length > 0 ? partes.join(", ") : "Nada para fazer.", falhas.length > 0 ? "aviso" : "sucesso");
@@ -575,7 +575,7 @@ export default function TelaModuloGestaoProfessor({
               </Botao>
             ) : null}
             <Botao className="atividades-curso__adicionar--quiz" onClick={() => onGerenciarQuizModulo(moduloAtual)} tamanho="pequeno">
-              <TbPlus aria-hidden="true" size={13} /> Adicionar Quiz
+              <TbPlus aria-hidden="true" size={13} /> Adicionar quiz
             </Botao>
             <Botao onClick={() => onNovoConteudo(moduloAtual.id)} tamanho="pequeno" variante="primario">
               <TbPlus aria-hidden="true" size={13} /> Novo conteúdo

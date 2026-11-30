@@ -145,14 +145,14 @@ export default function App() {
   let content;
 
   if (!sessionReady && route.kind === "app") {
-    content = <RouteGate title="Preparando o acesso" text="Verificando sua sessao." />;
+    content = <RouteGate title="Preparando o acesso" text="Verificando sua sessão." />;
   } else if (route.kind === "app" && !session.user) {
     content = <RouteGate title="Preparando o acesso" text="Abrindo a tela de login da CodeRyse." />;
   } else if (
     session.user &&
     (route.kind === "login" || route.kind === "cadastro" || route.kind === "esqueci-senha" || route.kind === "redefinir-senha")
   ) {
-    content = <RouteGate title="Voltando ao painel" text="Sua sessao ja esta ativa no ambiente React." />;
+    content = <RouteGate title="Voltando ao painel" text="Sua sessão já está ativa no ambiente React." />;
   } else if (route.kind === "login") {
     content = (
       <LoginScreen

@@ -69,7 +69,7 @@ export default function HeaderGlobal({ notificacoesVersao, onAbrirBusca, onAbrir
         </TouchableOpacity>
       </View>
       <View style={estilos.acoes}>
-        <TouchableOpacity accessibilityHint="Abre a busca de cursos, conteudos e avaliacoes" accessibilityLabel="Buscar" accessibilityRole="button" onPress={onAbrirBusca} style={estilos.botao}>
+        <TouchableOpacity accessibilityHint="Abre a busca de cursos, conteúdos e avaliações" accessibilityLabel="Buscar" accessibilityRole="button" onPress={onAbrirBusca} style={estilos.botao}>
           <Ionicons color={cores.textoSuave} name="search-outline" size={22} />
         </TouchableOpacity>
         <TouchableOpacity accessibilityHint="Abre a lista de notificações" accessibilityLabel="Notificações" accessibilityRole="button" onPress={onAbrirNotificacoes} style={estilos.botao}>

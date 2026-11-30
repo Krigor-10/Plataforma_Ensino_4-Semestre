@@ -7,7 +7,7 @@ import { ROUTES } from "../../lib/routes.js";
 // (jest)" do prompt.
 
 // useReducedMotion: true pra este arquivo (nao false, como nos outros
-// testes de tela) - evita que fireEvent.press no botao "Continuar aula"
+// testes de tela) - evita que fireEvent.press no botao "Continuar conteúdo"
 // dispare Animated.timing(...).start() de verdade (react-native puro, nao
 // reanimated - useReducedMotion so controla o "if" no HomeScreen.jsx), que
 // deixava callbacks pendentes vazando entre testes ("overlapping act()
@@ -122,7 +122,7 @@ describe("HomeScreen - estilo da referencia", () => {
     expect(screen.getByText("Módulo 1 · APIs e Integração")).toBeTruthy();
     expect(screen.getByText("35% concluído")).toBeTruthy();
 
-    await fireEvent.press(screen.getByLabelText("Continuar aula"));
+    await fireEvent.press(screen.getByLabelText("Continuar conteúdo"));
 
     expect(onAbrirAba).toHaveBeenCalledWith(ROUTES.CONTEUDOS, { cursoId: 10 });
   });

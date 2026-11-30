@@ -71,7 +71,7 @@ export default function ModaisModulo({
       {formularioAberto ? (
         <Modal
           onFechar={onFecharFormulario}
-          titulo={moduloEmEdicaoId ? "Editar modulo" : "Novo modulo"}
+          titulo={moduloEmEdicaoId ? "Editar módulo" : "Novo módulo"}
           rodape={
             <footer className="modal-rodape">
               <Botao disabled={salvando} onClick={onFecharFormulario} type="button" variante="perigo">
@@ -100,21 +100,21 @@ export default function ModaisModulo({
               )}
             </div>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="modulo-titulo">Titulo *</label>
+              <label className="campo__rotulo" htmlFor="modulo-titulo">Título *</label>
               <input
                 autoComplete="off"
                 className="campo__entrada"
                 id="modulo-titulo"
                 maxLength={150}
                 onChange={(event) => setDadosFormulario((atual) => ({ ...atual, titulo: event.target.value }))}
-                placeholder="Ex: Fundamentos de Programacao"
+                placeholder="Ex: Fundamentos de Programação"
                 type="text"
                 value={dadosFormulario.titulo}
               />
             </div>
             {moduloEmEdicaoId && !cursoFixo ? (
               <p className="texto-mudo" style={{ fontSize: "0.8rem" }}>
-                O curso fica travado durante a edicao porque a API atual permite atualizar apenas o titulo do modulo.
+                O curso fica travado durante a edição porque a API atual permite atualizar apenas o título do módulo.
               </p>
             ) : null}
             {mensagemFormulario.message ? <InlineMessage tone={mensagemFormulario.tone}>{mensagemFormulario.message}</InlineMessage> : null}

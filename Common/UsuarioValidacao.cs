@@ -19,17 +19,17 @@ public static class UsuarioValidacao
 
         if (EhSequenciaRepetida(cpfNormalizado))
         {
-            throw new ArgumentException("CPF invalido: todos os digitos sao iguais.");
+            throw new ArgumentException("CPF inválido: todos os dígitos são iguais.");
         }
 
         if (await context.Usuarios.AnyAsync(usuario => usuario.Email.ToLower() == emailNormalizado && usuario.Id != excludingId))
         {
-            throw new ArgumentException("Ja existe um usuario com este e-mail.");
+            throw new ArgumentException("Já existe um usuário com este e-mail.");
         }
 
         if (await context.Usuarios.AnyAsync(usuario => usuario.Cpf == cpfNormalizado && usuario.Id != excludingId))
         {
-            throw new ArgumentException("Ja existe um usuario com este CPF.");
+            throw new ArgumentException("Já existe um usuário com este CPF.");
         }
 
         return (emailNormalizado, cpfNormalizado);

@@ -63,11 +63,11 @@ public class CertificadoService : ICertificadoService
     public async Task<Matricula> EmitirCertificadoAsync(int alunoId, int matriculaId)
     {
         var matricula = await ObterMatriculaComDetalhesAsync(m => m.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         if (matricula.AlunoId != alunoId)
         {
-            throw new KeyNotFoundException("Matricula nao encontrada.");
+            throw new KeyNotFoundException("Inscrição não encontrada.");
         }
 
         var pendencias = await ObterPendenciasAsync(matricula);
@@ -393,7 +393,7 @@ public class CertificadoService : ICertificadoService
 
         if (matricula.Status != StatusMatricula.Aprovada)
         {
-            const string mensagem = "A matrícula ainda não foi aprovada.";
+            const string mensagem = "A inscrição ainda não foi aprovada.";
             pendencias.Add(new Pendencia(mensagem, () => new ArgumentException(mensagem)));
         }
 
@@ -500,7 +500,7 @@ public class CertificadoService : ICertificadoService
 
         if (matricula.Status != StatusMatricula.Aprovada)
         {
-            const string mensagem = "A matrícula ainda não foi aprovada.";
+            const string mensagem = "A inscrição ainda não foi aprovada.";
             return new List<Pendencia> { new(mensagem, () => new ArgumentException(mensagem)) };
         }
 
@@ -525,7 +525,7 @@ public class CertificadoService : ICertificadoService
             .Include(m => m.Aluno)
             .Include(m => m.Curso)
             .FirstOrDefaultAsync(m => m.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         matricula.RevogarCertificado(adminId, motivo);
         await _context.SaveChangesAsync();
@@ -544,7 +544,7 @@ public class CertificadoService : ICertificadoService
 
         if (matricula is null || matricula.CertificadoEmitidoEm is null)
         {
-            throw new KeyNotFoundException("Certificado nao encontrado.");
+            throw new KeyNotFoundException("Certificado não encontrado.");
         }
 
         return matricula;

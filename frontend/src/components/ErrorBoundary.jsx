@@ -21,7 +21,7 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     // eslint-disable-next-line no-console
-    console.error("Erro nao tratado capturado pelo ErrorBoundary:", error, info);
+    console.error("Erro não tratado capturado pelo ErrorBoundary:", error, info);
   }
 
   render() {
@@ -34,9 +34,9 @@ export default class ErrorBoundary extends Component {
         <section className="route-gate__card">
           <TbAlertTriangle aria-hidden="true" color="#ef4444" size={40} />
           <h1>Algo deu errado</h1>
-          <p>Encontramos um erro inesperado nesta tela. Recarregar a pagina costuma resolver.</p>
+          <p>Encontramos um erro inesperado nesta tela. Recarregar a página costuma resolver.</p>
           <Botao onClick={() => window.location.reload()} variante="primario">
-            Recarregar pagina
+            Recarregar página
           </Botao>
         </section>
       </div>

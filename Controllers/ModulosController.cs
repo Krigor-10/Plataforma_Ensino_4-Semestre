@@ -41,7 +41,7 @@ public class ModulosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var modulos = await _moduloService.ListarModulosPorProfessorAsync(professorId.Value);
@@ -174,5 +174,5 @@ public class ModulosController : ControllerBase
     private bool UsuarioAtualPodeAcessarAluno(int alunoId) => User.PodeAcessarAluno(alunoId);
 
     private ObjectResult MensagemAcessoNegado() =>
-        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Voce nao tem permissao para gerenciar este modulo." });
+        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Você não tem permissão para gerenciar este módulo." });
 }

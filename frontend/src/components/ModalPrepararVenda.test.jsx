@@ -53,7 +53,7 @@ describe("ModalPrepararVenda - conversao", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Gratuito" }));
 
-    expect(screen.queryByLabelText(/Preco/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Preço/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Publicar no catálogo/ }));
 
     await waitFor(() => expect(onSalvo).toHaveBeenCalled());

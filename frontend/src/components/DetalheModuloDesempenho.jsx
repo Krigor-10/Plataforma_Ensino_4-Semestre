@@ -49,7 +49,7 @@ export default function DetalheModuloDesempenho({ contextoCoordenador = false, m
         <div className="atividades-curso__metrica">
           {contextoCoordenador
             ? `${material.alunosConcluiram || 0} aluno${material.alunosConcluiram === 1 ? "" : "s"} concluiram · ${formatPercent(material.percentualConclusao)}`
-            : `${formatPercent(material.percentualConclusao)} concluido`}
+            : `${formatPercent(material.percentualConclusao)} concluído`}
         </div>
       </div>
     </li>
@@ -74,7 +74,7 @@ export default function DetalheModuloDesempenho({ contextoCoordenador = false, m
           </p>
         </div>
         <div className="atividades-curso__metrica">
-          {avaliacao.totalParticipantes} participante{avaliacao.totalParticipantes === 1 ? "" : "s"} · Media {formatGrade(avaliacao.mediaNota)}
+          {avaliacao.totalParticipantes} participante{avaliacao.totalParticipantes === 1 ? "" : "s"} · Média {formatGrade(avaliacao.mediaNota)}
         </div>
       </div>
     </li>
@@ -88,23 +88,23 @@ export default function DetalheModuloDesempenho({ contextoCoordenador = false, m
           <dd>{formatPercent(modulo.progressoMedio)}</dd>
         </div>
         <div className="lista-detalhes__item">
-          <dt>Conclusao</dt>
+          <dt>Conclusão</dt>
           <dd>{formatPercent(modulo.percentualConclusao)}</dd>
         </div>
         <div className="lista-detalhes__item">
-          <dt>Desempenho medio</dt>
+          <dt>Desempenho médio</dt>
           <dd>{formatGrade(modulo.desempenhoMedio)}</dd>
         </div>
       </dl>
 
       {semItens ? (
-        <p className="texto-vazio" role="status">Nenhum material ou avaliacao cadastrado neste modulo ainda.</p>
+        <p className="texto-vazio" role="status">Nenhum conteúdo ou avaliação cadastrado neste módulo ainda.</p>
       ) : separarGrupos ? (
         <>
           {itensMateriais.length > 0 ? (
             <>
-              <p className="atividades-curso__meta conteudos-modulo__descricao">Conteudos</p>
-              <ul aria-label={`Conteudos de ${modulo.titulo}`} className="atividades-curso__lista" role="list">
+              <p className="atividades-curso__meta conteudos-modulo__descricao">Conteúdos</p>
+              <ul aria-label={`Conteúdos de ${modulo.titulo}`} className="atividades-curso__lista" role="list">
                 {itensMateriais}
               </ul>
             </>
@@ -119,7 +119,7 @@ export default function DetalheModuloDesempenho({ contextoCoordenador = false, m
           ) : null}
         </>
       ) : (
-        <ul aria-label={`Materiais e avaliacoes de ${modulo.titulo}`} className="atividades-curso__lista" role="list">
+        <ul aria-label={`Conteúdos e avaliações de ${modulo.titulo}`} className="atividades-curso__lista" role="list">
           {itensMateriais}
           {itensAvaliacoes}
         </ul>

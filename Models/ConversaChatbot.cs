@@ -29,7 +29,7 @@ public class ConversaChatbot
     {
         if (alunoId <= 0)
         {
-            throw new ArgumentException("O aluno informado e invalido.");
+            throw new ArgumentException("O aluno informado é inválido.");
         }
 
         var agora = DateTime.UtcNow;

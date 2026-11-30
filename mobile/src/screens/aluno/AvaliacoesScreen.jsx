@@ -255,12 +255,12 @@ export default function AvaliacoesScreen({ onRecarregar, onSessionExpired, snaps
             : { ...(TONE_VISUAL[disponibilidade.tone] || TONE_VISUAL.aviso), rotulo: disponibilidade.label };
 
     const partesLinha2 = [
-      `${avaliacao.totalQuestoes} questõe${avaliacao.totalQuestoes === 1 ? "" : "s"}`,
+      `${avaliacao.totalQuestoes} ${avaliacao.totalQuestoes === 1 ? "questão" : "questões"}`,
       `${tentativasRealizadas}/${tentativasPermitidas} tentativas`,
       avaliacao.tempoLimiteMinutos > 0 ? `${avaliacao.tempoLimiteMinutos} min` : null
     ].filter(Boolean);
 
-    const rotuloBotaoAcao = emAndamento ? "▶ Continuar" : tentativasRealizadas > 0 ? "Tentar de novo" : "▶ Iniciar avaliação";
+    const rotuloBotaoAcao = emAndamento ? "▶ Continuar" : tentativasRealizadas > 0 ? "Tentar novamente" : "▶ Iniciar avaliação";
 
     const visualTipo = obterVisualTipoAvaliacao(avaliacao.tipoAvaliacao);
 

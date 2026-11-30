@@ -74,7 +74,7 @@ public static class ChatbotPromptBuilder
 
         if (!File.Exists(caminhoCompleto))
         {
-            throw new InvalidOperationException("Base de conhecimento do Assistente CodeRyse nao encontrada.");
+            throw new InvalidOperationException("Base de conhecimento do Assistente CodeRyse não encontrada.");
         }
 
         var ultimaEscrita = File.GetLastWriteTimeUtc(caminhoCompleto);

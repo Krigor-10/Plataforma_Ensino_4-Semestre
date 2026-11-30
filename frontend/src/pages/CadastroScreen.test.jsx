@@ -38,7 +38,7 @@ describe("CadastroScreen", () => {
     render(<CadastroScreen isDemoMode={false} onNavigate={vi.fn()} cursoId={null} />);
 
     await waitFor(() => expect(screen.getByLabelText("Curso desejado")).toBeDisabled());
-    expect(screen.getByText(/nao ha cursos disponiveis para matricula/i)).toBeInTheDocument();
+    expect(screen.getByText(/não há cursos disponíveis para inscrição/i)).toBeInTheDocument();
     // O restante do formulario continua utilizavel.
     expect(screen.getByLabelText("Nome completo")).toBeEnabled();
   });
@@ -70,7 +70,7 @@ describe("CadastroScreen", () => {
 
     await waitFor(() => expect(screen.getByText("Falha ao carregar cursos")).toBeInTheDocument());
 
-    await usuario.click(screen.getByRole("button", { name: "Proximo" }));
+    await usuario.click(screen.getByRole("button", { name: "Próximo" }));
 
     expect(screen.getByText("Falha ao carregar cursos")).toBeInTheDocument();
     expect(screen.getAllByText("Preencha todos os campos desta etapa antes de continuar.").length).toBeGreaterThan(0);

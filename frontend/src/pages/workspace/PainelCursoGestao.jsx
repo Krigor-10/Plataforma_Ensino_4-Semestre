@@ -152,7 +152,7 @@ export default function PainelCursoGestao({
           return;
         }
 
-        setErroDesempenho(err.message || "Nao foi possivel carregar o desempenho do curso agora.");
+        setErroDesempenho(err.message || "Não foi possível carregar o desempenho do curso agora.");
       });
 
     return () => {
@@ -225,7 +225,7 @@ export default function PainelCursoGestao({
           return;
         }
 
-        setErroRevisaoConteudo(err.message || "Nao foi possivel carregar o conteudo do modulo agora.");
+        setErroRevisaoConteudo(err.message || "Não foi possível carregar o conteúdo do módulo agora.");
       })
       .finally(() => setCarregandoRevisaoConteudo(false));
   }
@@ -776,7 +776,7 @@ export default function PainelCursoGestao({
       />
 
       <nav
-        aria-label="Secoes do curso"
+        aria-label="Seções do curso"
         className={`abas-matriculas${abasTemConteudoEscondido ? " abas-matriculas--mais-a-direita" : ""}`}
         ref={refAbas}
         role="tablist"
@@ -788,7 +788,7 @@ export default function PainelCursoGestao({
           role="tab"
           type="button"
         >
-          Modulos <span className="abas-matriculas__contagem">{modulosOrdenados.length}</span>
+          Módulos <span className="abas-matriculas__contagem">{modulosOrdenados.length}</span>
         </button>
         {mostrarAbaAvaliacoes ? (
           <button
@@ -798,13 +798,13 @@ export default function PainelCursoGestao({
             role="tab"
             type="button"
           >
-            Avaliacoes do curso <span className="abas-matriculas__contagem">{avaliacoesDoCurso.length}</span>
+            Avaliações do curso <span className="abas-matriculas__contagem">{avaliacoesDoCurso.length}</span>
           </button>
         ) : null}
       </nav>
 
       {abaAtiva === "modulos" ? (
-        <div aria-label="Modulos do curso" role="tabpanel">
+        <div aria-label="Módulos do curso" role="tabpanel">
           {modulosOrdenados.length === 0 ? (
             <EmptyState
               icone={<TbBooks size={26} />}
@@ -831,7 +831,7 @@ export default function PainelCursoGestao({
                             <NumeroModulo indice={indice} />
                             <span className="conteudos-modulo__titulo">{modulo.titulo}</span>
                             <span className="conteudos-modulo__contagem">
-                              {totalConteudos} conteudo{totalConteudos === 1 ? "" : "s"} · {totalQuizzes} quiz{totalQuizzes === 1 ? "" : "zes"}
+                              {totalConteudos} conteúdo{totalConteudos === 1 ? "" : "s"} · {totalQuizzes} quiz{totalQuizzes === 1 ? "" : "zes"}
                             </span>
                           </div>
                           <div className="conteudos-modulo__progresso-wrapper" style={{ minWidth: "8rem" }}>
@@ -845,7 +845,7 @@ export default function PainelCursoGestao({
                         <button
                           aria-expanded={menuAbertoId === modulo.id}
                           aria-haspopup="true"
-                          aria-label={`Opcoes para ${modulo.titulo}`}
+                          aria-label={`Opções para ${modulo.titulo}`}
                           className="menu-contexto__botao"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -878,7 +878,7 @@ export default function PainelCursoGestao({
           )}
         </div>
       ) : (
-        <div aria-label="Avaliacoes do curso" role="tabpanel">
+        <div aria-label="Avaliações do curso" role="tabpanel">
           <div className="atividades-curso__lista-modulos">
             {avaliacoesDoCurso.map((avaliacao, indice) => (
               <section className="conteudos-modulo conteudos-modulo--cartao" key={`avaliacao-curso-${avaliacao.avaliacaoId}`}>
@@ -893,7 +893,7 @@ export default function PainelCursoGestao({
                         <span aria-hidden="true" className="conteudos-modulo__icone conteudos-modulo__icone--caixa">
                           <TbTrophy size="1.15rem" />
                         </span>
-                        <span className="conteudos-modulo__eyebrow">Avaliacao {String(indice + 1).padStart(2, "0")}</span>
+                        <span className="conteudos-modulo__eyebrow">Avaliação {String(indice + 1).padStart(2, "0")}</span>
                         <span className="conteudos-modulo__titulo">{avaliacao.titulo}</span>
                       </div>
                       <span className="atividades-curso__metrica">
@@ -940,7 +940,7 @@ export default function PainelCursoGestao({
           <p className="texto-confirmacao-exclusao">
             {confirmacaoCatalogo === "publicar"
               ? "O curso fica visível no catálogo para novos alunos e o conteúdo fica travado para edição."
-              : "O curso some do catálogo para quem ainda não tem matrícula. Quem já tem continua estudando normalmente."}
+              : "O curso some do catálogo para quem ainda não tem inscrição. Quem já tem continua estudando normalmente."}
           </p>
         </Modal>
       ) : null}
@@ -990,8 +990,8 @@ export default function PainelCursoGestao({
                 <TbCircleCheck aria-hidden="true" className="lista-consequencias__icone" size={18} />
                 <p className="lista-consequencias__texto">
                   {desempenho
-                    ? <>Os <strong>{desempenho.totalAlunos} alunos matriculados continuam</strong> estudando e podem pedir o certificado.</>
-                    : <>Os <strong>alunos matriculados continuam</strong> estudando e podem pedir o certificado.</>}
+                    ? <>Os <strong>{desempenho.totalAlunos} alunos inscritos continuam</strong> estudando e podem pedir o certificado.</>
+                    : <>Os <strong>alunos inscritos continuam</strong> estudando e podem pedir o certificado.</>}
                 </p>
               </li>
             )}
@@ -999,7 +999,7 @@ export default function PainelCursoGestao({
             <li className="lista-consequencias__item">
               <TbLock aria-hidden="true" className="lista-consequencias__icone" size={18} />
               <p className="lista-consequencias__texto">
-                Materiais, quizzes e módulos ficam <strong>travados</strong> para edição.
+                Conteúdos, quizzes e módulos ficam <strong>travados</strong> para edição.
               </p>
             </li>
 

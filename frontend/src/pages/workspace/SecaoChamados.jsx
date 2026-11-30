@@ -54,7 +54,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
         return;
       }
 
-      setErro(err.message || "Nao foi possivel carregar os chamados agora.");
+      setErro(err.message || "Não foi possível carregar os chamados agora.");
     } finally {
       setCarregando(false);
     }
@@ -113,7 +113,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel enviar a resposta agora.", "erro");
+      mostrarToast(err.message || "Não foi possível enviar a resposta agora.", "erro");
     } finally {
       setEnviandoResposta(false);
     }
@@ -136,7 +136,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel resolver o chamado agora.", "erro");
+      mostrarToast(err.message || "Não foi possível resolver o chamado agora.", "erro");
     } finally {
       setResolvendo(false);
     }
@@ -155,7 +155,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
           <p className="cabecalho-pagina__subtitulo">
             {ehAdmin
               ? "Todos os chamados abertos pelos alunos pelo Assistente CodeRyse."
-              : "Chamados encaminhados para os cursos que voce coordena."}
+              : "Chamados encaminhados para os cursos que você coordena."}
           </p>
         </div>
         {ehAdmin ? (

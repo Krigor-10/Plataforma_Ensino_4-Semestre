@@ -16,7 +16,7 @@ public class UsuarioValidacaoTests
         var excecao = await Assert.ThrowsAsync<ArgumentException>(() =>
             UsuarioValidacao.NormalizarEGarantirDisponivelAsync(context, "pessoa@teste.local", cpfComDigitosIguais));
 
-        Assert.Contains("digitos sao iguais", excecao.Message);
+        Assert.Contains("dígitos são iguais", excecao.Message);
     }
 
     [Fact]

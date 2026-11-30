@@ -37,7 +37,7 @@ public class UsuarioService : IUsuarioService
         var emailEmUso = await _context.Usuarios.AnyAsync(u => u.Email.ToLower() == emailNormalizado && u.Id != usuarioId);
         if (emailEmUso)
         {
-            throw new ArgumentException("Ja existe um usuario com este e-mail.");
+            throw new ArgumentException("Já existe um usuário com este e-mail.");
         }
 
         usuario.AlterarDados(

@@ -260,15 +260,15 @@ export function SecaoCursos({
 
     return proximosCursos.filter((curso) => {
       const coordenador = curso.coordenadorId ? coordenadorPorId.get(curso.coordenadorId) : null;
-      const coordenacao = coordenador?.nome || (curso.coordenadorId ? `Usuario #${curso.coordenadorId}` : "Nao atribuida");
+      const coordenacao = coordenador?.nome || (curso.coordenadorId ? `Usuário #${curso.coordenadorId}` : "Não atribuida");
       const resumo = resumoPorCursoId.get(curso.id) || { modulos: 0, matriculas: 0 };
       const campos = [
         curso.codigoRegistro,
         curso.titulo,
         curso.descricao,
         coordenacao,
-        `${resumo.modulos} modulos`,
-        `${resumo.matriculas} matriculas`
+        `${resumo.modulos} módulos`,
+        `${resumo.matriculas} inscrições`
       ];
 
       return campos.some((campo) => normalizarBusca(campo).includes(termoBusca));
@@ -361,7 +361,7 @@ export function SecaoCursos({
         return;
       }
 
-      setMensagemCoordenadorCurso({ tone: "error", message: err.message || "Nao foi possivel atribuir o coordenador agora." });
+      setMensagemCoordenadorCurso({ tone: "error", message: err.message || "Não foi possível atribuir o coordenador agora." });
     } finally {
       setSalvandoCoordenadorCurso(false);
     }
@@ -396,19 +396,19 @@ export function SecaoCursos({
       curso,
       "encerrar",
       "Curso encerrado com sucesso.",
-      "Nao foi possivel encerrar o curso agora.",
+      "Não foi possível encerrar o curso agora.",
       avaliacao ? { avaliacao } : undefined
     );
 
   const reabrirCurso = (curso) =>
-    executarAcaoCurso(curso, "reabrir", "Curso reaberto com sucesso.", "Nao foi possivel reabrir o curso agora.");
+    executarAcaoCurso(curso, "reabrir", "Curso reaberto com sucesso.", "Não foi possível reabrir o curso agora.");
 
   const devolverAoProfessor = (curso, motivo, avaliacao) =>
     executarAcaoCurso(
       curso,
       "devolver-ao-professor",
       "Curso devolvido ao professor para ajustes.",
-      "Nao foi possivel devolver o curso agora.",
+      "Não foi possível devolver o curso agora.",
       { motivo: motivo || undefined, avaliacao: avaliacao || undefined }
     );
 
@@ -443,7 +443,7 @@ export function SecaoCursos({
     const preco = ehGratuitoNaEdicao ? 0 : Number(dadosEdicaoCurso.preco);
 
     if (!dadosEdicaoCurso.titulo.trim()) {
-      setMensagemEdicao({ tone: "error", message: "Informe o titulo do curso." });
+      setMensagemEdicao({ tone: "error", message: "Informe o título do curso." });
       return;
     }
 
@@ -476,7 +476,7 @@ export function SecaoCursos({
         return;
       }
 
-      setMensagemEdicao({ tone: "error", message: err.message || "Nao foi possivel salvar o curso agora." });
+      setMensagemEdicao({ tone: "error", message: err.message || "Não foi possível salvar o curso agora." });
     } finally {
       setSalvandoEdicao(false);
     }
@@ -507,7 +507,7 @@ export function SecaoCursos({
     const preco = Number(dadosCriacaoCurso.modeloCurso) === 1 ? 0 : Number(dadosCriacaoCurso.preco || 0);
 
     if (!dadosCriacaoCurso.titulo.trim()) {
-      setMensagemCriacao({ tone: "error", message: "Informe o titulo do curso." });
+      setMensagemCriacao({ tone: "error", message: "Informe o título do curso." });
       return;
     }
 
@@ -540,7 +540,7 @@ export function SecaoCursos({
         return;
       }
 
-      setMensagemCriacao({ tone: "error", message: err.message || "Nao foi possivel criar o curso agora." });
+      setMensagemCriacao({ tone: "error", message: err.message || "Não foi possível criar o curso agora." });
     } finally {
       setSalvandoCriacao(false);
     }
@@ -604,7 +604,7 @@ export function SecaoCursos({
         return;
       }
 
-      setMensagemImagem({ tone: "error", message: err.message || "Nao foi possivel enviar a imagem agora." });
+      setMensagemImagem({ tone: "error", message: err.message || "Não foi possível enviar a imagem agora." });
     } finally {
       setEnviandoImagem(false);
     }
@@ -642,26 +642,26 @@ export function SecaoCursos({
         >
           <form className="formulario-modal" id="form-novo-curso" onSubmit={salvarNovoCurso}>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="novo-curso-titulo">Titulo *</label>
+              <label className="campo__rotulo" htmlFor="novo-curso-titulo">Título *</label>
               <input autoComplete="off" className="campo__entrada" disabled={salvandoCriacao} id="novo-curso-titulo" maxLength={150} name="titulo" onChange={atualizarCampoCriacaoCurso} value={dadosCriacaoCurso.titulo} />
             </div>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="novo-curso-descricao">Descricao</label>
+              <label className="campo__rotulo" htmlFor="novo-curso-descricao">Descrição</label>
               <textarea className="campo__entrada" disabled={salvandoCriacao} id="novo-curso-descricao" maxLength={1000} name="descricao" onChange={atualizarCampoCriacaoCurso} rows={4} value={dadosCriacaoCurso.descricao} />
             </div>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="novo-curso-preco">Preco (R$) *</label>
+              <label className="campo__rotulo" htmlFor="novo-curso-preco">Preço (R$) *</label>
               <input className="campo__entrada" disabled={salvandoCriacao || Number(dadosCriacaoCurso.modeloCurso) === 1} id="novo-curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoCriacaoCurso} step="0.01" type="number" value={Number(dadosCriacaoCurso.modeloCurso) === 1 ? "0" : dadosCriacaoCurso.preco} />
-              {Number(dadosCriacaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito nao tem preco.</p> : null}
+              {Number(dadosCriacaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito não tem preço.</p> : null}
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="novo-curso-modelo">Modelo de curso *</label>
               <select className="campo__entrada" disabled={salvandoCriacao} id="novo-curso-modelo" name="modeloCurso" onChange={atualizarCampoCriacaoCurso} value={dadosCriacaoCurso.modeloCurso}>
-                <option value={1}>Gratuito (conteudo pronto)</option>
+                <option value={1}>Gratuito (conteúdo pronto)</option>
                 <option value={2}>Pago (pacote pronto)</option>
                 <option value={3}>Acompanhado (professor libera aos poucos)</option>
               </select>
-              <p className="campo__ajuda">Acompanhado precisa ser concluido pelo professor e encerrado pelo coordenador antes de liberar certificados.</p>
+              <p className="campo__ajuda">Acompanhado precisa ser concluído pelo professor e encerrado pelo coordenador antes de liberar certificados.</p>
             </div>
 
             {mensagemCriacao.message ? <InlineMessage tone={mensagemCriacao.tone}>{mensagemCriacao.message}</InlineMessage> : null}
@@ -679,34 +679,34 @@ export function SecaoCursos({
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={salvandoEdicao} form="form-editar-curso" type="submit" variante="primario">
-                <MdSave aria-hidden="true" size={17} /> {salvandoEdicao ? "Salvando..." : "Salvar alteracoes"}
+                <MdSave aria-hidden="true" size={17} /> {salvandoEdicao ? "Salvando..." : "Salvar alterações"}
               </Botao>
             </footer>
           }
         >
           <form className="formulario-modal" id="form-editar-curso" onSubmit={salvarEdicaoCurso}>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="curso-titulo">Titulo *</label>
+              <label className="campo__rotulo" htmlFor="curso-titulo">Título *</label>
               <input className="campo__entrada" disabled={salvandoEdicao} id="curso-titulo" maxLength={150} name="titulo" onChange={atualizarCampoEdicao} value={dadosEdicaoCurso.titulo} />
             </div>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="curso-descricao">Descricao</label>
+              <label className="campo__rotulo" htmlFor="curso-descricao">Descrição</label>
               <textarea className="campo__entrada" disabled={salvandoEdicao} id="curso-descricao" maxLength={1000} name="descricao" onChange={atualizarCampoEdicao} rows={4} value={dadosEdicaoCurso.descricao} />
             </div>
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="curso-preco">Preco (R$) *</label>
+              <label className="campo__rotulo" htmlFor="curso-preco">Preço (R$) *</label>
               <input className="campo__entrada" disabled={salvandoEdicao || Number(dadosEdicaoCurso.modeloCurso) === 1} id="curso-preco" inputMode="decimal" min={0} name="preco" onChange={atualizarCampoEdicao} step="0.01" type="number" value={Number(dadosEdicaoCurso.modeloCurso) === 1 ? "0" : dadosEdicaoCurso.preco} />
-              {Number(dadosEdicaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito nao tem preco.</p> : null}
+              {Number(dadosEdicaoCurso.modeloCurso) === 1 ? <p className="campo__ajuda">Curso Gratuito não tem preço.</p> : null}
             </div>
             <div className="campo">
               <label className="campo__rotulo" htmlFor="curso-modelo">Modelo de curso *</label>
               <select className="campo__entrada" disabled={salvandoEdicao || !cursoEmMontagem(cursoParaEditar)} id="curso-modelo" name="modeloCurso" onChange={atualizarCampoEdicao} value={dadosEdicaoCurso.modeloCurso}>
-                <option value={1}>Gratuito (conteudo pronto)</option>
+                <option value={1}>Gratuito (conteúdo pronto)</option>
                 <option value={2}>Pago (pacote pronto)</option>
                 <option value={3}>Acompanhado (professor libera aos poucos)</option>
               </select>
               {!cursoEmMontagem(cursoParaEditar) ? (
-                <p className="campo__ajuda">O modelo so muda enquanto o curso esta em montagem. Depois de concluido, encerrado ou publicado, use "Preparar para venda" para converter.</p>
+                <p className="campo__ajuda">O modelo só muda enquanto o curso está em montagem. Depois de concluído, encerrado ou publicado, use "Preparar para venda" para converter.</p>
               ) : null}
             </div>
 
@@ -828,7 +828,7 @@ export function SecaoCursos({
                 : "Cursos ativos da sua coordenação."
               : ehAdmin
                 ? "Todos os cursos cadastrados na plataforma."
-                : "Catalogo academico reutilizado na home publica e no ambiente autenticado."}
+                : "Catálogo acadêmico reutilizado na home pública e no ambiente autenticado."}
           </p>
         </div>
 
@@ -952,7 +952,7 @@ export function SecaoCursos({
       {ehCoordenador ? (
         <div className="linha-abas-status">
           <nav
-            aria-label="Situacao dos cursos"
+            aria-label="Situação dos cursos"
             className={`abas-matriculas${abasCursosTemConteudoEscondido ? " abas-matriculas--mais-a-direita" : ""}`}
             ref={refAbasCursos}
             role="tablist"
@@ -995,7 +995,7 @@ export function SecaoCursos({
 
       {cursosFiltrados.length === 0 ? (
         <p className="texto-vazio texto-vazio--central" role="status">
-          {temFiltroAtivo ? "Nenhum curso encontrado com os filtros aplicados." : ehCoordenador ? "Nenhum curso ativo sob sua coordenacao." : "Nenhum curso encontrado."}
+          {temFiltroAtivo ? "Nenhum curso encontrado com os filtros aplicados." : ehCoordenador ? "Nenhum curso ativo sob sua coordenação." : "Nenhum curso encontrado."}
         </p>
       ) : (
         <ul aria-label="Cursos" className={`catalogo-grade${ehCoordenador ? " catalogo-grade--relevo" : ""}`} role="list">
@@ -1055,11 +1055,11 @@ export function SecaoCursos({
                       </p>
                     ) : null}
                     <p className="catalogo-card__data">
-                      {resumo.alunosMatriculados} aluno{resumo.alunosMatriculados === 1 ? "" : "s"} · {resumo.modulos} modulo{resumo.modulos === 1 ? "" : "s"}
+                      {resumo.alunosMatriculados} aluno{resumo.alunosMatriculados === 1 ? "" : "s"} · {resumo.modulos} módulo{resumo.modulos === 1 ? "" : "s"}
                     </p>
                     <footer className="catalogo-card__rodape-aluno">
-                      <span className="catalogo-card__codigo">{curso.codigoRegistro || "Sem codigo"}</span>
-                      {ehAdmin ? <Insignia texto={`Media ${formatGrade(media)}`} /> : null}
+                      <span className="catalogo-card__codigo">{curso.codigoRegistro || "Sem código"}</span>
+                      {ehAdmin ? <Insignia texto={`Média ${formatGrade(media)}`} /> : null}
                       <SeloSituacaoCurso curso={curso} visaoCoordenador={ehCoordenador} />
                     </footer>
                   </div>

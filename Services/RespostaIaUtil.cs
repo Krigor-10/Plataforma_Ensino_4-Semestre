@@ -57,7 +57,7 @@ internal static class RespostaIaUtil
         catch (JsonException ex)
         {
             logger.LogWarning(ex, "Resposta da IA nao e um JSON valido: {Trecho}", jsonLimpo.Length > 500 ? jsonLimpo[..500] : jsonLimpo);
-            throw new ArgumentException("A IA retornou uma resposta em formato invalido.");
+            throw new ArgumentException("A IA retornou uma resposta em formato inválido.");
         }
     }
 
@@ -78,14 +78,14 @@ internal static class RespostaIaUtil
                 // Descarta so a questao problematica em vez de falhar a chamada
                 // inteira - evita desperdicar uma chamada paga por causa de 1 item
                 // malformado entre varios bons.
-                avisos.Add($"Uma questao gerada foi descartada por nao passar na validacao: {ex.Message}");
+                avisos.Add($"Uma questão gerada foi descartada por não passar na validação: {ex.Message}");
             }
         }
 
         var limitacaoDetectada = bruto.LimitacaoDetectada || questoesValidas.Count == 0;
         if (questoesValidas.Count == 0 && avisos.Count == 0)
         {
-            avisos.Add("A IA nao conseguiu gerar nenhuma questao valida a partir deste material.");
+            avisos.Add("A IA não conseguiu gerar nenhuma questão válida a partir deste material.");
         }
 
         return new ResultadoGeracaoIA(questoesValidas, avisos, limitacaoDetectada);

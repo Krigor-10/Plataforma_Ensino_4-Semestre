@@ -42,7 +42,7 @@ function resumoPeriodo(avaliacao) {
 // ja repetia o caminho e o pe de pagina) - docs/fluxo-coordenador/PROMPT-
 // agente-avaliacao-tela-limpa.md, item 3.
 function montarResumo(avaliacaoResumo, avaliacaoCompleta, totalQuestoes) {
-  const partes = [normalizeTipoAvaliacao(avaliacaoResumo.tipoAvaliacao), `${totalQuestoes} questõe${totalQuestoes === 1 ? "" : "s"}`];
+  const partes = [normalizeTipoAvaliacao(avaliacaoResumo.tipoAvaliacao), `${totalQuestoes} ${totalQuestoes === 1 ? "questão" : "questões"}`];
 
   if (avaliacaoCompleta) {
     partes.push(`Nota máxima ${formatGrade(avaliacaoCompleta.notaMaxima)}`);
@@ -213,7 +213,7 @@ export default function TelaAvaliacaoGestao({
         <>
           <InlineMessage tone="error">{erroRevisaoConteudo}</InlineMessage>
           <Botao onClick={onTentarNovamenteRevisaoConteudo} tamanho="pequeno" variante="secundario">
-            Tentar de novo
+            Tentar novamente
           </Botao>
         </>
       ) : !entradaRevisao ? (

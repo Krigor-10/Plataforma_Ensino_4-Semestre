@@ -63,12 +63,12 @@ public class ChatbotService : IChatbotService
     {
         if (string.IsNullOrWhiteSpace(dto.Texto))
         {
-            throw new ArgumentException("A pergunta nao pode ser vazia.");
+            throw new ArgumentException("A pergunta não pode ser vazia.");
         }
 
         if (dto.Texto.Length > LimiteCaracteresPergunta)
         {
-            throw new ArgumentException($"A pergunta e muito longa (maximo de {LimiteCaracteresPergunta} caracteres).");
+            throw new ArgumentException($"A pergunta e muito longa (máximo de {LimiteCaracteresPergunta} caracteres).");
         }
 
         await VerificarDisponibilidadeAsync(cancellationToken);
@@ -129,13 +129,13 @@ public class ChatbotService : IChatbotService
         var mensagem = await _context.MensagensChatbot
             .Include(mensagem => mensagem.Conversa)
             .FirstOrDefaultAsync(mensagem => mensagem.Id == mensagemId)
-            ?? throw new KeyNotFoundException("Mensagem nao encontrada.");
+            ?? throw new KeyNotFoundException("Mensagem não encontrada.");
 
         if (mensagem.Conversa?.AlunoId != alunoId)
         {
             // Mesma mensagem de 404 de "nao encontrada" de proposito - nao revela
             // pra quem pediu que a mensagem existe e e de outro aluno.
-            throw new KeyNotFoundException("Mensagem nao encontrada.");
+            throw new KeyNotFoundException("Mensagem não encontrada.");
         }
 
         mensagem.RegistrarFeedback(util);
@@ -245,7 +245,7 @@ public class ChatbotService : IChatbotService
 
         if (quantidadeHoje >= LimiteMensagensPorDia)
         {
-            throw new ChatbotIndisponivelException("limite_diario", "Voce atingiu o limite de perguntas por hoje. Tente novamente mais tarde.");
+            throw new ChatbotIndisponivelException("limite_diario", "Você atingiu o limite de perguntas por hoje. Tente novamente mais tarde.");
         }
     }
 

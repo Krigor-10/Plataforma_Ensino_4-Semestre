@@ -141,12 +141,12 @@ export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCan
               {!compacto && matricula.status === "Aprovada" ? <span className="catalogo-card__codigo">Nota {formatGrade(matricula.notaFinal)}</span> : null}
               {matricula.status === "Pendente" && onCancelar ? (
                 <Botao disabled={processando} onClick={onCancelar} tamanho="pequeno" variante="perigo">
-                  {processando ? "Cancelando..." : "Cancelar solicitacao"}
+                  {processando ? "Cancelando..." : "Cancelar solicitação"}
                 </Botao>
               ) : null}
               {matricula.status === "Rejeitada" && onReabrir ? (
                 <Botao disabled={processando} onClick={onReabrir} tamanho="pequeno" variante="primario">
-                  {processando ? "Reabrindo..." : "Reabrir solicitacao"}
+                  {processando ? "Reabrindo..." : "Reabrir solicitação"}
                 </Botao>
               ) : null}
               {temPagamentoPendente && confirmandoDesistencia ? (
@@ -229,7 +229,7 @@ export function SecaoMeusCursosMatriculados({ cursos = [], linhasMatriculas = []
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel cancelar a solicitacao agora.", "erro");
+      mostrarToast(err.message || "Não foi possível cancelar a solicitação agora.", "erro");
     } finally {
       setMatriculaProcessando(null);
     }
@@ -247,7 +247,7 @@ export function SecaoMeusCursosMatriculados({ cursos = [], linhasMatriculas = []
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel reabrir a solicitacao agora.", "erro");
+      mostrarToast(err.message || "Não foi possível reabrir a solicitação agora.", "erro");
     } finally {
       setMatriculaProcessando(null);
     }
@@ -265,7 +265,7 @@ export function SecaoMeusCursosMatriculados({ cursos = [], linhasMatriculas = []
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel desistir da compra agora.", "erro");
+      mostrarToast(err.message || "Não foi possível desistir da compra agora.", "erro");
     } finally {
       setMatriculaProcessando(null);
     }
@@ -275,15 +275,15 @@ export function SecaoMeusCursosMatriculados({ cursos = [], linhasMatriculas = []
     <div className="tela-matriculas">
       <header className="cabecalho-pagina">
         <div>
-          <h2 className="cabecalho-pagina__titulo">Meus Cursos</h2>
-          <p className="cabecalho-pagina__subtitulo">{cursosMatriculados.length} matricula(s) registrada(s).</p>
+          <h2 className="cabecalho-pagina__titulo">Meus cursos</h2>
+          <p className="cabecalho-pagina__subtitulo">{cursosMatriculados.length} inscrição(ões) registrada(s).</p>
         </div>
       </header>
 
       {cursosMatriculados.length === 0 ? (
-        <EmptyState message="Voce ainda nao esta matriculado em nenhum curso. Explore o catalogo em Matriculas." />
+        <EmptyState message="Você ainda não está inscrito em nenhum curso. Explore o catálogo em Inscrições." />
       ) : (
-        <ul aria-label="Meus cursos matriculados" className="catalogo-grade" role="list">
+        <ul aria-label="Meus cursos inscritos" className="catalogo-grade" role="list">
           {cursosMatriculados.map((curso) => {
             const matricula = matriculaPorCursoId.get(curso.id);
 
@@ -347,7 +347,7 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
 
       setPopupMatricula({
         acessoLiberado: true,
-        mensagem: `Você começou o curso ${curso.titulo}. Ele já está disponível em Meus Cursos.`
+        mensagem: `Você começou o curso ${curso.titulo}. Ele já está disponível em Meus cursos.`
       });
       onRefresh?.();
     } catch (err) {
@@ -356,7 +356,7 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel comecar o curso agora.", "erro");
+      mostrarToast(err.message || "Não foi possível começar o curso agora.", "erro");
     } finally {
       setCursoComecando(null);
     }
@@ -366,8 +366,8 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
     <div className="tela-matriculas">
       <header className="cabecalho-pagina">
         <div>
-          <h2 className="cabecalho-pagina__titulo">Catalogo de Cursos</h2>
-          <p className="cabecalho-pagina__subtitulo">Explore o catalogo, comece os cursos gratuitos e compre os pagos.</p>
+          <h2 className="cabecalho-pagina__titulo">Catálogo de cursos</h2>
+          <p className="cabecalho-pagina__subtitulo">Explore o catálogo, comece os cursos gratuitos e compre os pagos.</p>
         </div>
         <label className="visualmente-oculto" htmlFor="busca-catalogo-aluno">Buscar curso</label>
         <div className="campo-busca campo-busca--cabecalho">
@@ -386,7 +386,7 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
       {cursosFiltrados.length === 0 ? (
         <EmptyState message="Nenhum curso encontrado." />
       ) : (
-        <ul aria-label="Catalogo de cursos" className="catalogo-grade" role="list">
+        <ul aria-label="Catálogo de cursos" className="catalogo-grade" role="list">
           {cursosFiltrados.map((curso) => (
             <CartaoCursoMatricula
               curso={curso}
@@ -409,7 +409,7 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
             onNavigate?.("/app/cursos-matriculados");
           }}
           onFechar={() => setPopupMatricula(null)}
-          rotuloAcaoPrimaria={popupMatricula.acessoLiberado ? "Acessar Meus Cursos" : "Regularizar pagamento"}
+          rotuloAcaoPrimaria={popupMatricula.acessoLiberado ? "Acessar Meus cursos" : "Regularizar pagamento"}
         />
       ) : null}
 
@@ -656,7 +656,7 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
           return;
         }
 
-        setErro(err.message || "Nao foi possivel carregar as inscricoes agora.");
+        setErro(err.message || "Não foi possível carregar as inscrições agora.");
       } finally {
         if (ativo) {
           setCarregando(false);
@@ -951,7 +951,7 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
         <div className="tabela-dados-container painel-secao">
           <header className="painel-secao__cabecalho">
             <h3 className="painel-secao__titulo inscricoes-tabela-titulo">
-              <TbBook2 aria-hidden="true" size={18} /> Cursos e Desempenho
+              <TbBook2 aria-hidden="true" size={18} /> Cursos e desempenho
             </h3>
             <span className="inscricoes-tabela-contagem">
               {inscricoesFiltradas.length} curso{inscricoesFiltradas.length === 1 ? "" : "s"} encontrado{inscricoesFiltradas.length === 1 ? "" : "s"}

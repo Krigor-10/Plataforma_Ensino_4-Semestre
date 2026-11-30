@@ -54,7 +54,7 @@ function renderizarTela({ avaliacao = avaliacaoProva(), onRefresh = vi.fn() } = 
 }
 
 async function abrirAjustesRapidos(usuario) {
-  await usuario.click(screen.getByRole("button", { name: "Opcoes para Prova final" }));
+  await usuario.click(screen.getByRole("button", { name: "Opções para Prova final" }));
   await usuario.click(screen.getByRole("button", { name: "Ajustes rapidos" }));
   return screen.getByRole("dialog", { name: "Ajustes rápidos da avaliação" });
 }
@@ -260,7 +260,7 @@ describe("SecaoAvaliacoesProfessor - modal Ajustes rápidos", () => {
     await usuario.type(screen.getByLabelText("Título"), " v2");
     await usuario.click(screen.getByRole("button", { name: "Excluir" }));
 
-    expect(screen.getByRole("dialog", { name: "Excluir avaliacao" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Excluir avaliação" })).toBeInTheDocument();
     expect(chamadasPut()).toHaveLength(0);
   });
 });

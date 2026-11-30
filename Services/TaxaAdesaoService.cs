@@ -38,7 +38,7 @@ public class TaxaAdesaoService : ITaxaAdesaoService
     {
         if (dataFim < dataInicio)
         {
-            throw new ArgumentException("A data final nao pode ser anterior a data inicial.");
+            throw new ArgumentException("A data final não pode ser anterior a data inicial.");
         }
 
         var buckets = MontarBuckets(dataInicio.Date, dataFim.Date, NormalizarAgrupamento(agrupamento));
@@ -139,7 +139,7 @@ public class TaxaAdesaoService : ITaxaAdesaoService
         var valor = (agrupamento ?? "mensal").Trim().ToLowerInvariant();
         if (valor is not ("mensal" or "trimestral" or "semestral"))
         {
-            throw new ArgumentException("Agrupamento invalido. Use mensal, trimestral ou semestral.");
+            throw new ArgumentException("Agrupamento inválido. Use mensal, trimestral ou semestral.");
         }
 
         return valor;

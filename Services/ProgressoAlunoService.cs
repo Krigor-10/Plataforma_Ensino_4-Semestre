@@ -82,7 +82,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
         var conteudo = await _context.ConteudosDidaticos
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == conteudoId && item.StatusPublicacao == StatusPublicacao.Publicado)
-            ?? throw new KeyNotFoundException("Conteudo publicado nao encontrado.");
+            ?? throw new KeyNotFoundException("Conteúdo publicado não encontrado.");
 
         var matricula = await _context.Matriculas
             .Include(item => item.Curso)
@@ -90,11 +90,11 @@ public class ProgressoAlunoService : IProgressoAlunoService
                 item.AlunoId == alunoId &&
                 item.Status == StatusMatricula.Aprovada &&
                 item.CursoId == conteudo.CursoId)
-            ?? throw new InvalidOperationException("Este conteudo nao esta liberado para a matricula do aluno.");
+            ?? throw new InvalidOperationException("Este conteúdo não está liberado para a inscrição do aluno.");
 
         if (!await _acessoAcademicoService.TemAcessoLiberadoAsync(matricula))
         {
-            throw new InvalidOperationException("O pagamento deste curso ainda nao foi confirmado.");
+            throw new InvalidOperationException("O pagamento deste curso ainda não foi confirmado.");
         }
 
         var now = DateTime.UtcNow;
@@ -139,7 +139,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
         var avaliacao = await _context.Avaliacoes
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == avaliacaoId)
-            ?? throw new KeyNotFoundException("Avaliacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Avaliação não encontrada.");
 
         // Quiz e formativo (ver RecalcularProgressoQuizAsync) - nao gera lancamento
         // de nota. Guarda defensiva: quem envia respostas ja roteia por tipo antes
@@ -151,7 +151,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
 
         var matricula = await _context.Matriculas
             .FirstOrDefaultAsync(item => item.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         // Vale a MELHOR tentativa corrigida (decisao F1 da auditoria de 26/11):
         // refazer nunca piora a nota. Empate fica com a mais recente.
@@ -306,7 +306,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
         var avaliacao = await _context.Avaliacoes
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == avaliacaoId)
-            ?? throw new KeyNotFoundException("Avaliacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Avaliação não encontrada.");
 
         if (avaliacao.TipoAvaliacao != TipoAvaliacao.Quiz)
         {
@@ -315,7 +315,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
 
         var matricula = await _context.Matriculas
             .FirstOrDefaultAsync(item => item.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         var now = DateTime.UtcNow;
 
@@ -338,7 +338,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
         var matricula = await _context.Matriculas
             .AsNoTracking()
             .FirstOrDefaultAsync(item => item.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         // Busca os modulos do curso (nao so os que tem conteudo) pra um modulo
         // sem nenhum conteudo publicado contar como "completo" (nada pendente),
@@ -510,7 +510,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
 
         if (!existe)
         {
-            throw new KeyNotFoundException("Aluno nao encontrado.");
+            throw new KeyNotFoundException("Aluno não encontrado.");
         }
     }
 

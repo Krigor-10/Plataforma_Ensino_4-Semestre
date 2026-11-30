@@ -74,7 +74,7 @@ describe("useConsultaCep", () => {
 
     expect(onEncontrado).not.toHaveBeenCalled();
     expect(result.current.status).toBe("nao-encontrado");
-    expect(result.current.mensagem).toMatch(/nao encontrado/i);
+    expect(result.current.mensagem).toMatch(/não encontrado/i);
   });
 
   test("falha de rede nao chama onEncontrado nem lanca excecao nao tratada", async () => {

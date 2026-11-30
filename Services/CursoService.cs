@@ -65,7 +65,7 @@ public class CursoService : ICursoService
         if (novoModelo != curso.ModeloCurso && !curso.EstaEmMontagem())
         {
             throw new InvalidOperationException(
-                "O modelo do curso so pode ser trocado enquanto ele esta em montagem. Depois de concluido, encerrado ou publicado, use \"Preparar para venda\" para converter.");
+                "O modelo do curso só pode ser trocado enquanto ele está em montagem. Depois de concluído, encerrado ou publicado, use \"Preparar para venda\" para converter.");
         }
 
         ValidarPrecoDoModelo(novoModelo, dto.Preco);
@@ -97,17 +97,17 @@ public class CursoService : ICursoService
     {
         if (preco < 0)
         {
-            throw new ArgumentException("O preco nao pode ser negativo.");
+            throw new ArgumentException("O preço não pode ser negativo.");
         }
 
         if (modelo == ModeloCurso.Gratuito && preco > 0)
         {
-            throw new ArgumentException("Curso Gratuito tem preco R$ 0. Para cobrar, escolha o modelo Pago.");
+            throw new ArgumentException("Curso Gratuito tem preço R$ 0. Para cobrar, escolha o modelo Pago.");
         }
 
         if (modelo == ModeloCurso.PagoPacote && preco <= 0)
         {
-            throw new ArgumentException("Curso Pago precisa de um preco maior que zero.");
+            throw new ArgumentException("Curso Pago precisa de um preço maior que zero.");
         }
     }
 
@@ -158,7 +158,7 @@ public class CursoService : ICursoService
     {
         var vinculo = await _context.ProfessoresCursos
             .FirstOrDefaultAsync(item => item.CursoId == cursoId && item.ProfessorId == professorId)
-            ?? throw new KeyNotFoundException("Vinculo entre professor e curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Vínculo entre professor e curso não encontrado.");
 
         _context.ProfessoresCursos.Remove(vinculo);
         await _context.SaveChangesAsync();
@@ -242,18 +242,18 @@ public class CursoService : ICursoService
         if (curso.PublicadoParaVendaEm.HasValue)
         {
             throw new InvalidOperationException(
-                "Este curso esta publicado para os alunos e o conteudo esta travado. Para alterar, peca ao Admin para tirar do catalogo/da venda.");
+                "Este curso está publicado para os alunos e o conteúdo está travado. Para alterar, peça ao Admin para tirar do catálogo/da venda.");
         }
 
         if (curso.EncerradoEm.HasValue)
         {
             throw new InvalidOperationException(
-                "Este curso foi encerrado e nao aceita mais alteracoes de conteudo, avaliacoes ou modulos.");
+                "Este curso foi encerrado e não aceita mais alterações de conteúdo, avaliações ou módulos.");
         }
 
         throw new InvalidOperationException(curso.ModeloCurso == ModeloCurso.PagoPacote
-            ? "Este curso foi concluido pelo professor e esta aguardando a publicacao. Para alterar, peca ao coordenador para devolver o curso."
-            : "Este curso foi concluido pelo professor e esta aguardando o encerramento. Para alterar, peca ao coordenador para devolver o curso.");
+            ? "Este curso foi concluído pelo professor e esta aguardando a publicação. Para alterar, peça ao coordenador para devolver o curso."
+            : "Este curso foi concluído pelo professor e esta aguardando o encerramento. Para alterar, peça ao coordenador para devolver o curso.");
     }
 
     /// <summary>
@@ -272,12 +272,12 @@ public class CursoService : ICursoService
         if (curso.ModeloCurso == ModeloCurso.Acompanhado && curso.EncerradoEm.HasValue)
         {
             throw new InvalidOperationException(
-                "Este curso foi encerrado e nao aceita mais matriculas novas.");
+                "Este curso foi encerrado e não aceita mais inscrições novas.");
         }
 
         if (curso.ModeloCurso == ModeloCurso.Gratuito && !curso.PublicadoParaVendaEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso nao esta disponivel no momento.");
+            throw new InvalidOperationException("Este curso não está disponível no momento.");
         }
     }
 
@@ -292,12 +292,12 @@ public class CursoService : ICursoService
         var ehPago = curso.ModeloCurso == ModeloCurso.PagoPacote;
         if (ehPago && (curso.PublicadoParaVendaEm.HasValue || curso.EncerradoEm.HasValue))
         {
-            throw new InvalidOperationException("Este curso ja esta publicado ou encerrado e nao pode ser concluido de novo.");
+            throw new InvalidOperationException("Este curso já está publicado ou encerrado e não pode ser concluído de novo.");
         }
 
         if (!await ProfessorPertenceAoCursoAsync(professorId, cursoId))
         {
-            throw new InvalidOperationException("O professor informado nao esta vinculado a este curso.");
+            throw new InvalidOperationException("O professor informado não está vinculado a este curso.");
         }
 
         // Decisao D9 da auditoria de 26/11: sem coordenador ninguem encerra
@@ -306,12 +306,12 @@ public class CursoService : ICursoService
         if (!ehPago && !curso.CoordenadorId.HasValue)
         {
             throw new InvalidOperationException(
-                "Este curso ainda nao tem coordenador. Peca ao Admin para atribuir um coordenador antes de concluir.");
+                "Este curso ainda não tem coordenador. Peça ao Admin para atribuir um coordenador antes de concluir.");
         }
 
         if (curso.ConcluidoPeloProfessorEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso ja foi marcado como concluido pelo professor.");
+            throw new InvalidOperationException("Este curso já foi marcado como concluído pelo professor.");
         }
 
         curso.ConcluirPeloProfessor(professorId);
@@ -326,7 +326,7 @@ public class CursoService : ICursoService
                 await _notificacaoService.NotificarAsync(
                     adminId,
                     "Curso pronto para publicar",
-                    $"O professor concluiu o curso \"{curso.Titulo}\". Confira o preco e coloque a venda quando estiver pronto.",
+                    $"O professor concluiu o curso \"{curso.Titulo}\". Confira o preço e coloque a venda quando estiver pronto.",
                     TipoNotificacao.CursoConcluidoPeloProfessor,
                     $"/app/cursos/{cursoId}");
             }
@@ -358,22 +358,22 @@ public class CursoService : ICursoService
 
         if (!modeloAceito)
         {
-            throw new InvalidOperationException("Este curso nao pode ser encerrado.");
+            throw new InvalidOperationException("Este curso não pode ser encerrado.");
         }
 
         if (curso.CoordenadorId != coordenadorId)
         {
-            throw new InvalidOperationException("Apenas o coordenador responsavel por este curso pode encerra-lo.");
+            throw new InvalidOperationException("Apenas o coordenador responsável por este curso pode encerrá-lo.");
         }
 
         if (!curso.ConcluidoPeloProfessorEm.HasValue)
         {
-            throw new InvalidOperationException("O professor ainda nao concluiu este curso.");
+            throw new InvalidOperationException("O professor ainda não concluiu este curso.");
         }
 
         if (curso.EncerradoEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso ja esta encerrado.");
+            throw new InvalidOperationException("Este curso já está encerrado.");
         }
 
         // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador para
@@ -461,12 +461,12 @@ public class CursoService : ICursoService
 
         if (curso.CoordenadorId != coordenadorId)
         {
-            throw new InvalidOperationException("Apenas o coordenador responsavel por este curso pode reabri-lo.");
+            throw new InvalidOperationException("Apenas o coordenador responsável por este curso pode reabri-lo.");
         }
 
         if (!curso.EncerradoEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso nao esta encerrado.");
+            throw new InvalidOperationException("Este curso não está encerrado.");
         }
 
         // Correcao Adendo 2 item 1: um pacote que os alunos ja estao comprando
@@ -474,7 +474,7 @@ public class CursoService : ICursoService
         // tirar da venda primeiro (PublicarParaVendaAsync/DespublicarDaVendaAsync).
         if (curso.PublicadoParaVendaEm.HasValue)
         {
-            throw new InvalidOperationException("Tire o curso da venda/do catalogo antes de reabrir.");
+            throw new InvalidOperationException("Tire o curso da venda/do catálogo antes de reabrir.");
         }
 
         // Gratuito/Acompanhado: reabrir tambem devolve ao professor - sem isso
@@ -518,22 +518,22 @@ public class CursoService : ICursoService
 
         if (curso.PublicadoParaVendaEm.HasValue)
         {
-            throw new InvalidOperationException("Tire o curso da venda/do catalogo antes de devolver ao professor.");
+            throw new InvalidOperationException("Tire o curso da venda/do catálogo antes de devolver ao professor.");
         }
 
         if (curso.CoordenadorId != coordenadorId)
         {
-            throw new InvalidOperationException("Apenas o coordenador responsavel por este curso pode devolve-lo ao professor.");
+            throw new InvalidOperationException("Apenas o coordenador responsável por este curso pode devolvê-lo ao professor.");
         }
 
         if (curso.EncerradoEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso ja foi encerrado. Reabra o curso em vez de devolve-lo.");
+            throw new InvalidOperationException("Este curso já foi encerrado. Reabra o curso em vez de devolvê-lo.");
         }
 
         if (!curso.ConcluidoPeloProfessorEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
+            throw new InvalidOperationException("Este curso ainda não foi concluído pelo professor.");
         }
 
         await ConcluirDevolucaoAsync(curso, motivo, coordenadorId, avaliacao);
@@ -551,7 +551,7 @@ public class CursoService : ICursoService
 
         if (curso.ModeloCurso != ModeloCurso.PagoPacote)
         {
-            throw new InvalidOperationException("O Admin devolve ao professor so curso Pago. Acompanhado e Gratuito sao devolvidos pelo coordenador.");
+            throw new InvalidOperationException("O Admin devolve ao professor só curso Pago. Acompanhado e Gratuito são devolvidos pelo coordenador.");
         }
 
         if (curso.PublicadoParaVendaEm.HasValue)
@@ -561,12 +561,12 @@ public class CursoService : ICursoService
 
         if (curso.EncerradoEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso esta encerrado. Ele precisa ser reaberto em vez de devolvido.");
+            throw new InvalidOperationException("Este curso está encerrado. Ele precisa ser reaberto em vez de devolvido.");
         }
 
         if (!curso.ConcluidoPeloProfessorEm.HasValue)
         {
-            throw new InvalidOperationException("Este curso ainda nao foi concluido pelo professor.");
+            throw new InvalidOperationException("Este curso ainda não foi concluído pelo professor.");
         }
 
         // O Admin so devolve o Pago com motivo (sem nota): o curso Pago nao
@@ -587,7 +587,7 @@ public class CursoService : ICursoService
         var motivoTratado = string.IsNullOrWhiteSpace(motivo) ? null : motivo.Trim();
         if (motivoTratado is { Length: > FeedbackCurso.TamanhoMaximoTexto })
         {
-            throw new ArgumentException($"O motivo deve ter no maximo {FeedbackCurso.TamanhoMaximoTexto} caracteres.");
+            throw new ArgumentException($"O motivo deve ter no máximo {FeedbackCurso.TamanhoMaximoTexto} caracteres.");
         }
 
         var feedback = autorId.HasValue
@@ -673,14 +673,14 @@ public class CursoService : ICursoService
         var destino = dto.ModeloDestino ?? ModeloCurso.PagoPacote;
         if (destino == ModeloCurso.Acompanhado)
         {
-            throw new InvalidOperationException("Um curso so pode ser convertido em Pago ou Gratuito.");
+            throw new InvalidOperationException("Um curso só pode ser convertido em Pago ou Gratuito.");
         }
 
         if (curso.ModeloCurso == ModeloCurso.PagoPacote)
         {
             if (destino != ModeloCurso.PagoPacote)
             {
-                throw new InvalidOperationException("Um pacote pago nao pode ser convertido em Gratuito.");
+                throw new InvalidOperationException("Um pacote pago não pode ser convertido em Gratuito.");
             }
 
             GarantirPrecoDoPacote(dto.Preco);
@@ -697,7 +697,7 @@ public class CursoService : ICursoService
             // Pacote 7: um Gratuito no catalogo viraria Pago "a venda" na hora.
             if (curso.PublicadoParaVendaEm.HasValue)
             {
-                throw new InvalidOperationException("Tire o curso do catalogo antes de converte-lo em pacote pago.");
+                throw new InvalidOperationException("Tire o curso do catálogo antes de convertê-lo em pacote pago.");
             }
 
             if (destino != curso.ModeloCurso)
@@ -727,7 +727,7 @@ public class CursoService : ICursoService
     {
         if (preco <= 0)
         {
-            throw new ArgumentException("O preco do pacote deve ser maior que zero.");
+            throw new ArgumentException("O preço do pacote deve ser maior que zero.");
         }
     }
 
@@ -748,7 +748,7 @@ public class CursoService : ICursoService
         if (temDissertativa)
         {
             throw new InvalidOperationException(
-                "Este curso tem questao dissertativa em avaliacao publicada. Enquanto a correcao automatica nao existir, so cursos com questoes objetivas podem ser convertidos.");
+                "Este curso tem questão dissertativa em avaliação publicada. Enquanto a correção automática não existir, só cursos com questões objetivas podem ser convertidos.");
         }
     }
 
@@ -761,7 +761,7 @@ public class CursoService : ICursoService
         // Gratuito e Pago so chegam ao aluno completos.
         if (curso.ModeloCurso == ModeloCurso.Acompanhado)
         {
-            throw new InvalidOperationException("Curso acompanhado nao usa publicacao. Depois de encerrado, ele pode ser convertido em Pago ou Gratuito.");
+            throw new InvalidOperationException("Curso acompanhado não usa publicação. Depois de encerrado, ele pode ser convertido em Pago ou Gratuito.");
         }
 
         if (curso.PublicadoParaVendaEm.HasValue)
@@ -778,7 +778,7 @@ public class CursoService : ICursoService
         {
             if (curso.Preco <= 0)
             {
-                throw new InvalidOperationException("Defina um preco maior que zero antes de publicar o pacote para venda.");
+                throw new InvalidOperationException("Defina um preço maior que zero antes de publicar o pacote para venda.");
             }
 
             if (!curso.ConcluidoPeloProfessorEm.HasValue)
@@ -793,7 +793,7 @@ public class CursoService : ICursoService
             conteudo.ExcluidoEm == null);
         if (!temConteudoPublicado)
         {
-            throw new InvalidOperationException("Publique pelo menos um conteudo antes de colocar o curso no catalogo.");
+            throw new InvalidOperationException("Publique pelo menos um conteúdo antes de colocar o curso no catálogo.");
         }
 
         curso.PublicarParaVenda();

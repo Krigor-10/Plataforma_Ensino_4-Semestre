@@ -7,7 +7,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 
 const TITULOS_POR_STATUS = {
   loading: "Verificando certificado | CodeRyse Academy",
-  invalido: "Codigo nao encontrado | CodeRyse Academy"
+  invalido: "Código não encontrado | CodeRyse Academy"
 };
 
 export default function VerificarCertificadoScreen({ codigo, onNavigate }) {

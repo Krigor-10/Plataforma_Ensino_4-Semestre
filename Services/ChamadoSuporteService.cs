@@ -74,7 +74,7 @@ public class ChamadoSuporteService : IChamadoSuporteService
     public async Task<ChamadoSuporteResponseDto> ObterPorIdAsync(int chamadoId, ClaimsPrincipal usuario)
     {
         var chamado = await ConsultaBase().FirstOrDefaultAsync(chamado => chamado.Id == chamadoId)
-            ?? throw new KeyNotFoundException("Chamado nao encontrado.");
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
 
         VerificarAcesso(usuario, chamado);
         return MapearChamado(chamado);
@@ -103,16 +103,16 @@ public class ChamadoSuporteService : IChamadoSuporteService
     {
         if (string.IsNullOrWhiteSpace(dto.Texto))
         {
-            throw new ArgumentException("A mensagem nao pode ser vazia.");
+            throw new ArgumentException("A mensagem não pode ser vazia.");
         }
 
         var chamado = await _context.ChamadosSuporte.FirstOrDefaultAsync(chamado => chamado.Id == chamadoId)
-            ?? throw new KeyNotFoundException("Chamado nao encontrado.");
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
 
         VerificarAcesso(usuario, chamado);
 
         var autorId = usuario.ObterUsuarioId()
-            ?? throw new InvalidOperationException("Nao foi possivel identificar o usuario autenticado.");
+            ?? throw new InvalidOperationException("Não foi possível identificar o usuário autenticado.");
 
         _context.MensagensChamado.Add(MensagemChamado.Criar(chamadoId, autorId, dto.Texto));
 
@@ -145,11 +145,11 @@ public class ChamadoSuporteService : IChamadoSuporteService
         {
             // Mesma mensagem de "nao encontrado" de proposito - um aluno nunca
             // deveria sequer saber se o chamado existe quando a acao nao e dele.
-            throw new KeyNotFoundException("Chamado nao encontrado.");
+            throw new KeyNotFoundException("Chamado não encontrado.");
         }
 
         var chamado = await _context.ChamadosSuporte.FirstOrDefaultAsync(chamado => chamado.Id == chamadoId)
-            ?? throw new KeyNotFoundException("Chamado nao encontrado.");
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
 
         VerificarAcesso(usuario, chamado);
         chamado.Resolver();
@@ -160,7 +160,7 @@ public class ChamadoSuporteService : IChamadoSuporteService
     {
         var chamado = await _context.ChamadosSuporte
             .FirstOrDefaultAsync(chamado => chamado.Id == chamadoId && chamado.AlunoId == alunoId)
-            ?? throw new KeyNotFoundException("Chamado nao encontrado.");
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
 
         chamado.Reabrir();
         await _context.SaveChangesAsync();
@@ -179,7 +179,7 @@ public class ChamadoSuporteService : IChamadoSuporteService
     private async Task<ChamadoSuporteResponseDto> ObterDtoAsync(int chamadoId, CancellationToken cancellationToken = default)
     {
         var chamado = await ConsultaBase().FirstOrDefaultAsync(chamado => chamado.Id == chamadoId, cancellationToken)
-            ?? throw new KeyNotFoundException("Chamado nao encontrado.");
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
         return MapearChamado(chamado);
     }
 
@@ -202,7 +202,7 @@ public class ChamadoSuporteService : IChamadoSuporteService
             return;
         }
 
-        throw new KeyNotFoundException("Chamado nao encontrado.");
+        throw new KeyNotFoundException("Chamado não encontrado.");
     }
 
     private async Task NotificarDestinoAsync(ChamadoSuporte chamado, string titulo, string mensagem, TipoNotificacao tipo)

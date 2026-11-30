@@ -58,7 +58,7 @@ public class ConteudoDidatico
     {
         if (professorAutorId <= 0)
         {
-            throw new ArgumentException("O professor autor informado e invalido.");
+            throw new ArgumentException("O professor autor informado é inválido.");
         }
 
         ProfessorAutorId = professorAutorId;
@@ -68,7 +68,7 @@ public class ConteudoDidatico
     {
         if (cursoId <= 0)
         {
-            throw new ArgumentException("O curso informado e invalido.");
+            throw new ArgumentException("O curso informado é inválido.");
         }
 
         CursoId = cursoId;

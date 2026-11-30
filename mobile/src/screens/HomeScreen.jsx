@@ -208,7 +208,7 @@ export default function HomeScreen({ onAbrirAba, onAbrirXp, snapshot, usuario, x
 
                 <TouchableOpacityAnimadoRN
                   accessibilityHint="Abre a trilha do curso na aba Cursos"
-                  accessibilityLabel="Continuar aula"
+                  accessibilityLabel="Continuar conteúdo"
                   accessibilityRole="button"
                   onPress={() => abrirTrilhaDoCurso(proximoCurso.cursoId)}
                   onPressIn={() => {
@@ -220,7 +220,7 @@ export default function HomeScreen({ onAbrirAba, onAbrirXp, snapshot, usuario, x
                   style={[estilos.botaoContinuar, { transform: [{ scale: escalaContinuar }] }]}
                 >
                   <Ionicons color={cores.texto} name="play" size={16} />
-                  <Text style={estilos.botaoContinuarTexto}>Continuar aula</Text>
+                  <Text style={estilos.botaoContinuarTexto}>Continuar conteúdo</Text>
                 </TouchableOpacityAnimadoRN>
               </LinearGradient>
             </View>

@@ -75,7 +75,7 @@ describe("PreviaTrilhaAluno - uso do Professor (sem regressao apos extracao)", (
       />
     );
 
-    expect(screen.getByText("Nenhum material publicado neste curso ainda.")).toBeInTheDocument();
+    expect(screen.getByText("Nenhum conteúdo publicado neste curso ainda.")).toBeInTheDocument();
   });
 });
 

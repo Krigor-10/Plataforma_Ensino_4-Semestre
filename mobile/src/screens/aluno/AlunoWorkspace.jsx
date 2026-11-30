@@ -85,7 +85,7 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
         return;
       }
 
-      setErro(err.message || "Nao foi possivel carregar seus dados agora.");
+      setErro(err.message || "Não foi possível carregar seus dados agora.");
     } finally {
       setCarregando(false);
     }

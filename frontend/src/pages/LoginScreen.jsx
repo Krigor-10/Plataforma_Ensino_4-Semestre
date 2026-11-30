@@ -35,7 +35,7 @@ export default function LoginScreen({
       });
 
       setTone("success");
-      setMessage("Login concluido. Abrindo o painel...");
+      setMessage("Login concluído. Abrindo o painel...");
       onSessionStart({
         token: response.token,
         refreshToken: response.refreshToken,
@@ -44,7 +44,7 @@ export default function LoginScreen({
     } catch (err) {
       setStatus("idle");
       setTone("error");
-      setMessage(err.message || "Nao foi possivel entrar agora.");
+      setMessage(err.message || "Não foi possível entrar agora.");
     }
   }
 
@@ -60,9 +60,9 @@ export default function LoginScreen({
             <span className="visual-logo__subtitulo">Academy</span>
           </div>
           <ul className="login-aluno__destaques">
-            <li>Acompanhe seu progresso academico em tempo real</li>
-            <li>Solicite matricula e acompanhe o status em poucos cliques</li>
-            <li>Conteudos, avaliacoes e certificados em um so lugar</li>
+            <li>Acompanhe seu progresso acadêmico em tempo real</li>
+            <li>Solicite inscrição e acompanhe o status em poucos cliques</li>
+            <li>Conteúdos, avaliações e certificados em um só lugar</li>
           </ul>
         </div>
       </aside>
@@ -80,7 +80,7 @@ export default function LoginScreen({
 
           {isDemoMode ? (
             <InlineMessage tone="info">
-              Modo apresentacao ativo: este login usa dados locais e nao depende do backend.
+              Modo apresentação ativo: este login usa dados locais e não depende do backend.
             </InlineMessage>
           ) : null}
 
@@ -136,9 +136,9 @@ export default function LoginScreen({
           ) : null}
 
           <p className="tela-login__rodape-texto">
-            Ainda nao tem conta?{" "}
+            Ainda não tem conta?{" "}
             <button className="link-botao" type="button" onClick={() => onNavigate("/cadastro")}>
-              Solicitar matricula
+              Solicitar inscrição
             </button>
           </p>
         </div>

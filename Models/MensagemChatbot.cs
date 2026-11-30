@@ -51,7 +51,7 @@ public class MensagemChatbot
     {
         if (string.IsNullOrWhiteSpace(texto))
         {
-            throw new ArgumentException("A mensagem nao pode ser vazia.");
+            throw new ArgumentException("A mensagem não pode ser vazia.");
         }
 
         return new MensagemChatbot
@@ -96,7 +96,7 @@ public class MensagemChatbot
     {
         if (Papel != PapelMensagemChatbot.Assistente)
         {
-            throw new InvalidOperationException("So e possivel dar feedback em mensagens do Assistente.");
+            throw new InvalidOperationException("Só é possível dar feedback em mensagens do Assistente.");
         }
 
         Util = util;

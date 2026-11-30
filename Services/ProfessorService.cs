@@ -54,7 +54,7 @@ public class ProfessorService : IProfessorService
     public async Task<Professor> AtualizarProfessorAsync(int id, AtualizarProfessorDto dto)
     {
         var professor = await _context.Professores.FirstOrDefaultAsync(professor => professor.Id == id)
-            ?? throw new KeyNotFoundException("Professor nao encontrado.");
+            ?? throw new KeyNotFoundException("Professor não encontrado.");
 
         var (emailNormalizado, cpfNormalizado) = await UsuarioValidacao.NormalizarEGarantirDisponivelAsync(_context, dto.Email, dto.Cpf, id);
 
@@ -88,7 +88,7 @@ public class ProfessorService : IProfessorService
     public async Task ExcluirProfessorAsync(int id)
     {
         var professor = await _context.Professores.FirstOrDefaultAsync(professor => professor.Id == id)
-            ?? throw new KeyNotFoundException("Professor nao encontrado.");
+            ?? throw new KeyNotFoundException("Professor não encontrado.");
 
         _context.Professores.Remove(professor);
 
@@ -98,7 +98,7 @@ public class ProfessorService : IProfessorService
         }
         catch (DbUpdateException)
         {
-            throw new InvalidOperationException("Nao e possivel excluir o professor pois ele esta vinculado a turmas, conteudos, questoes, avaliacoes ou feedbacks academicos.");
+            throw new InvalidOperationException("Não é possível excluir o professor pois ele está vinculado a turmas, conteúdos, questões, avaliações ou feedbacks acadêmicos.");
         }
     }
 

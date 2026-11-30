@@ -14,7 +14,7 @@ const MODELO_ACOMPANHADO = 3;
 /* Confirmacao de compra (pendencia_compra_cursos) — modal equivalente ao
    ConfirmacaoCompraSheet.jsx do mobile, mesmas fases confirmar -> enviando
    -> sucesso. Usado tanto pelo Catalogo (curso pago sem matricula) quanto
-   por Meus Cursos ("Concluir compra" de uma matricula com pagamento
+   por Meus cursos ("Concluir compra" de uma matricula com pagamento
    pendente) — os dois so precisam fornecer o curso e os callbacks de
    recarregar/navegar, a chamada POST /Matriculas/comprar e interna. */
 export default function ConfirmacaoCompraModal({ curso, onCompraConfirmada, onFechar, onIrParaCurso, onSessionExpired }) {
@@ -45,7 +45,7 @@ export default function ConfirmacaoCompraModal({ curso, onCompraConfirmada, onFe
         onSessionExpired?.();
         return;
       }
-      setErro(err.message || "Nao foi possivel concluir a compra agora.");
+      setErro(err.message || "Não foi possível concluir a compra agora.");
       setFase("confirmar");
     }
   }

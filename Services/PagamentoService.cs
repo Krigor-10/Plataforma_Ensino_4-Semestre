@@ -50,7 +50,7 @@ public class PagamentoService : IPagamentoService
             .Include(item => item.Matricula)
             .ThenInclude(matricula => matricula!.Curso)
             .FirstOrDefaultAsync(item => item.MatriculaId == matriculaId && item.Matricula!.AlunoId == alunoId)
-            ?? throw new KeyNotFoundException("Pagamento nao encontrado para esta matricula.");
+            ?? throw new KeyNotFoundException("Pagamento não encontrado para esta inscrição.");
 
         pagamento.ConfirmarPagamento();
         await _context.SaveChangesAsync();
@@ -59,7 +59,7 @@ public class PagamentoService : IPagamentoService
         await _notificacaoService.NotificarAsync(
             alunoId,
             "Pagamento confirmado",
-            $"Seu pagamento do curso \"{tituloCurso}\" foi confirmado. Seu acesso ja esta liberado.",
+            $"Seu pagamento do curso \"{tituloCurso}\" foi confirmado. Seu acesso já esta liberado.",
             TipoNotificacao.PagamentoConfirmado,
             "/app/cursos-matriculados");
 
@@ -77,14 +77,14 @@ public class PagamentoService : IPagamentoService
             .AnyAsync(matricula => matricula.Id == matriculaId && matricula.AlunoId == alunoId);
         if (!matriculaPertenceAoAluno)
         {
-            throw new KeyNotFoundException("Matricula nao encontrada.");
+            throw new KeyNotFoundException("Inscrição não encontrada.");
         }
 
         var pagamento = await _context.Pagamentos
             .Include(item => item.Matricula)
             .ThenInclude(matricula => matricula!.Curso)
             .FirstOrDefaultAsync(item => item.MatriculaId == matriculaId && item.Status == StatusPagamento.Pendente)
-            ?? throw new ConflitoDeNegocioException("Nao ha pagamento pendente para esta matricula.");
+            ?? throw new ConflitoDeNegocioException("Não há pagamento pendente para esta inscrição.");
 
         pagamento.Cancelar();
         await _context.SaveChangesAsync();

@@ -198,7 +198,7 @@ export default function PainelAssistente({
               setIndisponibilidade({ codigo, mensagem });
             } else {
               refUltimaPerguntaComErro.current = texto;
-              setErroEnvio(mensagem || "Nao foi possivel falar com o assistente agora.");
+              setErroEnvio(mensagem || "Não foi possível falar com o assistente agora.");
             }
           }
         }
@@ -206,7 +206,7 @@ export default function PainelAssistente({
     } catch {
       setMensagens((atual) => atual.filter((mensagem) => mensagem.id !== idTemporarioAssistente));
       refUltimaPerguntaComErro.current = texto;
-      setErroEnvio("Nao foi possivel falar com o assistente agora.");
+      setErroEnvio("Não foi possível falar com o assistente agora.");
     } finally {
       setEnviando(false);
     }
@@ -342,7 +342,7 @@ export default function PainelAssistente({
                   <div className="assistente-mensagem__feedback">
                     <button
                       type="button"
-                      aria-label="Resposta util"
+                      aria-label="Resposta útil"
                       aria-pressed={mensagem.util === true}
                       onClick={() => registrarFeedback(mensagem.id, true)}
                     >
@@ -350,7 +350,7 @@ export default function PainelAssistente({
                     </button>
                     <button
                       type="button"
-                      aria-label="Resposta nao util"
+                      aria-label="Resposta não útil"
                       aria-pressed={mensagem.util === false}
                       onClick={() => registrarFeedback(mensagem.id, false)}
                     >
@@ -367,7 +367,7 @@ export default function PainelAssistente({
           <div className="assistente-painel__erro" role="alert">
             <TbAlertTriangle aria-hidden="true" size={16} />
             <span>{erroEnvio}</span>
-            <button type="button" onClick={tentarDeNovo}>Tentar de novo</button>
+            <button type="button" onClick={tentarDeNovo}>Tentar novamente</button>
           </div>
         ) : null}
 

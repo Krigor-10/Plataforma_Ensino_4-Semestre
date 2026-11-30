@@ -751,7 +751,7 @@ public class CursoServiceTests
         var excecao = await Assert.ThrowsAsync<InvalidOperationException>(
             () => service.ReabrirCursoAsync(curso.Id, coordenador.Id));
 
-        Assert.Equal("Tire o curso da venda/do catalogo antes de reabrir.", excecao.Message);
+        Assert.Equal("Tire o curso da venda/do catálogo antes de reabrir.", excecao.Message);
     }
 
     [Fact]
@@ -1359,7 +1359,7 @@ public class CursoServiceTests
         context.SaveChanges();
 
         var erro = await Assert.ThrowsAsync<InvalidOperationException>(() => service.PublicarParaVendaAsync(curso.Id));
-        Assert.Contains("conteudo", erro.Message);
+        Assert.Contains("conteúdo", erro.Message);
     }
 
     // Decisoes D3/D11: o Gratuito publica depois do coordenador encerrar,
@@ -1415,7 +1415,7 @@ public class CursoServiceTests
         var curso = CriarCurso(context, ModeloCurso.Gratuito);
 
         var erro = await Assert.ThrowsAsync<InvalidOperationException>(() => service.GarantirCursoAbertoParaMatriculaAsync(curso.Id));
-        Assert.Contains("nao esta disponivel", erro.Message);
+        Assert.Contains("não está disponível", erro.Message);
     }
 
     [Fact]

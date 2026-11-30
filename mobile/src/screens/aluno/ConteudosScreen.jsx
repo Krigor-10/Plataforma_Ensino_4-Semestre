@@ -519,7 +519,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
   if (grupos.length === 0) {
     return (
       <View style={estilos.container}>
-        <EstadoVazio icone="school-outline" mensagem="Quando uma matrícula for aprovada, os cursos e módulos da sua trilha aparecerão aqui." />
+        <EstadoVazio icone="school-outline" mensagem="Quando uma inscrição for aprovada, os cursos e módulos da sua trilha aparecerão aqui." />
       </View>
     );
   }
@@ -752,7 +752,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
                     />
                   ))}
 
-                  {linhas.length === 0 ? <Text style={estilos.vazioModulo}>Nenhum material publicado neste módulo ainda.</Text> : null}
+                  {linhas.length === 0 ? <Text style={estilos.vazioModulo}>Nenhum conteúdo publicado neste módulo ainda.</Text> : null}
                 </View>
               ) : null}
             </View>

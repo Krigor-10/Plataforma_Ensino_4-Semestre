@@ -53,7 +53,7 @@ export default function LoginScreen({ onLogin }) {
 
       await onLogin({ token: resposta.token, refreshToken: resposta.refreshToken, user: resposta.usuario });
     } catch (err) {
-      setErro(err.message || "Nao foi possivel entrar agora.");
+      setErro(err.message || "Não foi possível entrar agora.");
     } finally {
       setCarregando(false);
     }
@@ -76,10 +76,10 @@ export default function LoginScreen({ onLogin }) {
       });
 
       setMensagemRecuperacao(
-        resposta.mensagem || "Se o e-mail informado estiver cadastrado, enviaremos as instrucoes de recuperacao."
+        resposta.mensagem || "Se o e-mail informado estiver cadastrado, enviaremos as instruções de recuperação."
       );
     } catch (err) {
-      setMensagemRecuperacao(err.message || "Nao foi possivel processar a solicitacao agora.");
+      setMensagemRecuperacao(err.message || "Não foi possível processar a solicitação agora.");
     } finally {
       setEnviandoRecuperacao(false);
     }
@@ -113,7 +113,7 @@ export default function LoginScreen({ onLogin }) {
           {mensagemRecuperacao ? <Text style={styles.mensagemInfo}>{mensagemRecuperacao}</Text> : null}
 
           <TouchableOpacity disabled={enviandoRecuperacao} onPress={enviarRecuperacao} style={styles.botao}>
-            {enviandoRecuperacao ? <ActivityIndicator color={cores.texto} /> : <Text style={styles.botaoTexto}>Enviar instrucoes</Text>}
+            {enviandoRecuperacao ? <ActivityIndicator color={cores.texto} /> : <Text style={styles.botaoTexto}>Enviar instruções</Text>}
           </TouchableOpacity>
 
           <TouchableOpacity onPress={() => setModo("login")} style={styles.linkVoltar}>

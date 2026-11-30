@@ -48,8 +48,8 @@ export function normalizePublicationStatus(status) {
 }
 
 export function normalizeTipoAvaliacao(tipo) {
-  const labels = { 1: "Quiz", 2: "Prova", 3: "Exercicio" };
-  return labels[tipo] || "Avaliacao";
+  const labels = { 1: "Quiz", 2: "Prova", 3: "Exercício" };
+  return labels[tipo] || "Avaliação";
 }
 
 export function normalizeContentType(type) {
@@ -70,7 +70,7 @@ export function normalizeContentType(type) {
 
 export function normalizeProgressStatus(status) {
   const labels = {
-    1: "Nao iniciado",
+    1: "Não iniciado",
     2: "Em andamento",
     3: "Concluido"
   };
@@ -79,7 +79,7 @@ export function normalizeProgressStatus(status) {
     return labels[status] || "Desconhecido";
   }
 
-  return status || "Nao iniciado";
+  return status || "Não iniciado";
 }
 
 export function progressStatusTone(status) {

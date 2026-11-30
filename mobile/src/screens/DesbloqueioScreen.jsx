@@ -112,7 +112,7 @@ export default function DesbloqueioScreen({ usuario, onDesbloqueado, onSair }) {
       onDesbloqueado({ token: resposta.token, refreshToken: resposta.refreshToken, user: resposta.usuario });
     } catch (err) {
       if (montadoRef.current) {
-        setErro(err.message || "Nao foi possivel confirmar a senha agora.");
+        setErro(err.message || "Não foi possível confirmar a senha agora.");
       }
     } finally {
       if (montadoRef.current) {

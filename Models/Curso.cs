@@ -139,7 +139,7 @@ public class Curso
     {
         if (professorId <= 0)
         {
-            throw new ArgumentException("O professor informado e invalido.");
+            throw new ArgumentException("O professor informado é inválido.");
         }
 
         ConcluidoPeloProfessorId = professorId;
@@ -150,7 +150,7 @@ public class Curso
     {
         if (coordenadorId <= 0)
         {
-            throw new ArgumentException("O coordenador informado e invalido.");
+            throw new ArgumentException("O coordenador informado é inválido.");
         }
 
         EncerradoPorId = coordenadorId;

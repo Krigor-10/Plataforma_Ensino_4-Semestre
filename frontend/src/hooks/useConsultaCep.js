@@ -41,7 +41,7 @@ export function useConsultaCep({ onEncontrado } = {}) {
 
     const idDestaConsulta = ++consultaAtualRef.current;
     setStatus("buscando");
-    setMensagem("Buscando endereco...");
+    setMensagem("Buscando endereço...");
 
     timeoutRef.current = window.setTimeout(async () => {
       try {
@@ -63,7 +63,7 @@ export function useConsultaCep({ onEncontrado } = {}) {
 
         if (dados?.erro) {
           setStatus("nao-encontrado");
-          setMensagem("CEP nao encontrado. Preencha o endereco manualmente.");
+          setMensagem("CEP não encontrado. Preencha o endereço manualmente.");
           return;
         }
 
@@ -81,7 +81,7 @@ export function useConsultaCep({ onEncontrado } = {}) {
         }
 
         setStatus("erro");
-        setMensagem("Nao foi possivel consultar o CEP agora. Preencha o endereco manualmente.");
+        setMensagem("Não foi possível consultar o CEP agora. Preencha o endereço manualmente.");
       }
     }, ATRASO_DEBOUNCE_MS);
   }

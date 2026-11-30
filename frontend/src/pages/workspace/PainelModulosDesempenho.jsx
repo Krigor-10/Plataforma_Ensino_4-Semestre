@@ -26,7 +26,7 @@ export default function PainelModulosDesempenho({ contextoCoordenador = false, c
   return (
     <>
       {curso.avaliacoesSemModulo?.length > 0 ? (
-        <section className="conteudos-modulo conteudos-modulo--avaliacoes-curso" aria-label="Avaliacoes do curso">
+        <section className="conteudos-modulo conteudos-modulo--avaliacoes-curso" aria-label="Avaliações do curso">
           <header className="conteudos-modulo__cabecalho">
             <h3 className="conteudos-modulo__cabecalho-wrapper">
               <button
@@ -40,9 +40,9 @@ export default function PainelModulosDesempenho({ contextoCoordenador = false, c
                   <span aria-hidden="true" className="conteudos-modulo__icone conteudos-modulo__icone--caixa">
                     <TbTrophy size="1.15rem" />
                   </span>
-                  <span className="conteudos-modulo__titulo">Avaliacoes do curso</span>
+                  <span className="conteudos-modulo__titulo">Avaliações do curso</span>
                   <span className="conteudos-modulo__contagem">
-                    {curso.avaliacoesSemModulo.length} avaliacao{curso.avaliacoesSemModulo.length === 1 ? "" : "es"}
+                    {curso.avaliacoesSemModulo.length} {curso.avaliacoesSemModulo.length === 1 ? "avaliação" : "avaliações"}
                   </span>
                 </div>
                 <TbChevronDown
@@ -65,8 +65,8 @@ export default function PainelModulosDesempenho({ contextoCoordenador = false, c
                 style={{ overflow: "hidden" }}
                 transition={{ duration: 0.24, ease: "easeInOut" }}
               >
-                <p className="atividades-curso__meta conteudos-modulo__descricao">Provas e exercicios vinculados direto ao curso, sem modulo.</p>
-                <ul aria-label="Avaliacoes vinculadas direto ao curso" className="atividades-curso__lista" role="list">
+                <p className="atividades-curso__meta conteudos-modulo__descricao">Provas e exercícios vinculados direto ao curso, sem módulo.</p>
+                <ul aria-label="Avaliações vinculadas direto ao curso" className="atividades-curso__lista" role="list">
                   {curso.avaliacoesSemModulo.map((avaliacao) => (
                     <li className="atividades-curso__item atividades-curso__item--quiz" key={`avaliacao-curso-${avaliacao.avaliacaoId}`}>
                       <div className="atividades-curso__linha">
@@ -86,7 +86,7 @@ export default function PainelModulosDesempenho({ contextoCoordenador = false, c
                           </p>
                         </div>
                         <div className="atividades-curso__metrica">
-                          {avaliacao.totalParticipantes} participante{avaliacao.totalParticipantes === 1 ? "" : "s"} · Media {formatGrade(avaliacao.mediaNota)}
+                          {avaliacao.totalParticipantes} participante{avaliacao.totalParticipantes === 1 ? "" : "s"} · Média {formatGrade(avaliacao.mediaNota)}
                         </div>
                       </div>
                     </li>
@@ -99,7 +99,7 @@ export default function PainelModulosDesempenho({ contextoCoordenador = false, c
       ) : null}
 
       {curso.modulos.length === 0 ? (
-        <EmptyState message="Este curso ainda nao tem modulos cadastrados." />
+        <EmptyState message="Este curso ainda não tem módulos cadastrados." />
       ) : (
         <div className="atividades-curso__lista-modulos">
           {curso.modulos.map((modulo, indice) => {

@@ -83,7 +83,7 @@ public class MatriculasController : ControllerBase
         var alunoId = User.ObterUsuarioId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var matricula = await _matriculaService.ComprarCursoAsync(alunoId.Value, request.CursoId);
@@ -101,7 +101,7 @@ public class MatriculasController : ControllerBase
         }
 
         await _matriculaService.CancelarMatriculaAsync(id);
-        return Ok(new { mensagem = "Solicitacao de matricula cancelada com sucesso." });
+        return Ok(new { mensagem = "Solicitação de inscrição cancelada com sucesso." });
     }
 
     [HttpPut("{id:int}/reabrir")]
@@ -115,7 +115,7 @@ public class MatriculasController : ControllerBase
         }
 
         await _matriculaService.ReabrirMatriculaAsync(id);
-        return Ok(new { mensagem = "Solicitacao de matricula reaberta com sucesso." });
+        return Ok(new { mensagem = "Solicitação de inscrição reaberta com sucesso." });
     }
 
     private bool UsuarioAtualPodeAcessarAluno(int alunoId) => User.PodeAcessarAluno(alunoId);

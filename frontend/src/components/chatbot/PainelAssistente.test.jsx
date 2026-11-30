@@ -134,13 +134,13 @@ describe("PainelAssistente", () => {
     await usuario.type(screen.getByLabelText("Pergunta para o Assistente CodeRyse"), "Pergunta");
     await usuario.click(screen.getByRole("button", { name: "Enviar pergunta" }));
 
-    const botaoUtil = await screen.findByRole("button", { name: "Resposta util" });
+    const botaoUtil = await screen.findByRole("button", { name: "Resposta útil" });
     await usuario.click(botaoUtil);
 
     expect(enviarFeedbackMensagemChatbot).toHaveBeenCalledWith(55, true);
   });
 
-  test("erro de rede mostra 'Tentar de novo', que reenvia a mesma pergunta", async () => {
+  test("erro de rede mostra 'Tentar novamente', que reenvia a mesma pergunta", async () => {
     enviarMensagemChatbotStream
       .mockImplementationOnce(async (_payload, callbacks) => {
         callbacks.onErro?.({ codigo: "rede", mensagem: "Nao foi possivel falar com o assistente agora." });
@@ -157,7 +157,7 @@ describe("PainelAssistente", () => {
     await usuario.type(screen.getByLabelText("Pergunta para o Assistente CodeRyse"), "Pergunta");
     await usuario.click(screen.getByRole("button", { name: "Enviar pergunta" }));
 
-    const botaoTentarDeNovo = await screen.findByRole("button", { name: "Tentar de novo" });
+    const botaoTentarDeNovo = await screen.findByRole("button", { name: "Tentar novamente" });
     await usuario.click(botaoTentarDeNovo);
 
     await waitFor(() => expect(screen.getByText("Agora funcionou.")).toBeInTheDocument());
@@ -177,7 +177,7 @@ describe("PainelAssistente", () => {
     await usuario.click(screen.getByRole("button", { name: "Enviar pergunta" }));
 
     await waitFor(() => expect(screen.getByText(/atingiu o limite de uso deste mes/)).toBeInTheDocument());
-    expect(screen.queryByRole("button", { name: "Tentar de novo" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Tentar novamente" })).not.toBeInTheDocument();
   });
 
   test("tecla Escape fecha o painel", async () => {

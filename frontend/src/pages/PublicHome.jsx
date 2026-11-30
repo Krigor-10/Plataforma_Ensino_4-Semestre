@@ -41,7 +41,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
           return;
         }
 
-        setError(err.message || "Nao foi possivel carregar o catalogo agora.");
+        setError(err.message || "Não foi possível carregar o catálogo agora.");
         setStatus("ready");
       }
     }
@@ -56,7 +56,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
   return (
     <>
       <a href="#conteudo-principal" className="pular-para-conteudo">
-        Pular para o conteudo principal
+        Pular para o conteúdo principal
       </a>
 
       <GlobalHeader hasSession={hasSession} isDemoMode={isDemoMode} onNavigate={onNavigate} />
@@ -66,19 +66,19 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
           <img className="secao-hero__banner" src={homeBannerImage} alt="" aria-hidden="true" />
 
           <div className="secao-hero__conteudo">
-            <p className="secao-hero__tag">Cursos digitais com acompanhamento academico</p>
+            <p className="secao-hero__tag">Cursos digitais com acompanhamento acadêmico</p>
             <h1 className="secao-hero__titulo" id="titulo-hero">
               CodeRyse
               <br />
               <span className="secao-hero__titulo--destaque">Academy</span>
             </h1>
             <p className="secao-hero__descricao">
-              Escolha uma trilha, comece ou compre seu curso e acompanhe tudo em um painel academico integrado.
+              Escolha uma trilha, comece ou compre seu curso e acompanhe tudo em um painel acadêmico integrado.
             </p>
 
             {isDemoMode ? (
               <InlineMessage tone="info">
-                Modo apresentacao ativo: a experiencia roda localmente para demonstracao.
+                Modo apresentação ativo: a experiência roda localmente para demonstração.
               </InlineMessage>
             ) : null}
 
@@ -117,7 +117,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
           <div className="secao-cursos__inner">
             <header className="secao-cabecalho">
               <div>
-                <p className="secao-cabecalho__etiqueta">Catalogo de cursos ativos</p>
+                <p className="secao-cabecalho__etiqueta">Catálogo de cursos ativos</p>
                 <h2 className="secao-cabecalho__titulo" id="titulo-cursos">
                   Escolha uma trilha e comece agora
                 </h2>
@@ -131,7 +131,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
 
             {error ? <InlineMessage tone="error">{error}</InlineMessage> : null}
 
-            <ul className="grade-cursos" role="list" aria-label="Cursos disponiveis">
+            <ul className="grade-cursos" role="list" aria-label="Cursos disponíveis">
               {courses.map((curso) => (
                 <li key={curso.id}>
                   <CartaoCursoPublico
@@ -175,7 +175,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
               <dd>{cursoModal.ehGratuito ? "Grátis" : formatMoney(cursoModal.preco)}</dd>
             </div>
             <div className="lista-detalhes__item">
-              <dt>Descricao</dt>
+              <dt>Descrição</dt>
               <dd>{cursoModal.descricao}</dd>
             </div>
           </dl>
@@ -187,7 +187,7 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
           <div className="rodape-publico__marca-bloco">
             <p className="rodape-publico__marca">CodeRyse Academy</p>
             <p className="rodape-publico__direitos">
-              Cursos digitais e gestao academica em uma unica plataforma.
+              Cursos digitais e gestao acadêmica em uma única plataforma.
             </p>
           </div>
 

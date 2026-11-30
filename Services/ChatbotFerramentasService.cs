@@ -273,7 +273,7 @@ public class ChatbotFerramentasService : IChatbotFerramentasService
     {
         var statusDoAluno = await _certificadoService.ListarStatusCertificadosDoAlunoAsync(alunoId);
         var statusDoCurso = statusDoAluno.FirstOrDefault(status => status.Matricula.CursoId == cursoId)
-            ?? throw new KeyNotFoundException("curso nao encontrado nas matriculas do aluno");
+            ?? throw new KeyNotFoundException("curso não encontrado nas matrículas do aluno");
 
         return new SituacaoCertificadoFerramentaDto
         {
@@ -340,6 +340,6 @@ public class ChatbotFerramentasService : IChatbotFerramentasService
     {
         var matriculas = await _matriculaService.ListarMatriculasPorAlunoAsync(alunoId);
         return matriculas.FirstOrDefault(matricula => matricula.CursoId == cursoId)
-            ?? throw new KeyNotFoundException("curso nao encontrado nas matriculas do aluno");
+            ?? throw new KeyNotFoundException("curso não encontrado nas matrículas do aluno");
     }
 }

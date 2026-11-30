@@ -29,7 +29,7 @@ public class ConteudosDidaticosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var conteudos = await _conteudoService.ListarConteudosPorProfessorAsync(professorId.Value);
@@ -56,7 +56,7 @@ public class ConteudosDidaticosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var conteudo = await _conteudoService.ObterConteudoPorProfessorAsync(id, professorId.Value);
@@ -73,7 +73,7 @@ public class ConteudosDidaticosController : ControllerBase
             TipoConteudoDidatico.Imagem => (new[] { ".jpg", ".jpeg", ".png", ".webp", ".gif" }, 5_000_000L),
             TipoConteudoDidatico.Pdf => (new[] { ".pdf" }, 20_000_000L),
             TipoConteudoDidatico.Video => (new[] { ".mp4", ".webm", ".mov" }, 100_000_000L),
-            _ => throw new ArgumentException("Tipo de conteudo nao aceita upload de arquivo.")
+            _ => throw new ArgumentException("Tipo de conteúdo não aceita upload de arquivo.")
         };
 
         var arquivoUrl = await _armazenamentoService.SalvarArquivoAsync(arquivo, "conteudos", extensoesPermitidas, tamanhoMaximoBytes);
@@ -92,7 +92,7 @@ public class ConteudosDidaticosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var conteudo = await _conteudoService.CriarConteudoAsync(professorId.Value, dto);
@@ -111,7 +111,7 @@ public class ConteudosDidaticosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var conteudo = await _conteudoService.AtualizarConteudoAsync(id, professorId.Value, dto);
@@ -125,7 +125,7 @@ public class ConteudosDidaticosController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var foiArquivado = await _conteudoService.ExcluirConteudoAsync(id, professorId.Value);
@@ -134,7 +134,7 @@ public class ConteudosDidaticosController : ControllerBase
             return Ok(new
             {
                 arquivado = true,
-                mensagem = "Este conteudo ja tem progresso registrado por aluno, por isso foi arquivado em vez de excluido definitivamente."
+                mensagem = "Este conteúdo já tem progresso registrado por aluno, por isso foi arquivado em vez de excluído definitivamente."
             });
         }
 

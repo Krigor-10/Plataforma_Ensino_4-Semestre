@@ -23,7 +23,7 @@ public class PagamentosController : ControllerBase
         var alunoId = ObterUsuarioIdAutenticado();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var pagamentos = await _pagamentoService.ListarPagamentosDoAlunoAsync(alunoId.Value);
@@ -36,7 +36,7 @@ public class PagamentosController : ControllerBase
         var alunoId = ObterUsuarioIdAutenticado();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var pagamento = await _pagamentoService.ConfirmarPagamentoAsync(matriculaId, alunoId.Value);
@@ -49,7 +49,7 @@ public class PagamentosController : ControllerBase
         var alunoId = ObterUsuarioIdAutenticado();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var pagamento = await _pagamentoService.CancelarAsync(matriculaId, alunoId.Value);

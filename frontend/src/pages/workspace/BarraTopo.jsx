@@ -375,33 +375,33 @@ export default function BarraTopo({
               <motion.button
                 className={`topbar__atalho-certificados${secaoAtual === "cursos-matriculados" ? " topbar__atalho-certificados--ativo" : ""}`}
                 onClick={() => onNavigate("/app/cursos-matriculados")}
-                aria-label="Ir para Meus Cursos"
+                aria-label="Ir para Meus cursos"
                 type="button"
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
               >
                 <TbBooks size={18} aria-hidden="true" />
-                <span className="topbar__atalho-certificados-label">Meus Cursos</span>
+                <span className="topbar__atalho-certificados-label">Meus cursos</span>
               </motion.button>
               <span className="topbar__separador" aria-hidden="true" />
               <motion.button
                 className={`topbar__atalho-certificados${secaoAtual === "matriculas" ? " topbar__atalho-certificados--ativo" : ""}`}
                 onClick={() => onNavigate("/app/matriculas")}
-                aria-label="Ir para Catálogo de Cursos"
+                aria-label="Ir para Catálogo de cursos"
                 type="button"
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
               >
                 <TbClipboardList size={18} aria-hidden="true" />
-                <span className="topbar__atalho-certificados-label">Catálogo de Cursos</span>
+                <span className="topbar__atalho-certificados-label">Catálogo de cursos</span>
               </motion.button>
               <span className="topbar__separador" aria-hidden="true" />
               <motion.button
                 className={`topbar__atalho-certificados${secaoAtual === "certificados" ? " topbar__atalho-certificados--ativo" : ""}`}
                 onClick={() => onNavigate("/app/certificados")}
-                aria-label="Ir para Meus Certificados"
+                aria-label="Ir para Meus certificados"
                 type="button"
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.96 }}
@@ -420,7 +420,7 @@ export default function BarraTopo({
               onClick={abrirNotificacoes}
               aria-haspopup="dialog"
               aria-expanded={notificacoesAbertas}
-              aria-label={notificacoesNaoLidas > 0 ? `Notificacoes, ${notificacoesNaoLidas} nao lidas` : "Notificacoes"}
+              aria-label={notificacoesNaoLidas > 0 ? `Notificações, ${notificacoesNaoLidas} não lidas` : "Notificações"}
               type="button"
             >
               {notificacoesNaoLidas > 0 ? (
@@ -440,14 +440,14 @@ export default function BarraTopo({
                 <motion.div
                   className="painel-notificacoes"
                   role="dialog"
-                  aria-label="Notificacoes"
+                  aria-label="Notificações"
                   initial={{ opacity: 0, y: -8, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 400, damping: 22 }}
                 >
                   <header className="painel-notificacoes__cabecalho">
-                    <h2 className="painel-notificacoes__titulo">Notificacoes</h2>
+                    <h2 className="painel-notificacoes__titulo">Notificações</h2>
                     {notificacoesNaoLidas > 0 ? (
                       <button
                         className="link-botao painel-notificacoes__marcar-todas"
@@ -463,7 +463,7 @@ export default function BarraTopo({
                     {carregandoNotificacoes ? (
                       <li className="painel-notificacoes__vazio">Carregando...</li>
                     ) : notificacoes.length === 0 ? (
-                      <li className="painel-notificacoes__vazio">Nenhuma notificacao por aqui.</li>
+                      <li className="painel-notificacoes__vazio">Nenhuma notificação por aqui.</li>
                     ) : (
                       notificacoes.map((notificacao) => (
                         <li key={notificacao.id}>
@@ -539,7 +539,7 @@ export default function BarraTopo({
                       variante="fantasma"
                     >
                       <TbUserCircle size={15} aria-hidden="true" />
-                      Meu Perfil
+                      Meu perfil
                     </Botao>
                     <hr style={{ border: "none", borderTop: "1px solid var(--cor-borda)", margin: "4px 0" }} />
                     <Botao

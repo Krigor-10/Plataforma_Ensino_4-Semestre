@@ -13,7 +13,7 @@ const TIPO_QUIZ = "1";
 const OPCOES_TIPO_AVALIACAO = [
   { value: "1", label: "Quiz" },
   { value: "2", label: "Prova" },
-  { value: "3", label: "Exercicio" }
+  { value: "3", label: "Exercício" }
 ];
 
 // Tela Avaliacoes (professor) e exclusiva pra Prova/Exercicio - quiz so se cria
@@ -270,7 +270,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel carregar as questoes agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível carregar as questões agora." });
     } finally {
       setCarregandoQuestoes(false);
     }
@@ -421,19 +421,19 @@ export function AssistenteQuizAvaliacao({
     }
 
     if (!dadosEnvio.titulo) {
-      return "Informe o titulo da avaliacao antes de salvar.";
+      return "Informe o título da avaliação antes de salvar.";
     }
 
     if (!dadosEnvio.cursoId) {
-      return "Nao foi possivel identificar o curso desta avaliacao.";
+      return "Não foi possível identificar o curso desta avaliação.";
     }
 
     if (ehQuiz && !modulosDisponiveis.length) {
-      return "Este curso ainda nao tem modulos cadastrados para organizar o quiz.";
+      return "Este curso ainda não tem módulos cadastrados para organizar o quiz.";
     }
 
     if (ehQuiz && !dadosEnvio.moduloId) {
-      return "Selecione um modulo para organizar o quiz.";
+      return "Selecione um módulo para organizar o quiz.";
     }
 
     if (!Number.isInteger(dadosEnvio.tentativasPermitidas) || dadosEnvio.tentativasPermitidas <= 0) {
@@ -480,7 +480,7 @@ export function AssistenteQuizAvaliacao({
       } else {
         const criada = await apiRequest("/Avaliacoes", { method: "POST", body: JSON.stringify(dadosEnvio) });
         setAvaliacaoAssistenteId(criada.id);
-        mostrarToast(modoExclusivoQuiz ? "Quiz criado. Agora adicione as questoes." : "Avaliacao criada. Agora adicione as questoes.", "sucesso");
+        mostrarToast(modoExclusivoQuiz ? "Quiz criado. Agora adicione as questões." : "Avaliação criada. Agora adicione as questões.", "sucesso");
       }
 
       onRefresh?.();
@@ -490,7 +490,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemFormulario({ tone: "error", message: err.message || "Nao foi possivel salvar a avaliacao agora." });
+      setMensagemFormulario({ tone: "error", message: err.message || "Não foi possível salvar a avaliação agora." });
     } finally {
       setSalvando(false);
     }
@@ -537,7 +537,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel reordenar as questoes agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível reordenar as questões agora." });
     } finally {
       setSalvandoQuestao(false);
     }
@@ -688,17 +688,17 @@ export function AssistenteQuizAvaliacao({
     };
 
     if (!payload.tituloInterno) {
-      setMensagemQuestoes({ tone: "error", message: "Informe um titulo interno para a questao." });
+      setMensagemQuestoes({ tone: "error", message: "Informe um título interno para a questão." });
       return;
     }
 
     if (!payload.enunciado) {
-      setMensagemQuestoes({ tone: "error", message: "Informe o enunciado da questao." });
+      setMensagemQuestoes({ tone: "error", message: "Informe o enunciado da questão." });
       return;
     }
 
     if (!Number.isFinite(payload.pontos) || payload.pontos <= 0) {
-      setMensagemQuestoes({ tone: "error", message: "Informe uma pontuacao maior que zero." });
+      setMensagemQuestoes({ tone: "error", message: "Informe uma pontuação maior que zero." });
       return;
     }
 
@@ -718,7 +718,7 @@ export function AssistenteQuizAvaliacao({
     }
 
     if (tipoQuestao === 4 && afirmativas.some((afirmativa) => !afirmativa.numero || !afirmativa.texto)) {
-      setMensagemQuestoes({ tone: "error", message: "Preencha numero e texto de todas as afirmativas." });
+      setMensagemQuestoes({ tone: "error", message: "Preencha número e texto de todas as afirmativas." });
       return;
     }
 
@@ -729,13 +729,13 @@ export function AssistenteQuizAvaliacao({
       if (questaoEmEdicaoId) {
         await apiRequest(`/Avaliacoes/${avaliacaoAssistenteId}/questoes/${questaoEmEdicaoId}`, { method: "PUT", body: JSON.stringify(payload) });
         setQuestaoEmEdicaoId(null);
-        mostrarToast("Questao atualizada.", "sucesso");
+        mostrarToast("Questão atualizada.", "sucesso");
         await carregarQuestoesAvaliacao(avaliacaoAssistenteId);
         setEtapaAtiva("resumo");
       } else {
         await apiRequest(`/Avaliacoes/${avaliacaoAssistenteId}/questoes`, { method: "POST", body: JSON.stringify(payload) });
         setDadosFormularioQuestao(criarEstadoInicialFormularioQuestao());
-        mostrarToast("Questao adicionada. Pode cadastrar a proxima.", "sucesso");
+        mostrarToast("Questão adicionada. Pode cadastrar a próxima.", "sucesso");
         await carregarQuestoesAvaliacao(avaliacaoAssistenteId);
       }
       onRefresh?.();
@@ -745,7 +745,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel salvar a questao agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível salvar a questão agora." });
     } finally {
       setSalvandoQuestao(false);
     }
@@ -762,7 +762,7 @@ export function AssistenteQuizAvaliacao({
 
     try {
       await apiRequest(`/Avaliacoes/${avaliacaoAssistenteId}/questoes/${questao.id}`, { method: "DELETE" });
-      mostrarToast("Questao removida da avaliacao.", "sucesso");
+      mostrarToast("Questão removida da avaliação.", "sucesso");
       if (questaoEmEdicaoId === questao.id) {
         setQuestaoEmEdicaoId(null);
         setEtapaAtiva("resumo");
@@ -776,7 +776,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel excluir a questao agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível excluir a questão agora." });
       setQuestaoParaExcluir(null);
     } finally {
       setSalvandoQuestao(false);
@@ -799,7 +799,7 @@ export function AssistenteQuizAvaliacao({
 
     try {
       await apiRequest(`/Avaliacoes/questoes-banco/${questaoBancoIdAtual}/anexos`, { method: "POST", body: formData });
-      mostrarToast("Imagem anexada a questao.", "sucesso");
+      mostrarToast("Imagem anexada a questão.", "sucesso");
       await carregarQuestoesAvaliacao(avaliacaoAssistenteId);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -807,7 +807,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel anexar a imagem agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível anexar a imagem agora." });
     } finally {
       setEnviandoAnexo(false);
       event.target.value = "";
@@ -824,7 +824,7 @@ export function AssistenteQuizAvaliacao({
 
     try {
       await apiRequest(`/Avaliacoes/questoes-banco/${questaoBancoId}/anexos/${anexo.id}`, { method: "DELETE" });
-      mostrarToast("Imagem removida da questao.", "sucesso");
+      mostrarToast("Imagem removida da questão.", "sucesso");
       setAnexoParaExcluir(null);
       await carregarQuestoesAvaliacao(avaliacaoAssistenteId);
     } catch (err) {
@@ -833,7 +833,7 @@ export function AssistenteQuizAvaliacao({
         return;
       }
 
-      setMensagemQuestoes({ tone: "error", message: err.message || "Nao foi possivel remover a imagem agora." });
+      setMensagemQuestoes({ tone: "error", message: err.message || "Não foi possível remover a imagem agora." });
       setAnexoParaExcluir(null);
     } finally {
       setExcluindoAnexo(false);
@@ -847,8 +847,8 @@ export function AssistenteQuizAvaliacao({
         onFechar={fecharAssistente}
         titulo={
           modoExclusivoQuiz
-            ? avaliacaoAssistenteId ? "Editar Quiz" : "Adicionar Quiz"
-            : avaliacaoAssistenteId ? "Editar avaliacao" : "Nova avaliacao"
+            ? avaliacaoAssistenteId ? "Editar Quiz" : "Adicionar quiz"
+            : avaliacaoAssistenteId ? "Editar avaliação" : "Nova avaliação"
         }
         rodape={
           etapaAtiva === "dados" ? (
@@ -862,10 +862,10 @@ export function AssistenteQuizAvaliacao({
                   {salvando
                     ? "Salvando..."
                     : avaliacaoAssistenteId
-                    ? "Salvar alteracoes"
+                    ? "Salvar alterações"
                     : modoExclusivoQuiz
                     ? "Criar quiz e continuar"
-                    : "Criar avaliacao e continuar"}
+                    : "Criar avaliação e continuar"}
                 </Botao>
               </div>
             </footer>
@@ -877,7 +877,7 @@ export function AssistenteQuizAvaliacao({
                 type="button"
                 variante="perigo"
               >
-                <TbX aria-hidden="true" size={15} /> {questaoEmEdicaoId ? "Cancelar edicao" : "Voltar"}
+                <TbX aria-hidden="true" size={15} /> {questaoEmEdicaoId ? "Cancelar edição" : "Voltar"}
               </Botao>
               <div className="criar-avaliacao__rodape-direita">
                 {questaoEmEdicaoId ? (
@@ -892,7 +892,7 @@ export function AssistenteQuizAvaliacao({
                 ) : null}
                 <Botao disabled={salvandoQuestao} form="form-avaliacao-questao" type="submit" variante="primario">
                   <MdSave aria-hidden="true" size={17} />{" "}
-                  {salvandoQuestao ? "Salvando..." : questaoEmEdicaoId ? "Salvar alteracoes" : "Adicionar questao"}
+                  {salvandoQuestao ? "Salvando..." : questaoEmEdicaoId ? "Salvar alterações" : "Adicionar questão"}
                 </Botao>
               </div>
             </footer>
@@ -906,7 +906,7 @@ export function AssistenteQuizAvaliacao({
         }
       >
         {!modulosDisponiveis.length && ehQuiz ? (
-          <InlineMessage tone="info">Este curso ainda nao tem modulos cadastrados.</InlineMessage>
+          <InlineMessage tone="info">Este curso ainda não tem módulos cadastrados.</InlineMessage>
         ) : (
           <div className="criar-avaliacao__layout">
             <aside className="criar-avaliacao__steps">
@@ -916,32 +916,32 @@ export function AssistenteQuizAvaliacao({
                 type="button"
               >
                 <span aria-hidden="true" className="criar-avaliacao__step-icone">{etapaAtiva === "dados" ? "●" : "○"}</span>
-                Dados Gerais
+                Dados gerais
               </button>
 
               {avaliacaoAssistenteId ? (
                 <>
                   <div className="criar-avaliacao__step-divisor">
-                    <span>Questoes</span>
+                    <span>Questões</span>
                     <span className="criar-avaliacao__contagem">{carregandoQuestoes ? "..." : questoesAvaliacao.length}</span>
                   </div>
 
                   {questoesAvaliacao.map((questao, indice) => (
                     <button
-                      aria-label={`Editar questao ${indice + 1}`}
+                      aria-label={`Editar questão ${indice + 1}`}
                       className={`criar-avaliacao__step criar-avaliacao__step--questao${questaoEmEdicaoId === questao.id ? " criar-avaliacao__step--ativo" : ""}`}
                       key={questao.id}
                       onClick={() => abrirEdicaoQuestao(questao)}
                       type="button"
                     >
                       <span className="criar-avaliacao__step-num">{indice + 1}</span>
-                      <span className="criar-avaliacao__step-label">Questao {indice + 1}</span>
+                      <span className="criar-avaliacao__step-label">Questão {indice + 1}</span>
                     </button>
                   ))}
 
                   <button className="criar-avaliacao__step criar-avaliacao__step--adicionar" onClick={abrirNovaQuestao} type="button">
                     <span aria-hidden="true" className="criar-avaliacao__step-num criar-avaliacao__step-num--mais">+</span>
-                    Adicionar questao
+                    Adicionar questão
                   </button>
 
                   {questoesAvaliacao.length > 0 ? (
@@ -965,12 +965,12 @@ export function AssistenteQuizAvaliacao({
                   <form className="criar-avaliacao__secao-corpo" id="form-avaliacao-dados" onSubmit={salvarDadosGerais}>
                     {modoExclusivoQuiz ? (
                       <div className="campo">
-                        <span className="campo__rotulo">Curso e modulo</span>
+                        <span className="campo__rotulo">Curso e módulo</span>
                         <p className="campo__ajuda" style={{ marginTop: 0 }}>
                           <strong>{cursoAtivo.curso.titulo}</strong>
                           {moduloContexto ? (
                             <>
-                              {" "}· Modulo: <strong>{moduloContexto.titulo}</strong>
+                              {" "}· Módulo: <strong>{moduloContexto.titulo}</strong>
                             </>
                           ) : null}
                         </p>
@@ -989,7 +989,7 @@ export function AssistenteQuizAvaliacao({
                         </div>
                         {ehQuiz ? (
                           <div className="campo">
-                            <label className="campo__rotulo" htmlFor="avaliacao-modulo">Modulo *</label>
+                            <label className="campo__rotulo" htmlFor="avaliacao-modulo">Módulo *</label>
                             <select
                               className="campo__entrada"
                               disabled={salvando || !modulosDisponiveis.length}
@@ -998,7 +998,7 @@ export function AssistenteQuizAvaliacao({
                               onChange={atualizarCampoFormulario}
                               value={dadosFormulario.moduloId}
                             >
-                              {!modulosDisponiveis.length ? <option value="">Nenhum modulo disponivel</option> : null}
+                              {!modulosDisponiveis.length ? <option value="">Nenhum módulo disponível</option> : null}
                               {modulosDisponiveis.map((modulo) => (
                                 <option key={modulo.id} value={modulo.id}>
                                   {modulo.titulo}
@@ -1012,7 +1012,7 @@ export function AssistenteQuizAvaliacao({
 
                     {!ehQuiz ? (
                       <InlineMessage tone="info">
-                        Esta avaliacao fica vinculada direto ao curso <strong>{cursoAtivo.curso.titulo}</strong>, sem modulo — o aluno a ve na tela geral de Avaliacoes dele.
+                        Esta avaliação fica vinculada direto ao curso <strong>{cursoAtivo.curso.titulo}</strong>, sem módulo — o aluno a vê na tela geral de Avaliações dele.
                       </InlineMessage>
                     ) : null}
 
@@ -1027,7 +1027,7 @@ export function AssistenteQuizAvaliacao({
                           onChange={atualizarCampoFormulario}
                           value={dadosFormulario.conteudoDidaticoId}
                         >
-                          <option value="">Nenhum - vale para o modulo inteiro</option>
+                          <option value="">Nenhum - vale para o módulo inteiro</option>
                           {materiaisDisponiveis.map((material) => (
                             <option key={material.id} value={material.id}>
                               {material.titulo}
@@ -1035,13 +1035,13 @@ export function AssistenteQuizAvaliacao({
                           ))}
                         </select>
                         <p className="campo__ajuda">
-                          Vincule o quiz a um material especifico pra ele aparecer dentro desse material em Cursos, em vez de solto no modulo.
+                          Vincule o quiz a um conteúdo específico para ele aparecer dentro desse conteúdo em Cursos, em vez de solto no módulo.
                         </p>
                       </div>
                     ) : null}
 
                     <div className="campo">
-                      <label className="campo__rotulo" htmlFor="avaliacao-titulo">Titulo *</label>
+                      <label className="campo__rotulo" htmlFor="avaliacao-titulo">Título *</label>
                       <input
                         className="campo__entrada"
                         disabled={salvando}
@@ -1049,14 +1049,14 @@ export function AssistenteQuizAvaliacao({
                         maxLength={180}
                         name="titulo"
                         onChange={atualizarCampoFormulario}
-                        placeholder="Ex.: Avaliacao final do modulo"
+                        placeholder="Ex.: Avaliação final do módulo"
                         type="text"
                         value={dadosFormulario.titulo}
                       />
                     </div>
 
                     <div className="campo">
-                      <label className="campo__rotulo" htmlFor="avaliacao-descricao">Descricao curta</label>
+                      <label className="campo__rotulo" htmlFor="avaliacao-descricao">Descrição curta</label>
                       <textarea
                         className="campo__entrada"
                         disabled={salvando}
@@ -1064,7 +1064,7 @@ export function AssistenteQuizAvaliacao({
                         maxLength={500}
                         name="descricao"
                         onChange={atualizarCampoFormulario}
-                        placeholder="Explique rapidamente o objetivo da avaliacao."
+                        placeholder="Explique rapidamente o objetivo da avaliação."
                         value={dadosFormulario.descricao}
                       />
                     </div>
@@ -1150,7 +1150,7 @@ export function AssistenteQuizAvaliacao({
 
                     {ehQuiz ? (
                       <InlineMessage tone="info">
-                        Quiz e uma atividade formativa: conta pro progresso do aluno no modulo/curso, mas nao gera nota academica.
+                        Quiz é uma atividade formativa: conta para o progresso do aluno no módulo/curso, mas não gera nota acadêmica.
                       </InlineMessage>
                     ) : (
                       <InlineMessage tone="info">
@@ -1176,11 +1176,11 @@ export function AssistenteQuizAvaliacao({
 
               {etapaAtiva === "nova-questao" ? (
                 <section className="criar-avaliacao__secao">
-                  <h3 className="criar-avaliacao__secao-titulo">{questaoEmEdicaoId ? "Editar questao" : "Nova questao"}</h3>
+                  <h3 className="criar-avaliacao__secao-titulo">{questaoEmEdicaoId ? "Editar questão" : "Nova questão"}</h3>
                   <form className="criar-avaliacao__secao-corpo" id="form-avaliacao-questao" onSubmit={salvarQuestao}>
                     <div className="grade-3">
                       <div className="campo">
-                        <label className="campo__rotulo" htmlFor="questao-tipo">Tipo da questao</label>
+                        <label className="campo__rotulo" htmlFor="questao-tipo">Tipo da questão</label>
                         <select className="campo__entrada" disabled={salvandoQuestao} id="questao-tipo" name="tipoQuestao" onChange={atualizarCampoFormularioQuestao} value={dadosFormularioQuestao.tipoQuestao}>
                           {OPCOES_TIPO_QUESTAO.map((opcao) => (
                             <option key={opcao.value} value={opcao.value}>
@@ -1212,11 +1212,11 @@ export function AssistenteQuizAvaliacao({
 
                     <div className="campo">
                       <label className="campo__rotulo" htmlFor="questao-tema">Tema</label>
-                      <input className="campo__entrada" disabled={salvandoQuestao} id="questao-tema" maxLength={120} name="tema" onChange={atualizarCampoFormularioQuestao} placeholder="Ex.: Logica" type="text" value={dadosFormularioQuestao.tema} />
+                      <input className="campo__entrada" disabled={salvandoQuestao} id="questao-tema" maxLength={120} name="tema" onChange={atualizarCampoFormularioQuestao} placeholder="Ex.: Lógica" type="text" value={dadosFormularioQuestao.tema} />
                     </div>
 
                     <div className="campo">
-                      <label className="campo__rotulo" htmlFor="questao-titulo-interno">Titulo interno *</label>
+                      <label className="campo__rotulo" htmlFor="questao-titulo-interno">Título interno *</label>
                       <input
                         className="campo__entrada"
                         disabled={salvandoQuestao}
@@ -1224,7 +1224,7 @@ export function AssistenteQuizAvaliacao({
                         maxLength={180}
                         name="tituloInterno"
                         onChange={atualizarCampoFormularioQuestao}
-                        placeholder="Ex.: Questao 01 - conceitos iniciais"
+                        placeholder="Ex.: Questão 01 - conceitos iniciais"
                         type="text"
                         value={dadosFormularioQuestao.tituloInterno}
                       />
@@ -1243,7 +1243,7 @@ export function AssistenteQuizAvaliacao({
                     </div>
 
                     <div className="campo">
-                      <span className="campo__rotulo">Imagem da questao</span>
+                      <span className="campo__rotulo">Imagem da questão</span>
                       {questaoBancoIdAtual ? (
                         <>
                           {anexosQuestaoAtual.length > 0 ? (
@@ -1276,11 +1276,11 @@ export function AssistenteQuizAvaliacao({
                             onChange={enviarAnexoQuestao}
                             type="file"
                           />
-                          <p className="campo__ajuda">{enviandoAnexo ? "Enviando imagem..." : "PNG, JPG, WEBP ou GIF - ate 5MB."}</p>
+                          <p className="campo__ajuda">{enviandoAnexo ? "Enviando imagem..." : "PNG, JPG, WEBP ou GIF - até 5MB."}</p>
                         </>
                       ) : (
                         <p className="campo__ajuda" style={{ marginTop: 0 }}>
-                          Salve a questao para poder anexar uma imagem.
+                          Salve a questão para poder anexar uma imagem.
                         </p>
                       )}
                     </div>
@@ -1289,7 +1289,7 @@ export function AssistenteQuizAvaliacao({
                       <div className="campo">
                         <span className="campo__rotulo">Afirmativas</span>
                         <p className="campo__ajuda" style={{ marginTop: 0 }}>
-                          Cada afirmativa e avaliada individualmente (certa ou errada), com sua propria justificativa. As alternativas abaixo combinam essas afirmativas (ex.: "I e II").
+                          Cada afirmativa e avaliada individualmente (certa ou errada), com sua própria justificativa. As alternativas abaixo combinam essas afirmativas (ex.: "I e II").
                         </p>
                         <ul className="detalhe-usuario__lista" role="list">
                           {dadosFormularioQuestao.afirmativas.map((afirmativa, index) => (
@@ -1300,7 +1300,7 @@ export function AssistenteQuizAvaliacao({
                             >
                               <div style={{ alignItems: "center", display: "flex", gap: "0.5rem" }}>
                                 <input
-                                  aria-label={`Numero da afirmativa ${index + 1}`}
+                                  aria-label={`Número da afirmativa ${index + 1}`}
                                   className="campo__entrada"
                                   disabled={salvandoQuestao}
                                   onChange={(event) => atualizarAfirmativa(index, "numero", event.target.value)}
@@ -1425,15 +1425,15 @@ export function AssistenteQuizAvaliacao({
 
                     {!ehQuiz ? (
                       <div className="campo">
-                        <label className="campo__rotulo" htmlFor="questao-explicacao">Explicacao pos-resposta</label>
-                        <textarea className="campo__entrada" disabled={salvandoQuestao} id="questao-explicacao" name="explicacaoPosResposta" onChange={atualizarCampoFormularioQuestao} placeholder="Opcional: comentario para correcao." value={dadosFormularioQuestao.explicacaoPosResposta} />
+                        <label className="campo__rotulo" htmlFor="questao-explicacao">Explicação pos-resposta</label>
+                        <textarea className="campo__entrada" disabled={salvandoQuestao} id="questao-explicacao" name="explicacaoPosResposta" onChange={atualizarCampoFormularioQuestao} placeholder="Opcional: comentário para correção." value={dadosFormularioQuestao.explicacaoPosResposta} />
                       </div>
                     ) : null}
 
                     {!ehQuiz ? (
                       <div className="campo">
-                        <label className="campo__rotulo" htmlFor="questao-bibliografia">Referencias bibliograficas</label>
-                        <textarea className="campo__entrada" disabled={salvandoQuestao} id="questao-bibliografia" name="referenciasBibliograficas" onChange={atualizarCampoFormularioQuestao} placeholder="Opcional: uma referencia por linha." value={dadosFormularioQuestao.referenciasBibliograficas} />
+                        <label className="campo__rotulo" htmlFor="questao-bibliografia">Referências bibliograficas</label>
+                        <textarea className="campo__entrada" disabled={salvandoQuestao} id="questao-bibliografia" name="referenciasBibliograficas" onChange={atualizarCampoFormularioQuestao} placeholder="Opcional: uma referência por linha." value={dadosFormularioQuestao.referenciasBibliograficas} />
                       </div>
                     ) : null}
 
@@ -1444,10 +1444,10 @@ export function AssistenteQuizAvaliacao({
 
               {etapaAtiva === "resumo" ? (
                 <section className="criar-avaliacao__secao">
-                  <h3 className="criar-avaliacao__secao-titulo">Resumo da avaliacao</h3>
+                  <h3 className="criar-avaliacao__secao-titulo">Resumo da avaliação</h3>
                   <div className="criar-avaliacao__secao-corpo">
                     <p className="campo__ajuda" style={{ marginTop: 0 }}>
-                      {questoesAvaliacao.length} questao(oes) cadastrada(s). Revise, edite, reordene ou remova antes de fechar.
+                      {questoesAvaliacao.length} questão(ões) cadastrada(s). Revise, edite, reordene ou remova antes de fechar.
                     </p>
 
                     <ul className="detalhe-usuario__lista" role="list">
@@ -1462,7 +1462,7 @@ export function AssistenteQuizAvaliacao({
                           </div>
                           <div style={{ display: "flex", flexShrink: 0, gap: "0.3rem" }}>
                             <Botao
-                              aria-label={`Mover questao ${indice + 1} para cima`}
+                              aria-label={`Mover questão ${indice + 1} para cima`}
                               disabled={salvandoQuestao || indice === 0}
                               onClick={() => moverQuestao(indice, -1)}
                               tamanho="pequeno"
@@ -1472,7 +1472,7 @@ export function AssistenteQuizAvaliacao({
                               <TbChevronUp aria-hidden="true" size={15} />
                             </Botao>
                             <Botao
-                              aria-label={`Mover questao ${indice + 1} para baixo`}
+                              aria-label={`Mover questão ${indice + 1} para baixo`}
                               disabled={salvandoQuestao || indice === questoesAvaliacao.length - 1}
                               onClick={() => moverQuestao(indice, 1)}
                               tamanho="pequeno"
@@ -1482,7 +1482,7 @@ export function AssistenteQuizAvaliacao({
                               <TbChevronDown aria-hidden="true" size={15} />
                             </Botao>
                             <Botao
-                              aria-label={`Editar questao ${indice + 1}`}
+                              aria-label={`Editar questão ${indice + 1}`}
                               disabled={salvandoQuestao}
                               onClick={() => abrirEdicaoQuestao(questao)}
                               tamanho="pequeno"
@@ -1492,7 +1492,7 @@ export function AssistenteQuizAvaliacao({
                               <TbPencil aria-hidden="true" size={15} />
                             </Botao>
                             <Botao
-                              aria-label={`Excluir questao ${indice + 1}`}
+                              aria-label={`Excluir questão ${indice + 1}`}
                               disabled={salvandoQuestao}
                               onClick={() => setQuestaoParaExcluir(questao)}
                               tamanho="pequeno"
@@ -1518,20 +1518,20 @@ export function AssistenteQuizAvaliacao({
       {questaoParaExcluir ? (
         <Modal
           onFechar={() => setQuestaoParaExcluir(null)}
-          titulo="Excluir questao"
+          titulo="Excluir questão"
           rodape={
             <footer className="modal-rodape">
               <Botao disabled={salvandoQuestao} onClick={() => setQuestaoParaExcluir(null)} variante="perigo">
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={salvandoQuestao} onClick={confirmarExclusaoQuestao} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvandoQuestao ? "Excluindo..." : "Confirmar exclusao"}
+                <TbCheck aria-hidden="true" size={15} /> {salvandoQuestao ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }
         >
           <p style={{ color: "var(--cor-texto-suave)", marginBottom: 0 }}>
-            Deseja excluir a questao <strong>&ldquo;{questaoParaExcluir.enunciado}&rdquo;</strong>? Esta acao nao pode ser desfeita.
+            Deseja excluir a questão <strong>&ldquo;{questaoParaExcluir.enunciado}&rdquo;</strong>? Esta ação não pode ser desfeita.
           </p>
         </Modal>
       ) : null}
@@ -1546,13 +1546,13 @@ export function AssistenteQuizAvaliacao({
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={excluindoAnexo} onClick={confirmarExclusaoAnexo} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {excluindoAnexo ? "Removendo..." : "Confirmar remocao"}
+                <TbCheck aria-hidden="true" size={15} /> {excluindoAnexo ? "Removendo..." : "Confirmar remoção"}
               </Botao>
             </footer>
           }
         >
           <p style={{ color: "var(--cor-texto-suave)", marginBottom: 0 }}>
-            Deseja remover a imagem <strong>&ldquo;{anexoParaExcluir.anexo.titulo}&rdquo;</strong> desta questao? Esta acao nao pode ser desfeita.
+            Deseja remover a imagem <strong>&ldquo;{anexoParaExcluir.anexo.titulo}&rdquo;</strong> desta questão? Esta ação não pode ser desfeita.
           </p>
         </Modal>
       ) : null}

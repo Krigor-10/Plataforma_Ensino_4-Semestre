@@ -52,7 +52,7 @@ describe("DashboardAdmin - KPI 'Taxa de conclusao'", () => {
 
     // (4 + 1) / (5 + 2) = 71,4% arredondado pra 71%.
     expect(await screen.findByText("71%")).toBeInTheDocument();
-    expect(screen.getByText("Taxa de conclusao")).toBeInTheDocument();
+    expect(screen.getByText("Taxa de conclusão")).toBeInTheDocument();
     expect(screen.queryByText("Taxa de aprovacao")).not.toBeInTheDocument();
   });
 
@@ -66,6 +66,6 @@ describe("DashboardAdmin - KPI 'Taxa de conclusao'", () => {
 
     renderDashboard();
 
-    expect(await screen.findByRole("article", { name: "Taxa de conclusao: 0%" })).toBeInTheDocument();
+    expect(await screen.findByRole("article", { name: "Taxa de conclusão: 0%" })).toBeInTheDocument();
   });
 });

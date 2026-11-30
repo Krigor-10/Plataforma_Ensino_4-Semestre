@@ -10,7 +10,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { useConsultaCep } from "../hooks/useConsultaCep.js";
 import { useIndicadorRolagemHorizontal } from "../hooks/useIndicadorRolagemHorizontal.js";
 
-const ABAS = ["Dados Pessoais e Senha", "Endereco"];
+const ABAS = ["Dados pessoais e senha", "Endereço"];
 const CAMPOS_ABA_0 = ["nome", "email", "cpf", "telefone", "cursoId", "senha", "confirmarSenha"];
 
 const ID_DO_CAMPO = {
@@ -30,7 +30,7 @@ const ID_DO_CAMPO = {
 };
 
 export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
-  useDocumentTitle("Cadastro de matricula | CodeRyse Academy");
+  useDocumentTitle("Cadastro de inscrição | CodeRyse Academy");
 
   const [form, setForm] = useState(SIGNUP_INITIAL_STATE);
   const [cursos, setCursos] = useState([]);
@@ -77,7 +77,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
 
         setCatalogStatus("error");
         setCatalogTone("error");
-        setCatalogMessage(err.message || "Nao foi possivel carregar os cursos agora.");
+        setCatalogMessage(err.message || "Não foi possível carregar os cursos agora.");
       }
     }
 
@@ -172,7 +172,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
 
       setStatus("success");
       setTone("success");
-      setMessage(response.mensagem || "Cadastro realizado com sucesso. Sua matricula foi aprovada.");
+      setMessage(response.mensagem || "Cadastro realizado com sucesso. Sua inscrição foi aprovada.");
 
       window.setTimeout(() => {
         onNavigate("/login");
@@ -180,7 +180,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
     } catch (err) {
       setStatus("idle");
       setTone("error");
-      setMessage(err.message || "Nao foi possivel concluir o cadastro.");
+      setMessage(err.message || "Não foi possível concluir o cadastro.");
     }
   }
 
@@ -213,8 +213,8 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
       <div className="tela-cadastro tela-cadastro--confirmacao">
         <div className="cadastro-confirmacao">
           <span className="cadastro-confirmacao__icone" aria-hidden="true">✓</span>
-          <h1 className="cadastro-confirmacao__titulo">Matricula confirmada!</h1>
-          <p className="cadastro-confirmacao__texto">{message || "Sua matricula foi aprovada. Voce ja pode entrar com o e-mail cadastrado e acessar o curso."}</p>
+          <h1 className="cadastro-confirmacao__titulo">Inscrição confirmada!</h1>
+          <p className="cadastro-confirmacao__texto">{message || "Sua inscrição foi aprovada. Você já pode entrar com o e-mail cadastrado e acessar o curso."}</p>
           <div className="cadastro-confirmacao__acoes">
             <Botao variante="primario" tamanho="grande" onClick={() => onNavigate("/login")}>
               Acessar plataforma
@@ -239,7 +239,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
             </span>
           </a>
           <span className="cadastro-cabecalho__legenda">
-            Ja tem conta?{" "}
+            Já tem conta?{" "}
             <button className="cadastro-entrar" type="button" onClick={() => onNavigate("/login")}>
               Entrar
             </button>
@@ -250,13 +250,13 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
       <main className="cadastro-principal">
         <div className="cadastro-container">
           <div>
-            <h1 className="cadastro-intro__titulo">Matricule-se na CodeRyse</h1>
-            <p className="cadastro-intro__subtitulo">O formulario envia o cadastro completo e sua matricula ja e aprovada automaticamente.</p>
+            <h1 className="cadastro-intro__titulo">Inscreva-se na CodeRyse</h1>
+            <p className="cadastro-intro__subtitulo">O formulário envia o cadastro completo e sua inscrição já é aprovada automaticamente.</p>
           </div>
 
           {isDemoMode ? (
             <InlineMessage tone="info">
-              Modo apresentacao ativo: o envio do cadastro sera simulado localmente e depois voce pode entrar com o mesmo e-mail.
+              Modo apresentação ativo: o envio do cadastro será simulado localmente e depois você pode entrar com o mesmo e-mail.
             </InlineMessage>
           ) : null}
 
@@ -362,7 +362,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
                       {catalogStatus === "loading"
                         ? "Carregando cursos..."
                         : catalogStatus === "vazio"
-                          ? "Nenhum curso disponivel no momento"
+                          ? "Nenhum curso disponível no momento"
                           : "Selecione um curso"}
                     </option>
                     {cursos.map((curso) => (
@@ -375,7 +375,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
                   {catalogMessage ? <InlineMessage tone={catalogTone}>{catalogMessage}</InlineMessage> : null}
                   {catalogStatus === "vazio" ? (
                     <InlineMessage tone="warning">
-                      Nao ha cursos disponiveis para matricula no momento. Tente novamente mais tarde.
+                      Não há cursos disponíveis para inscrição no momento. Tente novamente mais tarde.
                     </InlineMessage>
                   ) : null}
                 </div>
@@ -412,7 +412,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
               </div>
             ) : (
               <div className="formulario-cadastro__grupo">
-                <span className="formulario-cadastro__legenda">Endereco</span>
+                <span className="formulario-cadastro__legenda">Endereço</span>
 
                 <div className={classeCampo("cep")}>
                   <label className="campo__rotulo" htmlFor="cad-cep">CEP</label>
@@ -433,7 +433,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
                   <ErroCampo nomeCampo="cep" />
                   {statusCep === "buscando" || mensagemCep ? (
                     <span className="campo__dica" role="status">
-                      {mensagemCep || "Buscando endereco..."}
+                      {mensagemCep || "Buscando endereço..."}
                     </span>
                   ) : null}
                 </div>
@@ -455,7 +455,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
                   </div>
 
                   <div className={classeCampo("numero")}>
-                    <label className="campo__rotulo" htmlFor="cad-numero">Numero</label>
+                    <label className="campo__rotulo" htmlFor="cad-numero">Número</label>
                     <input
                       className="campo__entrada"
                       id="cad-numero"
@@ -535,7 +535,7 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
 
               {abaAtual === 0 ? (
                 <Botao variante="primario" onClick={avancarAba} type="button">
-                  Proximo
+                  Próximo
                 </Botao>
               ) : (
                 <Botao variante="primario" disabled={status === "pending" || catalogStatus === "loading"} type="submit">
@@ -574,11 +574,11 @@ function validateSignup(form) {
   }
 
   if (onlyDigits(form.cpf).length !== 11) {
-    return { campo: "cpf", mensagem: "Informe um CPF com 11 digitos." };
+    return { campo: "cpf", mensagem: "Informe um CPF com 11 dígitos." };
   }
 
   if (onlyDigits(form.cep).length !== 8) {
-    return { campo: "cep", mensagem: "Informe um CEP com 8 digitos." };
+    return { campo: "cep", mensagem: "Informe um CEP com 8 dígitos." };
   }
 
   if (form.estado.trim().length !== 2) {
@@ -590,7 +590,7 @@ function validateSignup(form) {
   }
 
   if (form.senha !== form.confirmarSenha) {
-    return { campo: "confirmarSenha", mensagem: "As senhas nao coincidem." };
+    return { campo: "confirmarSenha", mensagem: "As senhas não coincidem." };
   }
 
   return null;

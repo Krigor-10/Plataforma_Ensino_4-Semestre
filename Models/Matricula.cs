@@ -109,7 +109,7 @@ public class Matricula
     {
         if (valor < 0)
         {
-            throw new ArgumentException("O valor da matricula nao pode ser negativo.");
+            throw new ArgumentException("O valor da inscrição não pode ser negativo.");
         }
 
         ValorNaMatricula = valor;
@@ -119,7 +119,7 @@ public class Matricula
     {
         if (turmaId <= 0)
         {
-            throw new ArgumentException("A turma informada e invalida.");
+            throw new ArgumentException("A turma informada é inválida.");
         }
 
         TurmaId = turmaId;
@@ -129,7 +129,7 @@ public class Matricula
     {
         if (cursoId <= 0)
         {
-            throw new ArgumentException("O curso informado e invalido.");
+            throw new ArgumentException("O curso informado é inválido.");
         }
 
         VincularTurma(turmaId);
@@ -150,7 +150,7 @@ public class Matricula
     {
         if (Status != StatusMatricula.Aprovada)
         {
-            throw new InvalidOperationException("Só é possível lançar nota final para matrículas aprovadas.");
+            throw new InvalidOperationException("Só é possível lançar nota final para inscrições aprovadas.");
         }
 
         if (nota is < 0 or > 10)
@@ -188,18 +188,18 @@ public class Matricula
     {
         if (!CertificadoEmitidoEm.HasValue)
         {
-            throw new InvalidOperationException("Esta matricula nao tem certificado emitido.");
+            throw new InvalidOperationException("Esta inscrição não tem certificado emitido.");
         }
 
         if (CertificadoRevogadoEm.HasValue)
         {
-            throw new InvalidOperationException("Este certificado ja foi revogado.");
+            throw new InvalidOperationException("Este certificado já foi revogado.");
         }
 
         var motivoTratado = (motivo ?? string.Empty).Trim();
         if (motivoTratado.Length < 5 || motivoTratado.Length > 300)
         {
-            throw new ArgumentException("Informe o motivo da revogacao (de 5 a 300 caracteres).");
+            throw new ArgumentException("Informe o motivo da revogação (de 5 a 300 caracteres).");
         }
 
         CertificadoRevogadoEm = revogadoEm ?? DateTime.UtcNow;

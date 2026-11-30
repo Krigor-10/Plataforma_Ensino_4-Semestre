@@ -215,7 +215,7 @@ export function SecaoCursosAluno({
       const grupo = grupos.get(chave) || {
         id: chave,
         moduloId,
-        titulo: tituloModulo || "Modulo sem titulo",
+        titulo: tituloModulo || "Módulo sem título",
         conteudos: [],
         avaliacoes: []
       };
@@ -305,7 +305,7 @@ export function SecaoCursosAluno({
     return (
       <div className="tela-progresso">
         <p className="texto-vazio texto-vazio--central" role="status">
-          Assim que uma matricula for aprovada, os seus cursos ativos vao aparecer aqui.
+          Assim que uma inscrição for aprovada, os seus cursos ativos vão aparecer aqui.
         </p>
       </div>
     );
@@ -317,11 +317,11 @@ export function SecaoCursosAluno({
         <GradeCursosProfessor
           cursos={linhasMatriculasAprovadas.map((linha) => ({
             curso: cursoPorId.get(linha.cursoId) || { id: linha.cursoId, titulo: linha.curso, descricao: "" },
-            resumo: `${linha.modulos} modulo${linha.modulos === 1 ? "" : "s"}`,
+            resumo: `${linha.modulos} módulo${linha.modulos === 1 ? "" : "s"}`,
             rodapeEsquerda: linha.turma,
             percentual: clampPercent(linha.progresso)
           }))}
-          mensagemVazia="Assim que uma matricula for aprovada, os seus cursos ativos vao aparecer aqui."
+          mensagemVazia="Assim que uma inscrição for aprovada, os seus cursos ativos vão aparecer aqui."
           onSelecionar={selecionarCurso}
         />
       ) : (
@@ -463,7 +463,7 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, stat
       </FaixaSituacaoCertificado>
 
       {avaliacoesFormais.length > 0 ? (
-        <nav aria-label="Secoes do progresso" className="abas-matriculas progresso-aluno__abas" role="tablist">
+        <nav aria-label="Seções do progresso" className="abas-matriculas progresso-aluno__abas" role="tablist">
           <button
             aria-selected={abaVisivel === "modulos"}
             className={`abas-matriculas__aba${abaVisivel === "modulos" ? " abas-matriculas__aba--ativa" : ""}`}
@@ -488,7 +488,7 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, stat
       {abaVisivel === "avaliacoes" ? (
         // Mesmas linhas da tela Avaliacoes do aluno (tela-avaliacoes-aluno da a
         // nota colada no titulo e os tamanhos de la).
-        <div aria-label="Avaliacoes do curso" className="atividades-curso__lista-modulos tela-avaliacoes-aluno" role="tabpanel">
+        <div aria-label="Avaliações do curso" className="atividades-curso__lista-modulos tela-avaliacoes-aluno" role="tabpanel">
           {avaliacoesFormais.map((avaliacao, indice) => (
             <section className="conteudos-modulo conteudos-modulo--cartao" key={avaliacao.id}>
               <header className="conteudos-modulo__cabecalho">
@@ -507,9 +507,9 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, stat
           ))}
         </div>
       ) : modulosComItens.length === 0 ? (
-        <EmptyState message="Este curso ainda nao possui modulos publicados." />
+        <EmptyState message="Este curso ainda não possui módulos publicados." />
       ) : (
-        <div aria-label="Modulos do curso" className="atividades-curso__lista-modulos" role="tabpanel">
+        <div aria-label="Módulos do curso" className="atividades-curso__lista-modulos" role="tabpanel">
           {modulosComItens.map((modulo, indice) => {
             const aberto = moduloAbertoId === modulo.id;
             const idDetalhe = `progresso-modulo-detalhe-${modulo.id}`;
@@ -518,7 +518,7 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, stat
             const totalAulas = modulo.conteudos.length;
             const totalQuizzes = modulo.quizzes.length;
             const resumoModulo = [
-              totalAulas ? `${totalAulas} aula${totalAulas === 1 ? "" : "s"}` : null,
+              totalAulas ? `${totalAulas} ${totalAulas === 1 ? "conteúdo" : "conteúdos"}` : null,
               totalQuizzes ? `${totalQuizzes} quiz${totalQuizzes === 1 ? "" : "zes"}` : null
             ]
               .filter(Boolean)
@@ -725,7 +725,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
 
   function abrirRevisaoTentativa(avaliacao) {
     if (!avaliacao.ultimaTentativaId || Number(avaliacao.ultimoStatusTentativa) !== 3) {
-      setMensagem({ tone: "warning", message: "A revisao desta tentativa ainda nao esta disponivel." });
+      setMensagem({ tone: "warning", message: "A revisão desta tentativa ainda não está disponível." });
       return;
     }
 
@@ -777,7 +777,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
         return;
       }
 
-      setMensagem({ tone: "error", message: err.message || "Nao foi possivel carregar as questoes agora." });
+      setMensagem({ tone: "error", message: err.message || "Não foi possível carregar as questões agora." });
     } finally {
       setCarregandoQuestoes(false);
     }
@@ -834,7 +834,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
     const atual = questoes[indiceAtual];
 
     if (atual && !questaoRespondida(atual)) {
-      setMensagem({ tone: "error", message: `Responda a questao ${atual.ordem} antes de avancar.` });
+      setMensagem({ tone: "error", message: `Responda a questão ${atual.ordem} antes de avancar.` });
       return;
     }
 
@@ -891,7 +891,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
     });
 
     if (pendente) {
-      setMensagem({ tone: "error", message: `Responda a questao ${pendente.ordem} antes de enviar.` });
+      setMensagem({ tone: "error", message: `Responda a questão ${pendente.ordem} antes de enviar.` });
       return;
     }
 
@@ -952,7 +952,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
       };
 
       setErroEnvioCodigo(codigo || null);
-      setMensagem({ tone: "error", message: mensagemPorCodigo[codigo] || err.message || "Nao foi possivel enviar a avaliacao agora." });
+      setMensagem({ tone: "error", message: mensagemPorCodigo[codigo] || err.message || "Não foi possível enviar a avaliação agora." });
     } finally {
       setEnviandoRespostas(false);
     }
@@ -966,7 +966,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
       {avaliacaoParaConfirmar ? (
         <Modal
           onFechar={() => setAvaliacaoParaConfirmar(null)}
-          titulo="Antes de comecar"
+          titulo="Antes de começar"
           rodape={
             <footer className="modal-rodape">
               <Botao onClick={() => setAvaliacaoParaConfirmar(null)} type="button" variante="perigo">
@@ -986,7 +986,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
 
             <dl className="quiz-confirmacao__resumo">
               <div className="quiz-confirmacao__resumo-item">
-                <dt><TbHelpCircle aria-hidden="true" size={14} /> Questoes</dt>
+                <dt><TbHelpCircle aria-hidden="true" size={14} /> Questões</dt>
                 <dd>{avaliacaoParaConfirmar.totalQuestoes || 0}</dd>
               </div>
               <div className="quiz-confirmacao__resumo-item">
@@ -999,7 +999,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
               </div>
               {Number(avaliacaoParaConfirmar.tipoAvaliacao) !== 1 ? (
                 <div className="quiz-confirmacao__resumo-item">
-                  <dt><TbTarget aria-hidden="true" size={14} /> Nota maxima</dt>
+                  <dt><TbTarget aria-hidden="true" size={14} /> Nota máxima</dt>
                   <dd>{formatScore(avaliacaoParaConfirmar.notaMaxima)}</dd>
                 </div>
               ) : null}
@@ -1012,13 +1012,13 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
             </dl>
 
             {Number(avaliacaoParaConfirmar.tipoAvaliacao) === 1 ? (
-              <InlineMessage tone="info">Quiz e uma atividade formativa: conta pro seu progresso, nao gera nota academica.</InlineMessage>
+              <InlineMessage tone="info">Quiz é uma atividade formativa: conta para o seu progresso, não gera nota acadêmica.</InlineMessage>
             ) : null}
 
             {avaliacaoParaConfirmar.tempoLimiteMinutos > 0 ? (
               <div className="quiz-confirmacao__aviso">
                 <TbAlertTriangle aria-hidden="true" size={18} />
-                <p>O cronometro inicia assim que voce confirmar. Certifique-se de estar em um ambiente sem interrupcoes.</p>
+                <p>O cronometro inicia assim que você confirmar. Certifique-se de estar em um ambiente sem interrupções.</p>
               </div>
             ) : null}
           </div>
@@ -1053,7 +1053,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                   type="button"
                   variante="fantasma"
                 >
-                  <TbArrowLeft aria-hidden="true" size={16} /> Voltar as avaliacoes
+                  <TbArrowLeft aria-hidden="true" size={16} /> Voltar às avaliações
                 </Botao>
                 {podeRefazer ? (
                   <Botao
@@ -1062,7 +1062,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                     type="button"
                     variante="secundario"
                   >
-                    <TbRefresh aria-hidden="true" size={16} /> Refazer avaliacao
+                    <TbRefresh aria-hidden="true" size={16} /> Refazer avaliação
                   </Botao>
                 ) : (
                   <span className="resultado-avaliacao__tentativas">Limite de tentativas atingido</span>
@@ -1087,11 +1087,11 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                       type="submit"
                       variante="primario"
                     >
-                      {enviandoRespostas ? "Enviando..." : ehQuizExecucao ? "Confirmar" : "Enviar avaliacao"}
+                      {enviandoRespostas ? "Enviando..." : ehQuizExecucao ? "Confirmar" : "Enviar avaliação"}
                     </Botao>
                   ) : (
                     <Botao disabled={enviandoRespostas} key="proxima-questao" onClick={avancarQuestao} type="button" variante="primario">
-                      Proxima questao <TbArrowRight aria-hidden="true" size={16} />
+                      Próxima questão <TbArrowRight aria-hidden="true" size={16} />
                     </Botao>
                   )}
                 </div>
@@ -1109,15 +1109,15 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                   </div>
 
                   <h3 className="resultado-avaliacao__titulo" id="resultado-avaliacao-titulo">
-                    {ehQuizExecucao ? "Quiz concluido" : corrigida ? "Avaliacao corrigida" : "Respostas enviadas"}
+                    {ehQuizExecucao ? "Quiz concluído" : corrigida ? "Avaliação corrigida" : "Respostas enviadas"}
                   </h3>
 
                   <p className="resultado-avaliacao__descricao">
                     {ehQuizExecucao
-                      ? "Quiz e uma atividade formativa: sua participacao ja foi registrada e conta pro seu progresso no modulo/curso, sem gerar nota academica."
+                      ? "Quiz é uma atividade formativa: sua participação já foi registrada e conta para o seu progresso no módulo/curso, sem gerar nota acadêmica."
                       : corrigida
-                        ? "A correcao automatica foi concluida e sua nota ja esta disponivel abaixo."
-                        : "Suas respostas foram registradas. As questoes dissertativas aguardam correcao do professor — a nota abaixo considera apenas as questoes ja corrigidas automaticamente."}
+                        ? "A correção automática foi concluída e sua nota já está disponível abaixo."
+                        : "Suas respostas foram registradas. As questões dissertativas aguardam correção do professor — a nota abaixo considera apenas as questões já corrigidas automaticamente."}
                   </p>
 
                   <div
@@ -1151,12 +1151,12 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
 
                   {corrigida ? (
                     <Botao onClick={() => setRevisaoAberta(true)} type="button" variante="primario">
-                      <TbEye aria-hidden="true" size={16} /> Ver revisao detalhada
+                      <TbEye aria-hidden="true" size={16} /> Ver revisão detalhada
                     </Botao>
                   ) : null}
                 </section>
           ) : carregandoQuestoes ? (
-            <EmptyState message="Carregando questoes da avaliacao." />
+            <EmptyState message="Carregando questões da avaliação." />
           ) : (
             <>
               <header className="quiz-cabecalho">
@@ -1164,12 +1164,12 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                   <p className="quiz-embutido__curso">{avaliacaoEmExecucao.cursoTitulo || "Curso"} - {avaliacaoEmExecucao.turmaNome || "Turma"}</p>
                 </div>
                 <div className="quiz-cabecalho__steps">
-                  <span className="quiz-cabecalho__contador">Questao {indiceAtual + 1} de {questoes.length}</span>
-                  <nav aria-label="Progresso da avaliacao" className="quiz-steps">
+                  <span className="quiz-cabecalho__contador">Questão {indiceAtual + 1} de {questoes.length}</span>
+                  <nav aria-label="Progresso da avaliação" className="quiz-steps">
                     {questoes.map((questao, indice) => (
                       <button
                         aria-current={indice === indiceAtual ? "step" : undefined}
-                        aria-label={`Questao ${indice + 1}${questaoRespondida(questao) ? " - respondida" : ""}`}
+                        aria-label={`Questão ${indice + 1}${questaoRespondida(questao) ? " - respondida" : ""}`}
                         className={`quiz-step${questaoRespondida(questao) ? " quiz-step--respondida" : ""}${indice === indiceAtual ? " quiz-step--ativo" : ""}`}
                         disabled={enviandoRespostas}
                         key={questao.id}
@@ -1227,7 +1227,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                   ) : null}
 
                   <section className="quiz-enunciado">
-                    <h3 className="quiz-enunciado__titulo">Questao {questaoAtual.ordem} - {normalizeQuestionType(questaoAtual.tipoQuestao)} - {formatScore(questaoAtual.pontos)} ponto(s)</h3>
+                    <h3 className="quiz-enunciado__titulo">Questão {questaoAtual.ordem} - {normalizeQuestionType(questaoAtual.tipoQuestao)} - {formatScore(questaoAtual.pontos)} ponto(s)</h3>
                     <div className="quiz-enunciado__texto">
                       <p>{questaoAtual.enunciado}</p>
                     </div>
@@ -1280,7 +1280,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                         </ol>
                       ) : null}
                       <fieldset className="quiz-alternativas" disabled={enviandoRespostas}>
-                        <legend className="visualmente-oculto">Alternativas da questao {indiceAtual + 1}</legend>
+                        <legend className="visualmente-oculto">Alternativas da questão {indiceAtual + 1}</legend>
                         {questaoAtual.alternativas.map((alternativa) => (
                         <button
                           aria-pressed={respostas[questaoAtual.id]?.alternativaId === alternativa.id}
@@ -1304,7 +1304,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
         {confirmandoSaida ? (() => {
           const totalRespondidas = questoes.filter(questaoRespondida).length;
           const nomeAtividade = ehQuizExecucao ? "quiz" : "avaliacao";
-          const acaoEnvio = ehQuizExecucao ? "Confirmar" : "Enviar avaliacao";
+          const acaoEnvio = ehQuizExecucao ? "Confirmar" : "Enviar avaliação";
 
           return (
             <Modal
@@ -1333,8 +1333,8 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
             >
               <p>
                 {totalRespondidas === 0
-                  ? `Voce ainda nao concluiu este ${nomeAtividade}. Deseja sair sem finalizar?`
-                  : `Voce ja respondeu ${totalRespondidas} de ${questoes.length} questoes. Suas respostas ficam salvas e voce pode continuar depois, mas o ${nomeAtividade} so e enviado quando voce clicar em "${acaoEnvio}". Deseja sair sem finalizar?`}
+                  ? `Você ainda não concluiu este ${nomeAtividade}. Deseja sair sem finalizar?`
+                  : `Você já respondeu ${totalRespondidas} de ${questoes.length} questões. Suas respostas ficam salvas e você pode continuar depois, mas o ${nomeAtividade} só é enviado quando você clicar em "${acaoEnvio}". Deseja sair sem finalizar?`}
               </p>
             </Modal>
           );
@@ -1474,11 +1474,11 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
         <GradeCursosProfessor
           cursos={cursosComAvaliacao.map(({ cursoId, cursoTitulo, disponiveis, total }) => ({
             curso: cursoPorId.get(cursoId) || { id: cursoId, titulo: cursoTitulo, descricao: "" },
-            resumo: `${total} avaliaca${total === 1 ? "o" : "oes"}`,
-            rodapeEsquerda: `${disponiveis} ${disponiveis === 1 ? "disponivel" : "disponiveis"}`,
-            badge: disponiveis > 0 ? "Disponivel" : "Sem pendencias"
+            resumo: `${total} ${total === 1 ? "avaliação" : "avaliações"}`,
+            rodapeEsquerda: `${disponiveis} ${disponiveis === 1 ? "disponível" : "disponíveis"}`,
+            badge: disponiveis > 0 ? "Disponível" : "Sem pendências"
           }))}
-          mensagemVazia="Quando um professor publicar uma avaliacao para sua turma, ela aparecera aqui."
+          mensagemVazia="Quando um professor publicar uma avaliação para sua turma, ela aparecerá aqui."
           onSelecionar={abrirCurso}
         />
       ) : (
@@ -1545,7 +1545,7 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
                 tamanho="pequeno"
                 variante="primario"
               >
-                <TbPlayerPlay aria-hidden="true" size="1rem" /> Realizar avaliação
+                <TbPlayerPlay aria-hidden="true" size="1rem" /> Iniciar avaliação
               </Botao>
             ) : null}
           </FaixaAcoesCurso>
@@ -1592,7 +1592,7 @@ function InfoLinhaAvaliacaoAluno({ avaliacao, indice }) {
       <span aria-hidden="true" className="conteudos-modulo__icone conteudos-modulo__icone--caixa">
         <TbTrophy size="1.15rem" />
       </span>
-      <span className="conteudos-modulo__eyebrow">Avaliacao {String(indice + 1).padStart(2, "0")}</span>
+      <span className="conteudos-modulo__eyebrow">Avaliação {String(indice + 1).padStart(2, "0")}</span>
       <span className="conteudos-modulo__titulo">{avaliacao.titulo}</span>
       {temNota ? (
         // Nota na propria linha (pedido de 28/11): verde >= 7, vermelha < 7.
@@ -1603,7 +1603,7 @@ function InfoLinhaAvaliacaoAluno({ avaliacao, indice }) {
         </span>
       ) : null}
       <span className="conteudos-modulo__contagem">
-        {disponibilidade.label === "Concluida" && !emAndamento ? (
+        {disponibilidade.label === "Concluída" && !emAndamento ? (
           // Check verde na avaliacao concluida (pedido de 28/11).
           <span className="avaliacao-aluno__concluida">
             <TbCircleCheck aria-hidden="true" size={14} /> {statusLabel}
@@ -1629,7 +1629,7 @@ function InfoLinhaAvaliacaoAluno({ avaliacao, indice }) {
 
 function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRealizarAvaliacao, processando }) {
   if (avaliacoes.length === 0) {
-    return <p className="texto-vazio" role="status">Nenhuma avaliacao cadastrada para este curso ainda.</p>;
+    return <p className="texto-vazio" role="status">Nenhuma avaliação cadastrada para este curso ainda.</p>;
   }
 
   return (
@@ -1724,7 +1724,7 @@ function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRea
                         variante="primario"
                       >
                         <TbPlayerPlay aria-hidden="true" size={14} />
-                        {emAndamento ? "Continuar avaliacao" : "Iniciar avaliacao"}
+                        {emAndamento ? "Continuar avaliação" : "Iniciar avaliação"}
                       </Botao>
                     ) : (
                       <>
@@ -1863,7 +1863,7 @@ export function SecaoConteudosAluno({
       const curso = cursosMapeados.get(chaveCurso) || {
         id: chaveCurso,
         acento: acentoCurso,
-        titulo: tituloCurso || (cursoId ? `Curso #${cursoId}` : "Curso sem titulo"),
+        titulo: tituloCurso || (cursoId ? `Curso #${cursoId}` : "Curso sem título"),
         imagemUrl: cursoPorId.get(cursoId)?.imagemUrl || "",
         descricao: cursoPorId.get(cursoId)?.descricao || "",
         modeloCurso: cursoPorId.get(cursoId)?.modeloCurso ?? null,
@@ -1887,7 +1887,7 @@ export function SecaoConteudosAluno({
       const modulo = curso.modulos.get(chaveModulo) || {
         id: chaveModulo,
         acento: acentoModulo,
-        titulo: tituloModulo || (moduloId ? `Modulo #${moduloId}` : "Modulo sem titulo"),
+        titulo: tituloModulo || (moduloId ? `Módulo #${moduloId}` : "Módulo sem título"),
         dataCriacao,
         conteudos: [],
         concluidos: 0,
@@ -2114,7 +2114,7 @@ export function SecaoConteudosAluno({
         proximos.add(conteudoId);
         return proximos;
       });
-      mostrarToast("Conteudo marcado como concluido.", "sucesso");
+      mostrarToast("Conteúdo marcado como concluído.", "sucesso");
       onRefresh?.();
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -2122,7 +2122,7 @@ export function SecaoConteudosAluno({
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel atualizar o progresso.", "erro");
+      mostrarToast(err.message || "Não foi possível atualizar o progresso.", "erro");
     } finally {
       setConteudoProcessando(null);
     }
@@ -2135,9 +2135,9 @@ export function SecaoConteudosAluno({
       {mensagemQuiz.message ? <InlineMessage tone={mensagemQuiz.tone}>{mensagemQuiz.message}</InlineMessage> : null}
 
       {gruposConteudosPorCurso.length === 0 ? (
-        <EmptyState message="Quando uma matricula for aprovada, os cursos e modulos da sua trilha aparecerao aqui." />
+        <EmptyState message="Quando uma inscrição for aprovada, os cursos e módulos da sua trilha aparecerão aqui." />
       ) : cursoNaoEncontrado ? (
-        <EmptyState message="Este curso nao foi encontrado na sua trilha. Volte para Cursos e escolha outro." />
+        <EmptyState message="Este curso não foi encontrado na sua trilha. Volte para Cursos e escolha outro." />
       ) : cursoAtivo && moduloValido ? (
         <TelaModuloGestaoAluno
           conteudoProcessando={conteudoProcessando}
@@ -2304,7 +2304,7 @@ function TelaCursoAluno({
       ) : null}
 
       {modulosComEstado.length === 0 ? (
-        <p className="texto-vazio" role="status">Nenhum material publicado neste curso ainda.</p>
+        <p className="texto-vazio" role="status">Nenhum conteúdo publicado neste curso ainda.</p>
       ) : (
         <>
           <h3 className="modulos-curso-aluno__titulo-secao">Módulos do curso</h3>
@@ -2374,7 +2374,7 @@ function AvisoAvaliacaoLiberada({ avaliacao, onIrParaAvaliacao }) {
   return (
     <motion.div
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      aria-label="Avaliacao liberada"
+      aria-label="Avaliação liberada"
       className="cartao-avaliacao-liberada"
       initial={{ opacity: 0, y: -6, scale: 0.98 }}
       role="status"
@@ -2384,16 +2384,16 @@ function AvisoAvaliacaoLiberada({ avaliacao, onIrParaAvaliacao }) {
         <TbCircleCheck size={26} />
       </span>
       <div className="cartao-avaliacao-liberada__info">
-        <strong>🎉 Etapa concluida!</strong>
+        <strong>🎉 Etapa concluída!</strong>
         <p>
-          Voce concluiu todas as etapas de conteudo deste curso! A avaliacao &ldquo;{avaliacao.titulo}&rdquo; ja esta
-          disponivel para voce realizar.
+          Você concluiu todas as etapas de conteúdo deste curso! A avaliação &ldquo;{avaliacao.titulo}&rdquo; já está
+          disponível para você realizar.
         </p>
       </div>
       {onIrParaAvaliacao ? (
         <Botao className="linha-icone-texto" onClick={onIrParaAvaliacao} tamanho="pequeno" variante="sucesso">
           <TbTrophy aria-hidden="true" size="1rem" />
-          Ir para a avaliacao
+          Ir para a avaliação
         </Botao>
       ) : null}
     </motion.div>
@@ -2404,14 +2404,14 @@ function normalizeEvaluationType(type) {
   const labels = {
     1: "Quiz",
     2: "Prova",
-    3: "Exercicio"
+    3: "Exercício"
   };
 
   if (typeof type === "number") {
-    return labels[type] || "Avaliacao";
+    return labels[type] || "Avaliação";
   }
 
-  return type || "Avaliacao";
+  return type || "Avaliação";
 }
 
 function calcularProgressoModulo(conteudos) {
@@ -2432,10 +2432,10 @@ function normalizeQuestionType(type) {
   };
 
   if (typeof type === "number") {
-    return labels[type] || "Questao";
+    return labels[type] || "Questão";
   }
 
-  return type || "Questao";
+  return type || "Questão";
 }
 
 function criarRespostasIniciais(questoes) {
@@ -2564,8 +2564,8 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
   if (!avaliacao.totalQuestoes) {
     return {
       podeRealizar: false,
-      label: "Sem questoes",
-      mensagem: "Esta avaliacao ainda nao possui questoes publicadas.",
+      label: "Sem questões",
+      mensagem: "Esta avaliação ainda não possui questões publicadas.",
       tone: "warning"
     };
   }
@@ -2577,8 +2577,8 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
       mensagem: avaliacao.conteudoDidaticoId
         ? "Conclua o conteúdo deste quiz para liberá-lo."
         : avaliacao.moduloId
-          ? "Conclua todos os conteudos deste modulo para liberar esta avaliacao."
-          : "Conclua todos os conteudos e quizzes do curso para liberar a avaliacao final.",
+          ? "Conclua todos os conteúdos deste módulo para liberar esta avaliação."
+          : "Conclua todos os conteúdos e quizzes do curso para liberar a avaliação final.",
       tone: "warning"
     };
   }
@@ -2586,8 +2586,8 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
   if (Number(avaliacao.tentativasRestantes || 0) <= 0) {
     return {
       podeRealizar: false,
-      label: "Concluida",
-      mensagem: "Voce ja usou todas as tentativas desta avaliacao.",
+      label: "Concluída",
+      mensagem: "Você já usou todas as tentativas desta avaliação.",
       tone: "success"
     };
   }
@@ -2596,7 +2596,7 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
     return {
       podeRealizar: false,
       label: "Agendada",
-      mensagem: `Esta avaliacao abre em ${formatDate(avaliacao.dataAbertura)}.`,
+      mensagem: `Esta avaliação abre em ${formatDate(avaliacao.dataAbertura)}.`,
       tone: "warning"
     };
   }
@@ -2605,15 +2605,15 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
     return {
       podeRealizar: false,
       label: "Encerrada",
-      mensagem: "O periodo para responder esta avaliacao ja foi encerrado.",
+      mensagem: "O período para responder esta avaliação já foi encerrado.",
       tone: "danger"
     };
   }
 
   return {
     podeRealizar: true,
-    label: "Disponivel",
-    mensagem: "Avaliacao disponivel para resposta.",
+    label: "Disponível",
+    mensagem: "Avaliação disponível para resposta.",
     tone: "success"
   };
 }
@@ -2655,7 +2655,7 @@ function obterTituloCursoMatricula(matricula, cursoPorId) {
   const curso = cursoPorId.get(cursoId);
   const cursoDaMatricula = typeof matricula.curso === "string" ? matricula.curso : matricula.curso?.titulo;
 
-  return curso?.titulo || cursoDaMatricula || matricula.cursoTitulo || (cursoId ? `Curso #${cursoId}` : "Curso sem titulo");
+  return curso?.titulo || cursoDaMatricula || matricula.cursoTitulo || (cursoId ? `Curso #${cursoId}` : "Curso sem título");
 }
 
 function obterNomeTurmaMatricula(matricula, turmaPorId) {

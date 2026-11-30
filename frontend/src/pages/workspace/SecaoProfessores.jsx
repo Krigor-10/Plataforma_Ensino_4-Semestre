@@ -265,11 +265,11 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
     }
 
     if (onlyDigits(dadosFormulario.cpf).length !== 11) {
-      return "Informe um CPF com 11 digitos.";
+      return "Informe um CPF com 11 dígitos.";
     }
 
     if (onlyDigits(dadosFormulario.cep).length !== 8) {
-      return "Informe um CEP com 8 digitos.";
+      return "Informe um CEP com 8 dígitos.";
     }
 
     if (dadosFormulario.estado.trim().length !== 2) {
@@ -282,7 +282,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
       }
 
       if (dadosFormulario.senha !== dadosFormulario.confirmarSenha) {
-        return "As senhas nao coincidem.";
+        return "As senhas não coincidem.";
       }
     }
 
@@ -339,7 +339,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
 
       setMensagemFormulario({
         tone: "error",
-        message: err.message || `Nao foi possivel ${professorEmEdicaoId ? "salvar" : "cadastrar"} o professor agora.`
+        message: err.message || `Não foi possível ${professorEmEdicaoId ? "salvar" : "cadastrar"} o professor agora.`
       });
     } finally {
       setSalvando(false);
@@ -376,7 +376,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel atualizar o status do professor agora.", "erro");
+      mostrarToast(err.message || "Não foi possível atualizar o status do professor agora.", "erro");
     }
   }
 
@@ -479,7 +479,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
             <tr>
               <th scope="col">
                 <input
-                  aria-label="Selecionar todos os professores desta pagina"
+                  aria-label="Selecionar todos os professores desta página"
                   checked={todosSelecionadosNaPagina}
                   disabled={itensPagina.length === 0}
                   onChange={alternarSelecaoPagina}
@@ -552,7 +552,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                             onSelecionar: () => alternarStatusProfessor(professor)
                           }
                         ]}
-                        rotulo={`Acoes para ${professor.nome}`}
+                        rotulo={`Ações para ${professor.nome}`}
                       />
                     </td>
                   </tr>
@@ -564,7 +564,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
       </div>
 
       {totalPaginas > 1 ? (
-        <nav aria-label="Paginacao de professores" className="paginacao">
+        <nav aria-label="Paginação de professores" className="paginacao">
           <span className="paginacao__info">
             {inicio + 1}-{Math.min(inicio + ITENS_POR_PAGINA, professoresFiltrados.length)} de {professoresFiltrados.length}
           </span>
@@ -584,7 +584,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
               </button>
             ))}
             <Botao disabled={paginaSegura === totalPaginas} onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))} tamanho="pequeno" variante="fantasma">
-              Proxima <TbChevronRight aria-hidden="true" size={14} />
+              Próxima <TbChevronRight aria-hidden="true" size={14} />
             </Botao>
           </div>
         </nav>
@@ -671,8 +671,8 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                 {executandoLote
                   ? "Processando..."
                   : confirmacaoLote === "reativar"
-                  ? "Confirmar reativacao"
-                  : "Confirmar inativacao"}
+                  ? "Confirmar reativação"
+                  : "Confirmar inativação"}
               </Botao>
             </footer>
           }
@@ -680,7 +680,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
           <p className="texto-confirmacao-exclusao">
             {confirmacaoLote === "reativar"
               ? `Deseja reativar ${selecionados.size} professor${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}?`
-              : `Deseja inativar ${selecionados.size} professor${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}? Os dados e o historico continuam preservados.`}
+              : `Deseja inativar ${selecionados.size} professor${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}? Os dados e o histórico continuam preservados.`}
           </p>
         </Modal>
       ) : null}
@@ -695,7 +695,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={salvando} form="form-professor" type="submit" variante="primario">
-                <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : professorEmEdicaoId ? "Salvar alteracoes" : "Cadastrar professor"}
+                <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : professorEmEdicaoId ? "Salvar alterações" : "Cadastrar professor"}
               </Botao>
             </footer>
           }
@@ -710,7 +710,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                 </div>
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="professor-cpf">CPF *</label>
-                  <input autoComplete="off" className="campo__entrada" disabled={salvando} id="professor-cpf" inputMode="numeric" maxLength={14} name="cpf" onChange={atualizarCampo} placeholder="Somente numeros" value={dadosFormulario.cpf} />
+                  <input autoComplete="off" className="campo__entrada" disabled={salvando} id="professor-cpf" inputMode="numeric" maxLength={14} name="cpf" onChange={atualizarCampo} placeholder="Somente números" value={dadosFormulario.cpf} />
                 </div>
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="professor-telefone">Telefone *</label>
@@ -728,7 +728,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
             </div>
 
             <div>
-              <h3 className="detalhe-usuario__secao-titulo">Endereco</h3>
+              <h3 className="detalhe-usuario__secao-titulo">Endereço</h3>
               <div className="formulario-perfil__grade">
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="professor-cep">CEP *</label>
@@ -749,7 +749,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                   />
                   {statusCep === "buscando" || mensagemCep ? (
                     <span className="campo__dica" role="status">
-                      {mensagemCep || "Buscando endereco..."}
+                      {mensagemCep || "Buscando endereço..."}
                     </span>
                   ) : null}
                 </div>
@@ -758,7 +758,7 @@ export function SecaoProfessores({ cursos = [], onRefresh, onSessionExpired, pro
                   <input autoComplete="address-line1" className="campo__entrada" disabled={salvando} id="professor-rua" maxLength={200} name="rua" onChange={atualizarCampo} value={dadosFormulario.rua} />
                 </div>
                 <div className="campo">
-                  <label className="campo__rotulo" htmlFor="professor-numero">Numero *</label>
+                  <label className="campo__rotulo" htmlFor="professor-numero">Número *</label>
                   <input autoComplete="address-line2" className="campo__entrada" disabled={salvando} id="professor-numero" maxLength={20} name="numero" onChange={atualizarCampo} value={dadosFormulario.numero} />
                 </div>
                 <div className="campo">

@@ -65,12 +65,12 @@ public abstract class ArmazenamentoArquivoServiceBase : IArmazenamentoArquivoSer
         var extensao = Path.GetExtension(arquivo.FileName).ToLowerInvariant();
         if (!extensoesPermitidas.Contains(extensao))
         {
-            throw new ArgumentException($"Extensao de arquivo nao permitida. Extensoes aceitas: {string.Join(", ", extensoesPermitidas)}.");
+            throw new ArgumentException($"Extensão de arquivo não permitida. Extensões aceitas: {string.Join(", ", extensoesPermitidas)}.");
         }
 
         if (arquivo.Length > tamanhoMaximoBytes)
         {
-            throw new ArgumentException($"Arquivo excede o tamanho maximo permitido de {tamanhoMaximoBytes / 1_000_000}MB.");
+            throw new ArgumentException($"Arquivo excede o tamanho máximo permitido de {tamanhoMaximoBytes / 1_000_000}MB.");
         }
 
         if (ValidadoresAssinatura.TryGetValue(extensao, out var validador))
@@ -89,7 +89,7 @@ public abstract class ArmazenamentoArquivoServiceBase : IArmazenamentoArquivoSer
 
             if (!validador(cabecalho))
             {
-                throw new ArgumentException("O conteudo do arquivo nao corresponde a extensao informada.");
+                throw new ArgumentException("O conteúdo do arquivo não corresponde a extensão informada.");
             }
         }
 

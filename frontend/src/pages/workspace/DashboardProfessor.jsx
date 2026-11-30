@@ -35,8 +35,8 @@ export function DashboardProfessor({ avaliacoes = [], cursos = [], onMudarSecao,
     <main className="dashboard-professor">
       <header className="cabecalho-pagina">
         <div>
-          <h1 className="cabecalho-pagina__titulo">Ola, Prof. {(usuario.nome ?? "").split(" ")[0]}</h1>
-          <p className="cabecalho-pagina__subtitulo">Gerencie suas turmas, avaliacoes e conteudos didaticos.</p>
+          <h1 className="cabecalho-pagina__titulo">Olá, Prof. {(usuario.nome ?? "").split(" ")[0]}</h1>
+          <p className="cabecalho-pagina__subtitulo">Gerencie suas turmas, avaliações e conteúdos didaticos.</p>
         </div>
       </header>
 
@@ -53,10 +53,10 @@ export function DashboardProfessor({ avaliacoes = [], cursos = [], onMudarSecao,
           <CartaoEstatistica
             corBorda="var(--cor-sucesso)"
             icone={<MdAssignmentTurnedIn size={22} />}
-            rotulo="Avaliacoes publicadas"
+            rotulo="Avaliações publicadas"
             valor={avaliacoesPublicadas}
           />
-          <CartaoEstatistica corBorda="var(--cor-aviso)" icone={<TbStar size={22} />} rotulo="Nota maxima media" valor={mediaNotaMaxima} />
+          <CartaoEstatistica corBorda="var(--cor-aviso)" icone={<TbStar size={22} />} rotulo="Nota máxima média" valor={mediaNotaMaxima} />
         </div>
       </section>
 
@@ -91,7 +91,7 @@ export function DashboardProfessor({ avaliacoes = [], cursos = [], onMudarSecao,
 
         <section aria-labelledby="titulo-minhas-avaliacoes" className="painel-secao">
           <header className="painel-secao__cabecalho">
-            <h2 className="painel-secao__titulo" id="titulo-minhas-avaliacoes">Avaliacoes</h2>
+            <h2 className="painel-secao__titulo" id="titulo-minhas-avaliacoes">Avaliações</h2>
             <Botao onClick={() => onMudarSecao("avaliacoes")} tamanho="pequeno" variante="primario">
               <TbCirclePlus aria-hidden="true" size={18} /> Nova
             </Botao>
@@ -104,7 +104,7 @@ export function DashboardProfessor({ avaliacoes = [], cursos = [], onMudarSecao,
                     <div className="item-avaliacao__info">
                       <span className="item-avaliacao__titulo">{avaliacao.titulo}</span>
                       <span className="item-avaliacao__meta">
-                        {avaliacao.totalQuestoes} questoes
+                        {avaliacao.totalQuestoes} questões
                         {avaliacao.tempoLimiteMinutos ? ` - ${avaliacao.tempoLimiteMinutos} min` : ""}
                       </span>
                     </div>
@@ -113,7 +113,7 @@ export function DashboardProfessor({ avaliacoes = [], cursos = [], onMudarSecao,
                 ))}
               </ul>
             ) : (
-              <p className="texto-vazio">Nenhuma avaliacao criada ainda.</p>
+              <p className="texto-vazio">Nenhuma avaliação criada ainda.</p>
             )}
           </div>
         </section>

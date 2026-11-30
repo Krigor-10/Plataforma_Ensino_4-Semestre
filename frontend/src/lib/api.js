@@ -38,7 +38,7 @@ export async function baixarArquivo(endpoint) {
   });
 
   if (!response.ok) {
-    let mensagem = "Nao foi possivel gerar o arquivo agora.";
+    let mensagem = "Não foi possível gerar o arquivo agora.";
 
     try {
       const corpo = await response.json();
@@ -65,8 +65,8 @@ function extrairNomeArquivo(cabecalhoDisposicao) {
 }
 
 /**
- * Arquivos em /uploads exigem o token de acesso (o endpoint nao aceita
- * requisicao anonima). Como <img>/<a> nao enviam o header Authorization,
+ * Arquivos em /uploads exigem o token de acesso (o endpoint não aceita
+ * requisição anonima). Como <img>/<a> nao enviam o header Authorization,
  * o token vai como query string — o backend aceita isso so pra esse path.
  */
 export function resolverUrlArquivo(url) {

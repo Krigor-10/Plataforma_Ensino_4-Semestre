@@ -28,7 +28,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var avaliacoes = await _avaliacaoService.ListarAvaliacoesPorProfessorAsync(professorId.Value);
@@ -55,7 +55,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var avaliacao = await _avaliacaoService.ObterAvaliacaoPorProfessorAsync(id, professorId.Value);
@@ -74,7 +74,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var avaliacao = await _avaliacaoService.CriarAvaliacaoAsync(professorId.Value, dto);
@@ -93,7 +93,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var avaliacao = await _avaliacaoService.AtualizarAvaliacaoAsync(id, professorId.Value, dto);
@@ -107,7 +107,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var foiArquivada = await _avaliacaoService.ExcluirAvaliacaoAsync(id, professorId.Value);
@@ -116,7 +116,7 @@ public class AvaliacoesController : ControllerBase
             return Ok(new
             {
                 arquivado = true,
-                mensagem = "Esta avaliacao ja tem tentativa de aluno registrada, por isso foi arquivada em vez de excluida definitivamente."
+                mensagem = "Esta avaliação já tem tentativa de aluno registrada, por isso foi arquivada em vez de excluída definitivamente."
             });
         }
 
@@ -130,7 +130,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var questoes = await _avaliacaoService.ListarQuestoesAsync(id, professorId.Value);
@@ -144,7 +144,7 @@ public class AvaliacoesController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var questoes = await _avaliacaoService.ListarQuestoesPorAlunoAsync(id, alunoId.Value);
@@ -163,7 +163,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var questao = await _avaliacaoService.AdicionarQuestaoAsync(id, professorId.Value, dto);
@@ -184,7 +184,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var questoes = await _avaliacaoService.AdicionarQuestoesEmLoteAsync(id, professorId.Value, dto);
@@ -203,7 +203,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var questao = await _avaliacaoService.AtualizarQuestaoAsync(id, questaoId, professorId.Value, dto);
@@ -222,7 +222,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         await _avaliacaoService.ReordenarQuestoesAsync(id, professorId.Value, dto);
@@ -236,7 +236,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         await _avaliacaoService.ExcluirQuestaoAsync(id, questaoId, professorId.Value);
@@ -255,7 +255,7 @@ public class AvaliacoesController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var tentativa = await _avaliacaoService.EnviarRespostasAlunoAsync(id, alunoId.Value, dto);
@@ -269,13 +269,13 @@ public class AvaliacoesController : ControllerBase
         var alunoId = ObterAlunoId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var revisao = await _avaliacaoService.ObterRevisaoTentativaAsync(tentativaId, alunoId.Value);
         if (revisao.AvaliacaoId != id)
         {
-            return NotFound(new { mensagem = "Tentativa nao encontrada para esta avaliacao." });
+            return NotFound(new { mensagem = "Tentativa não encontrada para esta avaliação." });
         }
 
         return Ok(revisao);
@@ -299,7 +299,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         List<TipoQuestao> tipos;
@@ -313,12 +313,12 @@ public class AvaliacoesController : ControllerBase
         }
         catch (ArgumentException)
         {
-            return BadRequest(new { mensagem = "tiposPermitidos contem um tipo de questao invalido." });
+            return BadRequest(new { mensagem = "tiposPermitidos contem um tipo de questão inválido." });
         }
 
         if (tipos.Count == 0)
         {
-            return BadRequest(new { mensagem = "Informe ao menos um tipo de questao permitido." });
+            return BadRequest(new { mensagem = "Informe ao menos um tipo de questão permitido." });
         }
 
         if (tipos.Contains(TipoQuestao.Dissertativa))
@@ -361,7 +361,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         List<TipoQuestao> tipos;
@@ -375,12 +375,12 @@ public class AvaliacoesController : ControllerBase
         }
         catch (ArgumentException)
         {
-            return BadRequest(new { mensagem = "tiposPermitidos contem um tipo de questao invalido." });
+            return BadRequest(new { mensagem = "tiposPermitidos contem um tipo de questão inválido." });
         }
 
         if (tipos.Count == 0)
         {
-            return BadRequest(new { mensagem = "Informe ao menos um tipo de questao permitido." });
+            return BadRequest(new { mensagem = "Informe ao menos um tipo de questão permitido." });
         }
 
         if (tipos.Contains(TipoQuestao.Dissertativa))
@@ -419,7 +419,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var anexo = await _avaliacaoService.AdicionarAnexoQuestaoAsync(questaoBancoId, professorId.Value, arquivo, titulo, tipoAnexo);
@@ -442,7 +442,7 @@ public class AvaliacoesController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         await _avaliacaoService.RemoverAnexoQuestaoAsync(questaoBancoId, anexoId, professorId.Value);

@@ -86,11 +86,11 @@ describe("cursoEmMontagem", () => {
 describe("erroPrecoDoModelo", () => {
   test("Gratuito = R$ 0, Pago > R$ 0, Acompanhado qualquer valor", () => {
     expect(erroPrecoDoModelo(1, 0)).toBe("");
-    expect(erroPrecoDoModelo(1, 50)).toMatch(/Gratuito tem preco R\$ 0/);
+    expect(erroPrecoDoModelo(1, 50)).toMatch(/Gratuito tem preço R\$ 0/);
     expect(erroPrecoDoModelo(2, 0)).toMatch(/Pago precisa/);
     expect(erroPrecoDoModelo(2, 29.9)).toBe("");
     expect(erroPrecoDoModelo(3, 0)).toBe("");
     expect(erroPrecoDoModelo(3, 150)).toBe("");
-    expect(erroPrecoDoModelo(3, -1)).toMatch(/preco valido/);
+    expect(erroPrecoDoModelo(3, -1)).toMatch(/preço válido/);
   });
 });

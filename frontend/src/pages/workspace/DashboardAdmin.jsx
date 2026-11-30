@@ -63,7 +63,7 @@ const MODELO_GRATUITO = 1;
 
 const ACESSO_RAPIDO = [
   { icone: <MdMenuBook size={20} />, rotulo: "Cursos", secao: "cursos" },
-  { icone: <MdAssignment size={20} />, rotulo: "Matriculas", secao: "matriculas" },
+  { icone: <MdAssignment size={20} />, rotulo: "Inscrições", secao: "matriculas" },
   { icone: <MdPeople size={20} />, rotulo: "Alunos", secao: "alunos" },
   { icone: <MdDescription size={20} />, rotulo: "Professores", secao: "professores" }
 ];
@@ -127,16 +127,16 @@ export function DashboardAdmin({ alunos = [], coordenadores = [], cursos = [], m
   );
 
   const kpis = [
-    { detalhe: `${professores.length} professor(es), ${coordenadores.length} coordenador(es)`, icone: <MdPeople size={22} />, rotulo: "Usuarios", valor: totalUsuarios },
+    { detalhe: `${professores.length} professor(es), ${coordenadores.length} coordenador(es)`, icone: <MdPeople size={22} />, rotulo: "Usuários", valor: totalUsuarios },
     { corBorda: "var(--cor-info)", detalhe: `de ${alunos.length} cadastrados`, icone: <MdSchool size={22} />, rotulo: "Alunos ativos", valor: alunosAtivos },
-    { corBorda: "var(--cor-sucesso)", detalhe: "dos alunos inscritos", icone: <MdBarChart size={22} />, rotulo: "Taxa de conclusao", valor: `${taxaConclusao}%` },
-    { corBorda: "var(--cor-marca)", detalhe: "alunos cadastrados com matricula aprovada", icone: <MdTrendingUp size={22} />, rotulo: "Conversao", valor: `${taxaConversao}%` },
-    { corBorda: "var(--cor-aviso)", detalhe: "matriculas aprovadas em cursos pagos", icone: <MdAssignmentTurnedIn size={22} />, rotulo: "Em cursos pagos", valor: matriculasEmCursoPago },
+    { corBorda: "var(--cor-sucesso)", detalhe: "dos alunos inscritos", icone: <MdBarChart size={22} />, rotulo: "Taxa de conclusão", valor: `${taxaConclusao}%` },
+    { corBorda: "var(--cor-marca)", detalhe: "alunos cadastrados com inscrição aprovada", icone: <MdTrendingUp size={22} />, rotulo: "Conversão", valor: `${taxaConversao}%` },
+    { corBorda: "var(--cor-aviso)", detalhe: "inscrições aprovadas em cursos pagos", icone: <MdAssignmentTurnedIn size={22} />, rotulo: "Em cursos pagos", valor: matriculasEmCursoPago },
     {
       corBorda: "var(--cor-aviso)",
       icone: <TbTag size={22} />,
       onClick: () => onMudarSecao("cursos"),
-      rotulo: "Cursos encerrados aguardando voce",
+      rotulo: "Cursos encerrados aguardando você",
       valor: totalCursosEncerradosAguardandoVenda
     }
   ];
@@ -150,12 +150,12 @@ export function DashboardAdmin({ alunos = [], coordenadores = [], cursos = [], m
     <div className="dashboard-admin">
       <header className="cabecalho-pagina">
         <div>
-          <h1 className="cabecalho-pagina__titulo">Ola, {(usuario?.nome ?? "").split(" ")[0]}</h1>
-          <p className="cabecalho-pagina__subtitulo">Visao geral da plataforma</p>
+          <h1 className="cabecalho-pagina__titulo">Olá, {(usuario?.nome ?? "").split(" ")[0]}</h1>
+          <p className="cabecalho-pagina__subtitulo">Visão geral da plataforma</p>
         </div>
       </header>
 
-      <section aria-label="Metricas gerais da plataforma">
+      <section aria-label="Métricas gerais da plataforma">
         <div className="grade-estatisticas grade-estatisticas--compacta-6">
           {kpis.map((kpi) => (
             <CartaoEstatistica corBorda={kpi.corBorda} icone={kpi.icone} key={kpi.rotulo} onClick={kpi.onClick} rotulo={kpi.rotulo} valor={kpi.valor} />
@@ -165,7 +165,7 @@ export function DashboardAdmin({ alunos = [], coordenadores = [], cursos = [], m
 
       <section aria-labelledby="titulo-acesso-rapido" className="painel-secao" style={{ marginTop: "var(--espaco-xl)" }}>
         <header className="painel-secao__cabecalho">
-          <h2 className="painel-secao__titulo" id="titulo-acesso-rapido">Acesso rapido</h2>
+          <h2 className="painel-secao__titulo" id="titulo-acesso-rapido">Acesso rápido</h2>
         </header>
         <div className="painel-secao__conteudo">
           <ul className="grade-acesso-rapido" role="list">
@@ -189,15 +189,15 @@ export function DashboardAdmin({ alunos = [], coordenadores = [], cursos = [], m
       <div className="grade-2" style={{ marginTop: "var(--espaco-lg)" }}>
         <section aria-labelledby="titulo-grafico-matriculas" className="painel-secao">
           <header className="painel-secao__cabecalho">
-            <h2 className="painel-secao__titulo" id="titulo-grafico-matriculas">Matriculas por mes</h2>
-            <span className="admin-grafico-subtitulo">ultimos 6 meses</span>
+            <h2 className="painel-secao__titulo" id="titulo-grafico-matriculas">Inscrições por mês</h2>
+            <span className="admin-grafico-subtitulo">últimos 6 meses</span>
           </header>
           <div className="painel-secao__conteudo admin-grafico-wrapper">
             <ResponsiveContainer height={220} width="100%">
               <BarChart barCategoryGap="30%" data={dadosGraficoMatriculas} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
                 <XAxis axisLine={false} dataKey="mes" tick={{ fill: "var(--cor-texto-suave)", fontSize: 12 }} tickLine={false} />
                 <YAxis allowDecimals={false} axisLine={false} tick={{ fill: "var(--cor-texto-mudo)", fontSize: 11 }} tickLine={false} width={36} />
-                <Tooltip cursor={{ fill: "rgba(157,103,255,0.08)" }} contentStyle={ChartTooltipStyle()} formatter={(valor) => [valor, "Matriculas"]} />
+                <Tooltip cursor={{ fill: "rgba(157,103,255,0.08)" }} contentStyle={ChartTooltipStyle()} formatter={(valor) => [valor, "Inscrições"]} />
                 <Bar dataKey="total" maxBarSize={LARGURA_MAXIMA_BARRA_EM_PE} radius={[4, 4, 0, 0]}>
                   {dadosGraficoMatriculas.map((item, indice) => (
                     <Cell fill={item.total === maxTotalMatriculas ? "var(--cor-marca-clara)" : "rgba(157,103,255,0.35)"} key={indice} />
@@ -211,7 +211,7 @@ export function DashboardAdmin({ alunos = [], coordenadores = [], cursos = [], m
         <section aria-labelledby="titulo-grafico-cadastros" className="painel-secao">
           <header className="painel-secao__cabecalho">
             <h2 className="painel-secao__titulo" id="titulo-grafico-cadastros">Novos alunos cadastrados</h2>
-            <span className="admin-grafico-subtitulo">ultimos 6 meses</span>
+            <span className="admin-grafico-subtitulo">últimos 6 meses</span>
           </header>
           <div className="painel-secao__conteudo admin-grafico-wrapper">
             <ResponsiveContainer height={220} width="100%">

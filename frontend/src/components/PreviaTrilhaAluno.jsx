@@ -113,7 +113,7 @@ export default function PreviaTrilhaAluno({
         </header>
 
         {modulosVisiveis.length === 0 ? (
-          <p className="texto-vazio" role="status">Nenhum material publicado neste curso ainda.</p>
+          <p className="texto-vazio" role="status">Nenhum conteúdo publicado neste curso ainda.</p>
         ) : (
           <div className="atividades-curso__lista-modulos">
             {modulosVisiveis.map(({ indice, itens, modulo, quizzesDoModulo }) => (

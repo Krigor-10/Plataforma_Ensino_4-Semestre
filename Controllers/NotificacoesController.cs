@@ -25,7 +25,7 @@ public class NotificacoesController : ControllerBase
         var usuarioId = ObterUsuarioIdAutenticado();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var notificacoes = await _notificacaoService.ListarPorUsuarioAsync(usuarioId.Value);
@@ -38,7 +38,7 @@ public class NotificacoesController : ControllerBase
         var usuarioId = ObterUsuarioIdAutenticado();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var total = await _notificacaoService.ContarNaoLidasAsync(usuarioId.Value);
@@ -51,7 +51,7 @@ public class NotificacoesController : ControllerBase
         var usuarioId = ObterUsuarioIdAutenticado();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         await _notificacaoService.MarcarComoLidaAsync(id, usuarioId.Value);
@@ -64,7 +64,7 @@ public class NotificacoesController : ControllerBase
         var usuarioId = ObterUsuarioIdAutenticado();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         await _notificacaoService.MarcarTodasComoLidasAsync(usuarioId.Value);

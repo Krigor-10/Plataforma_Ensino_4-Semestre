@@ -3,7 +3,7 @@ const TITULO_BASE = "CodeRyse Academy";
 const METADADOS_POR_ROTA = {
   home: {
     titulo: `${TITULO_BASE} | Cursos digitais`,
-    descricao: "CodeRyse Academy: cursos digitais, solicitacao de matricula e painel academico em uma unica plataforma."
+    descricao: "CodeRyse Academy: cursos digitais, solicitação de inscrição e painel acadêmico em uma única plataforma."
   },
   login: {
     titulo: `Entrar | ${TITULO_BASE}`,
@@ -26,8 +26,8 @@ const METADADOS_POR_ROTA = {
     descricao: "Confira a autenticidade de um certificado emitido pela CodeRyse Academy."
   },
   notfound: {
-    titulo: `Pagina nao encontrada | ${TITULO_BASE}`,
-    descricao: "A pagina que voce procura nao existe ou foi movida."
+    titulo: `Página não encontrada | ${TITULO_BASE}`,
+    descricao: "A página que você procura não existe ou foi movida."
   },
   app: {
     titulo: `Painel | ${TITULO_BASE}`

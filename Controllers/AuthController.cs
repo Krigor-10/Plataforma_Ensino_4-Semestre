@@ -70,7 +70,7 @@ public class AuthController : ControllerBase
 
         return Ok(new
         {
-            mensagem = "Se o e-mail informado estiver cadastrado, enviaremos as instrucoes de recuperacao."
+            mensagem = "Se o e-mail informado estiver cadastrado, enviaremos as instruções de recuperação."
         });
     }
 

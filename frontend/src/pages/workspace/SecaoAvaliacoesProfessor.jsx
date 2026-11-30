@@ -307,12 +307,12 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
       setAvaliacaoParaExcluir(null);
       if (resultado?.arquivado) {
         mostrarToast(
-          "Esta avaliacao ja tem tentativa de aluno registrada, por isso foi arquivada em vez de excluida definitivamente.",
+          "Esta avaliação já tem tentativa de aluno registrada, por isso foi arquivada em vez de excluída definitivamente.",
           "sucesso",
           7000
         );
       } else {
-        mostrarToast("Avaliacao excluida com sucesso.", "sucesso");
+        mostrarToast("Avaliação excluída com sucesso.", "sucesso");
       }
       onRefresh();
     } catch (err) {
@@ -321,7 +321,7 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
         return;
       }
 
-      setMensagemExclusaoAvaliacao(err.message || "Nao foi possivel excluir a avaliacao agora.");
+      setMensagemExclusaoAvaliacao(err.message || "Não foi possível excluir a avaliação agora.");
     } finally {
       setSalvando(false);
     }
@@ -457,10 +457,10 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
         <GradeCursosProfessor
           cursos={cursosDoProfessor.map(({ curso, totalAvaliacoes, totalPublicadas }) => ({
             curso,
-            resumo: `${totalAvaliacoes} avaliaca${totalAvaliacoes === 1 ? "o" : "oes"}`,
+            resumo: `${totalAvaliacoes} ${totalAvaliacoes === 1 ? "avaliação" : "avaliações"}`,
             rodapeEsquerda: `${totalPublicadas} publicada${totalPublicadas === 1 ? "" : "s"}`
           }))}
-          mensagemVazia="Voce ainda nao esta vinculado a nenhum curso."
+          mensagemVazia="Você ainda não está vinculado a nenhum curso."
           onSelecionar={abrirCurso}
         />
       ) : (
@@ -564,20 +564,20 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
       {avaliacaoParaExcluir ? (
         <Modal
           onFechar={() => setAvaliacaoParaExcluir(null)}
-          titulo="Excluir avaliacao"
+          titulo="Excluir avaliação"
           rodape={
             <footer className="modal-rodape">
               <Botao disabled={salvando} onClick={() => setAvaliacaoParaExcluir(null)} variante="perigo">
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={salvando} onClick={confirmarExclusaoAvaliacao} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusao"}
+                <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }
         >
           <p style={{ color: "var(--cor-texto-suave)", marginBottom: mensagemExclusaoAvaliacao ? "var(--espaco-md)" : 0 }}>
-            Deseja excluir a avaliacao <strong>{avaliacaoParaExcluir.titulo}</strong>? Esta acao nao pode ser desfeita.
+            Deseja excluir a avaliação <strong>{avaliacaoParaExcluir.titulo}</strong>? Esta ação não pode ser desfeita.
           </p>
           {mensagemExclusaoAvaliacao ? <InlineMessage tone="error">{mensagemExclusaoAvaliacao}</InlineMessage> : null}
         </Modal>
@@ -596,21 +596,21 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
       ) : null}
 
       {escolhaNovaAvaliacaoAberta ? (
-        <Modal onFechar={fecharEscolhaNovaAvaliacao} titulo="Nova avaliacao">
+        <Modal onFechar={fecharEscolhaNovaAvaliacao} titulo="Nova avaliação">
           <div className="gerar-ia__escolha">
             <button className="gerar-ia__escolha-cartao" onClick={escolherCriacaoManual} type="button">
               <span aria-hidden="true" className="gerar-ia__escolha-icone">
                 <TbPencil size={22} />
               </span>
               <span className="gerar-ia__escolha-titulo">Criar manualmente</span>
-              <span className="gerar-ia__escolha-descricao">Monte a avaliacao do zero, cadastrando cada questao voce mesmo.</span>
+              <span className="gerar-ia__escolha-descricao">Monte a avaliação do zero, cadastrando cada questão você mesmo.</span>
             </button>
             <button className="gerar-ia__escolha-cartao" onClick={escolherGeracaoIa} type="button">
               <span aria-hidden="true" className="gerar-ia__escolha-icone">
                 <TbSparkles size={22} />
               </span>
               <span className="gerar-ia__escolha-titulo">Gerar com IA</span>
-              <span className="gerar-ia__escolha-descricao">Envie um PDF ou DOCX e revise as questoes que a IA sugerir a partir dele.</span>
+              <span className="gerar-ia__escolha-descricao">Envie um PDF ou DOCX e revise as questões que a IA sugerir a partir dele.</span>
             </button>
           </div>
         </Modal>
@@ -804,7 +804,7 @@ function SlideAvaliacoes({ avaliacoes, edicaoTravada, mediaNotaPorAvaliacaoId, m
   const [avaliacaoAbertaId, setAvaliacaoAbertaId] = useState(null);
 
   if (avaliacoes.length === 0) {
-    return <p className="texto-vazio" role="status">Nenhuma avaliacao cadastrada para este curso ainda.</p>;
+    return <p className="texto-vazio" role="status">Nenhuma avaliação cadastrada para este curso ainda.</p>;
   }
 
   function alternarAvaliacao(avaliacaoId) {
@@ -832,7 +832,7 @@ function SlideAvaliacoes({ avaliacoes, edicaoTravada, mediaNotaPorAvaliacaoId, m
                     <span aria-hidden="true" className="conteudos-modulo__icone">
                       <TbTrophy size="1.4rem" />
                     </span>
-                    <span className="conteudos-modulo__eyebrow">Avaliacao {String(indice + 1).padStart(2, "0")}</span>
+                    <span className="conteudos-modulo__eyebrow">Avaliação {String(indice + 1).padStart(2, "0")}</span>
                     <span className="conteudos-modulo__titulo">{avaliacao.titulo}</span>
                     <span className="conteudos-modulo__contagem">
                       {avaliacao.totalQuestoes || 0} questa{avaliacao.totalQuestoes === 1 ? "o" : "oes"} · {normalizePublicationStatus(avaliacao.statusPublicacao)}
@@ -850,7 +850,7 @@ function SlideAvaliacoes({ avaliacoes, edicaoTravada, mediaNotaPorAvaliacaoId, m
                 <button
                   aria-expanded={menuAbertoId === avaliacao.id}
                   aria-haspopup="true"
-                  aria-label={`Opcoes para ${avaliacao.titulo}`}
+                  aria-label={`Opções para ${avaliacao.titulo}`}
                   className="menu-contexto__botao"
                   onClick={(event) => {
                     event.stopPropagation();

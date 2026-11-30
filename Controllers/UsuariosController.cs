@@ -40,7 +40,7 @@ public class UsuariosController : ControllerBase
         var usuarioId = User.ObterUsuarioId();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var usuario = await _usuarioService.ObterUsuarioPorIdAsync(usuarioId.Value);
@@ -53,7 +53,7 @@ public class UsuariosController : ControllerBase
         var usuarioId = User.ObterUsuarioId();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         var usuario = await _usuarioService.AtualizarPerfilAsync(usuarioId.Value, dto);
@@ -66,7 +66,7 @@ public class UsuariosController : ControllerBase
         var usuarioId = User.ObterUsuarioId();
         if (!usuarioId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o usuario autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o usuário autenticado." });
         }
 
         await _usuarioService.TrocarSenhaAsync(usuarioId.Value, dto);

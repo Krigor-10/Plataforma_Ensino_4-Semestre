@@ -33,7 +33,7 @@ export default function GlobalHeader({ hasSession, isDemoMode, onNavigate }) {
   return (
     <header className="cabecalho-publico" role="banner">
       <div className="cabecalho-publico__inner">
-        <NavMotionLink className="cabecalho-publico__logo" onNavigate={onNavigate} to="/" data-tooltip="Inicio">
+        <NavMotionLink className="cabecalho-publico__logo" onNavigate={onNavigate} to="/" data-tooltip="Início">
           <span className="cabecalho-publico__logo-marca" aria-hidden="true">
             <span>Code</span>
             <span>Ryse</span>
@@ -41,7 +41,7 @@ export default function GlobalHeader({ hasSession, isDemoMode, onNavigate }) {
           <span className="cabecalho-publico__logo-subtitulo">Academy</span>
         </NavMotionLink>
 
-        <nav className="cabecalho-publico__nav" aria-label="Navegacao principal">
+        <nav className="cabecalho-publico__nav" aria-label="Navegação principal">
           {PUBLIC_NAV_LINKS.map((item) => (
             <motion.a
               className="cabecalho-publico__link"

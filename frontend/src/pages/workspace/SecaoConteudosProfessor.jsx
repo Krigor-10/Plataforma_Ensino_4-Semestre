@@ -740,7 +740,7 @@ export function SecaoConteudosProfessor({
             curso,
             resumo: `${totalModulos} módulo${totalModulos === 1 ? "" : "s"} · ${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"}`,
             rodapeEsquerda: `${totalPublicados} publicado${totalPublicados === 1 ? "" : "s"}`,
-            // Selo de situacao na grade (item 4 da auditoria de 26/11): o
+            // Selo de situação na grade (item 4 da auditoria de 26/11): o
             // professor ve "Concluído · aguardando coordenador"/"Encerrado"
             // sem abrir o curso.
             badge: <SeloSituacaoCurso curso={curso} />
@@ -991,7 +991,7 @@ export function SecaoConteudosProfessor({
                 maxLength={500}
                 name="descricao"
                 onChange={atualizarCampoFormulario}
-                placeholder="Explique rapidamente o objetivo desse material."
+                placeholder="Explique rapidamente o objetivo desse conteúdo."
                 value={dadosFormulario.descricao}
               />
             </div>
@@ -1005,7 +1005,7 @@ export function SecaoConteudosProfessor({
                   id="conteudo-corpo"
                   name="corpoTexto"
                   onChange={atualizarCampoFormulario}
-                  placeholder="Escreva aqui o material principal."
+                  placeholder="Escreva aqui o conteúdo principal."
                   value={dadosFormulario.corpoTexto}
                 />
               </div>

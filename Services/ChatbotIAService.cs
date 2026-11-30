@@ -48,7 +48,7 @@ public class ChatbotIAService : IChatbotIAService
         {
             // Degrada graciosamente (molde de EmailService/AvaliacaoIAService):
             // feature opcional, nao derruba o boot da aplicacao.
-            throw new InvalidOperationException("O Assistente CodeRyse nao esta configurado neste ambiente.");
+            throw new InvalidOperationException("O Assistente CodeRyse não está configurado neste ambiente.");
         }
 
         var textoDoUsuario = ChatbotPromptBuilder.MontarTextoDoUsuario(contexto?.Tela, contexto?.CursoId, contexto?.CursoTitulo, textoNovaMensagem, contexto?.Plataforma);
@@ -135,7 +135,7 @@ public class ChatbotIAService : IChatbotIAService
         var apiKey = _configuration["IA:ApiKey"];
         if (string.IsNullOrWhiteSpace(apiKey))
         {
-            throw new InvalidOperationException("O Assistente CodeRyse nao esta configurado neste ambiente.");
+            throw new InvalidOperationException("O Assistente CodeRyse não está configurado neste ambiente.");
         }
 
         var transcricao = string.Join(
@@ -225,7 +225,7 @@ public class ChatbotIAService : IChatbotIAService
         catch (HttpRequestException ex)
         {
             _logger.LogWarning(ex, "Falha de rede ao chamar o Assistente CodeRyse.");
-            throw new InvalidOperationException("O Assistente CodeRyse esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O Assistente CodeRyse está indisponível agora. Tente novamente em alguns minutos.");
         }
         catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -237,7 +237,7 @@ public class ChatbotIAService : IChatbotIAService
         {
             var corpoErro = await RespostaIaUtil.LerCorpoSeguramenteAsync(resposta, cancellationToken);
             _logger.LogWarning("Assistente CodeRyse retornou {StatusCode}: {Corpo}", resposta.StatusCode, corpoErro);
-            throw new InvalidOperationException("O Assistente CodeRyse esta indisponivel agora. Tente novamente em alguns minutos.");
+            throw new InvalidOperationException("O Assistente CodeRyse está indisponível agora. Tente novamente em alguns minutos.");
         }
 
         string? stopReason = null;
@@ -366,7 +366,7 @@ public class ChatbotIAService : IChatbotIAService
                         ? msgEl.GetString()
                         : "erro desconhecido";
                     _logger.LogWarning("Erro no stream do Assistente CodeRyse: {Mensagem}", mensagemErro);
-                    throw new InvalidOperationException("O Assistente CodeRyse esta indisponivel agora. Tente novamente em alguns minutos.");
+                    throw new InvalidOperationException("O Assistente CodeRyse está indisponível agora. Tente novamente em alguns minutos.");
 
                 // "message_stop" e "ping" nao precisam de tratamento.
             }

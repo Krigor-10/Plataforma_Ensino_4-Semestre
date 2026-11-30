@@ -378,7 +378,7 @@ export default function AssistenteModal({
                       }
                     }}
                   >
-                    <Text style={estilos.tentarDeNovo}>Tentar de novo</Text>
+                    <Text style={estilos.tentarDeNovo}>Tentar novamente</Text>
                   </TouchableOpacity>
                 </View>
               ) : null}

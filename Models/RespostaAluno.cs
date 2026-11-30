@@ -35,7 +35,7 @@ public class RespostaAluno
     {
         if (pontosObtidos < 0)
         {
-            throw new ArgumentException("Os pontos obtidos nao podem ser negativos.");
+            throw new ArgumentException("Os pontos obtidos não podem ser negativos.");
         }
 
         Correta = correta;

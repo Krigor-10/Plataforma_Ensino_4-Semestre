@@ -53,7 +53,7 @@ public class CoordenadorService : ICoordenadorService
     public async Task<Coordenador> AtualizarCoordenadorAsync(int id, AtualizarCoordenadorDto dto)
     {
         var coordenador = await _context.Coordenadores.FirstOrDefaultAsync(coordenador => coordenador.Id == id)
-            ?? throw new KeyNotFoundException("Coordenador nao encontrado.");
+            ?? throw new KeyNotFoundException("Coordenador não encontrado.");
 
         var (emailNormalizado, cpfNormalizado) = await UsuarioValidacao.NormalizarEGarantirDisponivelAsync(_context, dto.Email, dto.Cpf, id);
 
@@ -86,7 +86,7 @@ public class CoordenadorService : ICoordenadorService
     public async Task ExcluirCoordenadorAsync(int id)
     {
         var coordenador = await _context.Coordenadores.FirstOrDefaultAsync(coordenador => coordenador.Id == id)
-            ?? throw new KeyNotFoundException("Coordenador nao encontrado.");
+            ?? throw new KeyNotFoundException("Coordenador não encontrado.");
 
         _context.Coordenadores.Remove(coordenador);
 
@@ -96,7 +96,7 @@ public class CoordenadorService : ICoordenadorService
         }
         catch (DbUpdateException)
         {
-            throw new InvalidOperationException("Nao e possivel excluir o coordenador pois ele esta vinculado a um ou mais cursos.");
+            throw new InvalidOperationException("Não é possível excluir o coordenador pois ele está vinculado a um ou mais cursos.");
         }
     }
 

@@ -153,7 +153,7 @@ public class AlunoService : IAlunoService
             .Where(curso => curso.Id == dto.CursoId)
             .Select(curso => (decimal?)curso.Preco)
             .FirstOrDefaultAsync()
-            ?? throw new ArgumentException("Curso informado nao foi encontrado.");
+            ?? throw new ArgumentException("Curso informado não foi encontrado.");
 
         await using var transaction = await _context.Database.BeginTransactionAsync();
 

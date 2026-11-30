@@ -88,7 +88,7 @@ public class ArmazenamentoArquivoLocalServiceTests : IDisposable
 
         var excecao = await Assert.ThrowsAsync<ArgumentException>(
             () => _service.SalvarArquivoAsync(arquivo, "conteudos", new[] { ".pdf" }, 1_000_000));
-        Assert.Contains("conteudo do arquivo", excecao.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("conteúdo do arquivo", excecao.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

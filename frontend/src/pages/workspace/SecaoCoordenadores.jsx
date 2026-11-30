@@ -282,15 +282,15 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
     const campoVazio = obrigatorios.find((campo) => !String(dadosFormulario[campo] || "").trim());
 
     if (campoVazio) {
-      return `Preencha todos os campos obrigatorios para ${coordenadorEmEdicaoId ? "salvar" : "cadastrar"} o coordenador.`;
+      return `Preencha todos os campos obrigatórios para ${coordenadorEmEdicaoId ? "salvar" : "cadastrar"} o coordenador.`;
     }
 
     if (onlyDigits(dadosFormulario.cpf).length !== 11) {
-      return "Informe um CPF com 11 digitos.";
+      return "Informe um CPF com 11 dígitos.";
     }
 
     if (onlyDigits(dadosFormulario.cep).length !== 8) {
-      return "Informe um CEP com 8 digitos.";
+      return "Informe um CEP com 8 dígitos.";
     }
 
     if (dadosFormulario.estado.trim().length !== 2) {
@@ -303,7 +303,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
       }
 
       if (dadosFormulario.senha !== dadosFormulario.confirmarSenha) {
-        return "As senhas nao coincidem.";
+        return "As senhas não coincidem.";
       }
     }
 
@@ -359,7 +359,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
 
       setMensagemFormulario({
         tone: "error",
-        message: err.message || `Nao foi possivel ${coordenadorEmEdicaoId ? "salvar" : "cadastrar"} o coordenador agora.`
+        message: err.message || `Não foi possível ${coordenadorEmEdicaoId ? "salvar" : "cadastrar"} o coordenador agora.`
       });
     } finally {
       setSalvando(false);
@@ -395,7 +395,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel atualizar o status do coordenador agora.", "erro");
+      mostrarToast(err.message || "Não foi possível atualizar o status do coordenador agora.", "erro");
     }
   }
 
@@ -516,7 +516,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
             <tr>
               <th scope="col">
                 <input
-                  aria-label="Selecionar todos os coordenadores desta pagina"
+                  aria-label="Selecionar todos os coordenadores desta página"
                   checked={todosSelecionadosNaPagina}
                   disabled={itensPagina.length === 0}
                   onChange={alternarSelecaoPagina}
@@ -593,7 +593,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                             onSelecionar: () => alternarStatusCoordenador(coordenador)
                           }
                         ]}
-                        rotulo={`Acoes para ${coordenador.nome}`}
+                        rotulo={`Ações para ${coordenador.nome}`}
                       />
                     </td>
                   </tr>
@@ -605,7 +605,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
       </div>
 
       {totalPaginas > 1 ? (
-        <nav aria-label="Paginacao de coordenadores" className="paginacao">
+        <nav aria-label="Paginação de coordenadores" className="paginacao">
           <span className="paginacao__info">
             {inicio + 1}-{Math.min(inicio + ITENS_POR_PAGINA, coordenadoresFiltrados.length)} de {coordenadoresFiltrados.length}
           </span>
@@ -625,7 +625,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
               </button>
             ))}
             <Botao disabled={paginaSegura === totalPaginas} onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))} tamanho="pequeno" variante="fantasma">
-              Proxima <TbChevronRight aria-hidden="true" size={14} />
+              Próxima <TbChevronRight aria-hidden="true" size={14} />
             </Botao>
           </div>
         </nav>
@@ -674,9 +674,9 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
           </dl>
 
           <section>
-            <h4 className="detalhe-usuario__secao-titulo">Cursos sob supervisao</h4>
+            <h4 className="detalhe-usuario__secao-titulo">Cursos sob supervisão</h4>
             {cursosDetalhe.length === 0 ? (
-              <p className="texto-vazio">Nenhum curso sob supervisao.</p>
+              <p className="texto-vazio">Nenhum curso sob supervisão.</p>
             ) : (
               <ul className="detalhe-usuario__lista" role="list">
                 {cursosDetalhe.map((curso) => (
@@ -704,8 +704,8 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                 {executandoLote
                   ? "Processando..."
                   : confirmacaoLote === "reativar"
-                  ? "Confirmar reativacao"
-                  : "Confirmar inativacao"}
+                  ? "Confirmar reativação"
+                  : "Confirmar inativação"}
               </Botao>
             </footer>
           }
@@ -713,7 +713,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
           <p className="texto-confirmacao-exclusao">
             {confirmacaoLote === "reativar"
               ? `Deseja reativar ${selecionados.size} coordenador${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}?`
-              : `Deseja inativar ${selecionados.size} coordenador${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}? Os dados e o historico continuam preservados.`}
+              : `Deseja inativar ${selecionados.size} coordenador${selecionados.size === 1 ? "" : "es"} selecionado${selecionados.size === 1 ? "" : "s"}? Os dados e o histórico continuam preservados.`}
           </p>
         </Modal>
       ) : null}
@@ -728,7 +728,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                 <TbX aria-hidden="true" size={15} /> Cancelar
               </Botao>
               <Botao disabled={salvando} form="form-coordenador" type="submit" variante="primario">
-                <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : coordenadorEmEdicaoId ? "Salvar alteracoes" : "Cadastrar coordenador"}
+                <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : coordenadorEmEdicaoId ? "Salvar alterações" : "Cadastrar coordenador"}
               </Botao>
             </footer>
           }
@@ -743,7 +743,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                 </div>
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="coordenador-cpf">CPF *</label>
-                  <input autoComplete="off" className="campo__entrada" disabled={salvando} id="coordenador-cpf" inputMode="numeric" maxLength={14} name="cpf" onChange={atualizarCampo} placeholder="Somente numeros" value={dadosFormulario.cpf} />
+                  <input autoComplete="off" className="campo__entrada" disabled={salvando} id="coordenador-cpf" inputMode="numeric" maxLength={14} name="cpf" onChange={atualizarCampo} placeholder="Somente números" value={dadosFormulario.cpf} />
                 </div>
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="coordenador-telefone">Telefone *</label>
@@ -757,7 +757,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
             </div>
 
             <div>
-              <h3 className="detalhe-usuario__secao-titulo">Endereco</h3>
+              <h3 className="detalhe-usuario__secao-titulo">Endereço</h3>
               <div className="formulario-perfil__grade">
                 <div className="campo">
                   <label className="campo__rotulo" htmlFor="coordenador-cep">CEP *</label>
@@ -778,7 +778,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                   />
                   {statusCep === "buscando" || mensagemCep ? (
                     <span className="campo__dica" role="status">
-                      {mensagemCep || "Buscando endereco..."}
+                      {mensagemCep || "Buscando endereço..."}
                     </span>
                   ) : null}
                 </div>
@@ -787,7 +787,7 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
                   <input autoComplete="address-line1" className="campo__entrada" disabled={salvando} id="coordenador-rua" maxLength={200} name="rua" onChange={atualizarCampo} value={dadosFormulario.rua} />
                 </div>
                 <div className="campo">
-                  <label className="campo__rotulo" htmlFor="coordenador-numero">Numero *</label>
+                  <label className="campo__rotulo" htmlFor="coordenador-numero">Número *</label>
                   <input autoComplete="address-line2" className="campo__entrada" disabled={salvando} id="coordenador-numero" maxLength={20} name="numero" onChange={atualizarCampo} value={dadosFormulario.numero} />
                 </div>
                 <div className="campo">

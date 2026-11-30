@@ -97,7 +97,7 @@ export function agruparConteudosPorCurso({ avaliacoes, conteudos, cursos, matric
     if (!curso.modulos.has(moduloId)) {
       curso.modulos.set(moduloId, {
         id: moduloId,
-        titulo: tituloModulo || `Modulo #${moduloId}`,
+        titulo: tituloModulo || `Módulo #${moduloId}`,
         dataCriacao,
         conteudos: [],
         quizzes: [],

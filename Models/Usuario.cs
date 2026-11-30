@@ -119,12 +119,12 @@ public abstract class Usuario
     {
         if (string.IsNullOrWhiteSpace(tipoUsuario))
         {
-            throw new ArgumentException("O tipo de usuario e obrigatorio.");
+            throw new ArgumentException("O tipo de usuário é obrigatório.");
         }
 
         if (string.IsNullOrWhiteSpace(senhaHash))
         {
-            throw new ArgumentException("A senha hash e obrigatoria.");
+            throw new ArgumentException("A senha hash é obrigatória.");
         }
 
         TipoUsuario = tipoUsuario.Trim();
@@ -136,7 +136,7 @@ public abstract class Usuario
     {
         if (string.IsNullOrWhiteSpace(senhaHash))
         {
-            throw new ArgumentException("A senha hash e obrigatoria.");
+            throw new ArgumentException("A senha hash é obrigatória.");
         }
 
         SenhaHash = senhaHash;

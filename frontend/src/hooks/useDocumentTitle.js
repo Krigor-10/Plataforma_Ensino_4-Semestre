@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const DESCRICAO_PADRAO =
-  "CodeRyse Academy: cursos digitais, solicitacao de matricula e painel academico em uma unica plataforma.";
+  "CodeRyse Academy: cursos digitais, solicitação de inscrição e painel acadêmico em uma única plataforma.";
 
 export function useDocumentTitle(titulo, descricao = DESCRICAO_PADRAO) {
   useEffect(() => {

@@ -127,7 +127,7 @@ public class AuthService : IAuthService
     {
         if (string.IsNullOrWhiteSpace(token))
         {
-            throw new ArgumentException("Token de recuperacao invalido.");
+            throw new ArgumentException("Token de recuperação inválido.");
         }
 
         var tokenHash = CalcularHashToken(token);
@@ -137,7 +137,7 @@ public class AuthService : IAuthService
 
         if (usuario is null || usuario.TokenRecuperacaoSenhaExpiraEm is null || usuario.TokenRecuperacaoSenhaExpiraEm < DateTime.UtcNow)
         {
-            throw new InvalidOperationException("Link de recuperacao invalido ou expirado. Solicite a recuperacao novamente.");
+            throw new InvalidOperationException("Link de recuperação inválido ou expirado. Solicite a recuperação novamente.");
         }
 
         usuario.AtualizarSenhaHash(BCrypt.Net.BCrypt.HashPassword(novaSenha));

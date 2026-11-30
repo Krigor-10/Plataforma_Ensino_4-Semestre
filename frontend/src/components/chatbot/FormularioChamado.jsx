@@ -45,7 +45,7 @@ export default function FormularioChamado({ contexto, conversaId, textoInicial =
       const chamado = await abrirChamado({ texto: textoLimpo, cursoId, conversaId });
       onCriado(chamado);
     } catch {
-      setErro("Nao foi possivel abrir o chamado agora. Tente de novo em alguns instantes.");
+      setErro("Não foi possível abrir o chamado agora. Tente de novo em alguns instantes.");
       setEnviando(false);
     }
   }
@@ -55,7 +55,7 @@ export default function FormularioChamado({ contexto, conversaId, textoInicial =
   return (
     <form className="formulario-chamado" onSubmit={enviar}>
       <p className="formulario-chamado__intro">
-        Conte pra nossa equipe o que está acontecendo. A resposta chega em até 2 dias úteis.
+        Conte para a nossa equipe o que está acontecendo. A resposta chega em até 2 dias úteis.
       </p>
 
       {cursoId ? (

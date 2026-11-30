@@ -14,8 +14,8 @@ export default function AcessoNaoSuportadoScreen({ onLogout, usuario }) {
       <Ionicons color={cores.textoSuave} name="phone-portrait-outline" size={40} />
       <Text style={estilos.titulo}>App mobile exclusivo para alunos</Text>
       <Text style={estilos.texto}>
-        Ola, {usuario?.nome || "usuario"}. Sua conta e do tipo {usuario?.tipoUsuario || "outro perfil"}, e por enquanto
-        o app mobile so oferece a experiencia do Aluno. Acesse pelo navegador (site) pra usar sua conta.
+        Olá, {usuario?.nome || "usuário"}. Sua conta é do tipo {usuario?.tipoUsuario || "outro perfil"}, e por enquanto
+        o app mobile só oferece a experiência do Aluno. Acesse pelo navegador (site) para usar sua conta.
       </Text>
       <Botao onPress={onLogout} style={estilos.botao} variante="perigo">
         Sair

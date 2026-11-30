@@ -106,7 +106,7 @@ public class TurmasController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var turmas = await _turmaService.ListarTurmasPorProfessorAsync(professorId.Value);
@@ -131,7 +131,7 @@ public class TurmasController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var desempenho = await _turmaService.ObterDesempenhoPorProfessorAsync(professorId.Value);
@@ -145,7 +145,7 @@ public class TurmasController : ControllerBase
         var professorId = ObterProfessorId();
         if (!professorId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o professor autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
         }
 
         var desempenho = await _turmaService.ObterDesempenhoPorTurmaAsync(id, professorId.Value);
@@ -208,7 +208,7 @@ public class TurmasController : ControllerBase
     private int? ObterProfessorId() => User.ObterUsuarioId();
 
     private ObjectResult MensagemAcessoNegado() =>
-        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Voce nao tem permissao para gerenciar esta turma." });
+        StatusCode(StatusCodes.Status403Forbidden, new { mensagem = "Você não tem permissão para gerenciar esta turma." });
 
     private static byte[] GerarExcelDesempenho(TurmaDesempenhoResponseDto desempenho)
     {

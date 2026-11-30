@@ -635,7 +635,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(await screen.findByText(/foi arquivado em vez de excluído definitivamente/)).toBeInTheDocument();
   });
 
-  test('botoes "Novo conteudo" e "Adicionar Quiz" acionam os dois fluxos', async () => {
+  test('botoes "Novo conteudo" e "Adicionar quiz" acionam os dois fluxos', async () => {
     const usuario = userEvent.setup();
     renderTrilha({
       conteudos: [{ id: 1, moduloId: MODULO_ID, statusPublicacao: 2, tipoConteudo: 1, titulo: "Aula 1", turmaId: TURMA_ID, cursoId: CURSO_ID }]
@@ -645,11 +645,11 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(await screen.findByRole("dialog", { name: "Novo conteúdo" })).toBeInTheDocument();
     await usuario.click(screen.getByRole("button", { name: "Cancelar" }));
 
-    await usuario.click(screen.getByRole("button", { name: "Adicionar Quiz" }));
-    expect(await screen.findByRole("dialog", { name: "Adicionar Quiz" })).toBeInTheDocument();
+    await usuario.click(screen.getByRole("button", { name: "Adicionar quiz" }));
+    expect(await screen.findByRole("dialog", { name: "Adicionar quiz" })).toBeInTheDocument();
   });
 
-  test('em modulo vazio, "Novo conteudo" e "Adicionar Quiz" continuam disponiveis (no topo) e acionam o fluxo certo', async () => {
+  test('em modulo vazio, "Novo conteudo" e "Adicionar quiz" continuam disponiveis (no topo) e acionam o fluxo certo', async () => {
     const usuario = userEvent.setup();
     renderTrilha({ conteudos: [] });
 
@@ -659,8 +659,8 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(await screen.findByRole("dialog", { name: "Novo conteúdo" })).toBeInTheDocument();
     await usuario.click(screen.getByRole("button", { name: "Cancelar" }));
 
-    await usuario.click(screen.getByRole("button", { name: "Adicionar Quiz" }));
-    expect(await screen.findByRole("dialog", { name: "Adicionar Quiz" })).toBeInTheDocument();
+    await usuario.click(screen.getByRole("button", { name: "Adicionar quiz" }));
+    expect(await screen.findByRole("dialog", { name: "Adicionar quiz" })).toBeInTheDocument();
   });
 
   // docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-roteiro.md, item 1:
@@ -673,12 +673,12 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
 
     const topo = document.querySelector(".modulo-lista-janela__caminho");
     expect(within(topo).getByRole("button", { name: "Novo conteúdo" })).toBeInTheDocument();
-    expect(within(topo).getByRole("button", { name: "Adicionar Quiz" })).toBeInTheDocument();
+    expect(within(topo).getByRole("button", { name: "Adicionar quiz" })).toBeInTheDocument();
     expect(within(topo).getByRole("button", { name: "Gerar quiz com IA" })).toBeInTheDocument();
 
     const lista = document.querySelector(".painel-itens-modulo__lista");
     expect(within(lista).queryByRole("button", { name: "Novo conteúdo" })).not.toBeInTheDocument();
-    expect(within(lista).queryByRole("button", { name: "Adicionar Quiz" })).not.toBeInTheDocument();
+    expect(within(lista).queryByRole("button", { name: "Adicionar quiz" })).not.toBeInTheDocument();
   });
 
   test('"Gerar quiz com IA" so aparece com conteudo do tipo Texto ou PDF no modulo', () => {
@@ -1169,7 +1169,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     await usuario.click(screen.getByRole("button", { name: "Opções de Módulo 1" }));
     await usuario.click(screen.getByRole("menuitem", { name: "Editar módulo" }));
 
-    const campoTitulo = screen.getByLabelText("Titulo *");
+    const campoTitulo = screen.getByLabelText("Título *");
     expect(campoTitulo).toHaveValue("Módulo 1");
 
     await usuario.clear(campoTitulo);
@@ -1260,7 +1260,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(screen.queryByText("Carregando questões…")).not.toBeInTheDocument();
   });
 
-  test('erro ao carregar as questoes mostra "Tentar de novo", e clicar refaz a busca', async () => {
+  test('erro ao carregar as questoes mostra "Tentar novamente", e clicar refaz a busca', async () => {
     const usuario = userEvent.setup();
     let chamadasQuestoes = 0;
     apiRequest.mockImplementation((url) => {
@@ -1282,7 +1282,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     await usuario.click(screen.getByRole("button", { name: "Ver Quiz do Módulo" }));
     expect(await screen.findByText("Não foi possível carregar as questões.")).toBeInTheDocument();
 
-    await usuario.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    await usuario.click(screen.getByRole("button", { name: "Tentar novamente" }));
     expect(await screen.findByText("Pergunta")).toBeInTheDocument();
   });
 
@@ -1415,7 +1415,7 @@ describe("TrilhaConteudosProfessor - edicao travada (curso concluido ou encerrad
     expect(screen.queryByRole("button", { name: "Mais ações" })).not.toBeInTheDocument();
   });
 
-  test("menu do conteudo fica com Editar/Publicar/Excluir desabilitados; botoes 'Novo conteúdo'/'Adicionar Quiz' somem", async () => {
+  test("menu do conteudo fica com Editar/Publicar/Excluir desabilitados; botoes 'Novo conteúdo'/'Adicionar quiz' somem", async () => {
     const usuario = userEvent.setup();
     renderTrilha({ conteudos: [CONTEUDO], curso: CURSO_GRATUITO_CONCLUIDO });
 
@@ -1427,7 +1427,7 @@ describe("TrilhaConteudosProfessor - edicao travada (curso concluido ou encerrad
     expect(within(menu).getByRole("menuitem", { name: "Excluir" })).toBeDisabled();
 
     expect(screen.queryByRole("button", { name: /Novo conteúdo/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Adicionar Quiz/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Adicionar quiz/ })).not.toBeInTheDocument();
   });
 
   test("curso aberto (sem conclusao/encerramento): nenhuma faixa aparece e as acoes continuam habilitadas", () => {

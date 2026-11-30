@@ -52,6 +52,6 @@ public static class CodigoRegistroGenerator
             }
         }
 
-        throw new InvalidOperationException($"Nao foi possivel gerar um codigo de registro unico para {descricaoEntidade}.");
+        throw new InvalidOperationException($"Não foi possível gerar um código de registro único para {descricaoEntidade}.");
     }
 }

@@ -43,7 +43,7 @@ public class LancamentoNotaAluno
     {
         if (notaOficial < 0)
         {
-            throw new ArgumentException("A nota oficial nao pode ser negativa.");
+            throw new ArgumentException("A nota oficial não pode ser negativa.");
         }
 
         if (pesoNota <= 0)

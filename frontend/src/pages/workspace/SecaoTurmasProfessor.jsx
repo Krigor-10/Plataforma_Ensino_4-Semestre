@@ -52,7 +52,7 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
           return;
         }
 
-        setErro(err.message || "Nao foi possivel carregar o progresso dos cursos agora.");
+        setErro(err.message || "Não foi possível carregar o progresso dos cursos agora.");
       } finally {
         if (ativo) {
           setCarregando(false);
@@ -117,14 +117,14 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
       link.click();
       link.remove();
       URL.revokeObjectURL(urlObjeto);
-      mostrarToast("Relatorio de desempenho gerado com sucesso.", "sucesso");
+      mostrarToast("Relatório de desempenho gerado com sucesso.", "sucesso");
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         onSessionExpired?.();
         return;
       }
 
-      setErroExportacao(err.message || "Nao foi possivel exportar o desempenho agora.");
+      setErroExportacao(err.message || "Não foi possível exportar o desempenho agora.");
     } finally {
       setExportando(false);
     }
@@ -141,19 +141,19 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
           <header className="cabecalho-pagina">
             <div>
               <h2 className="cabecalho-pagina__titulo">Progresso</h2>
-              <p className="cabecalho-pagina__subtitulo">Analise de progresso e desempenho dos meus cursos.</p>
+              <p className="cabecalho-pagina__subtitulo">Análise de progresso e desempenho dos meus cursos.</p>
             </div>
           </header>
 
           <GradeCursosProfessor
             cursos={cursosDesempenho.map((curso) => ({
               curso: cursoPorId.get(curso.cursoId) || { id: curso.cursoId, titulo: curso.cursoTitulo, descricao: "" },
-              resumo: `${curso.totalAlunos} aluno${curso.totalAlunos === 1 ? "" : "s"} · ${curso.modulos.length} modulo${curso.modulos.length === 1 ? "" : "s"}`,
+              resumo: `${curso.totalAlunos} aluno${curso.totalAlunos === 1 ? "" : "s"} · ${curso.modulos.length} módulo${curso.modulos.length === 1 ? "" : "s"}`,
               rodapeEsquerda: `${curso.alunosAtivos} ativo${curso.alunosAtivos === 1 ? "" : "s"}`,
-              badge: `Media ${formatGrade(curso.desempenhoMedio)}`,
+              badge: `Média ${formatGrade(curso.desempenhoMedio)}`,
               percentual: curso.progressoMedio
             }))}
-            mensagemVazia="Voce ainda nao tem turmas atribuidas a nenhum curso."
+            mensagemVazia="Você ainda não tem turmas atribuidas a nenhum curso."
             onSelecionar={selecionarCurso}
           />
         </>

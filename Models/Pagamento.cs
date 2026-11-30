@@ -25,7 +25,7 @@ public class Pagamento
     {
         if (matriculaId <= 0)
         {
-            throw new ArgumentException("A matricula informada e invalida.");
+            throw new ArgumentException("A inscrição informada é inválida.");
         }
 
         if (valor <= 0)

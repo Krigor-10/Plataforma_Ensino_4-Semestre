@@ -68,7 +68,7 @@ describe("useModaisModulo - pre-checagem e exclusao", () => {
     expect(apiRequest).toHaveBeenCalledWith("/Modulos/3", { method: "DELETE" });
     expect(result.current.moduloParaExcluir).toBeNull();
     expect(onSalvo).toHaveBeenCalledTimes(1);
-    expect(mostrarToast).toHaveBeenCalledWith("Modulo excluido com sucesso.", "sucesso");
+    expect(mostrarToast).toHaveBeenCalledWith("Módulo excluído com sucesso.", "sucesso");
   });
 
   test("confirmarExclusao com erro do backend: guarda o motivo e marca bloqueioExclusao", async () => {

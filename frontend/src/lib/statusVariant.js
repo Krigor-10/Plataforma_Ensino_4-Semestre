@@ -17,8 +17,8 @@ const VARIANTE_POR_TEXTO = {
   Inativo: "erro",
   "Não iniciado": "neutro",
   "Concluída": "neutro",
-  Disponivel: "sucesso",
-  "Sem pendencias": "neutro",
+  "Disponível": "sucesso",
+  "Sem pendências": "neutro",
   Aberto: "aviso",
   Respondido: "info",
   Resolvido: "sucesso"

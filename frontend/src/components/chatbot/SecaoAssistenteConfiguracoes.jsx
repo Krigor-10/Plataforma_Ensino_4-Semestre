@@ -60,7 +60,7 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
           return;
         }
 
-        setErro(err.message || "Nao foi possivel carregar a configuracao do assistente agora.");
+        setErro(err.message || "Não foi possível carregar a configuração do assistente agora.");
       })
       .finally(() => {
         if (efeitoAtivo) setCarregando(false);
@@ -85,7 +85,7 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel atualizar o assistente agora.", "erro");
+      mostrarToast(err.message || "Não foi possível atualizar o assistente agora.", "erro");
     } finally {
       setSalvandoAtivo(false);
     }
@@ -112,7 +112,7 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel atualizar o teto mensal agora.", "erro");
+      mostrarToast(err.message || "Não foi possível atualizar o teto mensal agora.", "erro");
     } finally {
       setSalvandoTeto(false);
     }

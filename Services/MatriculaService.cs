@@ -130,7 +130,7 @@ public class MatriculaService : IMatriculaService
 
             if (cursoDaCompra is not null && cursoDaCompra.ModeloCurso == ModeloCurso.PagoPacote && !cursoDaCompra.PublicadoParaVendaEm.HasValue)
             {
-                throw new InvalidOperationException("Este curso nao esta disponivel para compra no momento.");
+                throw new InvalidOperationException("Este curso não está disponível para compra no momento.");
             }
 
             var matriculaNova = await MatricularComAprovacaoAutomaticaAsync(alunoId, cursoId);
@@ -157,7 +157,7 @@ public class MatriculaService : IMatriculaService
         }
 
         return await _matriculaRepository.ObterMatriculaCompletaAsync(matriculaId)
-            ?? throw new KeyNotFoundException("Matrícula não encontrada após a compra.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada após a compra.");
     }
 
     /// <summary>
@@ -197,7 +197,7 @@ public class MatriculaService : IMatriculaService
     public async Task<Matricula> ObterMatriculaPorIdAsync(int id)
     {
         return await _matriculaRepository.ObterMatriculaCompletaAsync(id)
-            ?? throw new KeyNotFoundException("Matrícula não encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
     }
 
     public async Task<IEnumerable<Matricula>> ListarMatriculasPorAlunoAsync(int alunoId)
@@ -229,18 +229,18 @@ public class MatriculaService : IMatriculaService
         catch (DbUpdateException)
         {
             throw new InvalidOperationException(
-                "Esta matricula ja foi aprovada em outra requisicao simultanea.");
+                "Esta inscrição já foi aprovada em outra requisição simultânea.");
         }
     }
 
     public async Task CancelarMatriculaAsync(int matriculaId)
     {
         var matricula = await _matriculaRepository.ObterPorIdAsync(matriculaId)
-            ?? throw new KeyNotFoundException("Matrícula não encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         if (matricula.Status != StatusMatricula.Pendente)
         {
-            throw new InvalidOperationException("Apenas matriculas pendentes podem ser canceladas.");
+            throw new InvalidOperationException("Apenas inscrições pendentes podem ser canceladas.");
         }
 
         matricula.Cancelar();
@@ -252,11 +252,11 @@ public class MatriculaService : IMatriculaService
     public async Task ReabrirMatriculaAsync(int matriculaId)
     {
         var matricula = await _matriculaRepository.ObterPorIdAsync(matriculaId)
-            ?? throw new KeyNotFoundException("Matrícula não encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         if (matricula.Status != StatusMatricula.Rejeitada)
         {
-            throw new InvalidOperationException("Apenas matriculas rejeitadas podem ser reabertas.");
+            throw new InvalidOperationException("Apenas inscrições rejeitadas podem ser reabertas.");
         }
 
         matricula.Reabrir();
@@ -295,16 +295,16 @@ public class MatriculaService : IMatriculaService
         var matricula = await _context.Matriculas
             .Include(m => m.Aluno)
             .FirstOrDefaultAsync(m => m.Id == matriculaId)
-            ?? throw new KeyNotFoundException("Matricula nao encontrada.");
+            ?? throw new KeyNotFoundException("Inscrição não encontrada.");
 
         if (matricula.Status != StatusMatricula.Pendente)
         {
-            throw new InvalidOperationException("Apenas matriculas pendentes podem ser aprovadas.");
+            throw new InvalidOperationException("Apenas inscrições pendentes podem ser aprovadas.");
         }
 
         var aluno = matricula.Aluno
             ?? await _alunoRepository.ObterPorIdAsync(matricula.AlunoId)
-            ?? throw new KeyNotFoundException("Aluno nao encontrado.");
+            ?? throw new KeyNotFoundException("Aluno não encontrado.");
 
         await AprovarNoCursoAsync(matricula, aluno);
     }
@@ -385,7 +385,7 @@ public class MatriculaService : IMatriculaService
 
         if (jaPossuiMatriculaPendente)
         {
-            throw new InvalidOperationException("O aluno ja possui outra matricula pendente neste curso.");
+            throw new InvalidOperationException("O aluno já possui outra inscrição pendente neste curso.");
         }
     }
 

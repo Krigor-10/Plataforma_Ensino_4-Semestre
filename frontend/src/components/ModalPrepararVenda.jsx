@@ -80,7 +80,7 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
 
   async function executar(acao) {
     if (!destinoGratuito && (!Number.isFinite(precoNumero) || precoNumero <= 0)) {
-      setMensagem({ tone: "error", message: "Informe um preco maior que zero." });
+      setMensagem({ tone: "error", message: "Informe um preço maior que zero." });
       return;
     }
 
@@ -133,7 +133,7 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
         return;
       }
 
-      setMensagem({ tone: "error", message: err.message || "Nao foi possivel salvar o pacote agora." });
+      setMensagem({ tone: "error", message: err.message || "Não foi possível salvar o pacote agora." });
     } finally {
       setSalvando(false);
     }
@@ -211,7 +211,7 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
 
           {!destinoGratuito ? (
             <div className="campo">
-              <label className="campo__rotulo" htmlFor="preparar-venda-preco">Preco (R$) *</label>
+              <label className="campo__rotulo" htmlFor="preparar-venda-preco">Preço (R$) *</label>
               <input
                 className="campo__entrada"
                 disabled={salvando}
@@ -227,7 +227,7 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
           ) : null}
 
           <div className="campo">
-            <label className="campo__rotulo" htmlFor="preparar-venda-descricao">Descricao</label>
+            <label className="campo__rotulo" htmlFor="preparar-venda-descricao">Descrição</label>
             <textarea
               className="campo__entrada"
               disabled={salvando}
@@ -254,15 +254,15 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
           {vaiConverter ? (
             <InlineMessage tone="info">
               {`Ao salvar, o curso passa de ${ROTULO_MODELO[modeloAtual]} para ${ROTULO_MODELO[modeloDestino]}. `}
-              A modalidade original fica registrada, quem já está matriculado continua com acesso e professor e
+              A modalidade original fica registrada, quem já está inscrito continua com acesso e professor e
               coordenador passam a ser opcionais.
             </InlineMessage>
           ) : null}
 
           <InlineMessage tone="warning">
             {jaEstaAVenda
-              ? "Este pacote ja esta a venda - alterar preco/descricao aqui nao afeta quem ja comprou (o valor fica congelado na matricula de cada aluno)."
-              : "Enquanto nao for colocado a venda, este curso continua fora da home publica e do catalogo de compra."}
+              ? "Este pacote já está à venda - alterar preço/descrição aqui não afeta quem já comprou (o valor fica congelado na inscrição de cada aluno)."
+              : "Enquanto não for colocado à venda, este curso continua fora da home pública e do catálogo de compra."}
           </InlineMessage>
 
           {mensagem.message ? <InlineMessage tone={mensagem.tone}>{mensagem.message}</InlineMessage> : null}

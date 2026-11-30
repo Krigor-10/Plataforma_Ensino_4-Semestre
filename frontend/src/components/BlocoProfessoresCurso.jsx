@@ -54,7 +54,7 @@ export default function BlocoProfessoresCurso({
             id="selecionar-professor-vincular"
             onChange={setProfessorParaVincular}
             opcoes={professoresDisponiveisParaVincular}
-            placeholder={professoresDisponiveisParaVincular.length ? "Selecione um professor" : "Todos os professores ja vinculados"}
+            placeholder={professoresDisponiveisParaVincular.length ? "Selecione um professor" : "Todos os professores já vinculados"}
             value={professorParaVincular}
           />
           <Botao disabled={!professorParaVincular || vinculando} onClick={vincularProfessor} tamanho="pequeno" variante="primario">

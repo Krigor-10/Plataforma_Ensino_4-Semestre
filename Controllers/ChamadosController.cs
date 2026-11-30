@@ -26,7 +26,7 @@ public class ChamadosController : ControllerBase
         var alunoId = ObterUsuarioId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         var chamado = await _chamadoSuporteService.AbrirAsync(alunoId.Value, dto, cancellationToken);
@@ -40,7 +40,7 @@ public class ChamadosController : ControllerBase
         var alunoId = ObterUsuarioId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         return Ok(await _chamadoSuporteService.ListarMeusAsync(alunoId.Value));
@@ -87,7 +87,7 @@ public class ChamadosController : ControllerBase
         var alunoId = ObterUsuarioId();
         if (!alunoId.HasValue)
         {
-            return Unauthorized(new { mensagem = "Nao foi possivel identificar o aluno autenticado." });
+            return Unauthorized(new { mensagem = "Não foi possível identificar o aluno autenticado." });
         }
 
         await _chamadoSuporteService.ReabrirAsync(id, alunoId.Value);

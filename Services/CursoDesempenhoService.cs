@@ -30,14 +30,14 @@ public class CursoDesempenhoService : ICursoDesempenhoService
     {
         var resultado = await ObterDesempenhoInternoAsync(coordenadorId: coordenadorId, professorId: null, cursoIdFiltro: cursoId);
         return resultado.FirstOrDefault()
-            ?? throw new KeyNotFoundException("Curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
     }
 
     public async Task<CursoDesempenhoResponseDto> ObterDesempenhoPorCursoParaAdminAsync(int cursoId)
     {
         var resultado = await ObterDesempenhoInternoAsync(coordenadorId: null, professorId: null, cursoIdFiltro: cursoId);
         return resultado.FirstOrDefault()
-            ?? throw new KeyNotFoundException("Curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
     }
 
     public async Task<IEnumerable<CursoDesempenhoResponseDto>> ObterDesempenhoPorProfessorAsync(int professorId)

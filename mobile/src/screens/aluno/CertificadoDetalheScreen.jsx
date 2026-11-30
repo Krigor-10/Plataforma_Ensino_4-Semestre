@@ -35,9 +35,9 @@ export default function CertificadoDetalheScreen() {
   function compartilhar() {
     Share.share({
       message:
-        `Certificado de conclusao — ${certificado.cursoTitulo}\n` +
+        `Certificado de conclusão — ${certificado.cursoTitulo}\n` +
         `${certificado.alunoNome} — nota final ${formatGrade(certificado.notaFinal)} de 10,0\n` +
-        `Codigo de verificacao: ${certificado.codigoVerificacao}\n` +
+        `Código de verificação: ${certificado.codigoVerificacao}\n` +
         `${linkVerificacao}`
     }).catch(() => {});
   }

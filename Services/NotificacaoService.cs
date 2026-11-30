@@ -79,7 +79,7 @@ public class NotificacaoService : INotificacaoService
     {
         var notificacao = await _context.Notificacoes
             .FirstOrDefaultAsync(n => n.Id == notificacaoId && n.UsuarioId == usuarioId)
-            ?? throw new KeyNotFoundException("Notificacao nao encontrada.");
+            ?? throw new KeyNotFoundException("Notificação não encontrada.");
 
         notificacao.MarcarComoLida(DateTime.UtcNow);
         await _context.SaveChangesAsync();

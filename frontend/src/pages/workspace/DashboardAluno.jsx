@@ -104,8 +104,8 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
     <main className="dashboard-aluno">
       <header className="cabecalho-pagina">
         <div>
-          <h1 className="cabecalho-pagina__titulo">Ola, {(usuario.nome ?? "").split(" ")[0]}</h1>
-          <p className="cabecalho-pagina__subtitulo">Continue de onde parou e acompanhe sua trilha academica.</p>
+          <h1 className="cabecalho-pagina__titulo">Olá, {(usuario.nome ?? "").split(" ")[0]}</h1>
+          <p className="cabecalho-pagina__subtitulo">Continue de onde parou e acompanhe sua trilha acadêmica.</p>
         </div>
         {matriculasAprovadas.length > 0 ? <ProgressoXp variante="completa" xp={calcularXp(progressos)} /> : null}
       </header>
@@ -117,7 +117,7 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
             <h3 className="cartao-retomar__modulo">{moduloEmAndamento.moduloTitulo}</h3>
             {proximoConteudo ? (
               <p className="cartao-retomar__proximo">
-                Proximo: <strong>{proximoConteudo.titulo}</strong>
+                Próximo: <strong>{proximoConteudo.titulo}</strong>
               </p>
             ) : null}
             <div className="cartao-retomar__barra">
@@ -148,9 +148,9 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
       ) : cursoParaComecar ? (
         <section aria-label="Iniciar jornada" className="cartao-retomar cartao-retomar--inicio">
           <div className="cartao-retomar__info">
-            <span className="cartao-retomar__etiqueta">Pronto para comecar</span>
+            <span className="cartao-retomar__etiqueta">Pronto para começar</span>
             <h3 className="cartao-retomar__modulo">{cursoParaComecar.curso}</h3>
-            <p className="cartao-retomar__proximo">Acesse o primeiro modulo e de o primeiro passo na sua jornada.</p>
+            <p className="cartao-retomar__proximo">Acesse o primeiro módulo e dê o primeiro passo na sua jornada.</p>
           </div>
           <div className="cartao-retomar__acao">
             <motion.div
@@ -182,11 +182,11 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
         </h2>
         {cursosAtivos.length === 0 ? (
           <p className="cursos-ativos-vazio">
-            Nenhuma matricula aprovada ainda. Explore o{" "}
+            Nenhuma inscrição aprovada ainda. Explore o{" "}
             <button className="cursos-ativos-vazio__link" onClick={() => onMudarSecao("matriculas")} type="button">
-              catalogo
+              catálogo
             </button>{" "}
-            e solicite sua matricula.
+            e solicite sua inscrição.
           </p>
         ) : (
           <ul className="cursos-ativos-lista" role="list">
@@ -212,13 +212,13 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
           <CartaoEstatistica
             corBorda="var(--cor-sucesso)"
             icone={<TbCheck size={22} />}
-            rotulo="Conteudos concluidos"
+            rotulo="Conteúdos concluídos"
             valor={conteudosConcluidos}
           />
           <CartaoEstatistica
             corBorda="var(--cor-info)"
             icone={<TbStack size={22} />}
-            rotulo="Modulos concluidos"
+            rotulo="Módulos concluídos"
             valor={modulosConcluidos}
           />
           <CartaoEstatistica
@@ -232,7 +232,7 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
 
       {avaliacoes.length === 0 && conteudos.length === 0 && matriculasAprovadas.length === 0 ? (
         <div style={{ marginTop: "var(--espaco-xl)" }}>
-          <EmptyState message="Assim que sua primeira matricula for aprovada, seu painel ganha vida por aqui." />
+          <EmptyState message="Assim que sua primeira inscrição for aprovada, seu painel ganha vida por aqui." />
         </div>
       ) : null}
     </main>

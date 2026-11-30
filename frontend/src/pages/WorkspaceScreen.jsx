@@ -87,7 +87,7 @@ export default function WorkspaceScreen({
     () =>
       APP_SECTIONS.filter((section) => section.roles.includes(role)).map((section) => {
         if (section.key === "matriculas" && role === "Aluno") {
-          return { ...section, label: "Catalogo de Cursos" };
+          return { ...section, label: "Catálogo de cursos" };
         }
 
         // PROMPT-agente-tela-inscricoes.md: so o que o Admin ve muda de nome
@@ -225,7 +225,7 @@ export default function WorkspaceScreen({
         }
 
         setStatus("error");
-        setError(err.message || "Nao foi possivel carregar o painel agora.");
+        setError(err.message || "Não foi possível carregar o painel agora.");
       }
     }
 
@@ -401,10 +401,10 @@ export default function WorkspaceScreen({
   const overviewCards = useMemo(() => {
     if (isManager) {
       return [
-        { label: "Cursos no ar", value: snapshot.cursos.length, detail: "catalogo principal" },
-        { label: "Modulos", value: snapshot.modulos.length, detail: "estrutura academica" },
+        { label: "Cursos no ar", value: snapshot.cursos.length, detail: "catálogo principal" },
+        { label: "Módulos", value: snapshot.modulos.length, detail: "estrutura acadêmica" },
         { label: "Alunos", value: snapshot.alunos.length, detail: "cadastros ativos" },
-        { label: "Matriculas", value: snapshot.matriculas.length, detail: "solicitacoes registradas" }
+        { label: "Inscrições", value: snapshot.matriculas.length, detail: "solicitações registradas" }
       ];
     }
 
@@ -418,15 +418,15 @@ export default function WorkspaceScreen({
 
     return [
       { label: "Meus cursos", value: studentApprovedCourseCount, detail: "jornada ativa no momento" },
-      { label: "Minhas matriculas", value: snapshot.matriculas.length, detail: "solicitacoes enviadas" },
-      { label: "Avaliacoes", value: snapshot.avaliacoes.length, detail: "publicadas para suas turmas" },
+      { label: "Minhas inscrições", value: snapshot.matriculas.length, detail: "solicitações enviadas" },
+      { label: "Avaliações", value: snapshot.avaliacoes.length, detail: "publicadas para suas turmas" },
       {
-        label: "Conteudos liberados",
+        label: "Conteúdos liberados",
         value: snapshot.conteudos.length,
-        detail: contentModuleCount ? `${contentModuleCount} modulos com material` : "aguardando novas publicacoes"
+        detail: contentModuleCount ? `${contentModuleCount} módulos com conteúdo` : "aguardando novas publicações"
       },
       { label: "Aprovadas", value: approvedCount, detail: "prontas para acompanhamento" },
-      { label: "Pendentes", value: pendingCount, detail: "aguardando validacao" }
+      { label: "Pendentes", value: pendingCount, detail: "aguardando validação" }
     ];
   }, [
     isManager,
@@ -492,8 +492,8 @@ export default function WorkspaceScreen({
     if (isStudent) {
       return [
         ...baseFacts,
-        { label: "Ultima solicitacao", value: formatDate(latestStudentRequest) },
-        { label: "Ultima liberacao", value: formatDate(latestVisibleContent) }
+        { label: "Última solicitação", value: formatDate(latestStudentRequest) },
+        { label: "Última liberação", value: formatDate(latestVisibleContent) }
       ];
     }
 
@@ -507,7 +507,7 @@ export default function WorkspaceScreen({
 
     return [
       ...baseFacts,
-      { label: "Cursos no catalogo", value: `${snapshot.cursos.length}` }
+      { label: "Cursos no catálogo", value: `${snapshot.cursos.length}` }
     ];
   }, [
     isProfessor,
@@ -527,9 +527,9 @@ export default function WorkspaceScreen({
     if (isStudent) {
       return [
         `${studentApprovedCourseCount} curso(s) ativo(s)`,
-        `${approvedStudentRows.length} matricula(s) aprovada(s)`,
-        `${pendingStudentRows.length} solicitacao(oes) pendente(s)`,
-        `${snapshot.conteudos.length} material(is) liberado(s)`
+        `${approvedStudentRows.length} inscrição(ões) aprovada(s)`,
+        `${pendingStudentRows.length} solicitação(ões) pendente(s)`,
+        `${snapshot.conteudos.length} conteúdo(s) liberado(s)`
       ];
     }
 
@@ -537,13 +537,13 @@ export default function WorkspaceScreen({
       return [
         `${professorTurmas.length} turma(s) vinculada(s)`,
         `${professorCursos.length} curso(s) acompanhados`,
-        `${snapshot.conteudos.length} conteudo(s) no workspace`,
-        `${snapshot.avaliacoes.length} avaliacao(oes) planejada(s)`
+        `${snapshot.conteudos.length} conteúdo(s) no workspace`,
+        `${snapshot.avaliacoes.length} avaliação(ões) planejada(s)`
       ];
     }
 
     return [
-      `${snapshot.cursos.length} curso(s) no catalogo`,
+      `${snapshot.cursos.length} curso(s) no catálogo`,
       `${snapshot.alunos.length} aluno(s) ativos`
     ];
   }, [
@@ -576,13 +576,13 @@ export default function WorkspaceScreen({
       tipo === "demo"
         ? {
             title: "Sair do modo demo?",
-            description: "A sessao demo sera encerrada e voce volta para o login.",
+            description: "A sessão demo será encerrada e você volta para o login.",
             confirmLabel: "Sair do demo",
             onConfirm: () => onDemoModeExit("/login")
           }
         : {
-            title: "Encerrar sessao?",
-            description: "Voce sera desconectado e voltara para a home publica.",
+            title: "Encerrar sessão?",
+            description: "Você será desconectado e voltará para a home pública.",
             confirmLabel: "Sair",
             onConfirm: () => onLogout("/")
           }
@@ -652,7 +652,7 @@ export default function WorkspaceScreen({
 
         {exibirCargaInicial ? (
           <div aria-busy="true" aria-live="polite" role="status">
-            <PanelCard description="Buscando informacoes da API para montar o painel." title="Carregando workspace" />
+            <PanelCard description="Buscando informações da API para montar o painel." title="Carregando workspace" />
           </div>
         ) : null}
 

@@ -53,7 +53,7 @@ export async function enviarMensagemChatbotStream({ texto, conversaId, contexto 
       signal
     });
   } catch {
-    onErro?.({ codigo: "rede", mensagem: "Nao foi possivel falar com o assistente agora." });
+    onErro?.({ codigo: "rede", mensagem: "Não foi possível falar com o assistente agora." });
     return;
   }
 
@@ -61,12 +61,12 @@ export async function enviarMensagemChatbotStream({ texto, conversaId, contexto 
     // O RateLimiter (policy "chatbot", 30/hora por aluno) corta a requisicao
     // ANTES do controller/SSE - nunca chega um evento "erro" nesse caso, so
     // um 429 puro sem corpo.
-    onErro?.({ codigo: "limite_hora", mensagem: "Voce atingiu o limite de perguntas por hora. Tente de novo em alguns minutos." });
+    onErro?.({ codigo: "limite_hora", mensagem: "Você atingiu o limite de perguntas por hora. Tente de novo em alguns minutos." });
     return;
   }
 
   if (!resposta.ok || !resposta.body) {
-    onErro?.({ codigo: "rede", mensagem: "Nao foi possivel falar com o assistente agora." });
+    onErro?.({ codigo: "rede", mensagem: "Não foi possível falar com o assistente agora." });
     return;
   }
 

@@ -24,7 +24,7 @@ export default function RedefinirSenhaScreen({ token, onNavigate }) {
 
     if (form.novaSenha !== form.confirmarSenha) {
       setTone("error");
-      setMessage("As senhas informadas nao coincidem.");
+      setMessage("As senhas informadas não coincidem.");
       return;
     }
 
@@ -44,7 +44,7 @@ export default function RedefinirSenhaScreen({ token, onNavigate }) {
     } catch (err) {
       setStatus("idle");
       setTone("error");
-      setMessage(err.message || "Nao foi possivel redefinir a senha agora.");
+      setMessage(err.message || "Não foi possível redefinir a senha agora.");
     }
   }
 
@@ -53,9 +53,9 @@ export default function RedefinirSenhaScreen({ token, onNavigate }) {
       <div className="tela-login tela-login--aluno">
         <main className="tela-login__formulario" style={{ margin: "0 auto" }}>
           <div className="tela-login__corpo">
-            <h1 className="tela-login__titulo">Link invalido</h1>
+            <h1 className="tela-login__titulo">Link inválido</h1>
             <InlineMessage tone="error">
-              Este link de redefinicao de senha esta incompleto. Solicite um novo link.
+              Este link de redefinição de senha está incompleto. Solicite um novo link.
             </InlineMessage>
             <p className="tela-login__rodape-texto">
               <button className="link-botao" type="button" onClick={() => onNavigate("/esqueci-senha")}>

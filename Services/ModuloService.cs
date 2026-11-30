@@ -39,7 +39,7 @@ public class ModuloService : IModuloService
         var existe = await _moduloRepository.ExisteModuloComMesmoTituloAsync(modulo.Titulo, modulo.CursoId);
         if (existe)
         {
-            throw new InvalidOperationException("Ja existe um modulo com este titulo neste curso.");
+            throw new InvalidOperationException("Já existe um módulo com este título neste curso.");
         }
 
         modulo.CodigoRegistro = await GerarCodigoModuloAsync();
@@ -52,7 +52,7 @@ public class ModuloService : IModuloService
     public async Task<Modulo> ObterModuloPorIdAsync(int id)
     {
         return await _moduloRepository.ObterPorIdAsync(id)
-            ?? throw new KeyNotFoundException("Modulo nao encontrado.");
+            ?? throw new KeyNotFoundException("Módulo não encontrado.");
     }
 
     public async Task<IEnumerable<Modulo>> ListarModulosAsync()
@@ -81,7 +81,7 @@ public class ModuloService : IModuloService
     public async Task<Modulo> AtualizarModuloAsync(int id, string titulo)
     {
         var modulo = await _moduloRepository.ObterPorIdAsync(id)
-            ?? throw new KeyNotFoundException("Modulo nao encontrado.");
+            ?? throw new KeyNotFoundException("Módulo não encontrado.");
         await _cursoService.GarantirCursoAbertoParaEdicaoAsync(modulo.CursoId);
 
         ValidarTitulo(titulo);
@@ -89,7 +89,7 @@ public class ModuloService : IModuloService
         var existe = await _moduloRepository.ExisteModuloComMesmoTituloAsync(titulo, modulo.CursoId, id);
         if (existe)
         {
-            throw new InvalidOperationException("Ja existe um modulo com este titulo neste curso.");
+            throw new InvalidOperationException("Já existe um módulo com este título neste curso.");
         }
 
         modulo.AlterarTitulo(titulo.Trim());
@@ -101,7 +101,7 @@ public class ModuloService : IModuloService
     public async Task<BloqueiosExclusaoModulo> ObterBloqueiosExclusaoAsync(int id)
     {
         _ = await _moduloRepository.ObterPorIdAsync(id)
-            ?? throw new KeyNotFoundException("Modulo nao encontrado.");
+            ?? throw new KeyNotFoundException("Módulo não encontrado.");
 
         return await _moduloRepository.ObterBloqueiosExclusaoAsync(id);
     }
@@ -109,7 +109,7 @@ public class ModuloService : IModuloService
     public async Task ExcluirModuloAsync(int id)
     {
         var modulo = await _moduloRepository.ObterPorIdAsync(id)
-            ?? throw new KeyNotFoundException("Modulo nao encontrado.");
+            ?? throw new KeyNotFoundException("Módulo não encontrado.");
         await _cursoService.GarantirCursoAbertoParaEdicaoAsync(modulo.CursoId);
 
         var bloqueios = await _moduloRepository.ObterBloqueiosExclusaoAsync(id);
@@ -163,7 +163,7 @@ public class ModuloService : IModuloService
         AdicionarParte(partesArquivadas, bloqueios.QuizzesArquivados, "quiz arquivado", "quizzes arquivados");
         AdicionarParte(partesArquivadas, bloqueios.AvaliacoesArquivadas, "avaliacao arquivada", "avaliacoes arquivadas");
 
-        var mensagem = $"Nao e possivel excluir: o modulo tem {JuntarComE(partes.Concat(partesArquivadas).ToList())}.";
+        var mensagem = $"Não é possível excluir: o módulo tem {JuntarComE(partes.Concat(partesArquivadas).ToList())}.";
 
         if (partesArquivadas.Count > 0)
         {
@@ -218,7 +218,7 @@ public class ModuloService : IModuloService
     private async Task ValidarCursoAsync(int cursoId)
     {
         _ = await _cursoRepository.ObterPorIdAsync(cursoId)
-            ?? throw new KeyNotFoundException("Curso nao encontrado.");
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
     }
 
     private async Task ValidarAlunoAsync(int alunoId)
@@ -226,7 +226,7 @@ public class ModuloService : IModuloService
         var existe = await _context.Alunos.AsNoTracking().AnyAsync(aluno => aluno.Id == alunoId);
         if (!existe)
         {
-            throw new KeyNotFoundException("Aluno nao encontrado.");
+            throw new KeyNotFoundException("Aluno não encontrado.");
         }
     }
 
@@ -234,7 +234,7 @@ public class ModuloService : IModuloService
     {
         if (string.IsNullOrWhiteSpace(titulo))
         {
-            throw new ArgumentException("O titulo do modulo e obrigatorio.");
+            throw new ArgumentException("O título do módulo é obrigatório.");
         }
     }
 

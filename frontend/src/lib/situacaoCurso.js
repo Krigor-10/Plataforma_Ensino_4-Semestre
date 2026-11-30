@@ -131,13 +131,13 @@ export function cursoEmMontagem(curso) {
 // Preco segue o modelo (mesma regra do servidor): Gratuito = R$ 0, Pago > R$ 0.
 export function erroPrecoDoModelo(modelo, preco) {
   if (!Number.isFinite(preco) || preco < 0) {
-    return "Informe um preco valido.";
+    return "Informe um preço válido.";
   }
   if (Number(modelo) === MODELO_GRATUITO && preco > 0) {
-    return "Curso Gratuito tem preco R$ 0. Para cobrar, escolha o modelo Pago.";
+    return "Curso Gratuito tem preço R$ 0. Para cobrar, escolha o modelo Pago.";
   }
   if (Number(modelo) === MODELO_PAGO_PACOTE && preco <= 0) {
-    return "Curso Pago precisa de um preco maior que zero.";
+    return "Curso Pago precisa de um preço maior que zero.";
   }
   return "";
 }

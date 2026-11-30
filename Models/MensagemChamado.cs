@@ -30,12 +30,12 @@ public class MensagemChamado
     {
         if (autorId <= 0)
         {
-            throw new ArgumentException("O autor informado e invalido.");
+            throw new ArgumentException("O autor informado é inválido.");
         }
 
         if (string.IsNullOrWhiteSpace(texto))
         {
-            throw new ArgumentException("A mensagem nao pode ser vazia.");
+            throw new ArgumentException("A mensagem não pode ser vazia.");
         }
 
         return new MensagemChamado

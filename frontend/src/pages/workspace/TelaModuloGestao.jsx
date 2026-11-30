@@ -246,7 +246,7 @@ export default function TelaModuloGestao({
           <>
             <InlineMessage tone="error">{erroRevisaoConteudo}</InlineMessage>
             <Botao onClick={onTentarNovamenteRevisaoConteudo} tamanho="pequeno" variante="secundario">
-              Tentar de novo
+              Tentar novamente
             </Botao>
           </>
         ) : null}

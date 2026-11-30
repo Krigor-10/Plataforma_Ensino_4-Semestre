@@ -53,7 +53,7 @@ function mapearQuestaoGerada(questao) {
 
 function montarMensagemErro(err, mensagemPadrao) {
   if (err instanceof ApiError && err.status === 429) {
-    return "Limite de geracoes por IA atingido (10 por hora). Aguarde um pouco e tente novamente.";
+    return "Limite de gerações por IA atingido (10 por hora). Aguarde um pouco e tente novamente.";
   }
 
   return err?.message || mensagemPadrao;
@@ -164,7 +164,7 @@ export function AssistenteGeracaoIA({
         return;
       }
     } else if (!conteudoSelecionadoId) {
-      setMensagem({ tone: "error", message: "Selecione um material de texto ou PDF antes de continuar." });
+      setMensagem({ tone: "error", message: "Selecione um conteúdo de texto ou PDF antes de continuar." });
       return;
     }
 
@@ -179,12 +179,12 @@ export function AssistenteGeracaoIA({
   async function gerarQuestoes() {
     const tituloTratado = titulo.trim();
     if (!tituloTratado) {
-      setMensagem({ tone: "error", message: "Informe um titulo para a avaliacao." });
+      setMensagem({ tone: "error", message: "Informe um título para a avaliação." });
       return;
     }
 
     if (!tiposSelecionados.length) {
-      setMensagem({ tone: "error", message: "Selecione pelo menos um tipo de questao." });
+      setMensagem({ tone: "error", message: "Selecione pelo menos um tipo de questão." });
       return;
     }
 
@@ -253,7 +253,7 @@ export function AssistenteGeracaoIA({
         return;
       }
 
-      setMensagem({ tone: "error", message: montarMensagemErro(err, "Nao foi possivel gerar as questoes agora.") });
+      setMensagem({ tone: "error", message: montarMensagemErro(err, "Não foi possível gerar as questões agora.") });
     } finally {
       setGerando(false);
     }
@@ -295,7 +295,7 @@ export function AssistenteGeracaoIA({
       const [questaoNova] = (resultado.questoes || []).map(mapearQuestaoGerada);
 
       if (!questaoNova) {
-        setMensagem({ tone: "error", message: "A IA nao devolveu uma questao nova para substituir esta. Tente novamente." });
+        setMensagem({ tone: "error", message: "A IA não devolveu uma questão nova para substituir esta. Tente novamente." });
         return;
       }
 
@@ -306,7 +306,7 @@ export function AssistenteGeracaoIA({
         return;
       }
 
-      setMensagem({ tone: "error", message: montarMensagemErro(err, "Nao foi possivel regenerar esta questao agora.") });
+      setMensagem({ tone: "error", message: montarMensagemErro(err, "Não foi possível regenerar esta questão agora.") });
     } finally {
       setIndiceRegenerando(null);
     }
@@ -391,7 +391,7 @@ export function AssistenteGeracaoIA({
 
   function validarQuestoesGeradas() {
     if (!questoesGeradas.length) {
-      return "Nenhuma questao para salvar - remova menos questoes ou gere novamente.";
+      return "Nenhuma questão para salvar - remova menos questões ou gere novamente.";
     }
 
     for (let indice = 0; indice < questoesGeradas.length; indice += 1) {
@@ -400,34 +400,34 @@ export function AssistenteGeracaoIA({
       const tipo = Number(questao.tipoQuestao);
 
       if (!questao.tituloInterno?.trim()) {
-        return `Questao ${numeroExibicao}: informe um titulo interno.`;
+        return `Questão ${numeroExibicao}: informe um título interno.`;
       }
 
       if (!questao.enunciado?.trim()) {
-        return `Questao ${numeroExibicao}: informe o enunciado.`;
+        return `Questão ${numeroExibicao}: informe o enunciado.`;
       }
 
       if (!Number.isFinite(Number(questao.pontos)) || Number(questao.pontos) <= 0) {
-        return `Questao ${numeroExibicao}: a pontuacao deve ser maior que zero.`;
+        return `Questão ${numeroExibicao}: a pontuação deve ser maior que zero.`;
       }
 
       if (tipo !== 3) {
         if (questao.alternativas.some((alternativa) => !alternativa.texto?.trim())) {
-          return `Questao ${numeroExibicao}: preencha o texto de todas as alternativas.`;
+          return `Questão ${numeroExibicao}: preencha o texto de todas as alternativas.`;
         }
 
         if (questao.alternativas.filter((alternativa) => alternativa.ehCorreta).length !== 1) {
-          return `Questao ${numeroExibicao}: marque exatamente uma alternativa correta.`;
+          return `Questão ${numeroExibicao}: marque exatamente uma alternativa correta.`;
         }
       }
 
       if (tipo === 4) {
         if (questao.afirmativas.length < 2) {
-          return `Questao ${numeroExibicao}: informe pelo menos duas afirmativas.`;
+          return `Questão ${numeroExibicao}: informe pelo menos duas afirmativas.`;
         }
 
         if (questao.afirmativas.some((afirmativa) => !afirmativa.numero?.trim() || !afirmativa.texto?.trim())) {
-          return `Questao ${numeroExibicao}: preencha numero e texto de todas as afirmativas.`;
+          return `Questão ${numeroExibicao}: preencha número e texto de todas as afirmativas.`;
         }
       }
     }
@@ -520,7 +520,7 @@ export function AssistenteGeracaoIA({
         return;
       }
 
-      setMensagem({ tone: "error", message: err.message || "Nao foi possivel salvar as questoes agora." });
+      setMensagem({ tone: "error", message: err.message || "Não foi possível salvar as questões agora." });
     } finally {
       setSalvandoRascunho(false);
     }
@@ -530,7 +530,7 @@ export function AssistenteGeracaoIA({
     <Modal
       className="modal-caixa--avaliacao"
       onFechar={fecharAssistente}
-      titulo={modoExclusivoQuiz ? "Gerar quiz com IA" : "Gerar avaliacao com IA"}
+      titulo={modoExclusivoQuiz ? "Gerar quiz com IA" : "Gerar avaliação com IA"}
       rodape={
         etapa === "selecao" ? (
           <footer className="criar-avaliacao__rodape">
@@ -547,7 +547,7 @@ export function AssistenteGeracaoIA({
               <TbX aria-hidden="true" size={15} /> Voltar
             </Botao>
             <Botao disabled={gerando} onClick={() => gerarQuestoes()} type="button" variante="primario">
-              <TbSparkles aria-hidden="true" size={16} /> {gerando ? "Gerando..." : "Gerar questoes"}
+              <TbSparkles aria-hidden="true" size={16} /> {gerando ? "Gerando..." : "Gerar questões"}
             </Botao>
           </footer>
         ) : (
@@ -566,7 +566,7 @@ export function AssistenteGeracaoIA({
         <aside className="criar-avaliacao__steps">
           <button className={`criar-avaliacao__step${etapa === "selecao" ? " criar-avaliacao__step--ativo" : ""}`} onClick={() => setEtapa("selecao")} type="button">
             <span aria-hidden="true" className="criar-avaliacao__step-icone">{etapa === "selecao" ? "●" : "○"}</span>
-            {usaUploadDeArquivo ? "Enviar material" : "Selecionar material"}
+            {usaUploadDeArquivo ? "Enviar material" : "Selecionar conteúdo"}
           </button>
           <button
             className={`criar-avaliacao__step${etapa === "configuracao" ? " criar-avaliacao__step--ativo" : ""}`}
@@ -575,7 +575,7 @@ export function AssistenteGeracaoIA({
             type="button"
           >
             <span aria-hidden="true" className="criar-avaliacao__step-icone">{etapa === "configuracao" ? "●" : "○"}</span>
-            Configurar geracao
+            Configurar geração
           </button>
           <button
             className={`criar-avaliacao__step${etapa === "revisao" ? " criar-avaliacao__step--ativo" : ""}`}
@@ -584,7 +584,7 @@ export function AssistenteGeracaoIA({
             type="button"
           >
             <span aria-hidden="true" className="criar-avaliacao__step-icone">{etapa === "revisao" ? "●" : "○"}</span>
-            Revisar questoes
+            Revisar questões
           </button>
         </aside>
 
@@ -604,7 +604,7 @@ export function AssistenteGeracaoIA({
                           onChange={() => selecionarOrigemMaterialQuiz("existente")}
                           type="radio"
                         />
-                        Material ja cadastrado no modulo
+                        Conteúdo já cadastrado no módulo
                       </label>
                       <label className="gerar-ia__tipo-opcao">
                         <input
@@ -623,8 +623,8 @@ export function AssistenteGeracaoIA({
                   <>
                     <p className="campo__ajuda" style={{ marginTop: 0 }}>
                       {modoExclusivoQuiz
-                        ? "Envie um PDF ou DOCX com o conteudo que a IA vai usar como base para gerar as perguntas do quiz. O quiz nao fica vinculado a nenhum material cadastrado - o arquivo fica so nesta sessao, nada e salvo antes da revisao final."
-                        : "Envie um PDF ou DOCX com o conteudo que a IA vai usar como base para gerar as questoes. O arquivo fica so nesta sessao - nada e salvo antes da revisao final."}
+                        ? "Envie um PDF ou DOCX com o conteúdo que a IA vai usar como base para gerar as perguntas do quiz. O quiz não fica vinculado a nenhum material cadastrado - o arquivo fica só nesta sessão, nada é salvo antes da revisão final."
+                        : "Envie um PDF ou DOCX com o conteúdo que a IA vai usar como base para gerar as questões. O arquivo fica só nesta sessão - nada é salvo antes da revisão final."}
                     </p>
                     <div className="campo">
                       <label className="campo__rotulo" htmlFor="gerar-ia-arquivo">Arquivo (PDF ou DOCX) *</label>
@@ -642,11 +642,11 @@ export function AssistenteGeracaoIA({
                 ) : (
                   <>
                     <p className="campo__ajuda" style={{ marginTop: 0 }}>
-                      Escolha um material de texto ou PDF ja cadastrado neste modulo. A IA vai usar o conteudo dele
+                      Escolha um conteúdo de texto ou PDF já cadastrado neste módulo. A IA vai usar o conteúdo dele
                       como base para gerar as perguntas do quiz.
                     </p>
                     <div className="campo">
-                      <label className="campo__rotulo" htmlFor="gerar-ia-conteudo">Material *</label>
+                      <label className="campo__rotulo" htmlFor="gerar-ia-conteudo">Conteúdo *</label>
                       {materiaisValidosParaIA.length ? (
                         <select
                           className="campo__entrada"
@@ -654,7 +654,7 @@ export function AssistenteGeracaoIA({
                           onChange={selecionarConteudoExistente}
                           value={conteudoSelecionadoId}
                         >
-                          <option value="">Selecione um material</option>
+                          <option value="">Selecione um conteúdo</option>
                           {materiaisValidosParaIA.map((conteudo) => (
                             <option key={conteudo.id} value={conteudo.id}>
                               {conteudo.titulo}
@@ -663,7 +663,7 @@ export function AssistenteGeracaoIA({
                         </select>
                       ) : (
                         <InlineMessage tone="info">
-                          Nenhum material de texto ou PDF cadastrado neste modulo ainda. Cadastre um conteudo desse
+                          Nenhum conteúdo de texto ou PDF cadastrado neste módulo ainda. Cadastre um conteúdo desse
                           tipo ou envie um PDF/DOCX avulso acima para gerar o quiz por IA.
                         </InlineMessage>
                       )}
@@ -677,7 +677,7 @@ export function AssistenteGeracaoIA({
 
           {etapa === "configuracao" ? (
             <section className="criar-avaliacao__secao">
-              <h3 className="criar-avaliacao__secao-titulo">Configurar geracao</h3>
+              <h3 className="criar-avaliacao__secao-titulo">Configurar geração</h3>
               <form
                 className="criar-avaliacao__secao-corpo"
                 id="form-gerar-ia-configuracao"
@@ -701,19 +701,19 @@ export function AssistenteGeracaoIA({
                   {usaUploadDeArquivo ? (
                     <>Material enviado: <strong>{arquivo?.name}</strong></>
                   ) : (
-                    <>Material selecionado: <strong>{conteudoSelecionado?.titulo}</strong></>
+                    <>Conteúdo selecionado: <strong>{conteudoSelecionado?.titulo}</strong></>
                   )}
                 </p>
 
                 <div className="campo">
-                  <label className="campo__rotulo" htmlFor="gerar-ia-titulo">{modoExclusivoQuiz ? "Titulo do quiz *" : "Titulo da avaliacao *"}</label>
+                  <label className="campo__rotulo" htmlFor="gerar-ia-titulo">{modoExclusivoQuiz ? "Título do quiz *" : "Título da avaliação *"}</label>
                   <input
                     className="campo__entrada"
                     disabled={gerando}
                     id="gerar-ia-titulo"
                     maxLength={180}
                     onChange={(event) => setTitulo(event.target.value)}
-                    placeholder="Ex.: Avaliacao final do modulo"
+                    placeholder="Ex.: Avaliação final do módulo"
                     type="text"
                     value={titulo}
                   />
@@ -721,7 +721,7 @@ export function AssistenteGeracaoIA({
 
                 <div className="grade-3">
                   <div className="campo">
-                    <label className="campo__rotulo" htmlFor="gerar-ia-quantidade">Quantidade de questoes *</label>
+                    <label className="campo__rotulo" htmlFor="gerar-ia-quantidade">Quantidade de questões *</label>
                     <input
                       className="campo__entrada"
                       disabled={gerando}
@@ -751,7 +751,7 @@ export function AssistenteGeracaoIA({
                       id="gerar-ia-assunto"
                       maxLength={200}
                       onChange={(event) => setAssunto(event.target.value)}
-                      placeholder="Ex.: Capitulo 3 - Estruturas de repeticao"
+                      placeholder="Ex.: Capitulo 3 - Estruturas de repetição"
                       type="text"
                       value={assunto}
                     />
@@ -759,7 +759,7 @@ export function AssistenteGeracaoIA({
                 </div>
 
                 <fieldset className="campo">
-                  <legend className="campo__rotulo">Tipos de questao permitidos *</legend>
+                  <legend className="campo__rotulo">Tipos de questão permitidos *</legend>
                   <div className="gerar-ia__tipos-grid">
                     {OPCOES_TIPO_QUESTAO.map((opcao) => (
                       <label className="gerar-ia__tipo-opcao" key={opcao.value}>
@@ -778,7 +778,7 @@ export function AssistenteGeracaoIA({
                 {gerando ? (
                   <div className="gerar-ia__spinner-bloco" role="status">
                     <TbLoader2 aria-hidden="true" className="gerar-ia__spinner-icone" size={32} />
-                    <p style={{ margin: 0 }}>Gerando questoes com IA - isso pode levar até um minuto...</p>
+                    <p style={{ margin: 0 }}>Gerando questões com IA - isso pode levar até um minuto...</p>
                   </div>
                 ) : null}
 
@@ -789,10 +789,10 @@ export function AssistenteGeracaoIA({
 
           {etapa === "revisao" ? (
             <section className="criar-avaliacao__secao">
-              <h3 className="criar-avaliacao__secao-titulo">Revisar questoes geradas</h3>
+              <h3 className="criar-avaliacao__secao-titulo">Revisar questões geradas</h3>
               <div className="criar-avaliacao__secao-corpo">
                 <p className="campo__ajuda" style={{ marginTop: 0 }}>
-                  {questoesGeradas.length} questao(oes) geradas a partir de{" "}
+                  {questoesGeradas.length} questão(ões) geradas a partir de{" "}
                   {!usaUploadDeArquivo ? (
                     <strong>{conteudoSelecionado?.titulo}</strong>
                   ) : urlArquivoEnviado ? (
@@ -807,8 +807,8 @@ export function AssistenteGeracaoIA({
 
                 {limitacaoDetectada ? (
                   <InlineMessage tone="info">
-                    O material enviado tem limitacoes (ex.: paginas digitalizadas) que podem ter reduzido a qualidade de
-                    algumas questoes - revise com atencao.
+                    O material enviado tem limitações (ex.: páginas digitalizadas) que podem ter reduzido a qualidade de
+                    algumas questões - revise com atenção.
                   </InlineMessage>
                 ) : null}
 
@@ -828,18 +828,18 @@ export function AssistenteGeracaoIA({
                         <header className="gerar-ia__questao-cabecalho">
                           <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                             <strong>
-                              Questao {indice + 1} - {normalizeQuestionType(tipo)}
+                              Questão {indice + 1} - {normalizeQuestionType(tipo)}
                             </strong>
                             {questao.origem === "extraida" ? (
-                              <StatusPill tone="success">Extraida do material</StatusPill>
+                              <StatusPill tone="success">Extraída do material</StatusPill>
                             ) : questao.origem === "gerada" ? (
                               <StatusPill tone="info">Composta pela IA</StatusPill>
                             ) : null}
-                            {questao.gabaritoIncerto ? <StatusPill tone="warning">Gabarito nao identificado</StatusPill> : null}
+                            {questao.gabaritoIncerto ? <StatusPill tone="warning">Gabarito não identificado</StatusPill> : null}
                           </div>
                           <div className="gerar-ia__questao-acoes">
                             <Botao
-                              aria-label={`Mover questao ${indice + 1} para cima`}
+                              aria-label={`Mover questão ${indice + 1} para cima`}
                               disabled={indice === 0 || indiceRegenerando !== null}
                               onClick={() => moverQuestaoGerada(indice, -1)}
                               tamanho="pequeno"
@@ -849,7 +849,7 @@ export function AssistenteGeracaoIA({
                               <TbChevronUp aria-hidden="true" size={15} />
                             </Botao>
                             <Botao
-                              aria-label={`Mover questao ${indice + 1} para baixo`}
+                              aria-label={`Mover questão ${indice + 1} para baixo`}
                               disabled={indice === questoesGeradas.length - 1 || indiceRegenerando !== null}
                               onClick={() => moverQuestaoGerada(indice, 1)}
                               tamanho="pequeno"
@@ -869,7 +869,7 @@ export function AssistenteGeracaoIA({
                               {regenerandoEstaQuestao ? "Regenerando..." : "Regenerar"}
                             </Botao>
                             <Botao
-                              aria-label={`Remover questao ${indice + 1}`}
+                              aria-label={`Remover questão ${indice + 1}`}
                               disabled={indiceRegenerando !== null}
                               onClick={() => removerQuestaoGerada(indice)}
                               tamanho="pequeno"
@@ -883,7 +883,7 @@ export function AssistenteGeracaoIA({
 
                         {questao.gabaritoIncerto ? (
                           <InlineMessage tone="info">
-                            A IA nao conseguiu identificar o gabarito desta questao com seguranca - marque manualmente a
+                            A IA não conseguiu identificar o gabarito desta questão com segurança - marque manualmente a
                             alternativa{tipo === 4 ? "/combinacao" : ""} correta abaixo antes de confirmar.
                           </InlineMessage>
                         ) : null}
@@ -891,7 +891,7 @@ export function AssistenteGeracaoIA({
                         {questao.aviso ? <p className="gerar-ia__questao-aviso">{questao.aviso}</p> : null}
 
                         <div className="campo">
-                          <label className="campo__rotulo" htmlFor={`gerar-ia-titulo-interno-${indice}`}>Titulo interno *</label>
+                          <label className="campo__rotulo" htmlFor={`gerar-ia-titulo-interno-${indice}`}>Título interno *</label>
                           <input
                             className="campo__entrada"
                             id={`gerar-ia-titulo-interno-${indice}`}
@@ -953,7 +953,7 @@ export function AssistenteGeracaoIA({
                           </div>
                           {questao.paginaReferencia ? (
                             <div className="campo">
-                              <span className="campo__rotulo">Pagina de referencia</span>
+                              <span className="campo__rotulo">Página de referência</span>
                               <p className="campo__ajuda" style={{ marginTop: 0 }}>{questao.paginaReferencia}</p>
                             </div>
                           ) : null}
@@ -975,7 +975,7 @@ export function AssistenteGeracaoIA({
                                 >
                                   <div style={{ alignItems: "center", display: "flex", gap: "0.5rem" }}>
                                     <input
-                                      aria-label={`Numero da afirmativa ${indiceAfirmativa + 1}`}
+                                      aria-label={`Número da afirmativa ${indiceAfirmativa + 1}`}
                                       className="campo__entrada"
                                       onChange={(event) => atualizarAfirmativaGerada(indice, indiceAfirmativa, "numero", event.target.value)}
                                       style={{ width: "4rem" }}
@@ -1034,7 +1034,7 @@ export function AssistenteGeracaoIA({
                                       value={alternativa.texto || ""}
                                     />
                                     <input
-                                      aria-label={`Marcar alternativa ${alternativa.letra} da questao ${indice + 1} como correta`}
+                                      aria-label={`Marcar alternativa ${alternativa.letra} da questão ${indice + 1} como correta`}
                                       checked={Boolean(alternativa.ehCorreta)}
                                       name={`gerar-ia-correta-${indice}`}
                                       onChange={() => selecionarAlternativaCorretaGerada(indice, indiceAlternativa)}
@@ -1043,7 +1043,7 @@ export function AssistenteGeracaoIA({
                                   </div>
                                   {!modoExclusivoQuiz ? (
                                     <textarea
-                                      aria-label={`Justificativa da alternativa ${alternativa.letra} da questao ${indice + 1}`}
+                                      aria-label={`Justificativa da alternativa ${alternativa.letra} da questão ${indice + 1}`}
                                       className="campo__entrada"
                                       onChange={(event) => atualizarAlternativaGerada(indice, indiceAlternativa, "justificativa", event.target.value)}
                                       placeholder="Justificativa (opcional)"
@@ -1058,7 +1058,7 @@ export function AssistenteGeracaoIA({
 
                         {!modoExclusivoQuiz ? (
                           <div className="campo">
-                            <label className="campo__rotulo" htmlFor={`gerar-ia-explicacao-${indice}`}>Explicacao pos-resposta</label>
+                            <label className="campo__rotulo" htmlFor={`gerar-ia-explicacao-${indice}`}>Explicação pos-resposta</label>
                             <textarea
                               className="campo__entrada"
                               id={`gerar-ia-explicacao-${indice}`}

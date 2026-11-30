@@ -38,7 +38,7 @@ export function useProfessoresCurso({ cursoId, mostrarToast, onRefresh, onSessio
           return;
         }
 
-        setErro(err.message || "Nao foi possivel carregar os professores deste curso agora.");
+        setErro(err.message || "Não foi possível carregar os professores deste curso agora.");
       })
       .finally(() => {
         if (ativo) {
@@ -81,7 +81,7 @@ export function useProfessoresCurso({ cursoId, mostrarToast, onRefresh, onSessio
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel vincular o professor agora.", "erro");
+      mostrarToast(err.message || "Não foi possível vincular o professor agora.", "erro");
     } finally {
       setVinculando(false);
     }
@@ -102,7 +102,7 @@ export function useProfessoresCurso({ cursoId, mostrarToast, onRefresh, onSessio
         return;
       }
 
-      mostrarToast(err.message || "Nao foi possivel desvincular o professor agora.", "erro");
+      mostrarToast(err.message || "Não foi possível desvincular o professor agora.", "erro");
     } finally {
       setDesvinculandoId(null);
     }
