@@ -11745,6 +11745,71 @@
   }
 }
 
+/* Progresso do Professor › curso no estilo do Progresso do aluno (pendencia
+   17, 30/11): reaproveita .progresso-modulo-aluno__* e .progresso-itens-aluno__*
+   e so acrescenta a linha das abas + acoes e as metricas da turma. */
+.progresso-professor__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm) var(--espaco-md);
+}
+
+.progresso-professor__acoes {
+  display: flex;
+  gap: var(--espaco-sm);
+  margin-left: auto;
+}
+
+.progresso-professor__concluiram {
+  min-width: 6.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.progresso-professor__metrica {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.progresso-professor__mini-barra {
+  display: block;
+  width: 4.5rem;
+}
+
+.progresso-professor__metrica-percentual {
+  min-width: 2.25rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--cor-texto-forte);
+}
+
+.progresso-professor__vazio {
+  margin: 0;
+  padding: 4px 16px 14px 62px;
+}
+
+.progresso-professor__linha-avaliacao {
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .progresso-professor__concluiram,
+  .progresso-professor__mini-barra {
+    display: none;
+  }
+
+  .progresso-professor__vazio {
+    padding-left: 16px;
+  }
+}
+
 /* Nota final colorida no KPI do cartao do aluno (v3 de 29/11): o span da
    nota fica dentro do <strong> e nao pode herdar o estilo do rotulo. */
 .cartao-curso-modulo__kpi-texto strong > span {

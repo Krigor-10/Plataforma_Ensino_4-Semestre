@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbAward, TbCircleCheck, TbDownload, TbUsers } from "react-icons/tb";
+import { TbAward, TbCertificate, TbCircleCheck, TbDownload, TbUsers } from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
-import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
@@ -14,7 +13,7 @@ import PainelModulosDesempenho from "./PainelModulosDesempenho.jsx";
 
 /* PROGRESSO DO PROFESSOR — Curso -> Modulos -> Materiais/Avaliacoes, via
    GET /Cursos/desempenho (escopado por professor autenticado) e o bloco
-   compartilhado PainelModulosDesempenho/DetalheModuloDesempenho, tambem
+   compartilhado PainelModulosDesempenho (estilo do Progresso do aluno desde 30/11), tambem
    reaproveitado pela tela unica do curso (PainelCursoGestao.jsx).
    So nesta tela: "Exportar desempenho" (acao operacional que so faz sentido
    pra quem leciona a turma). Sem nenhuma acao de vinculo professor-curso —
@@ -175,6 +174,12 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
                 valor: formatPercent(cursoSelecionado.percentualConclusao)
               },
               {
+                id: "certificados",
+                icone: <TbCertificate aria-hidden="true" size={16} />,
+                rotulo: "Certificados",
+                valor: Number(cursoSelecionado.certificadosEmitidos) || 0
+              },
+              {
                 id: "desempenho",
                 icone: <TbAward aria-hidden="true" size={16} />,
                 rotulo: "Desempenho médio",
@@ -188,15 +193,18 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
             variante="medio"
           />
 
-          <FaixaAcoesCurso>
-            <Botao disabled={exportando || !cursoSelecionado.turmaId} onClick={exportarDesempenho} tamanho="pequeno" variante="secundario">
-              <TbDownload aria-hidden="true" size={16} /> {exportando ? "Gerando Excel..." : "Exportar desempenho"}
-            </Botao>
-          </FaixaAcoesCurso>
-
           {erroExportacao ? <InlineMessage tone="error">{erroExportacao}</InlineMessage> : null}
 
-          <PainelModulosDesempenho curso={cursoSelecionado} />
+          {/* Pendencia 17 (30/11): abas Modulos | Avaliacoes do curso no estilo
+              do Progresso do aluno; "Exportar desempenho" vai na linha das abas. */}
+          <PainelModulosDesempenho
+            acoes={
+              <Botao disabled={exportando || !cursoSelecionado.turmaId} onClick={exportarDesempenho} tamanho="pequeno" variante="secundario">
+                <TbDownload aria-hidden="true" size={16} /> {exportando ? "Gerando Excel..." : "Exportar desempenho"}
+              </Botao>
+            }
+            curso={cursoSelecionado}
+          />
         </>
       )}
     </div>
