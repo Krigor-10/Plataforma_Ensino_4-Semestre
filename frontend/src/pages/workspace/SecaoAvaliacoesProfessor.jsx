@@ -455,6 +455,7 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
     <div className="tela-avaliacoes tela-avaliacoes-professor">
       {!cursoAtivo ? (
         <GradeCursosProfessor
+          comAbas
           cursos={cursosDoProfessor.map(({ curso, totalAvaliacoes, totalPublicadas }) => ({
             curso,
             resumo: `${totalAvaliacoes} ${totalAvaliacoes === 1 ? "avaliação" : "avaliações"}`,

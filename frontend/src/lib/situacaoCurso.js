@@ -105,6 +105,16 @@ export function abaAdminDoCurso(curso) {
   return ABA_POR_SITUACAO[situacaoDoCurso(curso)] || "andamento";
 }
 
+// Abas da grade de cursos do professor (Cursos, Avaliações e Progresso;
+// pendência 13 de 30/11, decisão do usuário): depois que o professor
+// conclui, não sobra nada para ele fazer, então tudo que não está em
+// montagem vai para "Encerrados" (aguardando coordenador, encerrado,
+// pronto para publicar, à venda, no catálogo, fora de venda). Se o
+// coordenador devolver, o curso volta a "Em andamento".
+export function abaProfessorDoCurso(curso) {
+  return situacaoDoCurso(curso) === SITUACAO_CURSO.EM_ANDAMENTO ? "andamento" : "encerrados";
+}
+
 // Trava de edicao do conteudo (pacote 7 da auditoria de 26/11). A fonte e o
 // servidor (Curso.AceitaEdicao, enviado como `permiteEdicaoConteudo`); a
 // reserva segue a mesma regra: publicado, concluido ou encerrado trava.

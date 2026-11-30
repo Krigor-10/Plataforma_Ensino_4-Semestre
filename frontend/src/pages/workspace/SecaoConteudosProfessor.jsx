@@ -736,6 +736,7 @@ export function SecaoConteudosProfessor({
     <div className="tela-conteudos">
       {!cursoAtivo ? (
         <GradeCursosProfessor
+          comAbas
           cursos={cursosDoProfessor.map(({ curso, totalConteudos, totalModulos, totalPublicados }) => ({
             curso,
             resumo: `${totalModulos} módulo${totalModulos === 1 ? "" : "s"} · ${totalConteudos} conteúdo${totalConteudos === 1 ? "" : "s"}`,

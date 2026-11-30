@@ -146,6 +146,7 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
           </header>
 
           <GradeCursosProfessor
+            comAbas
             cursos={cursosDesempenho.map((curso) => ({
               curso: cursoPorId.get(curso.cursoId) || { id: curso.cursoId, titulo: curso.cursoTitulo, descricao: "" },
               resumo: `${curso.totalAlunos} aluno${curso.totalAlunos === 1 ? "" : "s"} · ${curso.modulos.length} módulo${curso.modulos.length === 1 ? "" : "s"}`,
@@ -153,7 +154,7 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
               badge: `Média ${formatGrade(curso.desempenhoMedio)}`,
               percentual: curso.progressoMedio
             }))}
-            mensagemVazia="Você ainda não tem turmas atribuidas a nenhum curso."
+            mensagemVazia="Você ainda não tem turmas atribuídas a nenhum curso."
             onSelecionar={selecionarCurso}
           />
         </>
