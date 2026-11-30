@@ -18,11 +18,53 @@ export async function obterConfiguracaoChatbot() {
   return apiRequest("/Chatbot/configuracao");
 }
 
-export async function atualizarConfiguracaoChatbot({ ativo, tetoMensalUsd }) {
+// `ativoNaPaginaInicial` (assistente do visitante, 30/11) e opcional: sem
+// ele, o servidor mantem o valor atual.
+export async function atualizarConfiguracaoChatbot({ ativo, tetoMensalUsd, ativoNaPaginaInicial }) {
   return apiRequest("/Chatbot/configuracao", {
     method: "PUT",
-    body: JSON.stringify({ ativo, tetoMensalUsd })
+    body: JSON.stringify({ ativo, tetoMensalUsd, ativoNaPaginaInicial })
   });
+}
+
+// ---------- Assistente do visitante (Home, Entrar e Cadastro, sem login) ----------
+
+export async function obterDisponibilidadeAssistenteVisitante() {
+  const resposta = await fetch(`${API_BASE_URL}/Chatbot/publico/disponivel`);
+  if (!resposta.ok) {
+    return false;
+  }
+  const dados = await resposta.json();
+  return Boolean(dados?.disponivel);
+}
+
+/**
+ * Pergunta do visitante em streaming (SSE), sem token. O historico vai junto
+ * a cada pergunta (o servidor nao guarda conversa de visitante).
+ */
+export async function enviarMensagemVisitanteStream({ texto, historico }, callbacks = {}, signal) {
+  const { onErro } = callbacks;
+
+  let resposta;
+  try {
+    resposta = await fetch(`${API_BASE_URL}/Chatbot/publico/mensagens`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto, historico: historico ?? [] }),
+      signal
+    });
+  } catch {
+    onErro?.({ codigo: "rede", mensagem: "Não foi possível falar com o assistente agora." });
+    return;
+  }
+
+  if (resposta.status === 429) {
+    // Policy "chatbot-visitante" (10/hora por IP) corta antes do SSE.
+    onErro?.({ codigo: "limite_hora", mensagem: "Você atingiu o limite de perguntas por hora. Tente de novo mais tarde." });
+    return;
+  }
+
+  await lerRespostaSse(resposta, callbacks);
 }
 
 export async function obterUsoChatbot() {
@@ -65,6 +107,12 @@ export async function enviarMensagemChatbotStream({ texto, conversaId, contexto 
     return;
   }
 
+  await lerRespostaSse(resposta, { onTexto, onAcoes, onFim, onErro });
+}
+
+// Leitura dos eventos SSE (texto, acoes, fim, erro), comum ao assistente do
+// aluno e ao do visitante.
+async function lerRespostaSse(resposta, { onTexto, onAcoes, onFim, onErro }) {
   if (!resposta.ok || !resposta.body) {
     onErro?.({ codigo: "rede", mensagem: "Não foi possível falar com o assistente agora." });
     return;
@@ -123,6 +171,6 @@ function processarBlocoSse(bloco, { onTexto, onAcoes, onFim, onErro }) {
 
   if (evento === "texto") onTexto?.(dados.texto || "");
   else if (evento === "acoes") onAcoes?.(dados.acoes || []);
-  else if (evento === "fim") onFim?.({ conversaId: dados.conversaId, mensagemId: dados.mensagemId });
+  else if (evento === "fim") onFim?.({ conversaId: dados.conversaId, mensagemId: dados.mensagemId, semResposta: dados.semResposta, texto: dados.texto });
   else if (evento === "erro") onErro?.({ codigo: dados.codigo, mensagem: dados.mensagem });
 }

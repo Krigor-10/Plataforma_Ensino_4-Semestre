@@ -322,6 +322,13 @@ public sealed class ChatbotIAServiceFakeComFalhaNoResumo : PlataformaEnsino.API.
         Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
         CancellationToken cancellationToken) => throw new NotSupportedException();
 
+    public Task<ResultadoMensagemChatbotIA> ObterRespostaVisitanteAsync(
+        IReadOnlyList<(string Papel, string Texto)> historico,
+        string textoNovaMensagem,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken) =>
+        Task.FromResult(new ResultadoMensagemChatbotIA("Resposta de teste.", new List<AcaoChatbotDto>(), false, false, new List<string>(), 10, 5, 0, 0));
+
     public Task<string> ResumirConversaAsync(IReadOnlyList<(string Papel, string Texto)> mensagens, CancellationToken cancellationToken) =>
         throw new InvalidOperationException("Falha simulada do provedor de IA.");
 }

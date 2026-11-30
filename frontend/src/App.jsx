@@ -13,6 +13,7 @@ import PublicHome from "./pages/PublicHome.jsx";
 import VerificarCertificadoScreen from "./pages/VerificarCertificadoScreen.jsx";
 import WorkspaceScreen from "./pages/WorkspaceScreen.jsx";
 import { disableDemoMode, isDemoModeLocked, readDemoMode } from "./lib/demoMode.js";
+import AssistenteVisitante from "./components/chatbot/AssistenteVisitante.jsx";
 import { limparBloqueiosScroll } from "./hooks/useBloqueioScroll.js";
 import { apiRequest } from "./lib/api.js";
 import { applyPageMetadata } from "./lib/pageMetadata.js";
@@ -134,6 +135,9 @@ export default function App() {
   const handleSessionExpired = useCallback(() => handleLogout("/login"), [handleLogout]);
 
   const mostrarAssistente = !isDemoMode && route.kind === "app" && session.user?.tipoUsuario === "Aluno";
+  // Assistente do visitante (sem login; pendencia 14 de 30/11): Home, Entrar
+  // e Cadastro. Ele mesmo pergunta ao servidor se o Admin deixou ligado.
+  const mostrarAssistenteVisitante = !isDemoMode && !session.user && ["home", "login", "cadastro"].includes(route.kind);
   const contextoAssistente = mostrarAssistente
     ? {
         tela: route.section || "dashboard",
@@ -200,7 +204,7 @@ export default function App() {
   const chaveLimite = route.kind;
 
   return (
-    <ToastProvider temAssistenteAtivo={mostrarAssistente}>
+    <ToastProvider temAssistenteAtivo={mostrarAssistente || mostrarAssistenteVisitante}>
       <AssistenteChatbotProvider
         ativo={mostrarAssistente}
         contexto={contextoAssistente}
@@ -210,6 +214,7 @@ export default function App() {
         onChamadoInicialConsumido={() => setChamadoParaAbrirId(null)}
       >
         <ErrorBoundary key={chaveLimite}>{content}</ErrorBoundary>
+        {mostrarAssistenteVisitante ? <AssistenteVisitante onNavigate={handleNavigate} /> : null}
         <TooltipGlobal />
       </AssistenteChatbotProvider>
     </ToastProvider>

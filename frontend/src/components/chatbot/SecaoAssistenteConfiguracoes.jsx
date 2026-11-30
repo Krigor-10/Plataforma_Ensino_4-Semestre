@@ -37,6 +37,10 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [ativo, setAtivo] = useState(true);
+  // Assistente do visitante (Home, Entrar e Cadastro, sem login; 30/11):
+  // chave propria, mesmo teto mensal.
+  const [ativoNaPaginaInicial, setAtivoNaPaginaInicial] = useState(true);
+  const [salvandoPaginaInicial, setSalvandoPaginaInicial] = useState(false);
   const [tetoMensalTexto, setTetoMensalTexto] = useState("");
   const [uso, setUso] = useState(null);
   const [salvandoAtivo, setSalvandoAtivo] = useState(false);
@@ -49,6 +53,7 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
       .then(([configuracao, usoDoMes]) => {
         if (!efeitoAtivo) return;
         setAtivo(configuracao.ativo);
+        setAtivoNaPaginaInicial(configuracao.ativoNaPaginaInicial !== false);
         setTetoMensalTexto(String(configuracao.tetoMensalUsd));
         setUso(usoDoMes);
       })
@@ -88,6 +93,30 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
       mostrarToast(err.message || "Não foi possível atualizar o assistente agora.", "erro");
     } finally {
       setSalvandoAtivo(false);
+    }
+  }
+
+  async function alternarPaginaInicial() {
+    const novoValor = !ativoNaPaginaInicial;
+    setSalvandoPaginaInicial(true);
+
+    try {
+      await atualizarConfiguracaoChatbot({
+        ativo,
+        tetoMensalUsd: Number(tetoMensalTexto) || 0.01,
+        ativoNaPaginaInicial: novoValor
+      });
+      setAtivoNaPaginaInicial(novoValor);
+      mostrarToast(novoValor ? "Assistente da página inicial ligado." : "Assistente da página inicial desligado.", "sucesso");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        onSessionExpired?.();
+        return;
+      }
+
+      mostrarToast(err.message || "Não foi possível atualizar o assistente agora.", "erro");
+    } finally {
+      setSalvandoPaginaInicial(false);
     }
   }
 
@@ -143,7 +172,7 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
           <TbMessageChatbot aria-hidden="true" size={22} />
           <div>
             <strong>Assistente CodeRyse</strong>
-            <p>Controle de uso e custo do assistente dos alunos.</p>
+            <p>Controle de uso e custo do assistente dos alunos e da página inicial.</p>
           </div>
         </div>
         <Switch
@@ -151,6 +180,24 @@ export default function SecaoAssistenteConfiguracoes({ onSessionExpired }) {
           desabilitado={salvandoAtivo}
           onAlternar={alternarAtivo}
           rotulo={ativo ? "Desligar assistente" : "Ligar assistente"}
+        >
+          <span aria-hidden="true" className="switch-tema__thumb" />
+        </Switch>
+      </div>
+
+      <div className="assistente-config__pagina-inicial">
+        <div>
+          <strong>Assistente na página inicial</strong>
+          <p>
+            Para visitantes sem login, na Home, em Entrar e em Cadastro. Responde só sobre cursos, preços e inscrição, e usa o
+            mesmo teto mensal.
+          </p>
+        </div>
+        <Switch
+          ativo={ativoNaPaginaInicial}
+          desabilitado={salvandoPaginaInicial}
+          onAlternar={alternarPaginaInicial}
+          rotulo={ativoNaPaginaInicial ? "Desligar assistente da página inicial" : "Ligar assistente da página inicial"}
         >
           <span aria-hidden="true" className="switch-tema__thumb" />
         </Switch>

@@ -324,6 +324,19 @@ builder.Services.AddRateLimiter(options =>
     // autenticado. O limite de 100/dia e checado a parte, dentro de
     // ChatbotService (janela de 24h por aluno via banco, sem equivalente
     // pronto no RateLimiter).
+    // Assistente do visitante (Home, Entrar e Cadastro, sem login; decisao de
+    // 30/11): 10 perguntas por hora por IP. O limite de 30/dia por IP e o de
+    // 300/dia para todos os visitantes ficam em ChatbotService.
+    options.AddPolicy("chatbot-visitante", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromHours(1),
+                QueueLimit = 0
+            }));
+
     options.AddPolicy("chatbot", context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.User.FindFirst("usuarioId")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",

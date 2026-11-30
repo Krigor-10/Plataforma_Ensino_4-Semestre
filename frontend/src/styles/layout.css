@@ -3162,6 +3162,28 @@
   margin-top: var(--espaco-sm);
 }
 
+/* Chave do assistente da pagina inicial (visitante, 30/11): mesma linha
+   "texto a esquerda, chave a direita" do cabecalho da secao. */
+.assistente-config__pagina-inicial {
+  align-items: center;
+  border-top: 1px solid var(--cor-borda);
+  display: flex;
+  gap: var(--espaco-md);
+  justify-content: space-between;
+  margin-top: var(--espaco-sm);
+  padding-top: var(--espaco-sm);
+}
+
+.assistente-config__pagina-inicial strong {
+  font-size: 0.875rem;
+}
+
+.assistente-config__pagina-inicial p {
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+  margin: 2px 0 0;
+}
+
 .assistente-config__teto label {
   font-size: 0.75rem;
   font-weight: 600;

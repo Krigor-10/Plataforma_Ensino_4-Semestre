@@ -4,6 +4,7 @@ import Botao from "../Botao.jsx";
 import AbaMeusChamados from "./AbaMeusChamados.jsx";
 import FormularioChamado from "./FormularioChamado.jsx";
 import { useToast } from "../../hooks/useToast.jsx";
+import { limparMarcadoresAssistente, renderizarTextoComNegrito } from "../../lib/textoComNegrito.jsx";
 import { enviarFeedbackMensagemChatbot, enviarMensagemChatbotStream, obterConversaAtualChatbot } from "../../lib/chatbotApi.js";
 
 const LIMITE_CARACTERES_PERGUNTA = 1000;
@@ -15,19 +16,6 @@ const PAPEL_USUARIO = 1;
 const PAPEL_ASSISTENTE = 2;
 
 const CODIGOS_INDISPONIBILIDADE = new Set(["desligado", "teto_atingido", "limite_diario", "limite_hora"]);
-
-/**
- * Divide o texto em negrito markdown (**assim**) sem precisar de lib de
- * markdown - a base de conhecimento/prompt do assistente usa só esse
- * recurso (e quebras de linha, já preservadas via white-space: pre-wrap).
- */
-function renderizarTextoComNegrito(texto) {
-  return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, indice) =>
-    parte.startsWith("**") && parte.endsWith("**")
-      ? <strong key={indice}>{parte.slice(2, -2)}</strong>
-      : <span key={indice}>{parte}</span>
-  );
-}
 
 export default function PainelAssistente({
   aberto,
@@ -320,7 +308,7 @@ export default function PainelAssistente({
                     <span /><span /><span />
                   </p>
                 ) : (
-                  <p>{renderizarTextoComNegrito(mensagem.texto)}</p>
+                  <p>{renderizarTextoComNegrito(limparMarcadoresAssistente(mensagem.texto))}</p>
                 )}
 
                 {mensagem.acoes?.length > 0 ? (

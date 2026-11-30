@@ -9,6 +9,7 @@ namespace PlataformaEnsino.API.Services;
 public class ChatbotFerramentasService : IChatbotFerramentasService
 {
     private const int LimiteResultadosCatalogo = 5;
+    private const int LimiteListaCatalogoVisitante = 30;
     // Mesma lista de shared/catalogoVisibilidade.js (isCursoVisivelNoCatalogoPublico) -
     // reimplementada aqui porque o backend nao roda JS; se a lista la mudar, mudar aqui tambem.
     private static readonly HashSet<string> TitulosOcultosDoCatalogoPublico = new() { "product analytics para edtech" };
@@ -313,6 +314,27 @@ public class ChatbotFerramentasService : IChatbotFerramentasService
             .Where(EhVisivelNoCatalogoPublico)
             .OrderBy(curso => curso.Titulo)
             .Take(LimiteResultadosCatalogo)
+            .Select(curso => new CursoCatalogoFerramentaDto
+            {
+                CursoId = curso.Id,
+                Titulo = curso.Titulo,
+                Modelo = curso.ModeloCurso.ToString(),
+                Preco = curso.Preco
+            })
+            .ToList();
+    }
+
+    public async Task<IReadOnlyList<CursoCatalogoFerramentaDto>> ListarCatalogoAsync(string? modelo = null)
+    {
+        var cursos = await _context.Cursos.AsNoTracking().ToListAsync();
+        // "Todos", vazio ou valor desconhecido = sem filtro.
+        ModeloCurso? filtro = Enum.TryParse<ModeloCurso>(modelo, ignoreCase: true, out var modeloEscolhido) ? modeloEscolhido : null;
+
+        return cursos
+            .Where(EhVisivelNoCatalogoPublico)
+            .Where(curso => filtro is null || curso.ModeloCurso == filtro)
+            .OrderBy(curso => curso.Titulo)
+            .Take(LimiteListaCatalogoVisitante)
             .Select(curso => new CursoCatalogoFerramentaDto
             {
                 CursoId = curso.Id,

@@ -12,6 +12,11 @@ public class ConfiguracaoChatbot
 
     public decimal TetoMensalUsd { get; private set; } = 20m;
 
+    // Assistente do visitante (Home, Entrar e Cadastro, sem login - pendencia
+    // 14 de 30/11): chave propria, separada da do aluno. O teto mensal e o
+    // mesmo (decisao do usuario): o custo do visitante soma no mesmo mes.
+    public bool AtivoNaPaginaInicial { get; private set; } = true;
+
     public DateTime? UltimoAvisoTetoEm { get; private set; }
 
     public static ConfiguracaoChatbot CriarPadrao()
@@ -19,11 +24,12 @@ public class ConfiguracaoChatbot
         return new ConfiguracaoChatbot
         {
             Ativo = true,
-            TetoMensalUsd = 20m
+            TetoMensalUsd = 20m,
+            AtivoNaPaginaInicial = true
         };
     }
 
-    public void Atualizar(bool ativo, decimal tetoMensalUsd)
+    public void Atualizar(bool ativo, decimal tetoMensalUsd, bool? ativoNaPaginaInicial = null)
     {
         if (tetoMensalUsd <= 0)
         {
@@ -32,6 +38,10 @@ public class ConfiguracaoChatbot
 
         Ativo = ativo;
         TetoMensalUsd = tetoMensalUsd;
+        if (ativoNaPaginaInicial.HasValue)
+        {
+            AtivoNaPaginaInicial = ativoNaPaginaInicial.Value;
+        }
     }
 
     public void RegistrarAvisoTeto(DateTime? momento = null)

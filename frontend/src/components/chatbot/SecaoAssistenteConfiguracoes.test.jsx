@@ -39,6 +39,20 @@ describe("SecaoAssistenteConfiguracoes", () => {
     expect(screen.getByText(/\$4\.20 de \$20\.00/)).toBeInTheDocument();
   });
 
+  // Assistente do visitante (30/11): chave propria, manda o campo novo junto.
+  test("desligar o assistente da pagina inicial manda ativoNaPaginaInicial=false", async () => {
+    atualizarConfiguracaoChatbot.mockResolvedValue();
+    const usuario = userEvent.setup();
+    renderSecao();
+
+    await usuario.click(await screen.findByRole("switch", { name: "Desligar assistente da página inicial" }));
+
+    await waitFor(() =>
+      expect(atualizarConfiguracaoChatbot).toHaveBeenCalledWith({ ativo: true, tetoMensalUsd: 20, ativoNaPaginaInicial: false })
+    );
+    expect(await screen.findByRole("switch", { name: "Ligar assistente da página inicial" })).toBeInTheDocument();
+  });
+
   test("mostra a barra de uso com o percentual do teto", async () => {
     renderSecao();
 

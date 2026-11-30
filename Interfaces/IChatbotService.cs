@@ -18,6 +18,8 @@ public class ChatbotIndisponivelException : Exception
     }
 }
 
+public record ResultadoEnvioMensagemVisitante(string Texto, List<AcaoChatbotDto> Acoes, bool SemResposta);
+
 public record ResultadoEnvioMensagemChatbot(int ConversaId, int MensagemId, string Texto, List<AcaoChatbotDto> Acoes, bool SemResposta);
 
 public interface IChatbotService
@@ -35,4 +37,13 @@ public interface IChatbotService
     Task<ConfiguracaoChatbotResponseDto> ObterConfiguracaoAsync();
     Task AtualizarConfiguracaoAsync(AtualizarConfiguracaoChatbotDto dto);
     Task<UsoChatbotResponseDto> ObterUsoDoMesAsync();
+
+    // Assistente do visitante (Home, Entrar e Cadastro, sem login).
+    Task<bool> AssistenteVisitanteDisponivelAsync();
+
+    Task<ResultadoEnvioMensagemVisitante> EnviarMensagemVisitanteAsync(
+        string identificadorVisitante,
+        EnviarMensagemVisitanteDto dto,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken);
 }

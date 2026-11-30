@@ -157,3 +157,21 @@ public sealed class ConfiguracaoChatbotConfiguration : IEntityTypeConfiguration<
             .HasPrecision(10, 2);
     }
 }
+
+// Uso do assistente pelo visitante (sem login): so contagem, tokens e custo -
+// o texto do visitante NAO e gravado (LGPD; decisao do estudo de 30/11).
+public sealed class UsoChatbotVisitanteConfiguration : IEntityTypeConfiguration<UsoChatbotVisitante>
+{
+    public void Configure(EntityTypeBuilder<UsoChatbotVisitante> builder)
+    {
+        builder
+            .ToTable("UsosChatbotVisitante");
+
+        builder
+            .Property(u => u.CustoUsd)
+            .HasPrecision(10, 6);
+
+        builder
+            .HasIndex(u => u.CriadoEm);
+    }
+}

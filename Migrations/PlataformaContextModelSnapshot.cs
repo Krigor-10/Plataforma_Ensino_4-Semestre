@@ -360,6 +360,9 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.Property<bool>("Ativo")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("AtivoNaPaginaInicial")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("TetoMensalUsd")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
@@ -1417,6 +1420,43 @@ namespace Sistema_Academico_Integrado.Migrations
                         .IsUnique();
 
                     b.ToTable("Turmas");
+                });
+
+            modelBuilder.Entity("PlataformaEnsino.API.Models.UsoChatbotVisitante", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("CustoUsd")
+                        .HasPrecision(10, 6)
+                        .HasColumnType("decimal(10,6)");
+
+                    b.Property<bool>("SemResposta")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TokensCacheEscrita")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TokensCacheLeitura")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TokensEntrada")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TokensSaida")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CriadoEm");
+
+                    b.ToTable("UsosChatbotVisitante", (string)null);
                 });
 
             modelBuilder.Entity("PlataformaEnsino.API.Models.Usuario", b =>

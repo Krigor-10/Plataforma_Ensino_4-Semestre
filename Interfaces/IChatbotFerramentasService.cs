@@ -20,4 +20,7 @@ public interface IChatbotFerramentasService
 
     /// <summary>Até 5 cursos visíveis no catálogo público (mesma regra de shared/catalogoVisibilidade.js) cujo título contém o termo.</summary>
     Task<IReadOnlyList<CursoCatalogoFerramentaDto>> BuscarNoCatalogoAsync(string termo);
+
+    /// <summary>Cursos abertos no catalogo publico (ate 30) - para o assistente do visitante.</summary>
+    Task<IReadOnlyList<CursoCatalogoFerramentaDto>> ListarCatalogoAsync(string? modelo = null);
 }

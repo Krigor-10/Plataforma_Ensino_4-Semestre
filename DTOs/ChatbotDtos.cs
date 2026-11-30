@@ -65,12 +65,38 @@ public class ConfiguracaoChatbotResponseDto
 {
     public bool Ativo { get; set; }
     public decimal TetoMensalUsd { get; set; }
+    public bool AtivoNaPaginaInicial { get; set; }
 }
 
 public class AtualizarConfiguracaoChatbotDto
 {
     public bool Ativo { get; set; }
     public decimal TetoMensalUsd { get; set; }
+
+    /// <summary>Assistente do visitante (Home, Entrar e Cadastro). Ausente = mantem o valor atual.</summary>
+    public bool? AtivoNaPaginaInicial { get; set; }
+}
+
+// ---------- Assistente do visitante (sem login, pendencia 14 de 30/11) ----------
+
+public class MensagemHistoricoVisitanteDto
+{
+    /// <summary>"user" ou "assistant".</summary>
+    public string Papel { get; set; } = string.Empty;
+    public string Texto { get; set; } = string.Empty;
+}
+
+public class EnviarMensagemVisitanteDto
+{
+    public string Texto { get; set; } = string.Empty;
+
+    /// <summary>Ultimas mensagens da conversa, guardadas so no navegador (nada fica no banco).</summary>
+    public List<MensagemHistoricoVisitanteDto> Historico { get; set; } = new();
+}
+
+public class DisponibilidadeChatbotVisitanteDto
+{
+    public bool Disponivel { get; set; }
 }
 
 public class UsoChatbotResponseDto

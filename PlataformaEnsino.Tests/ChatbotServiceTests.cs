@@ -288,6 +288,18 @@ public sealed class ChatbotIAServiceFake : IChatbotIAService
         return Task.FromResult(ProximaResposta);
     }
 
+    public List<(IReadOnlyList<(string Papel, string Texto)> Historico, string Texto)> ChamadasVisitante { get; } = new();
+
+    public Task<ResultadoMensagemChatbotIA> ObterRespostaVisitanteAsync(
+        IReadOnlyList<(string Papel, string Texto)> historico,
+        string textoNovaMensagem,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken)
+    {
+        ChamadasVisitante.Add((historico, textoNovaMensagem));
+        return Task.FromResult(ProximaResposta);
+    }
+
     public Task<string> ResumirConversaAsync(IReadOnlyList<(string Papel, string Texto)> mensagens, CancellationToken cancellationToken) =>
         Task.FromResult("Resumo de teste.");
 }

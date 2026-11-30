@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using PlataformaEnsino.API.Common;
 using PlataformaEnsino.API.Data;
 using PlataformaEnsino.API.DTOs;
@@ -14,21 +15,146 @@ public class ChatbotService : IChatbotService
     private const int LimiteCaracteresPergunta = 1000;
     private const int MensagensDeHistoricoParaContexto = 10;
 
+    // Assistente do visitante (sem login; decisoes de 30/11). O limite por
+    // hora (10/IP) fica na policy "chatbot-visitante" (Program.cs); o diario
+    // por IP fica em memoria (o IP nao vai para o banco) e o teto diario de
+    // todos os visitantes juntos e contado em UsosChatbotVisitante.
+    public const int LimiteCaracteresPerguntaVisitante = 500;
+    public const int LimitePerguntasPorDiaVisitante = 30;
+    public const int LimiteRespostasPorDiaTodosVisitantes = 300;
+    private const int MensagensDeHistoricoVisitante = 6;
+    private const int LimiteCaracteresHistoricoVisitante = 1000;
+
     private readonly PlataformaContext _context;
     private readonly IChatbotIAService _chatbotIAService;
     private readonly INotificacaoService _notificacaoService;
     private readonly IConfiguration _configuration;
+    private readonly IMemoryCache _cache;
 
     public ChatbotService(
         PlataformaContext context,
         IChatbotIAService chatbotIAService,
         INotificacaoService notificacaoService,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        IMemoryCache? cache = null)
     {
         _context = context;
         _chatbotIAService = chatbotIAService;
         _notificacaoService = notificacaoService;
         _configuration = configuration;
+        _cache = cache ?? new MemoryCache(new MemoryCacheOptions());
+    }
+
+    public async Task<bool> AssistenteVisitanteDisponivelAsync()
+    {
+        var configuracao = await ObterOuCriarConfiguracaoAsync();
+        return configuracao.Ativo
+            && configuracao.AtivoNaPaginaInicial
+            && await ObterGastoDoMesAsync(CancellationToken.None) < configuracao.TetoMensalUsd;
+    }
+
+    public async Task<ResultadoEnvioMensagemVisitante> EnviarMensagemVisitanteAsync(
+        string identificadorVisitante,
+        EnviarMensagemVisitanteDto dto,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken)
+    {
+        var texto = dto.Texto?.Trim() ?? string.Empty;
+        if (texto.Length == 0)
+        {
+            throw new ArgumentException("A pergunta não pode ser vazia.");
+        }
+
+        if (texto.Length > LimiteCaracteresPerguntaVisitante)
+        {
+            throw new ArgumentException($"A pergunta é muito longa (máximo de {LimiteCaracteresPerguntaVisitante} caracteres).");
+        }
+
+        var configuracao = await ObterOuCriarConfiguracaoAsync();
+        if (!configuracao.Ativo || !configuracao.AtivoNaPaginaInicial)
+        {
+            throw new ChatbotIndisponivelException("desligado", "O Assistente CodeRyse está indisponível no momento.");
+        }
+
+        if (await ObterGastoDoMesAsync(cancellationToken) >= configuracao.TetoMensalUsd)
+        {
+            throw new ChatbotIndisponivelException("teto_atingido", "O Assistente CodeRyse está indisponível no momento.");
+        }
+
+        var desde = DateTime.UtcNow.AddHours(-24);
+        var respostasHoje = await _context.UsosChatbotVisitante.CountAsync(uso => uso.CriadoEm >= desde, cancellationToken);
+        if (respostasHoje >= LimiteRespostasPorDiaTodosVisitantes)
+        {
+            throw new ChatbotIndisponivelException("limite_geral", "O Assistente CodeRyse está muito procurado hoje. Tente novamente amanhã.");
+        }
+
+        RegistrarPerguntaDoVisitanteHoje(identificadorVisitante);
+
+        // Historico vem do navegador: so papeis conhecidos, as ultimas 6 e
+        // cada texto cortado - nada do cliente vira instrucao de sistema.
+        var historico = (dto.Historico ?? new List<MensagemHistoricoVisitanteDto>())
+            .Where(mensagem => (mensagem.Papel == "user" || mensagem.Papel == "assistant") && !string.IsNullOrWhiteSpace(mensagem.Texto))
+            .TakeLast(MensagensDeHistoricoVisitante)
+            .Select(mensagem => (
+                Papel: mensagem.Papel,
+                Texto: mensagem.Texto.Length > LimiteCaracteresHistoricoVisitante
+                    ? mensagem.Texto[..LimiteCaracteresHistoricoVisitante]
+                    : mensagem.Texto))
+            .ToList();
+
+        var resultado = await _chatbotIAService.ObterRespostaVisitanteAsync(historico, texto, aoReceberTrechoDeTexto, cancellationToken);
+
+        var custoUsd = CustoChatbotCalculator.CalcularUsd(
+            _configuration, resultado.TokensEntrada, resultado.TokensSaida, resultado.TokensCacheEscrita, resultado.TokensCacheLeitura);
+
+        _context.UsosChatbotVisitante.Add(UsoChatbotVisitante.Registrar(
+            resultado.TokensEntrada,
+            resultado.TokensSaida,
+            resultado.TokensCacheLeitura,
+            resultado.TokensCacheEscrita,
+            custoUsd,
+            resultado.SemResposta));
+        await _context.SaveChangesAsync(cancellationToken);
+
+        await VerificarTetoDeGastoAsync(cancellationToken);
+
+        return new ResultadoEnvioMensagemVisitante(resultado.Texto, resultado.Acoes, resultado.SemResposta);
+    }
+
+    // 30 perguntas por dia por visitante (IP), so em memoria: o IP nao fica
+    // gravado em lugar nenhum. Conta antes de chamar a IA - pergunta que
+    // falhar no meio ainda conta, para nao virar brecha de abuso.
+    private void RegistrarPerguntaDoVisitanteHoje(string identificadorVisitante)
+    {
+        var chave = $"chatbot-visitante:{DateTime.UtcNow:yyyyMMdd}:{identificadorVisitante}";
+        var contador = _cache.GetOrCreate(chave, entrada =>
+        {
+            entrada.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(25);
+            return new ContadorVisitante();
+        })!;
+
+        if (Interlocked.Increment(ref contador.Valor) > LimitePerguntasPorDiaVisitante)
+        {
+            throw new ChatbotIndisponivelException("limite_diario", "Você atingiu o limite de perguntas por hoje. Tente novamente amanhã.");
+        }
+    }
+
+    private sealed class ContadorVisitante
+    {
+        public int Valor;
+    }
+
+    // Teto mensal unico (decisao de 30/11): alunos + visitantes no mesmo mes.
+    private async Task<decimal> ObterGastoDoMesAsync(CancellationToken cancellationToken)
+    {
+        var inicioDoMes = ObterInicioDoMesAtual();
+        var gastoAlunos = await _context.MensagensChatbot
+            .Where(mensagem => mensagem.CriadoEm >= inicioDoMes)
+            .SumAsync(mensagem => mensagem.CustoUsd, cancellationToken);
+        var gastoVisitantes = await _context.UsosChatbotVisitante
+            .Where(uso => uso.CriadoEm >= inicioDoMes)
+            .SumAsync(uso => uso.CustoUsd, cancellationToken);
+        return gastoAlunos + gastoVisitantes;
     }
 
     public async Task<ConversaChatbotResponseDto?> ObterConversaAtualAsync(int alunoId)
@@ -145,13 +271,18 @@ public class ChatbotService : IChatbotService
     public async Task<ConfiguracaoChatbotResponseDto> ObterConfiguracaoAsync()
     {
         var configuracao = await ObterOuCriarConfiguracaoAsync();
-        return new ConfiguracaoChatbotResponseDto { Ativo = configuracao.Ativo, TetoMensalUsd = configuracao.TetoMensalUsd };
+        return new ConfiguracaoChatbotResponseDto
+        {
+            Ativo = configuracao.Ativo,
+            TetoMensalUsd = configuracao.TetoMensalUsd,
+            AtivoNaPaginaInicial = configuracao.AtivoNaPaginaInicial
+        };
     }
 
     public async Task AtualizarConfiguracaoAsync(AtualizarConfiguracaoChatbotDto dto)
     {
         var configuracao = await ObterOuCriarConfiguracaoAsync();
-        configuracao.Atualizar(dto.Ativo, dto.TetoMensalUsd);
+        configuracao.Atualizar(dto.Ativo, dto.TetoMensalUsd, dto.AtivoNaPaginaInicial);
         await _context.SaveChangesAsync();
     }
 
@@ -160,12 +291,13 @@ public class ChatbotService : IChatbotService
         var configuracao = await ObterOuCriarConfiguracaoAsync();
         var inicioDoMes = ObterInicioDoMesAtual();
 
-        var gastoMes = await _context.MensagensChatbot
-            .Where(mensagem => mensagem.CriadoEm >= inicioDoMes)
-            .SumAsync(mensagem => mensagem.CustoUsd);
+        var gastoMes = await ObterGastoDoMesAsync(CancellationToken.None);
 
         var quantidadePerguntas = await _context.MensagensChatbot
             .Where(mensagem => mensagem.Papel == PapelMensagemChatbot.Usuario && mensagem.CriadoEm >= inicioDoMes)
+            .CountAsync();
+        quantidadePerguntas += await _context.UsosChatbotVisitante
+            .Where(uso => uso.CriadoEm >= inicioDoMes)
             .CountAsync();
 
         return new UsoChatbotResponseDto
@@ -219,9 +351,7 @@ public class ChatbotService : IChatbotService
                 "O Assistente CodeRyse esta temporariamente desligado. Tente novamente mais tarde ou abra um chamado com o suporte.");
         }
 
-        var gastoDoMes = await _context.MensagensChatbot
-            .Where(mensagem => mensagem.CriadoEm >= ObterInicioDoMesAtual())
-            .SumAsync(mensagem => mensagem.CustoUsd, cancellationToken);
+        var gastoDoMes = await ObterGastoDoMesAsync(cancellationToken);
 
         if (gastoDoMes >= configuracao.TetoMensalUsd)
         {
@@ -257,9 +387,7 @@ public class ChatbotService : IChatbotService
             return;
         }
 
-        var gastoDoMes = await _context.MensagensChatbot
-            .Where(mensagem => mensagem.CriadoEm >= ObterInicioDoMesAtual())
-            .SumAsync(mensagem => mensagem.CustoUsd, cancellationToken);
+        var gastoDoMes = await ObterGastoDoMesAsync(cancellationToken);
 
         if (gastoDoMes < configuracao.TetoMensalUsd)
         {

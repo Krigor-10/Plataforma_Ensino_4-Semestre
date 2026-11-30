@@ -29,6 +29,16 @@ public interface IChatbotIAService
         Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
         CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Resposta para o VISITANTE (Home, Entrar e Cadastro, sem login): outro
+    /// texto de sistema e so as ferramentas do catalogo publico.
+    /// </summary>
+    Task<ResultadoMensagemChatbotIA> ObterRespostaVisitanteAsync(
+        IReadOnlyList<(string Papel, string Texto)> historico,
+        string textoNovaMensagem,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken);
+
     /// <summary>Resumo curto (ate 2 frases) de uma conversa do chat, usado ao abrir um chamado - chamada de IA separada, sem ferramentas nem cache.</summary>
     Task<string> ResumirConversaAsync(IReadOnlyList<(string Papel, string Texto)> mensagens, CancellationToken cancellationToken);
 }

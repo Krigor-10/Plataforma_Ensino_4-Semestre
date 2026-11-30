@@ -117,6 +117,56 @@ public class ChatbotController : ControllerBase
         await Response.Body.FlushAsync(cancellationToken);
     }
 
+    // ---------- Assistente do visitante (sem login; pendencia 14 de 30/11) ----------
+    // Home, Entrar e Cadastro. Rotas proprias, sem mexer nas do aluno: nada de
+    // conversa gravada nem ferramenta com dado de aluno. Limites: 10/hora por
+    // IP (policy "chatbot-visitante"), 30/dia por IP e 300/dia no total
+    // (ChatbotService), 500 caracteres por pergunta e o mesmo teto mensal.
+
+    [HttpGet("publico/disponivel")]
+    [AllowAnonymous]
+    public async Task<IActionResult> AssistenteVisitanteDisponivel()
+    {
+        return Ok(new DisponibilidadeChatbotVisitanteDto { Disponivel = await _chatbotService.AssistenteVisitanteDisponivelAsync() });
+    }
+
+    [HttpPost("publico/mensagens")]
+    [AllowAnonymous]
+    [EnableRateLimiting("chatbot-visitante")]
+    public async Task EnviarMensagemVisitante([FromBody] EnviarMensagemVisitanteDto dto, CancellationToken cancellationToken)
+    {
+        Response.ContentType = "text/event-stream";
+        Response.Headers.CacheControl = "no-cache";
+        Response.Headers["X-Accel-Buffering"] = "no";
+
+        var identificadorVisitante = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "desconhecido";
+
+        try
+        {
+            var resultado = await _chatbotService.EnviarMensagemVisitanteAsync(
+                identificadorVisitante,
+                dto,
+                (trecho, ct) => EscreverEventoSseAsync("texto", new { texto = trecho }, ct),
+                cancellationToken);
+
+            await EscreverEventoSseAsync("acoes", new { acoes = resultado.Acoes }, cancellationToken);
+            await EscreverEventoSseAsync("fim", new { texto = resultado.Texto, semResposta = resultado.SemResposta }, cancellationToken);
+        }
+        catch (ArgumentException ex)
+        {
+            await EscreverEventoSseAsync("erro", new { codigo = "invalido", mensagem = ex.Message }, cancellationToken);
+        }
+        catch (ChatbotIndisponivelException ex)
+        {
+            await EscreverEventoSseAsync("erro", new { codigo = ex.Codigo, mensagem = ex.Message }, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // Para o visitante, nunca a mensagem tecnica.
+            await EscreverEventoSseAsync("erro", new { codigo = "erro", mensagem = "O Assistente CodeRyse está indisponível agora. Tente novamente em alguns minutos." }, cancellationToken);
+        }
+    }
+
     [HttpGet("conversas/atual")]
     [Authorize(Roles = "Aluno")]
     public async Task<IActionResult> ObterConversaAtual()

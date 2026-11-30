@@ -53,6 +53,52 @@ public class ChatbotIAService : IChatbotIAService
 
         var textoDoUsuario = ChatbotPromptBuilder.MontarTextoDoUsuario(contexto?.Tela, contexto?.CursoId, contexto?.CursoTitulo, textoNovaMensagem, contexto?.Plataforma);
 
+        return await ConversarAsync(
+            apiKey,
+            historico,
+            textoDoUsuario,
+            ChatbotPromptBuilder.MontarCorpoRequisicao,
+            (nome, input) => ExecutarFerramentaAsync(alunoId, nome, input),
+            ChatbotAcoesParser.RotasPermitidas,
+            aoReceberTrechoDeTexto,
+            cancellationToken);
+    }
+
+    // Assistente do visitante (sem login; pendencia 14 de 30/11): outro
+    // "system" e so as ferramentas do catalogo publico - nenhuma do aluno.
+    public async Task<ResultadoMensagemChatbotIA> ObterRespostaVisitanteAsync(
+        IReadOnlyList<(string Papel, string Texto)> historico,
+        string textoNovaMensagem,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken)
+    {
+        var apiKey = _configuration["IA:ApiKey"];
+        if (string.IsNullOrWhiteSpace(apiKey))
+        {
+            throw new InvalidOperationException("O Assistente CodeRyse não está configurado neste ambiente.");
+        }
+
+        return await ConversarAsync(
+            apiKey,
+            historico,
+            textoNovaMensagem,
+            ChatbotPromptBuilder.MontarCorpoRequisicaoVisitante,
+            ExecutarFerramentaVisitanteAsync,
+            ChatbotAcoesParser.RotasPermitidasVisitante,
+            aoReceberTrechoDeTexto,
+            cancellationToken);
+    }
+
+    private async Task<ResultadoMensagemChatbotIA> ConversarAsync(
+        string apiKey,
+        IReadOnlyList<(string Papel, string Texto)> historico,
+        string textoDoUsuario,
+        Func<string, string, int, bool, IReadOnlyList<object>, object> montarCorpo,
+        Func<string, JsonElement, Task<(string Conteudo, bool EhErro)>> executarFerramenta,
+        IReadOnlySet<string> rotasPermitidas,
+        Func<string, CancellationToken, Task> aoReceberTrechoDeTexto,
+        CancellationToken cancellationToken)
+    {
         var mensagens = new List<object>();
         foreach (var (papel, texto) in historico.TakeLast(MaximoMensagensDeHistorico))
         {
@@ -79,7 +125,7 @@ public class ChatbotIAService : IChatbotIAService
             // Ferramentas (fixas, ordem fixa, strict:true) vem antes do system
             // no pedido; system e tools iguais entre rodadas e entre pedidos
             // diferentes - so "messages" cresce - pra bater o cache.
-            var corpoRequisicao = ChatbotPromptBuilder.MontarCorpoRequisicao(modelo, esforco, maxTokens, stream: true, mensagens);
+            var corpoRequisicao = montarCorpo(modelo, esforco, maxTokens, true, mensagens);
 
             var resultadoRodada = await ExecutarChamadaEmStreamAsync(apiKey, corpoRequisicao, aoReceberTrechoDeTexto, cancellationToken);
 
@@ -116,13 +162,13 @@ public class ChatbotIAService : IChatbotIAService
             foreach (var chamada in resultadoRodada.ChamadasDeFerramenta)
             {
                 ferramentasUsadas.Add(chamada.Nome);
-                var (conteudoResultado, ehErro) = await ExecutarFerramentaAsync(alunoId, chamada.Nome, chamada.Input);
+                var (conteudoResultado, ehErro) = await executarFerramenta(chamada.Nome, chamada.Input);
                 toolResults.Add(new { type = "tool_result", tool_use_id = chamada.Id, content = conteudoResultado, is_error = ehErro });
             }
             mensagens.Add(new { role = "user", content = toolResults });
         }
 
-        var (textoLimpo, acoes, semResposta) = ChatbotAcoesParser.Processar(textoCompleto.ToString());
+        var (textoLimpo, acoes, semResposta) = ChatbotAcoesParser.Processar(textoCompleto.ToString(), rotasPermitidas);
 
         return new ResultadoMensagemChatbotIA(
             textoLimpo, acoes, semResposta, Recusado: false,
@@ -181,6 +227,28 @@ public class ChatbotIAService : IChatbotIAService
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger.LogWarning(ex, "Falha ao executar a ferramenta {Ferramenta} do Assistente CodeRyse.", nome);
+            return ("Nao foi possivel consultar esta informacao agora.", true);
+        }
+    }
+
+    private async Task<(string Conteudo, bool EhErro)> ExecutarFerramentaVisitanteAsync(string nome, JsonElement input)
+    {
+        try
+        {
+            object resultado = nome switch
+            {
+                ChatbotPromptBuilder.FerramentaListarCatalogo => await _ferramentas.ListarCatalogoAsync(input.TryGetProperty("modelo", out var modeloEl) ? modeloEl.GetString() : null),
+                ChatbotPromptBuilder.FerramentaBuscarNoCatalogo => await _ferramentas.BuscarNoCatalogoAsync(input.TryGetProperty("termo", out var termoEl) ? termoEl.GetString() ?? string.Empty : string.Empty),
+                // Qualquer outro nome (ex.: ferramenta do aluno) e recusado aqui,
+                // mesmo que o modelo tente chamar - o visitante nao tem dados.
+                _ => throw new ArgumentException($"Ferramenta indisponivel para visitante: {nome}")
+            };
+
+            return (JsonSerializer.Serialize(resultado), false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "Falha ao executar a ferramenta {Ferramenta} do assistente do visitante.", nome);
             return ("Nao foi possivel consultar esta informacao agora.", true);
         }
     }
