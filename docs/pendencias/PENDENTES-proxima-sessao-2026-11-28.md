@@ -35,12 +35,12 @@
     - A seta do usuário vai do rodapé até o topo, perto de "Olá, Maria": subir os KPIs para o topo (abaixo da saudação ou antes do cartão "Em andamento"). Confirmar com imagem.
     - Obs.: o KPI ainda diz "Conteúdos concluídos" aqui; no Progresso virou "Itens concluídos". Ver se vale alinhar.
     - Código: `frontend/src/pages/workspace/DashboardAluno.jsx`.
-11. **Estrutura muda de posição de uma tela para outra (cabeçalho e botão Voltar)**: vídeo `E:\Mobile\2026-11-30-posicao-cabecalho-voltar.mp4` (fora do repositório, não versionar).
+11. ~~**Estrutura muda de posição de uma tela para outra (cabeçalho e botão Voltar)**~~ — **FEITO em 30/11, sem commit**: a tela do módulo deixou de ter coluna própria de 1600px (usa a mesma de 1320px das telas de curso) e o espaço Voltar→cabeçalho ficou igual; medido curso × módulo em 1280/1366/1536/1920, menu aberto e recolhido: Voltar e cabeçalho na mesma posição. Texto original:: vídeo `E:\Mobile\2026-11-30-posicao-cabecalho-voltar.mp4` (fora do repositório, não versionar).
     - Navegando entre telas, o cabeçalho do curso e o botão "Voltar" aparecem em lugares diferentes (largura, recuo e altura mudam), o que atrapalha a usabilidade.
     - Esperado: mesmo container e mesma posição do "Voltar", da trilha (breadcrumb) e do cabeçalho em todas as telas de curso/módulo.
     - Nos prints do item 9 já se vê: no aluno o "Voltar" fica bem à esquerda e o cabeçalho é mais largo; no coordenador os dois são mais estreitos e recuados.
     - Antes de corrigir: assistir o vídeo, listar as telas e medir a posição de cada uma.
-12. **Botão "Voltar" some dependendo da resolução** (tela do módulo do Admin/Coordenador, curso Introdução à Inteligência Artificial, com o menu lateral recolhido): prints em três larguras.
+12. ~~**Botão "Voltar" some dependendo da resolução**~~ — **FEITO em 30/11, sem commit**: removido o modo "Voltar na margem esquerda" (position:absolute via @container); o Voltar fica sempre dentro da coluna, na mesma linha da trilha ("← Voltar  Cursos › Curso › Módulo"), também nas telas de curso, Avaliações e Progresso (BotaoVoltar ganhou a prop `caminho`). Texto original: (tela do módulo do Admin/Coordenador, curso Introdução à Inteligência Artificial, com o menu lateral recolhido): prints em três larguras.
     - `2026-11-30-voltar-sumiu.png`: tela mais estreita, o Voltar não aparece; sobra só um espaço vazio à esquerda da trilha "Cursos › …".
     - `2026-11-30-voltar-cortado.png`: largura média, o Voltar aparece cortado ("Voltar" sem a seta, colado na barra lateral).
     - `2026-11-30-voltar-visivel.png`: tela larga, o "← Voltar" aparece inteiro.

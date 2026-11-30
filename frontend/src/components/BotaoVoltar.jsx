@@ -1,14 +1,15 @@
 import { TbArrowLeft } from "react-icons/tb";
 
-/* Botao "Voltar para X" no topo das telas de detalhe (Conteudos, Avaliacoes,
- * Progresso, Cursos, Modulos...). Componente unico (prompt "botao voltar
- * margem esquerda", 09/11) - antes cada tela montava o mesmo nav+botao do
- * seu jeito. Em telas largas, o CSS (.atividades-curso__navegacao, via
- * @container em workspace.css) tira o botao do fluxo e o leva pra margem
- * esquerda da coluna, alinhado ao titulo, mostrando so "Voltar" - o nome
- * completo some visualmente mas continua acessivel via aria-label/title.
+/* Botao "Voltar" no topo das telas de detalhe (curso, modulo, avaliacoes,
+ * progresso...), sempre DENTRO da coluna e na mesma linha da trilha
+ * (`caminho`, ex.: "Cursos › Curso X › Modulo 1"). Pendencias 11/12 de
+ * 30/11: antes, em telas largas, o CSS tirava o botao do fluxo e o levava
+ * pra margem esquerda (position:absolute) - com o menu lateral recolhido
+ * ou a coluna mais larga (tela do modulo) ele ia pra baixo da barra lateral
+ * ou sumia, e a posicao mudava de uma tela pra outra. Agora o texto visivel
+ * e sempre so "Voltar"; o destino completo fica no aria-label/title.
  */
-export default function BotaoVoltar({ destino, onClick }) {
+export default function BotaoVoltar({ caminho, destino, onClick }) {
   const rotulo = `Voltar para ${destino}`;
 
   return (
@@ -20,10 +21,10 @@ export default function BotaoVoltar({ destino, onClick }) {
         title={rotulo}
         type="button"
       >
-        <TbArrowLeft aria-hidden="true" size={22} />
-        <span aria-hidden="true" className="atividades-curso__voltar-texto">{rotulo}</span>
+        <TbArrowLeft aria-hidden="true" size={20} />
         <span aria-hidden="true" className="atividades-curso__voltar-texto-curto">Voltar</span>
       </button>
+      {caminho ? <span className="atividades-curso__caminho">{caminho}</span> : null}
     </nav>
   );
 }

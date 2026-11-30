@@ -741,7 +741,7 @@ export default function PainelCursoGestao({
 
   return (
     <div className="conteudos-aluno">
-      <BotaoVoltar destino="Cursos" onClick={onVoltar} />
+      <BotaoVoltar caminho={`Cursos › ${curso.titulo}`} destino="Cursos" onClick={onVoltar} />
 
       <CartaoCursoModulo
         curso={{ ...curso, descricao: descricaoCartao }}

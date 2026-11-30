@@ -227,8 +227,7 @@ export default function TelaModuloGestao({
     <div className="modulo-gestao modulo-lista-janela">
       <div className="modulo-lista-janela__caminho">
         <div className="modulo-lista-janela__caminho-navegacao">
-          <BotaoVoltar destino="Módulos" onClick={voltarParaModulos} />
-          <span className="modulo-lista-janela__caminho-texto">Cursos › {curso.titulo} › {moduloAtual.titulo}</span>
+          <BotaoVoltar caminho={`Cursos › ${curso.titulo} › ${moduloAtual.titulo}`} destino="Módulos" onClick={voltarParaModulos} />
         </div>
       </div>
 

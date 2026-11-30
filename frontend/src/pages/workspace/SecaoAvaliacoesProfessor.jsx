@@ -466,7 +466,7 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
         />
       ) : (
         <>
-          <BotaoVoltar destino="Avaliações" onClick={voltarParaCursos} />
+          <BotaoVoltar caminho={`Avaliações › ${cursoAtivo.curso?.titulo || "Curso"}`} destino="Avaliações" onClick={voltarParaCursos} />
 
           {/* Cabecalho do curso (PROMPT-agente-cabecalho-curso-5-telas.md,
               item 2.4): cartao medio + faixa; o aviso de trava vira a dica. */}

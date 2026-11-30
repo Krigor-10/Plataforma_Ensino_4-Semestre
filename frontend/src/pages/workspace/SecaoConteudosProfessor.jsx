@@ -1273,7 +1273,7 @@ function ListaModulosProfessor({
 
   return (
     <div className="conteudos-aluno trilha-conteudos trilha-conteudos--editavel">
-      {onVoltar ? <BotaoVoltar destino="Cursos" onClick={onVoltar} /> : null}
+      {onVoltar ? <BotaoVoltar caminho={`Cursos › ${cursoAtivo.curso?.titulo || "Curso"}`} destino="Cursos" onClick={onVoltar} /> : null}
 
       <CartaoCursoModulo
         curso={cursoAtivo.curso}

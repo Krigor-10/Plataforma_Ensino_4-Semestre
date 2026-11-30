@@ -4014,24 +4014,42 @@
   padding-top: 0.65rem;
 }
 
+/* Linha "← Voltar  Cursos › Curso › Modulo" (pendencias 11/12, 30/11):
+   sempre dentro da coluna, com a mesma altura e o mesmo espaco ate o
+   cabecalho em todas as telas de curso/modulo/avaliacoes/progresso. */
 .atividades-curso__navegacao {
   display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  min-width: 0;
+  min-height: 2.75rem;
+}
+
+.atividades-curso__caminho {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
 }
 
 .atividades-curso__voltar {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 0.5rem;
-  align-self: flex-start;
+  gap: 0.4rem;
+  align-self: center;
   background: none;
   border: none;
   outline: none;
   box-shadow: none;
   min-height: 2.75rem;
-  padding: 0.6rem 0.6rem 0.6rem 0.25rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.25rem;
   margin-left: -0.25rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--cor-marca-clara);
   cursor: pointer;
   border-radius: var(--raio-sm);
@@ -4072,52 +4090,11 @@
   }
 }
 
-.atividades-curso__voltar-texto-curto {
-  display: none;
-}
-
-/* Botao Voltar na margem esquerda (prompt "botao voltar margem esquerda",
-   09/11): so quando sobram pelo menos ~9rem de cada lado da coluna de
-   1320px (.layout-principal), o botao sai do fluxo e vai pra margem, com
-   so "Voltar" visivel (o nome completo fica no aria-label/title). Usa
-   container query em .layout-conteudo (nao @media) porque a largura que
-   importa e a da area ao lado da sidebar, nao a da janela - a sidebar
-   muda de ~17rem (aberta) pra ~4rem (recolhida), entao a mesma largura de
-   janela pode ou nao ter espaco sobrando dependendo do estado dela.
-   1320px (coluna) + 2 * 9rem (respiro minimo dos dois lados) = 100.5rem. */
-/* Mesma causa do bug "icone sumido" dos botoes de Cadastrar (ver
-   achado_bug_icone_sumido_flex_shrink_botoes na memoria do projeto):
-   dentro do container query abaixo, a largura calculada pro nav absoluto
-   (right + left:auto) fica negativa, e o unico filho que ainda pode
-   encolher - o svg da seta, flex-shrink:1 por padrao - e espremido ate 0.
-   Fora do container query nao tem efeito nenhum (svg ja tem a largura
-   intrinseca do icone, nunca precisa encolher). */
+/* O botao nunca pode encolher a seta (bug antigo do "icone sumido"). O modo
+   "Voltar na margem esquerda" (@container min-width:100.5rem, position:
+   absolute) foi removido em 30/11 - era o que fazia o botao sumir/cortar. */
 .atividades-curso__voltar svg {
   flex-shrink: 0;
-}
-
-@container (min-width: 100.5rem) {
-  .atividades-curso__navegacao {
-    position: absolute;
-    /* top:auto (padrao) usa a posicao estatica do elemento - como ele sai
-       do fluxo, o titulo abaixo sobe pra ocupar o lugar dele, e a posicao
-       estatica cai exatamente nessa mesma altura, alinhando os dois. */
-    top: auto;
-    right: calc(100% + var(--espaco-lg));
-    margin-bottom: 0;
-    /* Sem isso, a largura calculada do nav (right definido, left:auto) da
-       negativa e ele encolhe pro minimo possivel - mata a seta mesmo com
-       flex-shrink:0 nela (o pai some, a seta some junto). */
-    width: max-content;
-  }
-
-  .atividades-curso__voltar-texto {
-    display: none;
-  }
-
-  .atividades-curso__voltar-texto-curto {
-    display: inline;
-  }
 }
 
 /* ------------------------------------------------------------
@@ -4232,7 +4209,7 @@
    colado no titulo abaixo. */
 .tela-avaliacoes-aluno .atividades-curso__navegacao,
 .tela-avaliacoes-professor .atividades-curso__navegacao {
-  margin-bottom: var(--espaco-lg);
+  margin-bottom: var(--espaco-md);
 }
 
 /* Progresso do Coordenador/Professor nao usa o wrapper .conteudos-aluno (gap
@@ -4461,11 +4438,7 @@
    demais telas que reaproveitam .atividades-curso__voltar ele continua do
    tamanho padrao). */
 .tela-conteudos .atividades-curso__navegacao {
-  margin-bottom: var(--espaco-sm);
-}
-
-.tela-conteudos .atividades-curso__voltar {
-  font-size: 0.875rem;
+  margin-bottom: var(--espaco-md);
 }
 
 .atividades-curso__falta-publicar {
@@ -9799,6 +9772,12 @@
   gap: var(--espaco-lg);
 }
 
+/* Mesmo espaco "Voltar -> cabecalho do curso" das telas de curso (gap md em
+   .conteudos-aluno), para o cabecalho nao "pular" ao entrar no modulo. */
+.modulo-gestao > .modulo-lista-janela__caminho {
+  margin-bottom: calc(var(--espaco-md) - var(--espaco-lg));
+}
+
 .modulo-gestao__conteudo {
   display: flex;
   flex-direction: column;
@@ -11233,7 +11212,7 @@
    indice (coluna fixa) e questao ficam lado a lado.
    ------------------------------------------------------------ */
 .avaliacao-gestao > .atividades-curso__navegacao {
-  margin-bottom: calc(var(--espaco-sm) - var(--espaco-lg));
+  margin-bottom: calc(var(--espaco-md) - var(--espaco-lg));
 }
 
 .avaliacao-gestao .modulo-gestao__migalha {

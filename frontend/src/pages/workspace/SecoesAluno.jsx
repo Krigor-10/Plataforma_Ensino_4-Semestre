@@ -430,7 +430,7 @@ function DetalheProgressoCurso({ cursoPorId, detalhe, onNavigate, onVoltar, stat
 
   return (
     <div className="conteudos-aluno">
-      <BotaoVoltar destino="Progresso" onClick={onVoltar} />
+      <BotaoVoltar caminho={`Progresso › ${curso.titulo}`} destino="Progresso" onClick={onVoltar} />
 
       <CartaoCursoModulo
         curso={curso}
@@ -1483,7 +1483,11 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
         />
       ) : (
         <>
-          <BotaoVoltar destino="Avaliações" onClick={voltarParaCursos} />
+          <BotaoVoltar
+            caminho={`Avaliações › ${cursoPorId.get(cursoAtivo.cursoId)?.titulo || cursoAtivo.cursoTitulo || "Curso"}`}
+            destino="Avaliações"
+            onClick={voltarParaCursos}
+          />
 
           {/* Mesmo cabecalho de curso das outras telas (docs/
               TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md,
@@ -2265,7 +2269,7 @@ function TelaCursoAluno({
 
   return (
     <div className="conteudos-aluno trilha-conteudos">
-      {onVoltarConteudos ? <BotaoVoltar destino="Cursos" onClick={onVoltarConteudos} /> : null}
+      {onVoltarConteudos ? <BotaoVoltar caminho={`Meus cursos › ${curso.titulo}`} destino="Cursos" onClick={onVoltarConteudos} /> : null}
 
       <CartaoCursoModulo
         curso={curso}

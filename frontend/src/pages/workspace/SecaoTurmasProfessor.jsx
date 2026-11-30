@@ -160,7 +160,7 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
         </>
       ) : (
         <>
-          <BotaoVoltar destino="Progresso" onClick={voltarParaLista} />
+          <BotaoVoltar caminho={`Progresso › ${cursoDoProgresso?.titulo || "Curso"}`} destino="Progresso" onClick={voltarParaLista} />
 
           {/* Cabecalho do curso (PROMPT-agente-cabecalho-curso-5-telas.md,
               item 2.5): os 4 cartoes grandes viram KPIs dentro do cartao. */}

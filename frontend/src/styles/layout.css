@@ -14,9 +14,9 @@
   min-width: 0;
   margin-left: var(--largura-sidebar);
   transition: margin-left var(--transicao-normal);
-  /* Area queryable pro botao Voltar ir pra margem (ver .atividades-curso__navegacao
-     mais abaixo) - precisa ser a largura REAL sobrando ao lado da sidebar, nao a
-     da janela, porque a sidebar muda de ~17rem pra ~4rem quando recolhida. */
+  /* Area queryable (largura REAL ao lado da sidebar, que muda de ~17rem pra
+     ~4rem quando recolhida). O botao Voltar nao usa mais isso (fica sempre na
+     coluna desde 30/11), mas outras container queries podem usar. */
   container-type: inline-size;
 }
 
@@ -34,14 +34,10 @@
   padding-top: calc(var(--altura-topbar) + 44px + var(--espaco-xl));
 }
 
-/* Tela do modulo (Professor/Coordenador/Admin, ref. docs/
-   TelaConteudosProfessor/modulo-compacto-exemplo.png): so essa tela ganha
-   mais largura (ate ~1600px, no lugar dos 1280px padrao) - o espaco extra vai pra
-   previa (.modulo-gestao__painel, flex:1), a lista continua com largura
-   fixa (ver .modulo-gestao__lista em workspace.css). */
-.layout-principal:has(.modulo-gestao) {
-  max-width: 1600px;
-}
+/* A tela do modulo tinha coluna propria de ~1600px (para a antiga previa
+   lateral). Removido em 30/11 (pendencia 11): o modulo usa a mesma coluna das
+   outras telas de curso, para o cabecalho e o "Voltar" nao mudarem de largura
+   nem de posicao ao navegar entre curso e modulo. */
 
 /* ------------------------------------------------------------
    TOPBAR
