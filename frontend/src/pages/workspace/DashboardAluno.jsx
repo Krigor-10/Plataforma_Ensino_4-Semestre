@@ -19,6 +19,8 @@ import { calcularXp } from "../../lib/xp.js";
 
 const PAGAMENTO_PENDENTE = 1;
 
+const TIPO_QUIZ = 1;
+
 export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [], modulos = [], onMudarSecao, progressos = {}, usuario }) {
   const progressosCursos = progressos.cursos || [];
   const progressosModulos = progressos.modulos || [];
@@ -89,6 +91,16 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
   const conteudosConcluidos = progressosConteudos.filter(
     (item) => normalizeProgressStatus(item.statusProgresso) === "Concluido"
   ).length;
+  // Pendencia 10 (30/11): "Itens concluidos" (conteudos + quizzes enviados),
+  // igual ao KPI do Progresso do aluno. So quizzes dos cursos com acesso.
+  const cursosComAcesso = new Set(matriculasAprovadas.map((matricula) => Number(matricula.cursoId)));
+  const quizzesEnviados = avaliacoes.filter(
+    (avaliacao) =>
+      Number(avaliacao.tipoAvaliacao) === TIPO_QUIZ &&
+      Number(avaliacao.tentativasRealizadas || 0) > 0 &&
+      cursosComAcesso.has(Number(avaliacao.cursoId))
+  ).length;
+  const itensConcluidos = conteudosConcluidos + quizzesEnviados;
   const modulosConcluidos = progressosModulos.filter(
     (item) => normalizeProgressStatus(item.statusProgresso) === "Concluido"
   ).length;
@@ -109,6 +121,34 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
         </div>
         {matriculasAprovadas.length > 0 ? <ProgressoXp variante="completa" xp={calcularXp(progressos)} /> : null}
       </header>
+
+      {/* Pendencia 10 (30/11, opcao A da imagem docs/panorama-aluno/
+          panorama-kpis-opcoes.png): os KPIs ficavam no fim e sumiam da tela
+          com muitos cursos - agora numa faixa logo abaixo do "Ola". */}
+      <section aria-labelledby="titulo-stats-aluno" className="dashboard-aluno__kpis">
+        <h2 className="visualmente-oculto" id="titulo-stats-aluno">Resumo de atividades</h2>
+        <div className="grade-estatisticas grade-estatisticas--compacta">
+          <CartaoEstatistica icone={<TbBooks size={20} />} rotulo="Cursos em andamento" valor={cursosEmAndamento} />
+          <CartaoEstatistica
+            corBorda="var(--cor-sucesso)"
+            icone={<TbCheck size={20} />}
+            rotulo="Itens concluídos"
+            valor={itensConcluidos}
+          />
+          <CartaoEstatistica
+            corBorda="var(--cor-info)"
+            icone={<TbStack size={20} />}
+            rotulo="Módulos concluídos"
+            valor={modulosConcluidos}
+          />
+          <CartaoEstatistica
+            corBorda="var(--cor-marca)"
+            icone={<TbChartBar size={20} />}
+            rotulo="Progresso geral"
+            valor={`${progressoGeral}%`}
+          />
+        </div>
+      </section>
 
       {moduloEmAndamento ? (
         <section className="cartao-retomar" aria-label="Continuar onde parou">
@@ -205,30 +245,6 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
         )}
       </section>
 
-      <section aria-labelledby="titulo-stats-aluno" style={{ marginTop: "var(--espaco-xl)" }}>
-        <h2 className="visualmente-oculto" id="titulo-stats-aluno">Resumo de atividades</h2>
-        <div className="grade-estatisticas">
-          <CartaoEstatistica icone={<TbBooks size={22} />} rotulo="Cursos em andamento" valor={cursosEmAndamento} />
-          <CartaoEstatistica
-            corBorda="var(--cor-sucesso)"
-            icone={<TbCheck size={22} />}
-            rotulo="Conteúdos concluídos"
-            valor={conteudosConcluidos}
-          />
-          <CartaoEstatistica
-            corBorda="var(--cor-info)"
-            icone={<TbStack size={22} />}
-            rotulo="Módulos concluídos"
-            valor={modulosConcluidos}
-          />
-          <CartaoEstatistica
-            corBorda="var(--cor-marca)"
-            icone={<TbChartBar size={22} />}
-            rotulo="Progresso geral"
-            valor={`${progressoGeral}%`}
-          />
-        </div>
-      </section>
 
       {avaliacoes.length === 0 && conteudos.length === 0 && matriculasAprovadas.length === 0 ? (
         <div style={{ marginTop: "var(--espaco-xl)" }}>

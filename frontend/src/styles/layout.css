@@ -322,6 +322,32 @@
   gap: var(--espaco-lg);
 }
 
+/* Faixa compacta de KPIs (Panorama do aluno, pendencia 10 de 30/11): os
+   mesmos cartoes, mais baixos, 4 numa linha e 2x2 em telas estreitas. */
+.dashboard-aluno__kpis {
+  margin-top: var(--espaco-lg);
+}
+
+.grade-estatisticas--compacta {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espaco-md);
+}
+
+.grade-estatisticas--compacta .cartao-estatistica {
+  padding: 0.7rem 0.9rem;
+  gap: 0.65rem;
+}
+
+.grade-estatisticas--compacta .cartao-estatistica__valor {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .grade-estatisticas--compacta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cartao-estatistica {
   background: var(--cor-cartao);
   border: 1px solid var(--cor-borda);
