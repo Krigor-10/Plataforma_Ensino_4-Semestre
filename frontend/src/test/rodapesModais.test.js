@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import process from "node:process";
 import { describe, expect, test } from "vitest";
 import { VARIANTE_LOTE_POR_ACAO } from "../lib/trilhaConteudos.js";
 
 // Auditoria de UX, Fase 3 (docs/auditorias/AUDITORIA-UX-WRITING-BOTOES-2026-11-29.md,
 // imagem aprovada modais-fase3-antes-depois-2026-12-01.png): Cancelar/Fechar
 // neutros, destrutivo em vermelho, verde so para resultado positivo.
-const RAIZ = join(__dirname, "..");
+// Vitest roda a partir de frontend/ (local e no CI).
+const RAIZ = join(process.cwd(), "src");
 
 function arquivosJsx(pasta) {
   return readdirSync(pasta).flatMap((nome) => {
