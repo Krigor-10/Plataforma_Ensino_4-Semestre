@@ -987,7 +987,7 @@ export default function PainelCursoGestao({
               <Botao disabled={processandoCatalogo} onClick={() => setConfirmacaoCatalogo(null)} variante="fantasma">
                 Cancelar
               </Botao>
-              <Botao disabled={processandoCatalogo} onClick={confirmarAcaoCatalogo} variante="primario">
+              <Botao disabled={processandoCatalogo} onClick={confirmarAcaoCatalogo} variante={confirmacaoCatalogo === "publicar" ? "primario" : "perigo"}>
                 {processandoCatalogo ? "Salvando..." : confirmacaoCatalogo === "publicar" ? "Publicar" : "Tirar do catálogo"}
               </Botao>
             </footer>

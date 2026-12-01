@@ -5,8 +5,7 @@ import {
   TbFileText,
   TbPhoto,
   TbPlayerPlay,
-  TbTrophy,
-  TbX
+  TbTrophy
 } from "react-icons/tb";
 import Botao from "./Botao.jsx";
 import GabaritoQuestoes from "./GabaritoQuestoes.jsx";
@@ -96,8 +95,8 @@ export default function PreviaTrilhaAluno({
       titulo="Visualizar como aluno"
       rodape={
         <footer className="modal-rodape">
-          <Botao onClick={onFechar} variante="perigo">
-            <TbX aria-hidden="true" size={15} /> Fechar
+          <Botao onClick={onFechar} variante="fantasma">
+            Fechar
           </Botao>
         </footer>
       }

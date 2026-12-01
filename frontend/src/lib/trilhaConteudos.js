@@ -18,6 +18,16 @@ export const TITULO_LOTE_POR_ACAO = {
   excluir: "Excluir selecionados"
 };
 
+// Cor do botao Confirmar do lote (auditoria de UX, Fase 3): excluir e
+// arquivar tiram o item dos alunos (vermelho); publicar e voltar para
+// rascunho sao confirmacoes comuns (roxo).
+export const VARIANTE_LOTE_POR_ACAO = {
+  publicar: "primario",
+  rascunho: "primario",
+  arquivar: "perigo",
+  excluir: "perigo"
+};
+
 export function montarPayloadConteudo(conteudo, overrides = {}) {
   return {
     titulo: conteudo.titulo,

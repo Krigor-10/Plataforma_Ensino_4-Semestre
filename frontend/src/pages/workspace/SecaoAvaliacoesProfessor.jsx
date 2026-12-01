@@ -1,23 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  TbAward,
-  TbCheck,
-  TbChevronDown,
-  TbCircleCheck,
-  TbClock,
-  TbDotsVertical,
-  TbFileText,
-  TbHelpCircle,
-  TbLock,
-  TbPencil,
-  TbPlus,
-  TbRepeat,
-  TbSparkles,
-  TbTarget,
-  TbTrophy,
-  TbX
-} from "react-icons/tb";
+import { TbAward, TbCheck, TbChevronDown, TbCircleCheck, TbClock, TbDotsVertical, TbFileText, TbHelpCircle, TbLock, TbPencil, TbPlus, TbRepeat, TbSparkles, TbTarget, TbTrash, TbTrophy, TbX } from "react-icons/tb";
 import { MdDelete, MdSave } from "react-icons/md";
 
 const MOLA_ICONE = { type: "spring", stiffness: 400, damping: 18 };
@@ -569,11 +552,11 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, buscaCursos = "", conteud
           titulo="Excluir avaliação"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={() => setAvaliacaoParaExcluir(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={() => setAvaliacaoParaExcluir(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={salvando} onClick={confirmarExclusaoAvaliacao} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
+              <Botao disabled={salvando} onClick={confirmarExclusaoAvaliacao} variante="perigo">
+                <TbTrash aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }

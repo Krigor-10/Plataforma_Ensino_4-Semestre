@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { InlineMessage } from "../components/Primitives.jsx";
-import { TbX } from "react-icons/tb";
+
 import Botao from "../components/Botao.jsx";
 import CampoSenha from "../components/CampoSenha.jsx";
 import { SIGNUP_INITIAL_STATE, isCursoVisivelNoCatalogoPublico } from "../data/appConfig.js";
@@ -524,8 +524,8 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
 
             <footer className="formulario-cadastro__rodape">
               {abaAtual === 0 ? (
-                <Botao variante="perigo" onClick={() => onNavigate("/")} type="button">
-                  <TbX aria-hidden="true" size={15} /> Cancelar
+                <Botao variante="fantasma" onClick={() => onNavigate("/")} type="button">
+                  Cancelar
                 </Botao>
               ) : (
                 <Botao variante="fantasma" onClick={() => setAbaAtual(0)} type="button">

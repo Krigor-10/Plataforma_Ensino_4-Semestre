@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { MdSave } from "react-icons/md";
-import { TbCheck, TbChevronDown, TbChevronUp, TbChevronLeft, TbChevronRight, TbLock, TbSearch, TbSelector, TbX } from "react-icons/tb";
+import { TbCheck, TbChevronDown, TbChevronLeft, TbChevronRight, TbChevronUp, TbLock, TbSearch, TbSelector, TbUserOff, TbX } from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import Insignia from "../../components/Insignia.jsx";
 import MenuKebabTabela from "../../components/MenuKebabTabela.jsx";
@@ -718,8 +718,8 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
           rodape={
             modoEdicao ? (
               <footer className="modal-rodape">
-                <Botao disabled={salvandoEdicao} onClick={fecharEdicao} type="button" variante="perigo">
-                  <TbX aria-hidden="true" size={15} /> Cancelar
+                <Botao disabled={salvandoEdicao} onClick={fecharEdicao} type="button" variante="fantasma">
+                  Cancelar
                 </Botao>
                 <Botao disabled={salvandoEdicao} form="form-editar-aluno" type="submit" variante="primario">
                   <MdSave aria-hidden="true" size={17} /> {salvandoEdicao ? "Salvando..." : "Salvar alterações"}
@@ -962,15 +962,15 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
           titulo={confirmacaoLote === "reativar" ? "Reativar alunos selecionados" : "Inativar alunos selecionados"}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={executandoLote} onClick={() => setConfirmacaoLote(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={executandoLote} onClick={() => setConfirmacaoLote(null)} variante="fantasma">
+                Cancelar
               </Botao>
               <Botao
                 disabled={executandoLote || (confirmacaoLote === "inativar" && motivoLote.trim().length < MOTIVO_MINIMO)}
                 onClick={executarAcaoLote}
                 variante={confirmacaoLote === "reativar" ? "sucesso" : "perigo"}
               >
-                <TbCheck aria-hidden="true" size={15} />{" "}
+                {confirmacaoLote === "reativar" ? <TbCheck aria-hidden="true" size={15} /> : <TbUserOff aria-hidden="true" size={15} />}{" "}
                 {executandoLote
                   ? "Processando..."
                   : confirmacaoLote === "reativar"

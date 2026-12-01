@@ -633,8 +633,8 @@ export function SecaoCursos({
           titulo="Novo curso"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvandoCriacao} onClick={fecharFormularioCriacaoCurso} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvandoCriacao} onClick={fecharFormularioCriacaoCurso} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvandoCriacao} form="form-novo-curso" type="submit" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvandoCriacao ? "Salvando..." : "Criar curso"}
@@ -677,8 +677,8 @@ export function SecaoCursos({
           titulo={`Editar curso - ${cursoParaEditar.titulo}`}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvandoEdicao} onClick={fecharModalEdicao} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvandoEdicao} onClick={fecharModalEdicao} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvandoEdicao} form="form-editar-curso" type="submit" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvandoEdicao ? "Salvando..." : "Salvar alterações"}
@@ -723,8 +723,8 @@ export function SecaoCursos({
           titulo={`Foto de capa - ${cursoParaImagem.titulo}`}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={enviandoImagem} onClick={fecharModalImagem} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={enviandoImagem} onClick={fecharModalImagem} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={enviandoImagem || !arquivoImagemSelecionado} onClick={enviarImagemCurso} type="button" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {enviandoImagem ? "Enviando..." : "Salvar"}
@@ -758,8 +758,8 @@ export function SecaoCursos({
           titulo={`Coordenador de ${cursoParaCoordenador.titulo}`}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvandoCoordenadorCurso} onClick={fecharModalCoordenadorCurso} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvandoCoordenadorCurso} onClick={fecharModalCoordenadorCurso} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvandoCoordenadorCurso} onClick={salvarCoordenadorCurso} type="button" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvandoCoordenadorCurso ? "Salvando..." : "Salvar"}

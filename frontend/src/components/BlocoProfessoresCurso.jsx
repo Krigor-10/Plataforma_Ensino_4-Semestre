@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TbPlus, TbX } from "react-icons/tb";
+import { TbPlus, TbUserMinus, TbX } from "react-icons/tb";
 import Botao from "./Botao.jsx";
 import Modal from "./Modal.jsx";
 import SelectUsuario from "./SelectUsuario.jsx";
@@ -93,11 +93,11 @@ export default function BlocoProfessoresCurso({
           titulo="Desvincular professor"
           rodape={
             <footer className="modal-rodape">
-              <Botao onClick={() => setProfessorParaConfirmar(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao onClick={() => setProfessorParaConfirmar(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao onClick={confirmarDesvinculoProfessor} variante="sucesso">
-                Confirmar
+              <Botao onClick={confirmarDesvinculoProfessor} variante="perigo">
+                <TbUserMinus aria-hidden="true" size={15} /> Confirmar
               </Botao>
             </footer>
           }

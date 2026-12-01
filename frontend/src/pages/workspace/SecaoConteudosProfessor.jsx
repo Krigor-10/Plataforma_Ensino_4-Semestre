@@ -1,20 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  TbArchive,
-  TbCheck,
-  TbChevronRight,
-  TbExternalLink,
-  TbFile,
-  TbFileText,
-  TbListDetails,
-  TbPencil,
-  TbPhoto,
-  TbPlayerPlay,
-  TbPlus,
-  TbTrophy,
-  TbX
-} from "react-icons/tb";
+import { TbArchive, TbCheck, TbChevronRight, TbExternalLink, TbFile, TbFileText, TbListDetails, TbPencil, TbPhoto, TbPlayerPlay, TbPlus, TbTrash, TbTrophy } from "react-icons/tb";
 import { MdSave } from "react-icons/md";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
@@ -776,11 +762,11 @@ export function SecaoConteudosProfessor({
           titulo="Excluir conteúdo"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={() => setConteudoParaExcluir(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={() => setConteudoParaExcluir(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={salvando} onClick={confirmarExclusao} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
+              <Botao disabled={salvando} onClick={confirmarExclusao} variante="perigo">
+                <TbTrash aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }
@@ -798,11 +784,11 @@ export function SecaoConteudosProfessor({
           titulo="Excluir quiz"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={() => setQuizParaExcluir(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={() => setQuizParaExcluir(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={salvando} onClick={confirmarExclusaoQuiz} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
+              <Botao disabled={salvando} onClick={confirmarExclusaoQuiz} variante="perigo">
+                <TbTrash aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }
@@ -820,8 +806,8 @@ export function SecaoConteudosProfessor({
           titulo={conteudoEmEdicaoId ? "Editar conteúdo" : "Novo conteúdo"}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={fecharFormulario} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={fecharFormulario} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvando || enviandoArquivo} form="form-conteudo" type="submit" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : conteudoEmEdicaoId ? "Salvar alterações" : "Criar conteúdo"}
@@ -1289,10 +1275,10 @@ function ListaModulosProfessor({
           titulo="Concluir curso"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={concluindoCurso} onClick={() => setConfirmandoConclusao(false)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={concluindoCurso} onClick={() => setConfirmandoConclusao(false)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={concluindoCurso} onClick={confirmarConclusaoCurso} variante="sucesso">
+              <Botao disabled={concluindoCurso} onClick={confirmarConclusaoCurso} variante="primario">
                 <TbCheck aria-hidden="true" size={15} /> {concluindoCurso ? "Concluindo..." : "Confirmar conclusão"}
               </Botao>
             </footer>

@@ -9,7 +9,9 @@ import { usePausaRecarga } from "../lib/recargaAutomatica.js";
    Textos/icones/variantes tem default identico ao uso original de logout
    (zero mudanca de comportamento pros chamadores existentes), mas ficam
    sobrescritiveis — reaproveitado pelo QuizModal.jsx pra confirmar saida de
-   uma avaliacao em andamento, so trocando titulo/texto/rotulos dos botoes. */
+   uma avaliacao em andamento, so trocando titulo/texto/rotulos dos botoes.
+   Auditoria de UX (Fase 3, 01/12): Cancelar neutro (fantasma) e Sair em
+   vermelho (perigo); antes era Cancelar vermelho e Sair verde. */
 export default function ModalConfirmarSaida({
   acaoCancelar = "Cancelar",
   acaoConfirmar = "Sair",
@@ -19,8 +21,8 @@ export default function ModalConfirmarSaida({
   onConfirmar,
   texto = "Deseja realmente sair da sua conta?",
   titulo = "Sair da conta",
-  varianteCancelar = "perigo",
-  varianteConfirmar = "sucesso",
+  varianteCancelar = "fantasma",
+  varianteConfirmar = "perigo",
   visivel
 }) {
   usePausaRecarga(visivel);

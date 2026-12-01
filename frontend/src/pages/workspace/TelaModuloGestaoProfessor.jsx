@@ -1,14 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  TbCircleCheck,
-  TbCircleDot,
-  TbFileText,
-  TbListDetails,
-  TbPencil,
-  TbPlus,
-  TbSparkles,
-  TbTrophy
-} from "react-icons/tb";
+import { TbArchive, TbCircleCheck, TbCircleDot, TbFileText, TbListDetails, TbPencil, TbPlus, TbSparkles, TbTrash, TbTrophy } from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
@@ -28,7 +19,8 @@ import {
   STATUS_ARQUIVADO,
   STATUS_PUBLICADO,
   STATUS_RASCUNHO,
-  TITULO_LOTE_POR_ACAO
+  TITULO_LOTE_POR_ACAO,
+  VARIANTE_LOTE_POR_ACAO
 } from "../../lib/trilhaConteudos.js";
 import { COR_ICONE_QUIZ, corIconeTipoConteudo } from "../../lib/tipoConteudo.js";
 
@@ -713,10 +705,12 @@ export default function TelaModuloGestaoProfessor({
           titulo={TITULO_LOTE_POR_ACAO[loteConfirmacao.acao]}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={loteExecutando} onClick={fecharConfirmacaoLote} type="button" variante="perigo">
+              <Botao disabled={loteExecutando} onClick={fecharConfirmacaoLote} type="button" variante="fantasma">
                 Cancelar
               </Botao>
-              <Botao disabled={loteExecutando} onClick={executarAcaoLote} type="button" variante="sucesso">
+              <Botao disabled={loteExecutando} onClick={executarAcaoLote} type="button" variante={VARIANTE_LOTE_POR_ACAO[loteConfirmacao.acao]}>
+                {loteConfirmacao.acao === "excluir" ? <TbTrash aria-hidden="true" size={15} /> : null}
+                {loteConfirmacao.acao === "arquivar" ? <TbArchive aria-hidden="true" size={15} /> : null}
                 {loteExecutando ? "Processando..." : "Confirmar"}
               </Botao>
             </footer>

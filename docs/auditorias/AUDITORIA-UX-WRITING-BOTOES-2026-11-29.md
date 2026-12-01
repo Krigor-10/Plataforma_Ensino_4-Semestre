@@ -336,3 +336,24 @@ A 2ª passada ainda tem algum ruído: comentários com aspas, ids e caminhos de 
 - **Não mudaram:** primário, sucesso, botões com classe própria ("Adicionar quiz", "Gerar quiz com IA", hero da página pública, painel de ações do conteúdo), o app do celular, eventos e handlers.
 - **Conferido** no app real: tela do curso do Admin nos dois temas; testes do site passam.
 - **Atenção:** os 28 "Cancelar" que hoje usam perigo ficaram mais vermelhos. A Fase 3 troca esses para fantasma.
+
+## 14. Fase 3 aplicada (01/12) — modais
+
+- **Imagem aprovada:** `modais-fase3-antes-depois-2026-12-01.png` (CSS real, temas escuro e claro).
+- **Regra:**
+  - Cancelar, Fechar, Voltar e Não = `fantasma`, sem o ícone de X;
+  - confirmar ou salvar = `primario`;
+  - destrutivo = `perigo` com ícone (lixeira, usuário riscado, arquivo);
+  - `sucesso` só para resultado positivo (Reativar, Concluir compra).
+- **O que mudou no site:**
+  - **C1:** 9 modais de exclusão, desvínculo e inativação ficaram vermelhos com ícone. No lote da tela do módulo, a cor depende da ação (`VARIANTE_LOTE_POR_ACAO` em `lib/trilhaConteudos.js`).
+  - **C2:** "Sim, desistir" ficou vermelho.
+  - **C4:** o Cancelar do lote de alunos ficou neutro.
+  - **B1:** 31 Cancelar/Fechar/Voltar/Não ficaram neutros.
+  - **B2:** Concluir curso, Iniciar avaliação e Continuar quiz ficaram roxos.
+  - **B4:** "Tirar do catálogo" e "Tirar da venda" ficaram vermelhos.
+  - **B6:** "Voltar às avaliações" ficou primário.
+  - **B7:** o modal de sair da conta passou a usar `<Botao>`.
+- **O que mudou no app:** no **C3**, `ModalConfirmarSaida` tem Cancelar `fantasma` e Sair `perigo`. No quiz, "Continuar avaliação" fica `primario`. Só chega ao celular com um build EAS.
+- **Proteção:** o teste `src/test/rodapesModais.test.js` falha se um Cancelar/Fechar/Não voltar a ser vermelho ou se uma confirmação de exclusão voltar a ser verde.
+- **Não mudaram:** eventos, handlers, `disabled` e textos.

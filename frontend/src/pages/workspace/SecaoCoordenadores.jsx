@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { TbCheck, TbChevronDown, TbChevronUp, TbChevronLeft, TbChevronRight, TbPlus, TbSearch, TbX } from "react-icons/tb";
+import { TbCheck, TbChevronDown, TbChevronLeft, TbChevronRight, TbChevronUp, TbPlus, TbSearch, TbUserOff, TbX } from "react-icons/tb";
 import { MdSave } from "react-icons/md";
 import Botao from "../../components/Botao.jsx";
 import Insignia from "../../components/Insignia.jsx";
@@ -637,8 +637,8 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
           titulo="Detalhes do coordenador"
           rodape={
             <footer className="modal-rodape">
-              <Botao onClick={() => setCoordenadorDetalhe(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Fechar
+              <Botao onClick={() => setCoordenadorDetalhe(null)} variante="fantasma">
+                Fechar
               </Botao>
             </footer>
           }
@@ -696,11 +696,11 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
           titulo={confirmacaoLote === "reativar" ? "Reativar coordenadores selecionados" : "Inativar coordenadores selecionados"}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={executandoLote} onClick={() => setConfirmacaoLote(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={executandoLote} onClick={() => setConfirmacaoLote(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={executandoLote} onClick={executarAcaoLote} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} />{" "}
+              <Botao disabled={executandoLote} onClick={executarAcaoLote} variante={confirmacaoLote === "reativar" ? "sucesso" : "perigo"}>
+                {confirmacaoLote === "reativar" ? <TbCheck aria-hidden="true" size={15} /> : <TbUserOff aria-hidden="true" size={15} />}{" "}
                 {executandoLote
                   ? "Processando..."
                   : confirmacaoLote === "reativar"
@@ -724,8 +724,8 @@ export function SecaoCoordenadores({ coordenadores = [], cursos = [], onRefresh,
           titulo={coordenadorEmEdicaoId ? "Editar coordenador" : "Cadastrar coordenador"}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={fecharFormulario} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={fecharFormulario} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvando} form="form-coordenador" type="submit" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : coordenadorEmEdicaoId ? "Salvar alterações" : "Cadastrar coordenador"}

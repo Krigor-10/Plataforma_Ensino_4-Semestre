@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MdLogout } from "react-icons/md";
-import { TbRefresh, TbX } from "react-icons/tb";
+import { TbRefresh } from "react-icons/tb";
 import Botao from "../components/Botao.jsx";
 import CampoBuscaCursos from "../components/CampoBuscaCursos.jsx";
 import ErrorBoundary from "../components/ErrorBoundary.jsx";
@@ -980,14 +980,12 @@ function ConfirmacaoSessaoModal({ confirmLabel, description, onCancel, onConfirm
       >
         <PanelCard description={description} title={title}>
           <div className="session-confirmation-modal__actions">
-            <button className="button button--secondary" onClick={onCancel} type="button">
-              <TbX aria-hidden="true" size={15} />
+            <Botao onClick={onCancel} variante="fantasma">
               Cancelar
-            </button>
-            <button className="button button--danger" onClick={onConfirm} type="button">
-              <MdLogout aria-hidden="true" size={15} />
-              {confirmLabel}
-            </button>
+            </Botao>
+            <Botao onClick={onConfirm} variante="perigo">
+              <MdLogout aria-hidden="true" size={15} /> {confirmLabel}
+            </Botao>
           </div>
         </PanelCard>
       </div>

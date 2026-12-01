@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MdSave } from "react-icons/md";
-import { TbTag, TbTagOff, TbX } from "react-icons/tb";
+import { TbTag, TbTagOff } from "react-icons/tb";
 import Botao from "./Botao.jsx";
 import CartaoCursoPublico from "./CartaoCursoPublico.jsx";
 import Modal from "./Modal.jsx";
@@ -145,8 +145,8 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
       onFechar={fecharJanela}
       rodape={
         <footer className="modal-rodape">
-          <Botao disabled={salvando} onClick={fecharJanela} type="button" variante="perigo">
-            <TbX aria-hidden="true" size={15} /> Cancelar
+          <Botao disabled={salvando} onClick={fecharJanela} type="button" variante="fantasma">
+            Cancelar
           </Botao>
           <Botao disabled={salvando} form="form-preparar-venda" type="submit" variante="secundario">
             <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : "Salvar sem publicar"}
@@ -155,7 +155,7 @@ export default function ModalPrepararVenda({ curso, onAtualizar, onFechar, onSal
             disabled={salvando}
             onClick={() => executar(jaEstaAVenda ? "despublicar" : "publicar")}
             type="button"
-            variante="primario"
+            variante={jaEstaAVenda ? "perigo" : "primario"}
           >
             {jaEstaAVenda ? (
               <>

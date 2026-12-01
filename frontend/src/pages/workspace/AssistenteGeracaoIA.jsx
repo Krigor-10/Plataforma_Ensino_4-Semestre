@@ -534,8 +534,8 @@ export function AssistenteGeracaoIA({
       rodape={
         etapa === "selecao" ? (
           <footer className="criar-avaliacao__rodape">
-            <Botao onClick={fecharAssistente} type="button" variante="perigo">
-              <TbX aria-hidden="true" size={15} /> Cancelar
+            <Botao onClick={fecharAssistente} type="button" variante="fantasma">
+              Cancelar
             </Botao>
             <Botao onClick={avancarParaConfiguracao} type="button" variante="primario">
               Avancar
@@ -543,8 +543,8 @@ export function AssistenteGeracaoIA({
           </footer>
         ) : etapa === "configuracao" ? (
           <footer className="criar-avaliacao__rodape">
-            <Botao disabled={gerando} onClick={() => setEtapa("selecao")} type="button" variante="perigo">
-              <TbX aria-hidden="true" size={15} /> Voltar
+            <Botao disabled={gerando} onClick={() => setEtapa("selecao")} type="button" variante="fantasma">
+              Voltar
             </Botao>
             <Botao disabled={gerando} onClick={() => gerarQuestoes()} type="button" variante="primario">
               <TbSparkles aria-hidden="true" size={16} /> {gerando ? "Gerando..." : "Gerar questões"}

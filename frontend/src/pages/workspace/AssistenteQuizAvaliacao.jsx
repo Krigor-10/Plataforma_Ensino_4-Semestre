@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbCheck, TbChevronDown, TbChevronUp, TbClipboardList, TbPencil, TbX } from "react-icons/tb";
+import { TbCheck, TbChevronDown, TbChevronUp, TbClipboardList, TbPencil, TbTrash, TbX } from "react-icons/tb";
 import { MdDelete, MdSave } from "react-icons/md";
 import Botao from "../../components/Botao.jsx";
 import Modal from "../../components/Modal.jsx";
@@ -853,8 +853,8 @@ export function AssistenteQuizAvaliacao({
         rodape={
           etapaAtiva === "dados" ? (
             <footer className="criar-avaliacao__rodape">
-              <Botao disabled={salvando} onClick={fecharAssistente} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={fecharAssistente} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <div className="criar-avaliacao__rodape-direita">
                 <Botao disabled={salvando || !modulosDisponiveis.length} form="form-avaliacao-dados" type="submit" variante="primario">
@@ -1521,11 +1521,11 @@ export function AssistenteQuizAvaliacao({
           titulo="Excluir questão"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvandoQuestao} onClick={() => setQuestaoParaExcluir(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvandoQuestao} onClick={() => setQuestaoParaExcluir(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={salvandoQuestao} onClick={confirmarExclusaoQuestao} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {salvandoQuestao ? "Excluindo..." : "Confirmar exclusão"}
+              <Botao disabled={salvandoQuestao} onClick={confirmarExclusaoQuestao} variante="perigo">
+                <TbTrash aria-hidden="true" size={15} /> {salvandoQuestao ? "Excluindo..." : "Confirmar exclusão"}
               </Botao>
             </footer>
           }
@@ -1542,11 +1542,11 @@ export function AssistenteQuizAvaliacao({
           titulo="Remover imagem"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={excluindoAnexo} onClick={() => setAnexoParaExcluir(null)} variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={excluindoAnexo} onClick={() => setAnexoParaExcluir(null)} variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao disabled={excluindoAnexo} onClick={confirmarExclusaoAnexo} variante="sucesso">
-                <TbCheck aria-hidden="true" size={15} /> {excluindoAnexo ? "Removendo..." : "Confirmar remoção"}
+              <Botao disabled={excluindoAnexo} onClick={confirmarExclusaoAnexo} variante="perigo">
+                <TbTrash aria-hidden="true" size={15} /> {excluindoAnexo ? "Removendo..." : "Confirmar remoção"}
               </Botao>
             </footer>
           }

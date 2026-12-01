@@ -470,6 +470,7 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
           acaoConfirmar="Sair da avaliação"
           iconeCancelar="arrow-back"
           iconeConfirmar="exit-outline"
+          varianteCancelar="primario"
           onCancelar={() => setConfirmandoSaida(false)}
           onConfirmar={() => {
             setConfirmandoSaida(false);

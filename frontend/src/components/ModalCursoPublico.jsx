@@ -17,7 +17,7 @@ export default function ModalCursoPublico({ curso, onComprar, onFechar }) {
       onFechar={onFechar}
       rodape={
         <footer className="modal-rodape">
-          <Botao variante="perigo" onClick={onFechar} className="linha-icone-texto" style={{ marginRight: "auto" }}>
+          <Botao variante="fantasma" onClick={onFechar} className="linha-icone-texto" style={{ marginRight: "auto" }}>
             <TbX size={15} aria-hidden="true" /> Fechar
           </Botao>
           <Botao variante="primario" onClick={() => onComprar(curso)} className="linha-icone-texto">

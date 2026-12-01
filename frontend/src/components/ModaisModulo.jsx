@@ -1,4 +1,4 @@
-import { TbArchive, TbCheck, TbX } from "react-icons/tb";
+import { TbArchive, TbTrash } from "react-icons/tb";
 import { MdSave } from "react-icons/md";
 import Botao from "./Botao.jsx";
 import Modal from "./Modal.jsx";
@@ -41,12 +41,12 @@ export default function ModaisModulo({
           titulo="Excluir módulo"
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={onFecharExclusao} variante={exclusaoBloqueada ? "secundario" : "perigo"}>
-                <TbX aria-hidden="true" size={15} /> {exclusaoBloqueada ? "Fechar" : "Cancelar"}
+              <Botao disabled={salvando} onClick={onFecharExclusao} variante="fantasma">
+                {exclusaoBloqueada ? "Fechar" : "Cancelar"}
               </Botao>
               {exclusaoBloqueada ? null : (
-                <Botao disabled={salvando} onClick={onConfirmarExclusao} variante="sucesso">
-                  <TbCheck aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
+                <Botao disabled={salvando} onClick={onConfirmarExclusao} variante="perigo">
+                  <TbTrash aria-hidden="true" size={15} /> {salvando ? "Excluindo..." : "Confirmar exclusão"}
                 </Botao>
               )}
             </footer>
@@ -74,8 +74,8 @@ export default function ModaisModulo({
           titulo={moduloEmEdicaoId ? "Editar módulo" : "Novo módulo"}
           rodape={
             <footer className="modal-rodape">
-              <Botao disabled={salvando} onClick={onFecharFormulario} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao disabled={salvando} onClick={onFecharFormulario} type="button" variante="fantasma">
+                Cancelar
               </Botao>
               <Botao disabled={salvando} form="form-modulo" type="submit" variante="primario">
                 <MdSave aria-hidden="true" size={17} /> {salvando ? "Salvando..." : "Salvar"}

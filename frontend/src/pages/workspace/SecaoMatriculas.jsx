@@ -156,10 +156,10 @@ export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCan
               ) : null}
               {temPagamentoPendente && confirmandoDesistencia ? (
                 <>
-                  <Botao disabled={processando} onClick={() => setConfirmandoDesistencia(false)} tamanho="pequeno" variante="perigo">
+                  <Botao disabled={processando} onClick={() => setConfirmandoDesistencia(false)} tamanho="pequeno" variante="fantasma">
                     Não
                   </Botao>
-                  <Botao disabled={processando} onClick={confirmarDesistencia} tamanho="pequeno" variante="sucesso">
+                  <Botao disabled={processando} onClick={confirmarDesistencia} tamanho="pequeno" variante="perigo">
                     {processando ? "Desistindo..." : "Sim, desistir"}
                   </Botao>
                 </>

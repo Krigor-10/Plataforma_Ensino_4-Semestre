@@ -970,10 +970,10 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
           titulo="Antes de começar"
           rodape={
             <footer className="modal-rodape">
-              <Botao onClick={() => setAvaliacaoParaConfirmar(null)} type="button" variante="perigo">
-                <TbX aria-hidden="true" size={15} /> Cancelar
+              <Botao onClick={() => setAvaliacaoParaConfirmar(null)} type="button" variante="fantasma">
+                Cancelar
               </Botao>
-              <Botao onClick={() => abrirExecucaoAvaliacao(avaliacaoParaConfirmar)} type="button" variante="sucesso">
+              <Botao onClick={() => abrirExecucaoAvaliacao(avaliacaoParaConfirmar)} type="button" variante="primario">
                 <TbPlayerPlay aria-hidden="true" size={15} /> Iniciar
               </Botao>
             </footer>
@@ -1060,7 +1060,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                   className="linha-icone-texto"
                   style={{ marginRight: "auto" }}
                   type="button"
-                  variante="fantasma"
+                  variante="primario"
                 >
                   <TbArrowLeft aria-hidden="true" size={16} /> Voltar às avaliações
                 </Botao>
@@ -1337,7 +1337,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                     className="linha-icone-texto"
                     onClick={() => setConfirmandoSaida(false)}
                     type="button"
-                    variante="sucesso"
+                    variante="primario"
                   >
                     <TbPlayerPlay aria-hidden="true" size={15} /> Continuar {nomeAtividade}
                   </Botao>
