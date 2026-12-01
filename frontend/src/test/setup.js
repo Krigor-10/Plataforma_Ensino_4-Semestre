@@ -10,3 +10,16 @@ if (typeof globalThis.ResizeObserver === "undefined") {
     disconnect() {}
   };
 }
+
+// jsdom tambem nao implementa IntersectionObserver - usado pelo whileInView do
+// framer-motion (secoes da Home publica que aparecem ao rolar). Stub minimo.
+if (typeof globalThis.IntersectionObserver === "undefined") {
+  globalThis.IntersectionObserver = class IntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  };
+}

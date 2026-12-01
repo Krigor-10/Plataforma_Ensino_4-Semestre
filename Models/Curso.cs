@@ -70,6 +70,17 @@ public class Curso
     public DateTime? RetiradoDaVendaEm { get; private set; }
 
     /// <summary>
+    /// Destaque na Home publica (docs/home-publica, decisoes de 11/11 e
+    /// 01/12): o Admin marca quantos quiser; a Home mostra os destacados mais
+    /// recentes primeiro (DestaqueEm) e completa com os publicados mais novos
+    /// ate 6. So muda pela rota propria (PUT /Cursos/{id}/destaque), nunca
+    /// pela edicao do curso.
+    /// </summary>
+    public bool EmDestaque { get; private set; }
+
+    public DateTime? DestaqueEm { get; private set; }
+
+    /// <summary>
     /// Situacao unica do curso (ver <see cref="SituacaoCurso.Calcular"/>):
     /// abas do Admin, selos e tela Inscricoes leem daqui. Nao persistida.
     /// </summary>
@@ -219,6 +230,12 @@ public class Curso
     public bool DisponivelParaNovosAlunos => ModeloCurso == ModeloCurso.Acompanhado
         ? !EncerradoEm.HasValue
         : PublicadoParaVendaEm.HasValue;
+
+    public void DefinirDestaque(bool emDestaque, DateTime? momento = null)
+    {
+        EmDestaque = emDestaque;
+        DestaqueEm = emDestaque ? momento ?? DateTime.UtcNow : null;
+    }
 
     public void PublicarParaVenda(DateTime? momento = null)
     {

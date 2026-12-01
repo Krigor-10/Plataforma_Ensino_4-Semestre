@@ -43,17 +43,9 @@ export default function GlobalHeader({ hasSession, isDemoMode, onNavigate }) {
 
         <nav className="cabecalho-publico__nav" aria-label="Navegação principal">
           {PUBLIC_NAV_LINKS.map((item) => (
-            <motion.a
-              className="cabecalho-publico__link"
-              href={item.href}
-              key={item.href}
-              data-tooltip={item.label}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              transition={MOLA}
-            >
+            <NavMotionLink data-tooltip={item.label} key={item.href} onNavigate={onNavigate} to={item.href}>
               <MdMenuBook size={18} aria-hidden="true" /> <span className="nav-texto">{item.label}</span>
-            </motion.a>
+            </NavMotionLink>
           ))}
           <span className="topbar__separador" aria-hidden="true" />
 

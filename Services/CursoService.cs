@@ -832,6 +832,17 @@ public class CursoService : ICursoService
         await _cursoRepository.SalvarAlteracoesAsync();
     }
 
+    public async Task<Curso> DefinirDestaqueAsync(int cursoId, bool emDestaque)
+    {
+        var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
+            ?? throw new KeyNotFoundException("Curso não encontrado.");
+
+        curso.DefinirDestaque(emDestaque);
+        _cursoRepository.Atualizar(curso);
+        await _cursoRepository.SalvarAlteracoesAsync();
+        return curso;
+    }
+
     public async Task DespublicarDaVendaAsync(int cursoId)
     {
         var curso = await _cursoRepository.ObterPorIdAsync(cursoId)

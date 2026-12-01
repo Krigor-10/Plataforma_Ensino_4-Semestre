@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { TbAlertTriangle, TbPlus, TbSearch, TbTag, TbX } from "react-icons/tb";
+import { TbAlertTriangle, TbPlus, TbSearch, TbStarFilled, TbTag, TbX } from "react-icons/tb";
 import { MdSave } from "react-icons/md";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import Botao from "../../components/Botao.jsx";
@@ -1054,6 +1054,13 @@ export function SecaoCursos({
                       <p className="catalogo-card__data">
                         {ROTULO_MODELO_CURSO[Number(curso.modeloCurso)] || "—"}
                         {origemConversao ? ` · ${origemConversao}` : ""}
+                        {/* Destaque na Home publica (docs/home-publica). */}
+                        {curso.emDestaque ? (
+                          <span className="selo-destaque-home">
+                            {" · "}
+                            <TbStarFilled aria-hidden="true" size={12} /> Destaque
+                          </span>
+                        ) : null}
                       </p>
                     ) : null}
                     <p className="catalogo-card__data">

@@ -12327,3 +12327,13 @@
 .aviso-curso-devolvido__motivo strong {
   color: var(--cor-texto-forte);
 }
+
+/* Destaque na Home publica no card da grade do Admin (docs/home-publica). */
+.selo-destaque-home {
+  color: var(--cor-aviso);
+  font-weight: 700;
+}
+
+.selo-destaque-home svg {
+  vertical-align: -1px;
+}

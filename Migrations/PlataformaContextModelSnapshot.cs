@@ -534,6 +534,12 @@ namespace Sistema_Academico_Integrado.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTime?>("DestaqueEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("EmDestaque")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime?>("EncerradoEm")
                         .HasColumnType("datetime2");
 

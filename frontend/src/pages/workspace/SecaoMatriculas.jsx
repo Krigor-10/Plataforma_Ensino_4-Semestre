@@ -32,30 +32,15 @@ import { ApiError, apiRequest } from "../../lib/api.js";
 import { clampPercent, formatDate, formatDayMonth, formatGrade, formatMoney } from "../../lib/format.js";
 import { rotuloSituacaoCurso } from "../../lib/situacaoCurso.js";
 import { isCursoVisivelNoCatalogoPublico } from "../../data/appConfig.js";
+import { TIPOS_CATALOGO, tipoNoCatalogo } from "../../lib/catalogoPublico.js";
 import { getCourseCover } from "../../data/courseCovers.js";
 import { resolverImagemCurso } from "../../lib/courseImage.js";
 
 const PAGAMENTO_PENDENTE = 1;
 const MODELO_ACOMPANHADO = 3;
 
-/* Filtro por tipo no Catalogo do aluno (pendencia 5 de 28/11). Decisao do
-   usuario (30/11): "Com acompanhamento" e um tipo a parte, independente do
-   preco - o Acompanhado so aparece no chip dele (mesmo o de R$ 0), e Gratis/
-   Pagos ficam so com os cursos sem acompanhamento. */
-const TIPOS_CATALOGO = [
-  { id: "todos", rotulo: "Todos", vazio: "Nenhum curso encontrado." },
-  { id: "gratis", rotulo: "Grátis", vazio: "Nenhum curso grátis encontrado." },
-  { id: "pagos", rotulo: "Pagos", vazio: "Nenhum curso pago encontrado." },
-  { id: "acompanhado", rotulo: "Com acompanhamento", vazio: "Nenhum curso com acompanhamento encontrado." }
-];
-
-function tipoNoCatalogo(curso) {
-  if (Number(curso.modeloCurso) === MODELO_ACOMPANHADO) {
-    return "acompanhado";
-  }
-
-  return curso.ehGratuito ? "gratis" : "pagos";
-}
+// Filtro por tipo no Catalogo do aluno (pendencia 5 de 28/11): regra em
+// lib/catalogoPublico.js, a mesma da Home publica e da pagina /cursos.
 
 export function SecaoMatriculas({ cursos, ehAluno, linhasMatriculas, onNavigate, onRefresh, onSessionExpired, usuario }) {
   if (ehAluno) {

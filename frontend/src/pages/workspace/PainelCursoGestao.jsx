@@ -17,6 +17,8 @@ import {
   TbLockOpen,
   TbMessageStar,
   TbPencil,
+  TbStar,
+  TbStarFilled,
   TbTag,
   TbTrophy,
   TbUserCheck,
@@ -123,6 +125,11 @@ export default function PainelCursoGestao({
   // 26/11): "publicar" ou "despublicar" aguardando confirmacao.
   const [confirmacaoCatalogo, setConfirmacaoCatalogo] = useState(null);
   const [processandoCatalogo, setProcessandoCatalogo] = useState(false);
+  // Destaque na Home publica (docs/home-publica): so o Admin. O valor local
+  // muda na hora; o curso recarrega em seguida (onRefresh).
+  const [destaqueLocal, setDestaqueLocal] = useState(null);
+  const [processandoDestaque, setProcessandoDestaque] = useState(false);
+  const emDestaque = destaqueLocal ?? Boolean(curso.emDestaque);
   const [motivoDevolucao, setMotivoDevolucao] = useState("");
   // Auditoria de 01/12 (item 6): motivo opcional ao reabrir curso encerrado.
   const [motivoReabertura, setMotivoReabertura] = useState("");
@@ -421,6 +428,25 @@ export default function PainelCursoGestao({
     }
   }
 
+  async function alternarDestaque() {
+    const proximo = !emDestaque;
+    setProcessandoDestaque(true);
+    try {
+      await apiRequest(`/Cursos/${curso.id}/destaque`, { method: "PUT", body: JSON.stringify({ emDestaque: proximo }) });
+      setDestaqueLocal(proximo);
+      mostrarToast(proximo ? "Curso destacado na Home." : "Destaque removido.", "sucesso");
+      onRefresh?.();
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        onSessionExpired?.();
+        return;
+      }
+      mostrarToast(err.message || "Não foi possível alterar o destaque agora.", "erro");
+    } finally {
+      setProcessandoDestaque(false);
+    }
+  }
+
   function fecharConfirmacaoDevolver() {
     if (processandoConfirmacaoCiclo) {
       return;
@@ -610,6 +636,23 @@ export default function PainelCursoGestao({
             disabled: salvandoCurso || pacoteTravadoNaVenda,
             onClick: () => setConfirmandoReabrir(true),
             title: pacoteTravadoNaVenda ? "Peça ao Admin para tirar o curso da venda/do catálogo antes de reabrir." : undefined
+          }
+        }
+      : null,
+    ehAdmin
+      ? {
+          chave: "destaque",
+          conteudo: (
+            <>
+              {emDestaque ? <TbStarFilled aria-hidden="true" size={16} /> : <TbStar aria-hidden="true" size={16} />}{" "}
+              {emDestaque ? "Em destaque na Home" : "Destacar na Home"}
+            </>
+          ),
+          props: {
+            "aria-pressed": emDestaque,
+            disabled: processandoDestaque,
+            onClick: alternarDestaque,
+            title: "A Home mostra primeiro os cursos destacados mais recentemente."
           }
         }
       : null

@@ -1960,4 +1960,48 @@ public class CursoServiceTests
         Assert.Equal("Devolucao", situacao.Aviso);
         Assert.Equal("Coordenador", situacao.AvisoPerfilAutor);
     }
+
+    // ---- Home publica: destaque do curso pelo Admin ----
+
+    [Fact]
+    public async Task DefinirDestaqueAsync_MarcaComDataEDesmarcaLimpando()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, ModeloCurso.Gratuito);
+
+        var marcado = await service.DefinirDestaqueAsync(curso.Id, true);
+        Assert.True(marcado.EmDestaque);
+        Assert.NotNull(marcado.DestaqueEm);
+
+        var desmarcado = await service.DefinirDestaqueAsync(curso.Id, false);
+        Assert.False(desmarcado.EmDestaque);
+        Assert.Null(desmarcado.DestaqueEm);
+    }
+
+    [Fact]
+    public async Task DefinirDestaqueAsync_CursoInexistente_LancaKeyNotFound()
+    {
+        var context = TestContextFactory.Criar();
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => CriarService(context).DefinirDestaqueAsync(999, true));
+    }
+
+    [Fact]
+    public async Task AtualizarCursoAsync_NaoMexeNoDestaque()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var curso = CriarCurso(context, ModeloCurso.Gratuito);
+        await service.DefinirDestaqueAsync(curso.Id, true);
+
+        var atualizado = await service.AtualizarCursoAsync(curso.Id, new AtualizarCursoDto
+        {
+            Titulo = "Novo titulo",
+            Preco = 0,
+            ModeloCurso = ModeloCurso.Gratuito
+        });
+
+        Assert.True(atualizado.EmDestaque);
+        Assert.NotNull(atualizado.DestaqueEm);
+    }
 }

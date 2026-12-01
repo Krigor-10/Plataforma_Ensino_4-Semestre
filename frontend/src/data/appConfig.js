@@ -21,44 +21,31 @@ export const APP_SECTIONS = [
   { key: "certificados", label: "Certificados", roles: ["Aluno"], showInSidebar: false }
 ];
 
+// Diferenciais da Home publica (docs/home-publica, decisao de 11/11). `icone`
+// e a chave do icone em PublicHome.jsx.
 export const PUBLIC_PILLARS = [
   {
-    title: "Cursos orientados a projeto",
-    text: "Trilhas práticas com conteúdos e progresso por turma."
+    icone: "ia",
+    title: "Quizzes com IA",
+    text: "Pratique cada módulo com questões geradas com apoio de IA."
   },
   {
-    title: "Inscrição acompanhada",
-    text: "Solicitação online com status visível no painel."
+    icone: "certificado",
+    title: "Certificado verificável",
+    text: "Conclua o curso e receba um certificado com código de verificação."
   },
   {
-    title: "Sala digital por perfil",
-    text: "Aluno, professor e coordenação com acessos próprios."
+    icone: "progresso",
+    title: "Progresso e XP",
+    text: "Acompanhe seu avanço e ganhe XP a cada etapa concluída."
   }
 ];
 
+// "Cursos" do cabecalho publico leva ao catalogo completo (/cursos). Os
+// cursos ficticios de exemplo (CURATED_COURSES) sairam: com botao de comprar,
+// levavam a um cadastro de curso que nao existe.
 export const PUBLIC_NAV_LINKS = [
-  { href: "#cursos", label: "Cursos" }
-];
-
-export const CURATED_COURSES = [
-  {
-    id: "programacao",
-    titulo: "Programação Aplicada",
-    descricao: "Projetos guiados, fundamentos sólidos e prática com problemas reais.",
-    preco: 189.9
-  },
-  {
-    id: "dados",
-    titulo: "Banco de Dados",
-    descricao: "Modelagem, SQL e estruturação de consultas para produtos de verdade.",
-    preco: 169.9
-  },
-  {
-    id: "analytics",
-    titulo: "Análise de Dados",
-    descricao: "Indicadores, leitura de cenários e decisão apoiada por evidências.",
-    preco: 209.9
-  }
+  { href: "/cursos", label: "Cursos" }
 ];
 
 export const SIGNUP_INITIAL_STATE = {

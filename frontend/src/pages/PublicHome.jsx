@@ -1,57 +1,78 @@
-import { useEffect, useState } from "react";
-import { TbArrowRight, TbChevronDown, TbCreditCard, TbX } from "react-icons/tb";
-import { MdPersonAdd } from "react-icons/md";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { TbArrowRight, TbCertificate, TbChartBar, TbSparkles } from "react-icons/tb";
 import GlobalHeader from "../components/GlobalHeader.jsx";
 import Botao from "../components/Botao.jsx";
-import CartaoCursoPublico from "../components/CartaoCursoPublico.jsx";
-import Modal from "../components/Modal.jsx";
+import CarrosselDestaques from "../components/CarrosselDestaques.jsx";
+import ModalCursoPublico from "../components/ModalCursoPublico.jsx";
 import { InlineMessage } from "../components/Primitives.jsx";
-import { CURATED_COURSES, PUBLIC_PILLARS, isCursoVisivelNoCatalogoPublico } from "../data/appConfig.js";
-import { formatMoney } from "../lib/format.js";
+import RodapePublico from "../components/RodapePublico.jsx";
+import { PUBLIC_PILLARS, isCursoVisivelNoCatalogoPublico } from "../data/appConfig.js";
 import homeBannerImage from "../assets/home-publica-banner.jpg";
 import { apiRequest } from "../lib/api.js";
+import { TIPOS_CATALOGO, contarPorTipo, selecionarDestaques } from "../lib/catalogoPublico.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 
+const ICONE_PILAR = { ia: TbSparkles, certificado: TbCertificate, progresso: TbChartBar };
+
+/* Home publica (docs/home-publica, decisoes de 11/11 e 01/12): vitrine curta
+   focada em ver e comprar cursos. Topo mais baixo; logo abaixo, os cursos em
+   destaque (destacados pelo Admin + publicados mais novos, ate 6) num
+   carrossel com filtro por tipo; "Ver catalogo completo" leva para /cursos;
+   diferenciais; rodape. Sem cursos ficticios enquanto carrega (cartoes em
+   esqueleto). Secoes aparecem ao rolar e os cards reagem ao mouse; com
+   "reduzir movimento" no sistema, sem animacao. */
 export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
   useDocumentTitle("CodeRyse Academy | Cursos digitais");
+  const reduzirMovimento = useReducedMotion();
 
-  const [courses, setCourses] = useState(() => filterPublicCourses(CURATED_COURSES));
+  const [cursos, setCursos] = useState([]);
   const [status, setStatus] = useState("loading");
-  const [error, setError] = useState("");
+  const [erro, setErro] = useState("");
+  const [tipo, setTipo] = useState("todos");
   const [cursoModal, setCursoModal] = useState(null);
 
   useEffect(() => {
-    let ignore = false;
+    let ignorar = false;
 
-    async function loadCourses() {
-      try {
-        const response = await apiRequest("/Cursos");
-        if (ignore) {
-          return;
-        }
-
-        const publicCourses = filterPublicCourses(response);
-        if (publicCourses.length > 0) {
-          setCourses(publicCourses);
-        }
-
+    apiRequest("/Cursos")
+      .then((resposta) => {
+        if (ignorar) return;
+        setCursos(Array.isArray(resposta) ? resposta : []);
         setStatus("ready");
-      } catch (err) {
-        if (ignore) {
-          return;
-        }
-
-        setError(err.message || "Não foi possível carregar o catálogo agora.");
+      })
+      .catch((err) => {
+        if (ignorar) return;
+        setErro(err.message || "Não foi possível carregar os cursos agora.");
         setStatus("ready");
-      }
-    }
-
-    loadCourses();
+      });
 
     return () => {
-      ignore = true;
+      ignorar = true;
     };
   }, []);
+
+  const visiveis = useMemo(() => cursos.filter(isCursoVisivelNoCatalogoPublico), [cursos]);
+  const contagem = useMemo(() => contarPorTipo(visiveis), [visiveis]);
+  const destaques = useMemo(() => selecionarDestaques(cursos, tipo), [cursos, tipo]);
+
+  const aparecerAoRolar = reduzirMovimento
+    ? {}
+    : {
+        initial: { opacity: 0, y: 24 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+        transition: { duration: 0.45, ease: "easeOut" }
+      };
+
+  function comprar(curso) {
+    setCursoModal(null);
+    onNavigate(`/cadastro/${curso.id}`);
+  }
+
+  function irParaDestaques() {
+    document.getElementById("cursos")?.scrollIntoView({ behavior: reduzirMovimento ? "auto" : "smooth", block: "start" });
+  }
 
   return (
     <>
@@ -62,169 +83,101 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
       <GlobalHeader hasSession={hasSession} isDemoMode={isDemoMode} onNavigate={onNavigate} />
 
       <main id="conteudo-principal">
-        <section className="secao-hero" aria-labelledby="titulo-hero">
+        <section className="secao-hero secao-hero--compacta" aria-labelledby="titulo-hero">
           <img className="secao-hero__banner" src={homeBannerImage} alt="" aria-hidden="true" />
 
-          <div className="secao-hero__conteudo">
-            <p className="secao-hero__tag">Cursos digitais com acompanhamento acadêmico</p>
-            <h1 className="secao-hero__titulo" id="titulo-hero">
-              CodeRyse
-              <br />
-              <span className="secao-hero__titulo--destaque">Academy</span>
+          <motion.div className="secao-hero__conteudo" {...aparecerAoRolar}>
+            <p className="secao-hero__tag">Cursos digitais com acompanhamento</p>
+            <h1 className="secao-hero__titulo secao-hero__titulo--compacto" id="titulo-hero">
+              Aprenda tecnologia com trilhas práticas
             </h1>
-            <p className="secao-hero__descricao">
-              Escolha uma trilha, comece ou compre seu curso e acompanhe tudo em um painel acadêmico integrado.
-            </p>
+            <p className="secao-hero__descricao">Comece grátis ou compre seu curso e acompanhe tudo no painel.</p>
 
             {isDemoMode ? (
-              <InlineMessage tone="info">
-                Modo apresentação ativo: a experiência roda localmente para demonstração.
-              </InlineMessage>
+              <InlineMessage tone="info">Modo apresentação ativo: a experiência roda localmente para demonstração.</InlineMessage>
             ) : null}
 
             <div className="secao-hero__acoes">
-              <Botao
-                variante="sucesso"
-                tamanho="grande"
-                onClick={() => onNavigate("/cadastro")}
-                className="linha-icone-texto"
-                style={{ gap: "0.5rem" }}
-              >
-                <TbArrowRight size={18} aria-hidden="true" /> Começar agora
+              <Botao className="linha-icone-texto" onClick={irParaDestaques} style={{ gap: "0.5rem" }} tamanho="grande" variante="sucesso">
+                <TbArrowRight size={18} aria-hidden="true" /> Ver cursos em destaque
               </Botao>
-              <a href="#cursos" className="botao botao--fantasma botao--grande linha-icone-texto">
-                Ver cursos <TbChevronDown size={18} aria-hidden="true" />
-              </a>
             </div>
-          </div>
+          </motion.div>
         </section>
 
-        <section className="secao-pilares" id="sobre" aria-labelledby="titulo-pilares">
-          <div className="secao-pilares__inner">
-            <h2 className="visualmente-oculto" id="titulo-pilares">Diferenciais da plataforma</h2>
-            <ul className="grade-pilares grade-pilares--publica" role="list">
-              {PUBLIC_PILLARS.map((pilar) => (
-                <li key={pilar.title} className="cartao-pilar">
-                  <h3 className="cartao-pilar__titulo">{pilar.title}</h3>
-                  <p className="cartao-pilar__descricao">{pilar.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="secao-cursos" id="cursos" aria-labelledby="titulo-cursos">
+        <motion.section className="secao-cursos secao-cursos--destaques" id="cursos" aria-labelledby="titulo-cursos" {...aparecerAoRolar}>
           <div className="secao-cursos__inner">
             <header className="secao-cabecalho">
               <div>
-                <p className="secao-cabecalho__etiqueta">Catálogo de cursos ativos</p>
+                <p className="secao-cabecalho__etiqueta">Vitrine</p>
                 <h2 className="secao-cabecalho__titulo" id="titulo-cursos">
-                  Escolha uma trilha e comece agora
+                  Cursos em destaque
                 </h2>
               </div>
-              <p className="secao-cabecalho__subtitulo">
-                {status === "loading"
-                  ? "Lendo os cursos publicados..."
-                  : `${courses.length} ${courses.length === 1 ? "curso disponível" : "cursos disponíveis"}.`}
-              </p>
+              <p className="secao-cabecalho__subtitulo">Escolhidos pela equipe CodeRyse.</p>
             </header>
 
-            {error ? <InlineMessage tone="error">{error}</InlineMessage> : null}
-
-            <ul className="grade-cursos" role="list" aria-label="Cursos disponíveis">
-              {courses.map((curso) => (
-                <li key={curso.id}>
-                  <CartaoCursoPublico
-                    curso={curso}
-                    onAbrirDetalhe={setCursoModal}
-                    onComprar={(cursoEscolhido) => onNavigate(`/cadastro/${cursoEscolhido.id}`)}
-                  />
-                </li>
+            <div aria-label="Filtrar por tipo de curso" className="abas-matriculas filtro-vitrine" role="group">
+              {TIPOS_CATALOGO.map((item) => (
+                <button
+                  aria-pressed={tipo === item.id}
+                  className={`abas-matriculas__aba${tipo === item.id ? " abas-matriculas__aba--ativa" : ""}`}
+                  key={item.id}
+                  onClick={() => setTipo(item.id)}
+                  type="button"
+                >
+                  {item.rotulo} <span className="abas-matriculas__contagem">{Math.min(contagem[item.id], 6)}</span>
+                </button>
               ))}
+            </div>
+
+            {erro ? <InlineMessage tone="error">{erro}</InlineMessage> : null}
+
+            {status === "loading" ? (
+              <ul aria-label="Carregando cursos em destaque" className="grade-cursos carrossel-destaques__grade" role="list">
+                {[1, 2, 3].map((indice) => (
+                  <li key={indice}>
+                    <div aria-hidden="true" className="cartao-curso cartao-curso--esqueleto" />
+                  </li>
+                ))}
+              </ul>
+            ) : destaques.length > 0 ? (
+              <CarrosselDestaques cursos={destaques} onAbrirDetalhe={setCursoModal} onComprar={comprar} />
+            ) : !erro ? (
+              <p className="texto-vazio">{TIPOS_CATALOGO.find((item) => item.id === tipo).vazio}</p>
+            ) : null}
+
+            <div className="secao-cursos__acao-catalogo">
+              <Botao onClick={() => onNavigate("/cursos")} tamanho="grande" variante="fantasma">
+                Ver catálogo completo <TbArrowRight aria-hidden="true" size={18} />
+              </Botao>
+            </div>
+          </div>
+        </motion.section>
+
+        <motion.section className="secao-pilares" id="sobre" aria-labelledby="titulo-pilares" {...aparecerAoRolar}>
+          <div className="secao-pilares__inner">
+            <h2 className="visualmente-oculto" id="titulo-pilares">Diferenciais da plataforma</h2>
+            <ul className="grade-pilares grade-pilares--publica" role="list">
+              {PUBLIC_PILLARS.map((pilar) => {
+                const Icone = ICONE_PILAR[pilar.icone] || TbSparkles;
+                return (
+                  <li key={pilar.title} className="cartao-pilar">
+                    <h3 className="cartao-pilar__titulo linha-icone-texto">
+                      <Icone aria-hidden="true" className="cartao-pilar__icone" size={20} /> {pilar.title}
+                    </h3>
+                    <p className="cartao-pilar__descricao">{pilar.text}</p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
-        </section>
+        </motion.section>
       </main>
 
-      {cursoModal ? (
-        <Modal
-          titulo={cursoModal.titulo}
-          onFechar={() => setCursoModal(null)}
-          rodape={
-            <footer className="modal-rodape">
-              <Botao variante="perigo" onClick={() => setCursoModal(null)} className="linha-icone-texto" style={{ marginRight: "auto" }}>
-                <TbX size={15} aria-hidden="true" /> Fechar
-              </Botao>
-              <Botao variante="primario" onClick={() => { setCursoModal(null); onNavigate(`/cadastro/${cursoModal.id}`); }} className="linha-icone-texto">
-                {cursoModal.ehGratuito ? (
-                  <>
-                    <MdPersonAdd size={18} aria-hidden="true" /> Começar grátis
-                  </>
-                ) : (
-                  <>
-                    <TbCreditCard size={18} aria-hidden="true" /> Comprar · {formatMoney(cursoModal.preco)}
-                  </>
-                )}
-              </Botao>
-            </footer>
-          }
-        >
-          <dl className="lista-detalhes">
-            <div className="lista-detalhes__item">
-              <dt>Investimento</dt>
-              <dd>{cursoModal.ehGratuito ? "Grátis" : formatMoney(cursoModal.preco)}</dd>
-            </div>
-            <div className="lista-detalhes__item">
-              <dt>Descrição</dt>
-              <dd>{cursoModal.descricao}</dd>
-            </div>
-          </dl>
-        </Modal>
-      ) : null}
+      <ModalCursoPublico curso={cursoModal} onComprar={comprar} onFechar={() => setCursoModal(null)} />
 
-      <footer className="rodape-publico" role="contentinfo">
-        <div className="rodape-publico__inner">
-          <div className="rodape-publico__marca-bloco">
-            <p className="rodape-publico__marca">CodeRyse Academy</p>
-            <p className="rodape-publico__direitos">
-              Cursos digitais e gestao acadêmica em uma única plataforma.
-            </p>
-          </div>
-
-          <nav className="rodape-publico__nav" aria-label="Links do rodape">
-            <p className="rodape-publico__nav-titulo">Plataforma</p>
-            <ul className="rodape-publico__nav-lista">
-              <li>
-                <a className="rodape-publico__nav-link" href="#cursos">Cursos</a>
-              </li>
-              <li>
-                <button className="rodape-publico__nav-link" onClick={() => onNavigate("/login")} type="button">
-                  Entrar
-                </button>
-              </li>
-              <li>
-                <button className="rodape-publico__nav-link" onClick={() => onNavigate("/cadastro")} type="button">
-                  Criar conta
-                </button>
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <div className="rodape-publico__barra-inferior">
-          <p className="rodape-publico__copyright">
-            © {new Date().getFullYear()} CodeRyse Academy. Todos os direitos reservados.
-          </p>
-        </div>
-      </footer>
+      <RodapePublico onNavigate={onNavigate} />
     </>
   );
-}
-
-function filterPublicCourses(courses) {
-  if (!Array.isArray(courses)) {
-    return [];
-  }
-
-  return courses.filter(isCursoVisivelNoCatalogoPublico);
 }

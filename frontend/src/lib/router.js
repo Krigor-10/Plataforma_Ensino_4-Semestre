@@ -8,6 +8,11 @@ export function readRoute(pathname = window.location.pathname) {
     return { kind: "home" };
   }
 
+  // Catalogo completo do visitante (docs/home-publica).
+  if (normalized === "/cursos") {
+    return { kind: "catalogo" };
+  }
+
   if (segments[0] === "login") {
     return { kind: "login" };
   }

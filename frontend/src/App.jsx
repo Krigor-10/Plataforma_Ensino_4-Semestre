@@ -10,6 +10,7 @@ import LoginScreen from "./pages/LoginScreen.jsx";
 import RedefinirSenhaScreen from "./pages/RedefinirSenhaScreen.jsx";
 import NotFoundScreen from "./pages/NotFoundScreen.jsx";
 import PublicHome from "./pages/PublicHome.jsx";
+import CatalogoPublico from "./pages/CatalogoPublico.jsx";
 import VerificarCertificadoScreen from "./pages/VerificarCertificadoScreen.jsx";
 import WorkspaceScreen from "./pages/WorkspaceScreen.jsx";
 import { disableDemoMode, isDemoModeLocked, readDemoMode } from "./lib/demoMode.js";
@@ -137,7 +138,7 @@ export default function App() {
   const mostrarAssistente = !isDemoMode && route.kind === "app" && session.user?.tipoUsuario === "Aluno";
   // Assistente do visitante (sem login; pendencia 14 de 30/11): Home, Entrar
   // e Cadastro. Ele mesmo pergunta ao servidor se o Admin deixou ligado.
-  const mostrarAssistenteVisitante = !isDemoMode && !session.user && ["home", "login", "cadastro"].includes(route.kind);
+  const mostrarAssistenteVisitante = !isDemoMode && !session.user && ["home", "catalogo", "login", "cadastro"].includes(route.kind);
   const contextoAssistente = mostrarAssistente
     ? {
         tela: route.section || "dashboard",
@@ -191,6 +192,8 @@ export default function App() {
     );
   } else if (route.kind === "chamado") {
     content = <RouteGate title="Abrindo chamado" text="Levando você até o chamado de suporte." />;
+  } else if (route.kind === "catalogo") {
+    content = <CatalogoPublico hasSession={Boolean(session.user)} isDemoMode={isDemoMode} onNavigate={handleNavigate} />;
   } else if (route.kind === "notfound") {
     content = <NotFoundScreen onNavigate={handleNavigate} />;
   } else {

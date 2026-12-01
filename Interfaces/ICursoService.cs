@@ -26,5 +26,8 @@ public interface ICursoService
     Task<Curso> DefinirImagemAsync(int cursoId, string imagemUrl);
     Task<Curso> DefinirPacoteAsync(int cursoId, AtualizarPacoteCursoDto dto);
     Task PublicarParaVendaAsync(int cursoId);
+
+    /// <summary>Home publica: o Admin destaca ou tira o destaque (sem limite de quantidade).</summary>
+    Task<Curso> DefinirDestaqueAsync(int cursoId, bool emDestaque);
     Task DespublicarDaVendaAsync(int cursoId);
 }

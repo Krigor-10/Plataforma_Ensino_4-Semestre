@@ -5,6 +5,10 @@ const METADADOS_POR_ROTA = {
     titulo: `${TITULO_BASE} | Cursos digitais`,
     descricao: "CodeRyse Academy: cursos digitais, solicitação de inscrição e painel acadêmico em uma única plataforma."
   },
+  catalogo: {
+    titulo: `Cursos | ${TITULO_BASE}`,
+    descricao: "Catálogo de cursos da CodeRyse Academy: cursos grátis, pagos e com acompanhamento."
+  },
   login: {
     titulo: `Entrar | ${TITULO_BASE}`,
     descricao: "Acesse sua conta CodeRyse Academy para continuar seus cursos e acompanhar seu progresso."
