@@ -1054,3 +1054,57 @@ describe("SecaoConteudosAluno - envio de avaliacao alterada durante a resposta",
     expect(rascunho.respostas[QUESTAO.id].alternativaId).toBe(1);
   });
 });
+
+// Auditoria de 01/12 (item 1): abas Em andamento | Encerrados na tela de cursos
+// do aluno. Encerrados = certificado emitido e valido.
+describe("SecaoConteudosAluno - abas Em andamento e Encerrados", () => {
+  beforeEach(() => {
+    apiRequest.mockResolvedValue({});
+    sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  function renderLista() {
+    return render(
+      <ToastProvider>
+        <SecaoConteudosAluno
+          avaliacoes={[]}
+          conteudos={[]}
+          cursos={[
+            { id: 1, titulo: "Curso Andando" },
+            { id: 2, titulo: "Curso Certificado" },
+            { id: 3, titulo: "Curso Revogado" }
+          ]}
+          matriculas={[
+            { id: 11, cursoId: 1, turmaId: 7, status: "Aprovada" },
+            { id: 12, cursoId: 2, turmaId: 7, status: "Aprovada", certificadoEmitidoEm: "2026-11-20T00:00:00Z" },
+            { id: 13, cursoId: 3, turmaId: 7, status: "Aprovada", certificadoEmitidoEm: "2026-11-20T00:00:00Z", certificadoRevogadoEm: "2026-11-25T00:00:00Z" }
+          ]}
+          modulos={[]}
+          onNavigate={vi.fn()}
+          onRefresh={vi.fn()}
+          onSessionExpired={vi.fn()}
+          progressos={{ conteudos: [], modulos: [], cursos: [] }}
+          turmas={[{ id: 7, cursoId: 1, nomeTurma: "Turma A" }]}
+        />
+      </ToastProvider>
+    );
+  }
+
+  test("abre em Em andamento (inclusive revogado) e Encerrados mostra so o certificado valido", async () => {
+    const usuario = userEvent.setup();
+    renderLista();
+
+    expect(screen.getByRole("tab", { name: /Em andamento\s*2/ })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Curso Andando")).toBeInTheDocument();
+    expect(screen.getByText("Curso Revogado")).toBeInTheDocument();
+    expect(screen.queryByText("Curso Certificado")).not.toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("tab", { name: /Encerrados\s*1/ }));
+    expect(screen.getByText("Curso Certificado")).toBeInTheDocument();
+    expect(screen.queryByText("Curso Andando")).not.toBeInTheDocument();
+  });
+});

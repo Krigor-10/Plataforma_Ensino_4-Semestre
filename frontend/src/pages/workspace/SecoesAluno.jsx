@@ -43,7 +43,7 @@ import { obterIconeTipoConteudo } from "../../components/PreviaTrilhaAluno.jsx";
 import { COR_ICONE_QUIZ, corIconeTipoConteudo } from "../../lib/tipoConteudo.js";
 import { ApiError, apiRequest, resolverUrlArquivo } from "../../lib/api.js";
 import { mapById } from "../../lib/dashboard.js";
-import { rotuloModeloDoCurso } from "../../lib/situacaoCurso.js";
+import { abaAlunoDoCurso, rotuloModeloDoCurso } from "../../lib/situacaoCurso.js";
 import {
   clampPercent,
   formatDate,
@@ -1785,6 +1785,12 @@ function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onCom
   );
 }
 
+const CHAVE_ABA_CURSOS_ALUNO = "coderyse:aba-cursos-aluno";
+const ABAS_CURSOS_ALUNO = [
+  { id: "andamento", rotulo: "Em andamento", vazio: "Nenhum curso em andamento." },
+  { id: "encerrados", rotulo: "Encerrados", vazio: "Nenhum curso encerrado ainda. Os cursos com certificado emitido aparecem aqui." }
+];
+
 export function SecaoConteudosAluno({
   avaliacoes = [],
   conteudos,
@@ -1809,6 +1815,15 @@ export function SecaoConteudosAluno({
   const [conteudoProcessando, setConteudoProcessando] = useState(null);
   const [conteudosConcluidosLocais, setConteudosConcluidosLocais] = useState(() => new Set());
   const [itemDestaque, setItemDestaque] = useState(null);
+  // Abas Em andamento | Encerrados (auditoria de 01/12, item 1); a aba fica
+  // guardada na sessao para o "Voltar" de dentro do curso cair nela.
+  const [abaCursosAluno, setAbaCursosAluno] = useState(() => {
+    try {
+      return sessionStorage.getItem(CHAVE_ABA_CURSOS_ALUNO) === "encerrados" ? "encerrados" : "andamento";
+    } catch {
+      return "andamento";
+    }
+  });
   const cursoPorId = useMemo(() => mapById(cursos), [cursos]);
   const turmaPorId = useMemo(() => mapById(turmas), [turmas]);
   const moduloPorId = useMemo(() => mapById(modulos), [modulos]);
@@ -2213,17 +2228,51 @@ export function SecaoConteudosAluno({
           )}
         />
       ) : (
-        <ul aria-label="Cursos ativos" className="catalogo-grade" role="list">
-          {gruposConteudosPorCurso.map((curso) => (
-            <CartaoCursoMatricula
-              compacto
-              curso={curso}
-              key={curso.id}
-              matricula={{ status: "Aprovada", progresso: curso.progresso }}
-              onEntrarNoCurso={onNavigate ? () => abrirCurso(curso.id) : null}
-            />
-          ))}
-        </ul>
+        <>
+          <div className="linha-abas-status">
+            <nav aria-label="Situação dos cursos" className="abas-matriculas" role="tablist">
+              {ABAS_CURSOS_ALUNO.map((item) => (
+                <button
+                  aria-selected={abaCursosAluno === item.id}
+                  className={`abas-matriculas__aba${abaCursosAluno === item.id ? " abas-matriculas__aba--ativa" : ""}`}
+                  key={item.id}
+                  onClick={() => {
+                    setAbaCursosAluno(item.id);
+                    try {
+                      sessionStorage.setItem(CHAVE_ABA_CURSOS_ALUNO, item.id);
+                    } catch {
+                      // sem sessionStorage: a aba so nao fica guardada
+                    }
+                  }}
+                  role="tab"
+                  type="button"
+                >
+                  {item.rotulo}{" "}
+                  <span className="abas-matriculas__contagem">
+                    {gruposConteudosPorCurso.filter((curso) => abaAlunoDoCurso(curso) === item.id).length}
+                  </span>
+                </button>
+              ))}
+            </nav>
+          </div>
+          {gruposConteudosPorCurso.some((curso) => abaAlunoDoCurso(curso) === abaCursosAluno) ? (
+            <ul aria-label="Cursos ativos" className="catalogo-grade" role="list">
+              {gruposConteudosPorCurso
+                .filter((curso) => abaAlunoDoCurso(curso) === abaCursosAluno)
+                .map((curso) => (
+                  <CartaoCursoMatricula
+                    compacto
+                    curso={curso}
+                    key={curso.id}
+                    matricula={{ status: "Aprovada", progresso: curso.progresso }}
+                    onEntrarNoCurso={onNavigate ? () => abrirCurso(curso.id) : null}
+                  />
+                ))}
+            </ul>
+          ) : (
+            <EmptyState message={ABAS_CURSOS_ALUNO.find((item) => item.id === abaCursosAluno).vazio} />
+          )}
+        </>
       )}
 
       {modaisExecucaoAvaliacao}

@@ -12252,3 +12252,78 @@
 .cartao-curso-modulo__kpi-texto strong > .avaliacao-aluno__nota--abaixo {
   color: var(--cor-erro);
 }
+
+/* Auditoria de 01/12 (itens 4 e 6): selo de curso devolvido/reaberto e nota
+   do coordenador nos cards da grade do professor; aviso dentro do curso. */
+.selo-curso-devolvido {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: var(--raio-circular);
+  background: color-mix(in srgb, var(--cor-aviso) 16%, transparent);
+  color: var(--cor-aviso);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nota-coordenador-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 0;
+  color: var(--cor-texto-forte);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nota-coordenador-card svg {
+  color: var(--cor-aviso);
+}
+
+.nota-coordenador-card span {
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.aviso-curso-devolvido {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid color-mix(in srgb, var(--cor-aviso) 40%, transparent);
+  border-radius: var(--raio-md);
+  background: color-mix(in srgb, var(--cor-aviso) 9%, transparent);
+}
+
+.aviso-curso-devolvido__icone {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cor-aviso);
+}
+
+.aviso-curso-devolvido__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.aviso-curso-devolvido__texto > strong {
+  color: var(--cor-aviso);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+.aviso-curso-devolvido__texto > span {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.aviso-curso-devolvido__motivo strong {
+  color: var(--cor-texto-forte);
+}

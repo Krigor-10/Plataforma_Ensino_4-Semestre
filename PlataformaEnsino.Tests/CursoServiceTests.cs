@@ -1841,4 +1841,123 @@ public class CursoServiceTests
         Assert.Equal("Corrigir a aula 2.", feedback.MotivoDevolucao);
         Assert.Null(feedback.Nota);
     }
+
+    // ---- Auditoria de 01/12, item 2: tirar da venda nao reabre o curso ----
+
+    [Fact]
+    public void AceitaEdicao_PacoteAntigoPublicadoSemConclusaoTiradoDaVenda_ContinuaTravado()
+    {
+        // Pago marcado como publicado pela migration de 12/11, sem conclusao.
+        var curso = new Curso { Titulo = "Antigo", ModeloCurso = ModeloCurso.PagoPacote, Preco = 29.9m };
+        curso.PublicarParaVenda();
+        Assert.False(curso.AceitaEdicao());
+
+        curso.DespublicarDaVenda();
+
+        Assert.Equal(SituacaoCurso.ForaDeVenda, curso.Situacao);
+        Assert.False(curso.AceitaEdicao());
+    }
+
+    [Fact]
+    public async Task GarantirCursoAbertoParaEdicaoAsync_ForaDeVenda_RecusaEDizQuemReabre()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var pago = CriarCurso(context, ModeloCurso.PagoPacote);
+        pago.ConcluirPeloProfessor(1);
+        pago.PublicarParaVenda();
+        pago.DespublicarDaVenda();
+        context.SaveChanges();
+
+        var erro = await Assert.ThrowsAsync<InvalidOperationException>(() => service.GarantirCursoAbertoParaEdicaoAsync(pago.Id));
+
+        Assert.Contains("fora de venda", erro.Message);
+        Assert.Contains("Admin", erro.Message);
+    }
+
+    [Fact]
+    public async Task GarantirCursoAbertoParaEdicaoAsync_PagoForaDeVendaDevolvidoPeloAdmin_VoltaAAceitarEdicao()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var pago = CriarCurso(context, ModeloCurso.PagoPacote);
+        pago.ConcluirPeloProfessor(1);
+        pago.PublicarParaVenda();
+        pago.DespublicarDaVenda();
+        context.SaveChanges();
+
+        await service.DevolverPagoAoProfessorComoAdminAsync(pago.Id, "ajustar a aula 3");
+
+        await service.GarantirCursoAbertoParaEdicaoAsync(pago.Id);
+    }
+
+    // ---- Auditoria de 01/12, itens 4 e 6: nota do coordenador e aviso de devolvido/reaberto ----
+
+    [Fact]
+    public async Task DevolverAoProfessorAsync_SemMotivoNemNota_AindaGravaORegistroDaDevolucao()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, _) = await CriarCursoConcluidoAsync(context, service);
+
+        await service.DevolverAoProfessorAsync(curso.Id, coordenador.Id, motivo: null);
+
+        var registro = Assert.Single(context.FeedbacksCurso);
+        Assert.Equal(MomentoFeedbackCurso.Devolucao, registro.Momento);
+        Assert.Null(registro.MotivoDevolucao);
+    }
+
+    [Fact]
+    public async Task ReabrirCursoAsync_ComMotivo_GravaReaberturaNoHistorico()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, _) = await CriarCursoConcluidoAsync(context, service);
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id);
+
+        await service.ReabrirCursoAsync(curso.Id, coordenador.Id, "  Faltou a aula 4.  ");
+
+        var registro = Assert.Single(context.FeedbacksCurso.Where(f => f.Momento == MomentoFeedbackCurso.Reabertura));
+        Assert.Equal("Faltou a aula 4.", registro.MotivoDevolucao);
+        Assert.Equal(coordenador.Id, registro.AutorId);
+    }
+
+    [Fact]
+    public async Task ListarSituacaoParaProfessorAsync_MostraNotaDoEncerramentoEAvisoAteConcluirDeNovo()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service);
+        await service.EncerrarCursoAsync(curso.Id, coordenador.Id, new AvaliacaoCursoCoordenadorDto { Nota = 7.5m });
+        var feedbackService = CriarFeedbackService(context);
+
+        var encerrado = Assert.Single(await feedbackService.ListarSituacaoParaProfessorAsync(professor.Id));
+        Assert.Equal(7.5m, encerrado.NotaEncerramento);
+        Assert.Null(encerrado.Aviso);
+
+        await service.ReabrirCursoAsync(curso.Id, coordenador.Id, "Ajustar a prova.");
+        var reaberto = Assert.Single(await feedbackService.ListarSituacaoParaProfessorAsync(professor.Id));
+        Assert.Equal("Reabertura", reaberto.Aviso);
+        Assert.Equal("Ajustar a prova.", reaberto.AvisoMotivo);
+        Assert.Equal(7.5m, reaberto.NotaEncerramento);
+
+        await service.ConcluirCursoComoProfessorAsync(curso.Id, professor.Id);
+        var concluido = Assert.Single(await feedbackService.ListarSituacaoParaProfessorAsync(professor.Id));
+        Assert.Null(concluido.Aviso);
+    }
+
+    [Fact]
+    public async Task ListarSituacaoParaProfessorAsync_NotaDeDevolucaoNaoContaComoNotaDoEncerramento()
+    {
+        var context = TestContextFactory.Criar();
+        var service = CriarService(context);
+        var (curso, coordenador, professor) = await CriarCursoConcluidoAsync(context, service);
+
+        await service.DevolverAoProfessorAsync(curso.Id, coordenador.Id, "Refazer o modulo 2.", new AvaliacaoCursoCoordenadorDto { Nota = 4m });
+
+        var situacao = Assert.Single(await CriarFeedbackService(context).ListarSituacaoParaProfessorAsync(professor.Id));
+        Assert.Null(situacao.NotaEncerramento);
+        Assert.Equal("Devolucao", situacao.Aviso);
+        Assert.Equal("Coordenador", situacao.AvisoPerfilAutor);
+    }
 }

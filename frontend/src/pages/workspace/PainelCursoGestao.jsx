@@ -124,6 +124,8 @@ export default function PainelCursoGestao({
   const [confirmacaoCatalogo, setConfirmacaoCatalogo] = useState(null);
   const [processandoCatalogo, setProcessandoCatalogo] = useState(false);
   const [motivoDevolucao, setMotivoDevolucao] = useState("");
+  // Auditoria de 01/12 (item 6): motivo opcional ao reabrir curso encerrado.
+  const [motivoReabertura, setMotivoReabertura] = useState("");
   // Item 1 da auditoria de 28/11: avaliacao opcional do coordenador para o
   // professor, no Encerrar e no Devolver (fica escondida ate pedir).
   const [avaliacaoAberta, setAvaliacaoAberta] = useState(false);
@@ -358,9 +360,10 @@ export default function PainelCursoGestao({
 
   async function confirmarReabertura() {
     setProcessandoConfirmacaoCiclo(true);
-    await onReabrirCurso();
+    await onReabrirCurso(motivoReabertura.trim());
     setProcessandoConfirmacaoCiclo(false);
     setConfirmandoReabrir(false);
+    setMotivoReabertura("");
   }
 
   async function confirmarDevolucao() {
@@ -1069,6 +1072,19 @@ export default function PainelCursoGestao({
               : ""}
             {ehAcompanhado ? " Os certificados já emitidos continuam válidos." : ""}
           </p>
+          <div className="campo" style={{ marginTop: "var(--espaco-md)" }}>
+            <label className="campo__rotulo" htmlFor="reabrir-curso-motivo">Motivo (opcional)</label>
+            <textarea
+              className="campo__entrada"
+              disabled={processandoConfirmacaoCiclo}
+              id="reabrir-curso-motivo"
+              maxLength={TAMANHO_MAXIMO_TEXTO_AVALIACAO}
+              onChange={(event) => setMotivoReabertura(event.target.value)}
+              placeholder="O que o professor precisa ajustar?"
+              rows={3}
+              value={motivoReabertura}
+            />
+          </div>
         </Modal>
       ) : null}
 

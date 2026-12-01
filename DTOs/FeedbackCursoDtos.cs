@@ -3,6 +3,22 @@ using PlataformaEnsino.API.Models;
 
 namespace PlataformaEnsino.API.DTOs;
 
+// Auditoria de 01/12 (itens 4 e 6): resumo por curso para a grade do professor.
+public class SituacaoCoordenadorCursoDto
+{
+    public int CursoId { get; set; }
+
+    // Nota (0 a 10) da avaliacao de ENCERRAMENTO mais recente; null sem nota.
+    public decimal? NotaEncerramento { get; set; }
+
+    // "Devolucao" ou "Reabertura" quando o ultimo registro do curso e um
+    // desses e o curso ainda esta em montagem; null quando nao ha aviso.
+    public string? Aviso { get; set; }
+    public string? AvisoPerfilAutor { get; set; }
+    public DateTime? AvisoEm { get; set; }
+    public string? AvisoMotivo { get; set; }
+}
+
 /// <summary>
 /// Avaliacao do curso pelo coordenador (item 1 da auditoria de 28/11),
 /// enviada junto do Encerrar e do Devolver ao professor. Opcional: com algum

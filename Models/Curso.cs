@@ -189,13 +189,17 @@ public class Curso
     /// RecalcularProgressoDoCursoAsync) - as duas nunca podem divergir.
     /// Pacote 7 da auditoria de 26/11 (regra de 25/11, "Gratuito e Pago so
     /// chegam completos"): trava se estiver PUBLICADO (catalogo/venda),
-    /// CONCLUIDO pelo professor ou ENCERRADO, em qualquer modelo. Para
-    /// corrigir: o Admin tira da venda/do catalogo e, se estava concluido, o
-    /// coordenador devolve ou reabre.
+    /// CONCLUIDO pelo professor ou ENCERRADO, em qualquer modelo.
+    /// Auditoria de 01/12 (item 2, decisao do usuario): tirar da venda NAO
+    /// reabre o ciclo - "Fora de venda" (RetiradoDaVendaEm) continua travado.
+    /// A edicao so volta com uma reabertura explicita: o Admin devolve o Pago
+    /// ao professor; o coordenador devolve ou reabre o Gratuito/Acompanhado.
+    /// Devolver e reabrir limpam RetiradoDaVendaEm (DesfazerConclusao/Reabrir).
     /// </summary>
     public bool AceitaEdicao()
     {
         return !PublicadoParaVendaEm.HasValue
+            && !RetiradoDaVendaEm.HasValue
             && !ConcluidoPeloProfessorEm.HasValue
             && !EncerradoEm.HasValue;
     }

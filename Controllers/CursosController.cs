@@ -62,6 +62,22 @@ public class CursosController : ControllerBase
         return Ok(cursos);
     }
 
+    // Auditoria de 01/12 (itens 4 e 6): por curso do professor, a nota do
+    // encerramento mais recente do coordenador e o aviso de devolvido/reaberto
+    // (so enquanto o curso esta em montagem).
+    [HttpGet("meus/situacao-coordenador")]
+    [Authorize(Roles = "Professor")]
+    public async Task<IActionResult> ListarSituacaoCoordenadorDosMeusCursos()
+    {
+        var professorId = ObterProfessorId();
+        if (!professorId.HasValue)
+        {
+            return Unauthorized(new { mensagem = "Não foi possível identificar o professor autenticado." });
+        }
+
+        return Ok(await _feedbackCursoService.ListarSituacaoParaProfessorAsync(professorId.Value));
+    }
+
     [HttpGet("meus")]
     [Authorize(Roles = "Professor")]
     public async Task<IActionResult> ListarMeusCursos()
@@ -185,7 +201,7 @@ public class CursosController : ControllerBase
 
     [HttpPost("{id:int}/reabrir")]
     [Authorize(Roles = "Coordenador")]
-    public async Task<IActionResult> ReabrirCurso(int id)
+    public async Task<IActionResult> ReabrirCurso(int id, [FromBody] ReabrirCursoDto? dto)
     {
         var coordenadorId = ObterCoordenadorId();
         if (!coordenadorId.HasValue)
@@ -193,7 +209,7 @@ public class CursosController : ControllerBase
             return Unauthorized(new { mensagem = "Não foi possível identificar o coordenador autenticado." });
         }
 
-        await _cursoService.ReabrirCursoAsync(id, coordenadorId.Value);
+        await _cursoService.ReabrirCursoAsync(id, coordenadorId.Value, dto?.Motivo);
         return Ok(new { mensagem = "Curso reaberto com sucesso." });
     }
 

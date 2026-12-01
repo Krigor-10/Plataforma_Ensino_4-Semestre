@@ -1,11 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { TbArrowBackUp, TbLockOpen, TbStarFilled } from "react-icons/tb";
 
 import BarraProgresso from "./BarraProgresso.jsx";
 import Insignia from "./Insignia.jsx";
 import { EmptyState } from "./Primitives.jsx";
 import { getCourseCover } from "../data/courseCovers.js";
 import { resolverImagemCurso } from "../lib/courseImage.js";
-import { abaProfessorDoCurso } from "../lib/situacaoCurso.js";
+import { apiRequest } from "../lib/api.js";
+import { formatGrade } from "../lib/format.js";
+import { abaProfessorDoCurso, rotuloAvisoCoordenador } from "../lib/situacaoCurso.js";
 
 /* Grade de cards de curso do professor, ponto de entrada compartilhado por
    Conteudos, Avaliacoes e Progresso (cada uma monta seu proprio resumo por
@@ -45,8 +48,34 @@ function lerAbaGuardada() {
   }
 }
 
+// Auditoria de 01/12 (itens 4 e 6): so nas telas do professor (comAbas) -
+// nota do encerramento do coordenador (Encerrados) e selo de devolvido/
+// reaberto (Em andamento). Erro de rede: a grade so fica sem esses detalhes.
+function useSituacaoCoordenador(ativo) {
+  const [porCursoId, setPorCursoId] = useState(() => new Map());
+
+  useEffect(() => {
+    if (!ativo) return undefined;
+    let efeitoAtivo = true;
+    Promise.resolve()
+      .then(() => apiRequest("/Cursos/meus/situacao-coordenador"))
+      .then((lista) => {
+        if (efeitoAtivo && Array.isArray(lista)) {
+          setPorCursoId(new Map(lista.map((item) => [Number(item.cursoId), item])));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      efeitoAtivo = false;
+    };
+  }, [ativo]);
+
+  return porCursoId;
+}
+
 export default function GradeCursosProfessor({ busca = "", comAbas = false, cursos, mensagemVazia, onSelecionar }) {
   const [aba, setAba] = useState(lerAbaGuardada);
+  const situacaoCoordenadorPorCursoId = useSituacaoCoordenador(comAbas);
   const termo = normalizarBusca(busca);
 
   // A busca vale antes das abas: as contagens mostram quantos cursos de cada
@@ -110,7 +139,12 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
         <EmptyState message={mensagemSemResultado} />
       ) : (
         <ul aria-label="Cursos do professor" className="catalogo-grade" role="list">
-          {visiveis.map(({ badge, curso, percentual, resumo, rodapeEsquerda }) => (
+          {visiveis.map(({ badge, curso, percentual, resumo, rodapeEsquerda }) => {
+            const situacaoCoordenador = situacaoCoordenadorPorCursoId.get(Number(curso.id));
+            const emEncerrados = abaProfessorDoCurso(curso) === "encerrados";
+            const nota = emEncerrados ? situacaoCoordenador?.notaEncerramento : null;
+            const aviso = !emEncerrados ? situacaoCoordenador?.aviso : null;
+            return (
             <li key={curso.id}>
               <button className="catalogo-card catalogo-card--acionavel" onClick={() => onSelecionar(curso.id)} type="button">
                 <img
@@ -124,8 +158,20 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
                   }}
                 />
                 <div className="catalogo-card__corpo">
+                  {aviso ? (
+                    <span className="selo-curso-devolvido">
+                      {aviso === "Reabertura" ? <TbLockOpen aria-hidden="true" size={13} /> : <TbArrowBackUp aria-hidden="true" size={13} />}
+                      {rotuloAvisoCoordenador(aviso, situacaoCoordenador?.avisoPerfilAutor)}
+                    </span>
+                  ) : null}
                   <strong className="catalogo-card__titulo" title={curso.titulo}>{curso.titulo}</strong>
                   <p className="catalogo-card__data">{resumo}</p>
+                  {nota !== null && nota !== undefined ? (
+                    <p className="nota-coordenador-card" title="Nota do coordenador no encerramento do curso">
+                      <TbStarFilled aria-hidden="true" size={14} /> {formatGrade(nota)}
+                      <span>nota do coordenador</span>
+                    </p>
+                  ) : null}
                   {percentual !== undefined ? <BarraProgresso percentual={percentual} /> : null}
                   <footer className="catalogo-card__rodape-aluno">
                     <span className="catalogo-card__codigo">{rodapeEsquerda}</span>
@@ -134,7 +180,8 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
                 </div>
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </>

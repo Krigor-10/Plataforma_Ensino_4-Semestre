@@ -4,6 +4,7 @@ import {
   TbBulb,
   TbCircleCheckFilled,
   TbHistory,
+  TbLockOpen,
   TbMessageStar,
   TbNotes,
   TbPencil,
@@ -36,7 +37,9 @@ import { iniciaisNome, parseApiDate } from "../lib/format.js";
 
 const SITUACAO = {
   Encerramento: { rotulo: "Aprovada", classe: "aprovada", Icone: TbCircleCheckFilled },
-  Devolucao: { rotulo: "Devolvido", classe: "devolvido", Icone: TbArrowBackUp }
+  Devolucao: { rotulo: "Devolvido", classe: "devolvido", Icone: TbArrowBackUp },
+  // Auditoria de 01/12 (item 6): reabertura de curso encerrado.
+  Reabertura: { rotulo: "Reaberto", classe: "devolvido", Icone: TbLockOpen }
 };
 
 const CHAVE_VISTO = (cursoId) => `coderyse:avaliacoes-curso-vistas:${cursoId}`;
@@ -178,7 +181,9 @@ export default function AvaliacoesCursoCoordenador({ cursoId, cursoSubtitulo = "
   const notas = feedbacks.map((feedback) => numeroNota(feedback.nota)).filter((nota) => nota !== null);
   const media = notas.length ? notas.reduce((soma, nota) => soma + nota, 0) / notas.length : null;
   const maiorId = Math.max(...feedbacks.map((feedback) => Number(feedback.id) || 0));
-  const devolucaoNova = feedbacks.some((feedback) => feedback.momento === "Devolucao" && Number(feedback.id) > vistoAte);
+  const devolucaoNova = feedbacks.some(
+    (feedback) => (feedback.momento === "Devolucao" || feedback.momento === "Reabertura") && Number(feedback.id) > vistoAte
+  );
   // Numeracao do historico: a mais antiga e a 01.
   const numeroDe = (feedback) => String(feedbacks.length - feedbacks.indexOf(feedback)).padStart(2, "0");
   const destaque = feedbacks.find((feedback) => feedback.id === selecionadoId) || feedbacks[0];

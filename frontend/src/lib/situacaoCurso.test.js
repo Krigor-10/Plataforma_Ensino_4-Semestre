@@ -21,6 +21,8 @@ describe("cursoTravadoParaEdicao", () => {
     expect(cursoTravadoParaEdicao({ modeloCurso: 2, publicadoParaVendaEm: "2026-01-01" })).toBe(true);
     expect(cursoTravadoParaEdicao({ modeloCurso: 2, concluidoPeloProfessorEm: "2026-01-01" })).toBe(true);
     expect(cursoTravadoParaEdicao({ modeloCurso: 3, encerradoEm: "2026-01-01" })).toBe(true);
+    // Auditoria de 01/12 (item 2): fora de venda continua travado.
+    expect(cursoTravadoParaEdicao({ modeloCurso: 2, retiradoDaVendaEm: "2026-01-01" })).toBe(true);
   });
 });
 
@@ -31,6 +33,9 @@ describe("motivoTravaEdicao", () => {
     expect(motivoTravaEdicao({ modeloCurso: 3, encerradoEm: "2026-01-01" })).toMatch(/encerrado/);
     expect(motivoTravaEdicao({ modeloCurso: 2, concluidoPeloProfessorEm: "2026-01-01" })).toMatch(/publicação pelo Admin/);
     expect(motivoTravaEdicao({ modeloCurso: 1, concluidoPeloProfessorEm: "2026-01-01" })).toMatch(/coordenador/);
+    // Fora de venda: Pago pede ao Admin; Gratuito/Acompanhado, ao coordenador.
+    expect(motivoTravaEdicao({ modeloCurso: 2, retiradoDaVendaEm: "2026-01-01" })).toMatch(/fora de venda.*Admin para devolver/);
+    expect(motivoTravaEdicao({ modeloCurso: 1, retiradoDaVendaEm: "2026-01-01" })).toMatch(/fora de venda.*coordenador/);
   });
 });
 

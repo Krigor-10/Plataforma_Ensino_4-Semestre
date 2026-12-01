@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   TbCircleCheck,
   TbCircleDot,
-  TbEye,
   TbFileText,
   TbListDetails,
   TbPencil,
@@ -135,8 +134,7 @@ export default function TelaModuloGestaoProfessor({
   onNavigate,
   onNovoConteudo,
   onReordenar,
-  onSessionExpired,
-  onVisualizarComoAluno
+  onSessionExpired
 }) {
   const { mostrarToast } = useToast();
 
@@ -568,9 +566,6 @@ export default function TelaModuloGestaoProfessor({
 
         {!edicaoTravada ? (
           <div className="atividades-curso__cabecalho-acoes">
-            <Botao onClick={() => onVisualizarComoAluno?.()} tamanho="pequeno" variante="secundario">
-              <TbEye aria-hidden="true" size={15} /> Visualizar como aluno
-            </Botao>
             {conteudosDoModulo.some((conteudo) => [1, 2].includes(Number(conteudo.tipoConteudo))) ? (
               <Botao className="atividades-curso__adicionar--ia" onClick={() => onGerarQuizComIaModulo(moduloAtual)} tamanho="pequeno">
                 <TbSparkles aria-hidden="true" size={13} /> Gerar quiz com IA

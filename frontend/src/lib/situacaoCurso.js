@@ -115,9 +115,18 @@ export function abaProfessorDoCurso(curso) {
   return situacaoDoCurso(curso) === SITUACAO_CURSO.EM_ANDAMENTO ? "andamento" : "encerrados";
 }
 
+// Abas Em andamento | Encerrados da tela de cursos do aluno (auditoria de
+// 01/12, item 1, decisao do usuario): so vai para Encerrados com o
+// certificado emitido e valido. Quem chegou a 100% mas reprovou, ou teve o
+// certificado revogado, fica em Em andamento (ainda tem algo a fazer).
+export function abaAlunoDoCurso(curso) {
+  return curso?.certificadoEmitidoEm && !curso?.certificadoRevogadoEm ? "encerrados" : "andamento";
+}
+
 // Trava de edicao do conteudo (pacote 7 da auditoria de 26/11). A fonte e o
 // servidor (Curso.AceitaEdicao, enviado como `permiteEdicaoConteudo`); a
-// reserva segue a mesma regra: publicado, concluido ou encerrado trava.
+// reserva segue a mesma regra: publicado, fora de venda (auditoria de 01/12,
+// item 2), concluido ou encerrado trava.
 export function cursoTravadoParaEdicao(curso) {
   if (!curso) {
     return false;
@@ -125,7 +134,7 @@ export function cursoTravadoParaEdicao(curso) {
   if (typeof curso.permiteEdicaoConteudo === "boolean") {
     return !curso.permiteEdicaoConteudo;
   }
-  return Boolean(curso.publicadoParaVendaEm || curso.concluidoPeloProfessorEm || curso.encerradoEm);
+  return Boolean(curso.publicadoParaVendaEm || curso.retiradoDaVendaEm || curso.concluidoPeloProfessorEm || curso.encerradoEm);
 }
 
 // Teste de fluxos de 27/11 (espelha Curso.EstaEmMontagem no servidor): so em
@@ -174,18 +183,35 @@ export function vinculosOpcionais(curso) {
   return situacao !== SITUACAO_CURSO.EM_ANDAMENTO && situacao !== SITUACAO_CURSO.AGUARDANDO_COORDENADOR;
 }
 
+// Selo/titulo do aviso de curso devolvido ou reaberto (auditoria de 01/12,
+// item 6). `momento` vem do servidor: "Devolucao" ou "Reabertura".
+export function rotuloAvisoCoordenador(momento, perfilAutor) {
+  const quem = perfilAutor === "Admin" ? "Admin" : "coordenador";
+  return momento === "Reabertura" ? `Reaberto pelo ${quem}` : `Devolvido pelo ${quem}`;
+}
+
 // Aviso mostrado ao professor explicando POR QUE a edicao esta travada.
 export function motivoTravaEdicao(curso) {
   if (!cursoTravadoParaEdicao(curso)) {
     return "";
   }
+  // Auditoria de 01/12 (item 2): tirar da venda nao reabre o curso. Quem
+  // reabre: o Admin devolve o Pago; o coordenador reabre/devolve os demais.
+  const ehPago = Number(curso.modeloCurso) === MODELO_PAGO_PACOTE;
   if (curso.publicadoParaVendaEm) {
-    return "Curso publicado para os alunos. A edição está travada — para alterar, peça ao Admin para tirar o curso do catálogo/da venda.";
+    return ehPago
+      ? "Curso publicado para os alunos. A edição está travada — para alterar, o Admin precisa tirar o curso da venda e devolvê-lo a você."
+      : "Curso publicado para os alunos. A edição está travada — para alterar, o Admin precisa tirar o curso do catálogo e o coordenador, reabrir ou devolver o curso.";
+  }
+  if (curso.retiradoDaVendaEm) {
+    return ehPago
+      ? "Curso fora de venda. A edição continua travada — para alterar, peça ao Admin para devolver o curso a você."
+      : "Curso fora de venda. A edição continua travada — para alterar, peça ao coordenador para reabrir ou devolver o curso.";
   }
   if (curso.encerradoEm) {
     return "Curso encerrado. A edição está travada.";
   }
-  if (Number(curso.modeloCurso) === MODELO_PAGO_PACOTE) {
+  if (ehPago) {
     return "Curso concluído — aguardando a publicação pelo Admin. A edição está travada.";
   }
   return "Curso concluído — aguardando o encerramento pelo coordenador. A edição está travada.";

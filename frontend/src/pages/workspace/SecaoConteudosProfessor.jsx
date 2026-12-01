@@ -5,7 +5,6 @@ import {
   TbCheck,
   TbChevronRight,
   TbExternalLink,
-  TbEye,
   TbFile,
   TbFileText,
   TbListDetails,
@@ -21,6 +20,7 @@ import BarraProgresso from "../../components/BarraProgresso.jsx";
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import AvaliacoesCursoCoordenador from "../../components/AvaliacoesCursoCoordenador.jsx";
+import AvisoCursoDevolvido from "../../components/AvisoCursoDevolvido.jsx";
 import useFeedbacksCurso from "../../hooks/useFeedbacksCurso.js";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
 import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
@@ -30,13 +30,12 @@ import MenuAcoes from "../../components/MenuAcoes.jsx";
 import Modal from "../../components/Modal.jsx";
 import ModaisModulo from "../../components/ModaisModulo.jsx";
 import NumeroModulo from "../../components/NumeroModulo.jsx";
-import PreviaTrilhaAluno from "../../components/PreviaTrilhaAluno.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import { useModaisModulo } from "../../hooks/useModaisModulo.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError, apiRequest, resolverUrlArquivo } from "../../lib/api.js";
 import { normalizeContentType } from "../../lib/format.js";
-import { cursoTravadoParaEdicao, motivoTravaEdicao, rotuloModeloDoCurso } from "../../lib/situacaoCurso.js";
+import { SITUACAO_CURSO, cursoTravadoParaEdicao, motivoTravaEdicao, rotuloModeloDoCurso, situacaoDoCurso } from "../../lib/situacaoCurso.js";
 import {
   montarPayloadAvaliacao,
   montarPayloadConteudo,
@@ -185,58 +184,6 @@ export function SecaoConteudosProfessor({
     () => (cursoAtivo ? modulosPorCursoId.get(cursoAtivo.curso.id) || [] : []),
     [cursoAtivo, modulosPorCursoId]
   );
-
-  // "Visualizar como aluno" (PreviaTrilhaAluno) subiu pra ca (docs/
-  // TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md, item
-  // 1) pra ficar disponivel tanto na lista de modulos (ListaModulosProfessor)
-  // quanto dentro de um modulo so (TelaModuloGestaoProfessor, botao novo no
-  // topo) - um unico estado/instancia, em vez de cada tela ter a sua.
-  // ListaModulosProfessor continua com seu proprio quizPorConteudoId/
-  // quizzesPorModuloId/conteudosPorModuloId (usados ali tambem pras contagens
-  // dos cartoes de modulo) - os mapas abaixo sao so pra esta previa.
-  const [previaAberta, setPreviaAberta] = useState(false);
-
-  const conteudosDoCursoAtivo = useMemo(
-    () => (cursoAtivo ? conteudos.filter((conteudo) => conteudo.cursoId === cursoAtivo.curso.id) : []),
-    [conteudos, cursoAtivo]
-  );
-  const quizzesDoCursoAtivo = useMemo(
-    () => (cursoAtivo ? avaliacoes.filter((avaliacao) => avaliacao.cursoId === cursoAtivo.curso.id && Number(avaliacao.tipoAvaliacao) === 1) : []),
-    [avaliacoes, cursoAtivo]
-  );
-  const quizPorConteudoIdPrevia = useMemo(() => {
-    const mapa = new Map();
-    quizzesDoCursoAtivo.forEach((quiz) => {
-      if (quiz.conteudoDidaticoId) {
-        mapa.set(quiz.conteudoDidaticoId, quiz);
-      }
-    });
-    return mapa;
-  }, [quizzesDoCursoAtivo]);
-  const quizzesPorModuloIdPrevia = useMemo(() => {
-    const agrupados = new Map();
-    quizzesDoCursoAtivo.forEach((quiz) => {
-      if (quiz.conteudoDidaticoId || !quiz.moduloId) {
-        return;
-      }
-      const atuais = agrupados.get(quiz.moduloId) || [];
-      atuais.push(quiz);
-      agrupados.set(quiz.moduloId, atuais);
-    });
-    return agrupados;
-  }, [quizzesDoCursoAtivo]);
-  const conteudosPorModuloIdPrevia = useMemo(() => {
-    const agrupados = new Map();
-    conteudosDoCursoAtivo.forEach((conteudo) => {
-      const atuais = agrupados.get(conteudo.moduloId) || [];
-      atuais.push(conteudo);
-      agrupados.set(conteudo.moduloId, atuais);
-    });
-    agrupados.forEach((lista) =>
-      lista.sort((left, right) => (left.ordemExibicao ?? 0) - (right.ordemExibicao ?? 0) || (left.titulo || "").localeCompare(right.titulo || "", "pt-BR"))
-    );
-    return agrupados;
-  }, [conteudosDoCursoAtivo]);
 
   // Tela do modulo do professor (docs/TelaConteudosProfessor/PROMPT-agente-
   // fluxo-professor-igual-coordenador.md, etapas 2/3): mesmo padrao de
@@ -773,7 +720,6 @@ export function SecaoConteudosProfessor({
           onNovoConteudo={abrirFormularioNovoConteudo}
           onReordenar={reordenarConteudo}
           onSessionExpired={onSessionExpired}
-          onVisualizarComoAluno={() => setPreviaAberta(true)}
         />
       ) : (
         <ListaModulosProfessor
@@ -793,21 +739,10 @@ export function SecaoConteudosProfessor({
           onRestaurarRascunho={restaurarConteudoParaRascunho}
           onRestaurarRascunhoQuiz={restaurarQuizParaRascunho}
           onSessionExpired={onSessionExpired}
-          onVisualizarComoAluno={() => setPreviaAberta(true)}
           onVoltar={onNavigate ? voltarParaCursos : null}
         />
       )}
 
-      {previaAberta && cursoAtivo ? (
-        <PreviaTrilhaAluno
-          conteudosPorModuloId={conteudosPorModuloIdPrevia}
-          cursoTitulo={cursoAtivo.curso.titulo}
-          modulosDoCurso={modulosDisponiveis}
-          onFechar={() => setPreviaAberta(false)}
-          quizPorConteudoId={quizPorConteudoIdPrevia}
-          quizzesPorModuloId={quizzesPorModuloIdPrevia}
-        />
-      ) : null}
 
       {assistenteQuizAberto ? (
         <AssistenteQuizAvaliacao
@@ -1121,7 +1056,6 @@ function ListaModulosProfessor({
   onRestaurarRascunho,
   onRestaurarRascunhoQuiz,
   onSessionExpired,
-  onVisualizarComoAluno,
   onVoltar
 }) {
   const { mostrarToast } = useToast();
@@ -1300,6 +1234,18 @@ function ListaModulosProfessor({
         variante="medio"
       />
 
+      {/* Auditoria de 01/12 (item 6): curso devolvido/reaberto pelo
+          coordenador - o registro mais novo e uma devolucao/reabertura e o
+          curso esta em montagem. Some quando o professor conclui de novo. */}
+      {situacaoDoCurso(cursoAtivo.curso) === SITUACAO_CURSO.EM_ANDAMENTO &&
+      (feedbacksCurso[0]?.momento === "Devolucao" || feedbacksCurso[0]?.momento === "Reabertura") ? (
+        <AvisoCursoDevolvido
+          momento={feedbacksCurso[0].momento}
+          motivo={feedbacksCurso[0].motivoDevolucao}
+          perfilAutor={feedbacksCurso[0].autorPerfil}
+        />
+      ) : null}
+
       {/* Faixa de acoes (PROMPT-agente-cabecalho-curso-5-telas.md, item 2.2):
           os avisos de trava/sem coordenador viram a dica da esquerda. */}
       <FaixaAcoesCurso dica={dicaCurso}>
@@ -1317,9 +1263,6 @@ function ListaModulosProfessor({
             <TbArchive aria-hidden="true" size={15} /> Ver arquivados ({totalArquivadosCurso})
           </Botao>
         ) : null}
-        <Botao onClick={onVisualizarComoAluno} tamanho="pequeno" variante="secundario">
-          <TbEye aria-hidden="true" size={15} /> Visualizar como aluno
-        </Botao>
         {!edicaoTravada ? (
           <Botao onClick={() => modaisModulo.abrirFormularioNovoModulo(cursoAtivo.curso.id)} tamanho="pequeno" variante="secundario">
             <TbPlus aria-hidden="true" size={15} /> Novo módulo

@@ -18,4 +18,7 @@ public interface IFeedbackCursoService
 
     /// <summary>So o autor edita; os professores do curso sao avisados de novo.</summary>
     Task<FeedbackCursoResponseDto> AtualizarAsync(int cursoId, int feedbackId, int usuarioId, AtualizarFeedbackCursoDto dto);
+
+    /// <summary>Auditoria de 01/12 (itens 4 e 6): nota do encerramento e aviso de devolvido/reaberto por curso do professor.</summary>
+    Task<IReadOnlyList<SituacaoCoordenadorCursoDto>> ListarSituacaoParaProfessorAsync(int professorId);
 }

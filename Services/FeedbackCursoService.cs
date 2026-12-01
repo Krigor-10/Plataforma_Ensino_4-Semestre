@@ -104,6 +104,45 @@ public class FeedbackCursoService : IFeedbackCursoService
         return ParaDto(feedback, usuarioId);
     }
 
+    public async Task<IReadOnlyList<SituacaoCoordenadorCursoDto>> ListarSituacaoParaProfessorAsync(int professorId)
+    {
+        var cursos = await _context.Cursos.AsNoTracking()
+            .Where(curso => _context.ProfessoresCursos.Any(v => v.ProfessorId == professorId && v.CursoId == curso.Id))
+            .ToListAsync();
+        var cursoIds = cursos.Select(curso => curso.Id).ToList();
+
+        var feedbacks = await _context.FeedbacksCurso.AsNoTracking()
+            .Include(f => f.Autor)
+            .Where(f => cursoIds.Contains(f.CursoId))
+            .ToListAsync();
+        var porCurso = feedbacks.ToLookup(f => f.CursoId);
+
+        return cursos.Select(curso =>
+        {
+            var registros = porCurso[curso.Id]
+                .OrderByDescending(f => f.CriadoEm)
+                .ThenByDescending(f => f.Id)
+                .ToList();
+            var nota = registros.FirstOrDefault(f => f.Momento == MomentoFeedbackCurso.Encerramento && f.Nota.HasValue)?.Nota;
+            var ultimo = registros.FirstOrDefault();
+            // O aviso some quando o professor conclui de novo (o curso sai de
+            // Em andamento) - decisao do usuario.
+            var temAviso = ultimo is not null
+                && ultimo.Momento is MomentoFeedbackCurso.Devolucao or MomentoFeedbackCurso.Reabertura
+                && SituacaoCurso.Calcular(curso) == SituacaoCurso.EmAndamento;
+
+            return new SituacaoCoordenadorCursoDto
+            {
+                CursoId = curso.Id,
+                NotaEncerramento = nota,
+                Aviso = temAviso ? ultimo!.Momento.ToString() : null,
+                AvisoPerfilAutor = temAviso ? ultimo!.Autor?.TipoUsuario : null,
+                AvisoEm = temAviso ? ultimo!.CriadoEm : null,
+                AvisoMotivo = temAviso ? ultimo!.MotivoDevolucao : null
+            };
+        }).ToList();
+    }
+
     private static FeedbackCursoResponseDto ParaDto(FeedbackCurso feedback, int usuarioId) => new()
     {
         Id = feedback.Id,

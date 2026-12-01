@@ -6,7 +6,9 @@ namespace PlataformaEnsino.API.Models;
 public enum MomentoFeedbackCurso
 {
     Encerramento = 1,
-    Devolucao = 2
+    Devolucao = 2,
+    // Auditoria de 01/12 (item 6): coordenador reabriu um curso encerrado.
+    Reabertura = 3
 }
 
 /// <summary>
@@ -65,8 +67,10 @@ public class FeedbackCurso
     public bool TemAvaliacao => Nota.HasValue;
 
     /// <summary>
-    /// Devolve null quando nao ha nada para guardar (nem nota/textos nem
-    /// motivo) - a avaliacao e opcional e nao vira linha vazia no banco.
+    /// Encerramento: devolve null quando nao ha nada para guardar (a avaliacao
+    /// e opcional e nao vira linha vazia no banco). Devolucao e Reabertura
+    /// sempre gravam (auditoria de 01/12, item 6): o registro e o que marca o
+    /// curso como "devolvido/reaberto" para o professor, com ou sem motivo.
     /// </summary>
     public static FeedbackCurso? Criar(
         int cursoId,
@@ -86,14 +90,17 @@ public class FeedbackCurso
             CriadoEm = DateTime.UtcNow
         };
 
-        feedback.Preencher(nota, pontosPositivos, pontosMelhoria, observacoes, momento == MomentoFeedbackCurso.Devolucao ? motivoDevolucao : null);
+        feedback.Preencher(nota, pontosPositivos, pontosMelhoria, observacoes, AceitaMotivo(momento) ? motivoDevolucao : null);
 
-        return feedback.EstaVazio() ? null : feedback;
+        return feedback.EstaVazio() && momento == MomentoFeedbackCurso.Encerramento ? null : feedback;
     }
+
+    private static bool AceitaMotivo(MomentoFeedbackCurso momento) =>
+        momento is MomentoFeedbackCurso.Devolucao or MomentoFeedbackCurso.Reabertura;
 
     public void Atualizar(decimal? nota, string? pontosPositivos, string? pontosMelhoria, string? observacoes, string? motivoDevolucao)
     {
-        Preencher(nota, pontosPositivos, pontosMelhoria, observacoes, Momento == MomentoFeedbackCurso.Devolucao ? motivoDevolucao : null);
+        Preencher(nota, pontosPositivos, pontosMelhoria, observacoes, AceitaMotivo(Momento) ? motivoDevolucao : null);
 
         if (EstaVazio())
         {

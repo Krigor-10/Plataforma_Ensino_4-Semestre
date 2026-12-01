@@ -3,6 +3,13 @@ using PlataformaEnsino.API.Models;
 
 namespace PlataformaEnsino.API.DTOs;
 
+// Auditoria de 01/12 (item 6): reabrir um curso encerrado com motivo opcional.
+public class ReabrirCursoDto
+{
+    [StringLength(FeedbackCurso.TamanhoMaximoTexto)]
+    public string? Motivo { get; set; }
+}
+
 public class DevolverAoProfessorDto
 {
     // Item 1 da auditoria de 28/11: o motivo passa a ser gravado

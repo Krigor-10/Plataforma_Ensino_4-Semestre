@@ -400,8 +400,10 @@ export function SecaoCursos({
       avaliacao ? { avaliacao } : undefined
     );
 
-  const reabrirCurso = (curso) =>
-    executarAcaoCurso(curso, "reabrir", "Curso reaberto com sucesso.", "Não foi possível reabrir o curso agora.");
+  const reabrirCurso = (curso, motivo) =>
+    executarAcaoCurso(curso, "reabrir", "Curso reaberto com sucesso.", "Não foi possível reabrir o curso agora.", {
+      motivo: motivo || undefined
+    });
 
   const devolverAoProfessor = (curso, motivo, avaliacao) =>
     executarAcaoCurso(
@@ -803,7 +805,7 @@ export function SecaoCursos({
           onDevolverAoProfessor={(motivo, avaliacao) => devolverAoProfessor(cursoSelecionado, motivo, avaliacao)}
           onEncerrarCurso={(avaliacao) => encerrarCurso(cursoSelecionado, avaliacao)}
           onNavigate={onNavigate}
-          onReabrirCurso={() => reabrirCurso(cursoSelecionado)}
+          onReabrirCurso={(motivo) => reabrirCurso(cursoSelecionado, motivo)}
           onRefresh={onRefresh}
           onSessionExpired={onSessionExpired}
           onVoltar={voltarParaListaCursos}

@@ -239,10 +239,25 @@ public class CursoService : ICursoService
             return;
         }
 
+        // Auditoria de 01/12 (item 2): publicado ou fora de venda so volta a
+        // aceitar edicao com reabertura explicita - Pago pelo Admin ("Devolver
+        // ao professor"), Gratuito/Acompanhado pelo coordenador.
+        var quemReabre = curso.ModeloCurso == ModeloCurso.PagoPacote
+            ? "peça ao Admin para devolver o curso ao professor"
+            : "peça ao coordenador para reabrir ou devolver o curso";
+
         if (curso.PublicadoParaVendaEm.HasValue)
         {
             throw new InvalidOperationException(
-                "Este curso está publicado para os alunos e o conteúdo está travado. Para alterar, peça ao Admin para tirar do catálogo/da venda.");
+                curso.ModeloCurso == ModeloCurso.PagoPacote
+                    ? "Este curso está publicado para os alunos e o conteúdo está travado. Para alterar, o Admin precisa tirar o curso da venda e devolvê-lo ao professor."
+                    : "Este curso está publicado para os alunos e o conteúdo está travado. Para alterar, o Admin precisa tirar o curso do catálogo e o coordenador, reabrir ou devolver o curso.");
+        }
+
+        if (curso.RetiradoDaVendaEm.HasValue)
+        {
+            throw new InvalidOperationException(
+                $"Este curso está fora de venda e o conteúdo continua travado. Para alterar, {quemReabre}.");
         }
 
         if (curso.EncerradoEm.HasValue)
@@ -454,7 +469,7 @@ public class CursoService : ICursoService
         }
     }
 
-    public async Task ReabrirCursoAsync(int cursoId, int coordenadorId)
+    public async Task ReabrirCursoAsync(int cursoId, int coordenadorId, string? motivo = null)
     {
         var curso = await _cursoRepository.ObterPorIdAsync(cursoId)
             ?? throw new KeyNotFoundException("Curso não encontrado.");
@@ -486,6 +501,12 @@ public class CursoService : ICursoService
         // de conclusao deixaria o curso travado depois de reaberto.
         var desfazConclusaoAoReabrir = true;
 
+        var motivoTratado = string.IsNullOrWhiteSpace(motivo) ? null : motivo.Trim();
+        if (motivoTratado is { Length: > FeedbackCurso.TamanhoMaximoTexto })
+        {
+            throw new ArgumentException($"O motivo deve ter no máximo {FeedbackCurso.TamanhoMaximoTexto} caracteres.");
+        }
+
         curso.Reabrir();
         if (desfazConclusaoAoReabrir)
         {
@@ -493,6 +514,14 @@ public class CursoService : ICursoService
         }
 
         _cursoRepository.Atualizar(curso);
+        // Auditoria de 01/12 (item 6): a reabertura fica no historico (antes
+        // so ia a notificacao) - e o que mostra o selo "Reaberto pelo
+        // coordenador" no curso do professor.
+        var registro = FeedbackCurso.Criar(curso.Id, coordenadorId, MomentoFeedbackCurso.Reabertura, null, null, null, null, motivoTratado);
+        if (registro is not null)
+        {
+            _context.FeedbacksCurso.Add(registro);
+        }
         await _cursoRepository.SalvarAlteracoesAsync();
 
         if (desfazConclusaoAoReabrir)
@@ -500,7 +529,9 @@ public class CursoService : ICursoService
             await NotificarProfessoresDoCursoAsync(
                 cursoId,
                 "Curso reaberto para ajustes",
-                $"O curso \"{curso.Titulo}\" foi reaberto e volta a aceitar ajustes. Conclua novamente quando terminar.");
+                motivoTratado is null
+                    ? $"O curso \"{curso.Titulo}\" foi reaberto e volta a aceitar ajustes. Conclua novamente quando terminar."
+                    : $"O curso \"{curso.Titulo}\" foi reaberto e volta a aceitar ajustes. Veja o motivo na tela do curso.");
         }
     }
 

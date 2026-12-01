@@ -2,7 +2,15 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import GradeCursosProfessor from "./GradeCursosProfessor.jsx";
+import { apiRequest } from "../lib/api.js";
 import { abaProfessorDoCurso } from "../lib/situacaoCurso.js";
+
+// Auditoria de 01/12 (itens 4 e 6): a grade do professor busca a situacao do
+// coordenador por curso; por padrao, nada.
+vi.mock("../lib/api.js", async () => {
+  const real = await vi.importActual("../lib/api.js");
+  return { ...real, apiRequest: vi.fn(() => Promise.resolve([])) };
+});
 
 // Pendencia 13 de 30/11: abas "Em andamento | Encerrados" nas telas do
 // professor; so o que esta em montagem fica em "Em andamento".
@@ -102,5 +110,31 @@ describe("GradeCursosProfessor com busca", () => {
 
     expect(screen.getByText('Nenhum curso em andamento encontrado para "Vendendo".')).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Encerrados\s*1/ })).toBeInTheDocument();
+  });
+});
+
+// Auditoria de 01/12: estrela com a nota do encerramento em Encerrados e selo
+// de devolvido/reaberto em Em andamento.
+describe("GradeCursosProfessor - situacao do coordenador", () => {
+  test("mostra a nota do encerramento em Encerrados e o selo de devolvido em Em andamento", async () => {
+    apiRequest.mockResolvedValueOnce([
+      { cursoId: 1, notaEncerramento: null, aviso: "Devolucao", avisoPerfilAutor: "Coordenador" },
+      { cursoId: 3, notaEncerramento: 7.5, aviso: null }
+    ]);
+    const usuario = userEvent.setup();
+    render(<GradeCursosProfessor comAbas cursos={CURSOS} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+
+    expect(await screen.findByText("Devolvido pelo coordenador")).toBeInTheDocument();
+    expect(apiRequest).toHaveBeenCalledWith("/Cursos/meus/situacao-coordenador");
+
+    await usuario.click(screen.getByRole("tab", { name: /Encerrados/ }));
+    expect(screen.getByText("nota do coordenador")).toBeInTheDocument();
+    expect(screen.getByTitle("Nota do coordenador no encerramento do curso")).toHaveTextContent("7,5");
+  });
+
+  test("a grade do aluno (sem abas) nao busca a situacao do coordenador", () => {
+    apiRequest.mockClear();
+    render(<GradeCursosProfessor cursos={CURSOS} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+    expect(apiRequest).not.toHaveBeenCalled();
   });
 });
