@@ -79,6 +79,7 @@ builder.Services.AddScoped<ITurmaService, TurmaService>();
 builder.Services.AddScoped<ITurmaRepository, TurmaRepository>();
 builder.Services.AddScoped<ICursoDesempenhoService, CursoDesempenhoService>();
 builder.Services.AddScoped<ICursoInscricoesService, CursoInscricoesService>();
+builder.Services.AddScoped<ITentativaExtraService, TentativaExtraService>();
 builder.Services.AddScoped<ICursoRevisaoConteudoService, CursoRevisaoConteudoService>();
 builder.Services.AddScoped<IFeedbackCursoService, FeedbackCursoService>();
 builder.Services.AddScoped<IChatbotFerramentasService, ChatbotFerramentasService>();

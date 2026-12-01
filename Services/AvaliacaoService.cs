@@ -120,6 +120,16 @@ public class AvaliacaoService : IAvaliacaoService
             .GroupBy(tentativa => tentativa.AvaliacaoId)
             .ToDictionary(grupo => grupo.Key, grupo => grupo.OrderBy(item => item.NumeroTentativa).ToList());
 
+        // Tentativa extra paga (30/11): extras compradas somam no limite de
+        // tentativas so desse aluno; o preco unico vai junto pro botao.
+        var extrasPorAvaliacao = await _context.TentativasExtrasCompradas
+            .AsNoTracking()
+            .Where(extra => matriculaIds.Contains(extra.MatriculaId))
+            .GroupBy(extra => extra.AvaliacaoId)
+            .Select(grupo => new { AvaliacaoId = grupo.Key, Quantidade = grupo.Count() })
+            .ToDictionaryAsync(item => item.AvaliacaoId, item => item.Quantidade);
+        var precoTentativaExtra = await TentativaExtraService.ObterPrecoAtualAsync(_context);
+
         var avaliacoes = await _context.Avaliacoes
             .AsNoTracking()
             .Where(avaliacao =>
@@ -169,7 +179,9 @@ public class AvaliacaoService : IAvaliacaoService
                     ? tentativasAvaliacao
                     : new List<TentativaAvaliacao>(),
                 progressoLiberado,
-                tituloCursoPorId.GetValueOrDefault(avaliacao.CursoId, string.Empty)));
+                tituloCursoPorId.GetValueOrDefault(avaliacao.CursoId, string.Empty),
+                extrasPorAvaliacao.GetValueOrDefault(avaliacao.Id, 0),
+                precoTentativaExtra));
         }
 
         return resultado;
@@ -763,7 +775,10 @@ public class AvaliacaoService : IAvaliacaoService
 
         var tentativasRealizadas = await _context.TentativasAvaliacao
             .CountAsync(tentativa => tentativa.AvaliacaoId == avaliacaoId && tentativa.MatriculaId == matricula.Id);
-        if (tentativasRealizadas >= avaliacao.TentativasPermitidas)
+        // Tentativas extras compradas (30/11) somam no limite deste aluno.
+        var tentativasExtras = await _context.TentativasExtrasCompradas
+            .CountAsync(extra => extra.AvaliacaoId == avaliacaoId && extra.MatriculaId == matricula.Id);
+        if (tentativasRealizadas >= avaliacao.TentativasPermitidas + tentativasExtras)
         {
             throw new InvalidOperationException("O limite de tentativas para esta avaliação já foi atingido.");
         }
@@ -1778,7 +1793,9 @@ public class AvaliacaoService : IAvaliacaoService
         int matriculaId,
         IReadOnlyList<TentativaAvaliacao> tentativas,
         bool progressoLiberado,
-        string tituloCursoFallback)
+        string tituloCursoFallback,
+        int tentativasExtrasCompradas = 0,
+        decimal precoTentativaExtra = 0m)
     {
         var ultimaTentativa = tentativas.OrderByDescending(tentativa => tentativa.NumeroTentativa).FirstOrDefault();
         var melhorNota = tentativas
@@ -1786,6 +1803,12 @@ public class AvaliacaoService : IAvaliacaoService
             .Select(tentativa => (decimal?)tentativa.NotaBruta)
             .Max();
         var tentativasRealizadas = tentativas.Count;
+        var tentativasPermitidas = avaliacao.TentativasPermitidas + tentativasExtrasCompradas;
+        var tentativasRestantes = Math.Max(tentativasPermitidas - tentativasRealizadas, 0);
+        var temTentativaPendente = tentativas.Any(tentativa =>
+            tentativa.StatusTentativa is StatusTentativaAvaliacao.EmAndamento or StatusTentativaAvaliacao.Enviada);
+        var reprovada = TentativaExtraService.EstaReprovada(avaliacao.TipoAvaliacao, tentativasRestantes, melhorNota, temTentativaPendente);
+        var periodoEncerrado = avaliacao.DataFechamento.HasValue && avaliacao.DataFechamento.Value < DateTime.UtcNow;
 
         return new AvaliacaoAlunoResponseDto
         {
@@ -1810,9 +1833,9 @@ public class AvaliacaoService : IAvaliacaoService
             StatusPublicacao = avaliacao.StatusPublicacao,
             DataAbertura = avaliacao.DataAbertura,
             DataFechamento = avaliacao.DataFechamento,
-            TentativasPermitidas = avaliacao.TentativasPermitidas,
+            TentativasPermitidas = tentativasPermitidas,
             TentativasRealizadas = tentativasRealizadas,
-            TentativasRestantes = Math.Max(avaliacao.TentativasPermitidas - tentativasRealizadas, 0),
+            TentativasRestantes = tentativasRestantes,
             TempoLimiteMinutos = avaliacao.TempoLimiteMinutos,
             NotaMaxima = avaliacao.NotaMaxima,
             TotalQuestoes = avaliacao.Questoes?.Count ?? 0,
@@ -1821,7 +1844,12 @@ public class AvaliacaoService : IAvaliacaoService
             UltimoStatusTentativa = ultimaTentativa?.StatusTentativa,
             UltimaTentativaId = ultimaTentativa?.Id,
             PublicadoEm = avaliacao.PublicadoEm,
-            ProgressoLiberado = progressoLiberado
+            ProgressoLiberado = progressoLiberado,
+            TentativasExtrasCompradas = tentativasExtrasCompradas,
+            Reprovada = reprovada,
+            PodeComprarTentativaExtra = reprovada && !periodoEncerrado && precoTentativaExtra > 0 &&
+                tentativasExtrasCompradas < TentativaExtraComprada.MaximoPorAvaliacao,
+            PrecoTentativaExtra = precoTentativaExtra
         };
     }
 

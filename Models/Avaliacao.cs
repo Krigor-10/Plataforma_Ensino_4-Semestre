@@ -41,6 +41,13 @@ public class Avaliacao
     /// <summary>Limite de tentativas do quiz (decisao E3 da auditoria de 26/11).</summary>
     public const int MaximoTentativasQuiz = 10;
 
+    /// <summary>
+    /// Nota minima de aprovacao (0 a 10): a nota final do curso precisa dela
+    /// pro certificado (CertificadoService) e, abaixo dela numa Prova/Exercicio
+    /// sem tentativa restante, o aluno pode comprar tentativa extra (30/11).
+    /// </summary>
+    public const decimal NotaMinimaAprovacao = 7m;
+
     public decimal NotaMaxima { get; set; } = EscalaNota;
     public decimal PesoNota { get; set; } = PesoNotaUnico;
     public decimal PesoProgresso { get; set; } = 1;

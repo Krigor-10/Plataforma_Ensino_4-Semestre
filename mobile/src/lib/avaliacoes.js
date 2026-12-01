@@ -58,6 +58,12 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
     };
   }
 
+  // Tentativa extra paga (30/11): Prova/Exercicio sem tentativa e com a melhor
+  // nota abaixo de 7,0 aparece como "Reprovada" (antes era "Concluida").
+  if (avaliacao.reprovada) {
+    return { podeRealizar: false, label: "Reprovada", mensagem: "Você ficou abaixo de 7,0 e usou todas as tentativas desta avaliação.", tone: "erro" };
+  }
+
   if (Number(avaliacao.tentativasRestantes || 0) <= 0) {
     return { podeRealizar: false, label: "Concluída", mensagem: "Você já usou todas as tentativas desta avaliação.", tone: "neutro" };
   }

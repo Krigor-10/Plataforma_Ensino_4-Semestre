@@ -7,6 +7,7 @@ import Insignia from "../../components/Insignia.jsx";
 import Switch from "../../components/Switch.jsx";
 import { InlineMessage, MiniList } from "../../components/Primitives.jsx";
 import SecaoAssistenteConfiguracoes from "../../components/chatbot/SecaoAssistenteConfiguracoes.jsx";
+import SecaoTentativaExtraConfiguracoes from "../../components/SecaoTentativaExtraConfiguracoes.jsx";
 import { useIndicadorRolagemHorizontal } from "../../hooks/useIndicadorRolagemHorizontal.js";
 import { ApiError, apiRequest } from "../../lib/api.js";
 import { formatCep, onlyDigits } from "../../lib/format.js";
@@ -431,6 +432,7 @@ export function ModalPerfilWorkspace({
                 </div>
 
                 {ehAdmin ? <SecaoAssistenteConfiguracoes onSessionExpired={onSessionExpired} /> : null}
+                {ehAdmin ? <SecaoTentativaExtraConfiguracoes onSessionExpired={onSessionExpired} /> : null}
               </div>
             </section>
           ) : null}

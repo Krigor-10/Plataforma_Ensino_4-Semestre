@@ -378,6 +378,26 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.ToTable("ConfiguracaoChatbot", (string)null);
                 });
 
+            modelBuilder.Entity("PlataformaEnsino.API.Models.ConfiguracaoComercial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AtualizadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("PrecoTentativaExtra")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ConfiguracaoComercial", (string)null);
+                });
+
             modelBuilder.Entity("PlataformaEnsino.API.Models.ConteudoDidatico", b =>
                 {
                     b.Property<int>("Id")
@@ -1427,6 +1447,42 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.ToTable("TentativasAvaliacao");
                 });
 
+            modelBuilder.Entity("PlataformaEnsino.API.Models.TentativaExtraComprada", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AvaliacaoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CompradaEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MatriculaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AvaliacaoId");
+
+                    b.HasIndex("CompradaEm");
+
+                    b.HasIndex("MatriculaId", "AvaliacaoId", "Numero")
+                        .IsUnique();
+
+                    b.ToTable("TentativasExtrasCompradas", (string)null);
+                });
+
             modelBuilder.Entity("PlataformaEnsino.API.Models.Turma", b =>
                 {
                     b.Property<int>("Id")
@@ -2181,6 +2237,25 @@ namespace Sistema_Academico_Integrado.Migrations
 
                     b.HasOne("PlataformaEnsino.API.Models.Matricula", "Matricula")
                         .WithMany("TentativasAvaliacao")
+                        .HasForeignKey("MatriculaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Avaliacao");
+
+                    b.Navigation("Matricula");
+                });
+
+            modelBuilder.Entity("PlataformaEnsino.API.Models.TentativaExtraComprada", b =>
+                {
+                    b.HasOne("PlataformaEnsino.API.Models.Avaliacao", "Avaliacao")
+                        .WithMany()
+                        .HasForeignKey("AvaliacaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PlataformaEnsino.API.Models.Matricula", "Matricula")
+                        .WithMany()
                         .HasForeignKey("MatriculaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();

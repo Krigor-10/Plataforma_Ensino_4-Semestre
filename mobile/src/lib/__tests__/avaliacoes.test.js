@@ -49,3 +49,15 @@ describe("obterDisponibilidadeAvaliacao", () => {
     expect(resultado).toMatchObject({ podeRealizar: true, label: "Disponível" });
   });
 });
+
+// Tentativa extra paga (30/11): reprovada deixa de aparecer como "Concluida".
+describe("obterDisponibilidadeAvaliacao - reprovada", () => {
+  it("mostra Reprovada quando o servidor marca a avaliacao como reprovada", () => {
+    const avaliacao = { totalQuestoes: 3, tentativasRestantes: 0, reprovada: true };
+    expect(obterDisponibilidadeAvaliacao(avaliacao)).toMatchObject({ podeRealizar: false, label: "Reprovada", tone: "erro" });
+  });
+
+  it("sem reprovacao continua Concluida", () => {
+    expect(obterDisponibilidadeAvaliacao({ totalQuestoes: 3, tentativasRestantes: 0, reprovada: false }).label).toBe("Concluída");
+  });
+});

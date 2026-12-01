@@ -46,6 +46,15 @@ public class AvaliacaoAlunoResponseDto
     /// inteiro mais todos os quizzes ja enviados. Ver LiberacaoAvaliacoesInfo.
     /// </summary>
     public bool ProgressoLiberado { get; set; } = true;
+
+    // Tentativa extra paga (30/11). TentativasPermitidas/Restantes acima ja
+    // somam as extras compradas. Reprovada = Prova/Exercicio sem tentativa
+    // restante e melhor nota abaixo de 7,0.
+    public int TentativasExtrasCompradas { get; set; }
+    public int MaximoTentativasExtras { get; set; } = TentativaExtraComprada.MaximoPorAvaliacao;
+    public bool Reprovada { get; set; }
+    public bool PodeComprarTentativaExtra { get; set; }
+    public decimal PrecoTentativaExtra { get; set; }
 }
 
 public class AlternativaQuestaoAlunoResponseDto

@@ -25,7 +25,27 @@ export default function ConfirmacaoCompraSheet({ curso, matriculaId, onCompraCon
   const [fase, setFase] = useState("confirmar");
   const [erro, setErro] = useState("");
   const [confirmandoDesistencia, setConfirmandoDesistencia] = useState(false);
+  // Tentativa extra paga (30/11): preco antes da compra (Codigo de Defesa do
+  // Consumidor). Sem o preco (erro de rede), o aviso so nao aparece.
+  const [tentativaExtra, setTentativaExtra] = useState(null);
   const insets = useSafeAreaInsets();
+
+  useEffect(() => {
+    if (!visivel) {
+      return undefined;
+    }
+    let ativo = true;
+    apiRequest("/TentativasExtras/preco")
+      .then((dados) => {
+        if (ativo) {
+          setTentativaExtra(dados);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+    };
+  }, [visivel]);
 
   useEffect(() => {
     if (visivel) {
@@ -142,6 +162,15 @@ export default function ConfirmacaoCompraSheet({ curso, matriculaId, onCompraCon
               </View>
 
               {venceEm ? <Text style={estilos.prazoTexto}>Pague até {formatDayMonth(venceEm)}</Text> : null}
+
+              {tentativaExtra?.preco ? (
+                <View style={estilos.avisoCartao}>
+                  <Ionicons color={cores.acento} name="information-circle-outline" size={18} />
+                  <Text style={estilos.avisoTexto}>
+                    {`Se ficar abaixo de 7,0 numa prova e usar todas as tentativas, você pode comprar uma tentativa extra por ${formatMoney(tentativaExtra.preco)} (até ${tentativaExtra.maximoPorAvaliacao || 2} por prova).`}
+                  </Text>
+                </View>
+              ) : null}
 
               <View style={estilos.avisoCartao}>
                 <Ionicons color={cores.acento} name="information-circle-outline" size={18} />

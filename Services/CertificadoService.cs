@@ -347,7 +347,7 @@ public class CertificadoService : ICertificadoService
                 avaliacao.Questoes.Count > 0);
 
         var notaAbaixoDoMinimoBloqueante = false;
-        if (possuiAvaliacaoFormalPublicada && matricula.NotaFinal < 7m)
+        if (possuiAvaliacaoFormalPublicada && matricula.NotaFinal < Avaliacao.NotaMinimaAprovacao)
         {
             // Aprovacao simulada (modo de teste, ver AprovacaoCertificadoSimuladaHabilitada)
             // so vale depois que a avaliacao formal foi realmente corrigida

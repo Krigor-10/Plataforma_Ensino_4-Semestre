@@ -33,6 +33,7 @@ import FaixaAcoesCurso from "../../components/FaixaAcoesCurso.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import Modal from "../../components/Modal.jsx";
 import NumeroModulo from "../../components/NumeroModulo.jsx";
+import ModalCompraTentativaExtra, { AvisoReprovadaTentativaExtra } from "../../components/TentativaExtra.jsx";
 import { useBloqueioScroll } from "../../hooks/useBloqueioScroll.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { CartaoCursoMatricula } from "./SecaoMatriculas.jsx";
@@ -1035,6 +1036,14 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
         const tentativasUsadas = (avaliacaoEmExecucao.tentativasRealizadas || 0) + 1;
         const tentativasPermitidas = avaliacaoEmExecucao.tentativasPermitidas || 1;
         const podeRefazer = tentativasUsadas < tentativasPermitidas;
+        // Tentativa extra paga (30/11): reprovou (Prova/Exercicio abaixo de
+        // 7,0) na ultima tentativa e ainda pode comprar extra -> dica no rodape.
+        const podeComprarExtraDepois =
+          !podeRefazer &&
+          !ehQuizExecucao &&
+          corrigida &&
+          Number(resultadoTentativa?.notaBruta) < 7 &&
+          Number(avaliacaoEmExecucao.tentativasExtrasCompradas || 0) < Number(avaliacaoEmExecucao.maximoTentativasExtras || 2);
 
         return (
         <>
@@ -1065,7 +1074,11 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
                     <TbRefresh aria-hidden="true" size={16} /> Refazer avaliação
                   </Botao>
                 ) : (
-                  <span className="resultado-avaliacao__tentativas">Limite de tentativas atingido</span>
+                  <span className="resultado-avaliacao__tentativas">
+                    {podeComprarExtraDepois
+                      ? "Limite de tentativas atingido · você pode comprar uma nova tentativa na lista de avaliações"
+                      : "Limite de tentativas atingido"}
+                  </span>
                 )}
               </footer>
             ) : questaoAtual && !carregandoQuestoes ? (
@@ -1388,6 +1401,9 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
     onSessionExpired
   });
   const [avaliacaoAbertaId, setAvaliacaoAbertaId] = useState(null);
+  // Tentativa extra paga (30/11): avaliacao com a confirmacao de compra aberta.
+  const [avaliacaoParaTentativaExtra, setAvaliacaoParaTentativaExtra] = useState(null);
+  const { mostrarToast } = useToast();
 
   const cursoPorId = useMemo(() => mapById(cursos), [cursos]);
 
@@ -1560,11 +1576,25 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
             avaliacaoAbertaId={avaliacaoAbertaId}
             avaliacoes={avaliacoesDoCursoAtivo}
             onAlternar={alternarAvaliacao}
+            onComprarTentativaExtra={setAvaliacaoParaTentativaExtra}
             onRealizarAvaliacao={abrirConfirmacaoAvaliacao}
             processando={carregandoQuestoes || enviandoRespostas}
           />
         </>
       )}
+
+      {avaliacaoParaTentativaExtra ? (
+        <ModalCompraTentativaExtra
+          avaliacao={avaliacaoParaTentativaExtra}
+          onComprada={async () => {
+            setAvaliacaoParaTentativaExtra(null);
+            mostrarToast("Tentativa liberada. Boa prova!", "sucesso");
+            await onRefresh?.();
+          }}
+          onFechar={() => setAvaliacaoParaTentativaExtra(null)}
+          onSessionExpired={onSessionExpired}
+        />
+      ) : null}
 
       {modaisExecucaoAvaliacao}
     </div>
@@ -1612,6 +1642,10 @@ function InfoLinhaAvaliacaoAluno({ avaliacao, indice }) {
           <span className="avaliacao-aluno__concluida">
             <TbCircleCheck aria-hidden="true" size={14} /> {statusLabel}
           </span>
+        ) : disponibilidade.label === "Reprovada" ? (
+          <span className="avaliacao-aluno__reprovada">
+            <TbX aria-hidden="true" size={14} /> {statusLabel}
+          </span>
         ) : (
           statusLabel
         )}
@@ -1631,7 +1665,7 @@ function InfoLinhaAvaliacaoAluno({ avaliacao, indice }) {
   );
 }
 
-function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRealizarAvaliacao, processando }) {
+function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onComprarTentativaExtra, onRealizarAvaliacao, processando }) {
   if (avaliacoes.length === 0) {
     return <p className="texto-vazio" role="status">Nenhuma avaliação cadastrada para este curso ainda.</p>;
   }
@@ -1730,6 +1764,8 @@ function ListaAvaliacoesAluno({ avaliacaoAbertaId, avaliacoes, onAlternar, onRea
                         <TbPlayerPlay aria-hidden="true" size={14} />
                         {emAndamento ? "Continuar avaliação" : "Iniciar avaliação"}
                       </Botao>
+                    ) : avaliacao.reprovada ? (
+                      <AvisoReprovadaTentativaExtra avaliacao={avaliacao} onComprar={onComprarTentativaExtra} />
                     ) : (
                       <>
                         <span className="cartao-avaliacao__bloqueado-info">{disponibilidade.mensagem}</span>
@@ -2584,6 +2620,17 @@ export function obterDisponibilidadeAvaliacao(avaliacao) {
           ? "Conclua todos os conteúdos deste módulo para liberar esta avaliação."
           : "Conclua todos os conteúdos e quizzes do curso para liberar a avaliação final.",
       tone: "warning"
+    };
+  }
+
+  // Tentativa extra paga (30/11): Prova/Exercicio sem tentativa e com a melhor
+  // nota abaixo de 7,0 deixa de aparecer como "Concluida" em verde.
+  if (avaliacao.reprovada) {
+    return {
+      podeRealizar: false,
+      label: "Reprovada",
+      mensagem: "Você ficou abaixo de 7,0 e usou todas as tentativas desta avaliação.",
+      tone: "danger"
     };
   }
 

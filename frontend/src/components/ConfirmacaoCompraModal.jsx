@@ -6,6 +6,7 @@ import Modal from "./Modal.jsx";
 import { InlineMessage } from "./Primitives.jsx";
 import { ApiError, apiRequest } from "../lib/api.js";
 import { formatMoney } from "../lib/format.js";
+import { obterPrecoTentativaExtra } from "../lib/tentativaExtraApi.js";
 import { getCourseCover } from "../data/courseCovers.js";
 import { resolverImagemCurso } from "../lib/courseImage.js";
 
@@ -20,11 +21,27 @@ const MODELO_ACOMPANHADO = 3;
 export default function ConfirmacaoCompraModal({ curso, onCompraConfirmada, onFechar, onIrParaCurso, onSessionExpired }) {
   const [fase, setFase] = useState("confirmar");
   const [erro, setErro] = useState("");
+  // Tentativa extra paga (30/11): o preco aparece antes da compra (Codigo de
+  // Defesa do Consumidor). Sem o preco (erro de rede), o aviso so nao aparece.
+  const [tentativaExtra, setTentativaExtra] = useState(null);
 
   useEffect(() => {
     setFase("confirmar");
     setErro("");
   }, [curso?.id]);
+
+  useEffect(() => {
+    if (!curso) return undefined;
+    let efeitoAtivo = true;
+    obterPrecoTentativaExtra()
+      .then((dados) => {
+        if (efeitoAtivo) setTentativaExtra(dados);
+      })
+      .catch(() => {});
+    return () => {
+      efeitoAtivo = false;
+    };
+  }, [curso]);
 
   if (!curso) {
     return null;
@@ -110,6 +127,14 @@ export default function ConfirmacaoCompraModal({ curso, onCompraConfirmada, onFe
         <span>Total</span>
         <strong>{formatMoney(curso.preco)}</strong>
       </div>
+
+      {tentativaExtra?.preco ? (
+        <p className="modal-confirmacao-compra__aviso">
+          <TbAlertCircle aria-hidden="true" size={16} />
+          Se ficar abaixo de 7,0 numa prova e usar todas as tentativas, você pode comprar uma tentativa extra por{" "}
+          {formatMoney(tentativaExtra.preco)} (até {tentativaExtra.maximoPorAvaliacao || 2} por prova).
+        </p>
+      ) : null}
 
       <p className="modal-confirmacao-compra__aviso">
         <TbAlertCircle aria-hidden="true" size={16} />

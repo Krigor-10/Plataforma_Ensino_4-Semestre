@@ -63,6 +63,13 @@ O aluno acessa pelo site e pelo app no celular, com a mesma conta.
 
 **Nota final do curso:** é a média das provas e exercícios. Quizzes não entram.
 
+### Tentativa extra paga
+
+- Cada prova ou exercício tem um número de tentativas definido pelo professor, e vale a **maior nota**.
+- Se o aluno **usar todas as tentativas** de uma **prova ou exercício** e a maior nota ficar **abaixo de 7,0**, a avaliação aparece como **"Reprovada"** e ele pode **comprar uma tentativa extra** pelo botão **"Comprar nova tentativa"**, na tela **Avaliações** do curso.
+- O preço é único na plataforma (definido pela administração) e aparece no botão. São no máximo **2 tentativas extras por avaliação**. Vale para qualquer curso, inclusive os gratuitos. Quiz não tem tentativa extra (não conta nota).
+- O pagamento é simulado (ambiente acadêmico). Se a nova nota chegar a 7,0 e o resto estiver cumprido, o certificado sai automaticamente.
+
 ## 6. Certificado
 
 **Requisitos:** para emitir o certificado, todos estes itens precisam estar cumpridos:

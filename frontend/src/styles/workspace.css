@@ -4274,6 +4274,64 @@
   color: var(--cor-sucesso);
 }
 
+/* Tentativa extra paga (30/11): selo "Reprovada" na linha e o aviso com o
+   botao de comprar no detalhe da avaliacao. */
+.inscricoes-receita {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inscricoes-receita__extras {
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+}
+
+.avaliacao-aluno__reprovada {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.aviso-tentativa-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  width: 100%;
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid color-mix(in srgb, var(--cor-erro) 35%, transparent);
+  border-radius: var(--raio-md);
+  background: color-mix(in srgb, var(--cor-erro) 8%, transparent);
+}
+
+.aviso-tentativa-extra__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.aviso-tentativa-extra__texto strong {
+  color: var(--cor-texto-forte);
+  font-size: 0.9rem;
+}
+
+.aviso-tentativa-extra__texto span {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.modal-tentativa-extra__detalhe {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
 .avaliacao-aluno__tentativas svg {
   color: var(--cor-marca-clara);
 }
@@ -5750,6 +5808,13 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: var(--espaco-lg);
+}
+
+/* Aba Vendas: 5 KPIs com "Tentativas extras" (30/11). */
+@media (min-width: 1201px) {
+  .inscricoes-kpis--vendas {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .inscricoes-kpi {

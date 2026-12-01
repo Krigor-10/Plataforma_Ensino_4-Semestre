@@ -12,6 +12,7 @@ import {
   TbFilter,
   TbMedal,
   TbPlayerPlay,
+  TbRefresh,
   TbSearch,
   TbTrendingUp,
   TbUsers,
@@ -523,6 +524,26 @@ function calcularIntervaloPeriodoInscricoes(periodo) {
   }
 }
 
+// Receita do curso + tentativas extras pagas (30/11) logo abaixo, quando
+// houver. Curso gratuito sem tentativa extra continua "—".
+function ReceitaCursoInscricoes({ inscricao }) {
+  const extras = Number(inscricao.receitaTentativasExtras || 0);
+  const receitaCurso = inscricao.modeloCurso === MODELO_GRATUITO ? null : formatMoney(inscricao.receita);
+
+  if (!extras) {
+    return receitaCurso ?? "—";
+  }
+
+  return (
+    <span className="inscricoes-receita">
+      {receitaCurso ?? "—"}
+      <small className="inscricoes-receita__extras">
+        + {formatMoney(extras)} em {inscricao.tentativasExtrasVendidas} tentativa{inscricao.tentativasExtrasVendidas === 1 ? "" : "s"} extra{inscricao.tentativasExtrasVendidas === 1 ? "" : "s"}
+      </small>
+    </span>
+  );
+}
+
 function calcularResumoInscricoes(lista) {
   const somar = (seletor) => lista.reduce((total, item) => total + seletor(item), 0);
   const totalInscritos = somar((item) => item.inscritos);
@@ -542,6 +563,9 @@ function calcularResumoInscricoes(lista) {
     totalValorCancelado: somar((item) => item.valorCancelado),
     totalTentativasCompra: somar((item) => item.tentativasCompra),
     totalCompraram: somar((item) => item.compraram),
+    // Tentativas extras pagas (30/11), separadas da venda de curso.
+    totalTentativasExtras: somar((item) => item.tentativasExtrasVendidas || 0),
+    totalReceitaTentativasExtras: somar((item) => item.receitaTentativasExtras || 0),
     percentualComecaram: totalInscritos ? Math.round((totalComecaram / totalInscritos) * 100) : 0,
     percentualConcluiram: totalInscritos ? Math.round((totalConcluiram / totalInscritos) * 100) : 0
   };
@@ -848,7 +872,7 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
         </button>
       </div>
 
-      <div aria-labelledby={`inscricoes-aba-${abaAtiva}`} className="inscricoes-kpis" id="inscricoes-painel" role="tabpanel">
+      <div aria-labelledby={`inscricoes-aba-${abaAtiva}`} className={`inscricoes-kpis${abaAtiva === "vendas" ? " inscricoes-kpis--vendas" : ""}`} id="inscricoes-painel" role="tabpanel">
         {abaAtiva === "alunos" ? (
           <>
             <CartaoKpiInscricoes cor="var(--cor-marca)" icone={<TbUsers size={24} />} rotulo="Inscrições" valor={resumo.totalInscritos} />
@@ -897,6 +921,13 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
               icone={<TbTrendingUp size={24} />}
               rotulo="Conversão"
               valor={resumo.totalTentativasCompra > 0 ? `${Math.round((resumo.totalCompraram / resumo.totalTentativasCompra) * 100)}%` : "—"}
+            />
+            <CartaoKpiInscricoes
+              cor="var(--cor-info, var(--cor-marca-clara))"
+              extra={`${resumo.totalTentativasExtras} vendida${resumo.totalTentativasExtras === 1 ? "" : "s"}`}
+              icone={<TbRefresh size={24} />}
+              rotulo="Tentativas extras"
+              valor={formatMoney(resumo.totalReceitaTentativasExtras)}
             />
           </>
         )}
@@ -975,7 +1006,7 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
                       {inscricao.modeloCurso === MODELO_GRATUITO ? "—" : inscricao.pendentes} pendente{inscricao.pendentes === 1 ? "" : "s"}
                     </span>
                     {" · "}
-                    {inscricao.modeloCurso === MODELO_GRATUITO ? "—" : formatMoney(inscricao.receita)}
+                    <ReceitaCursoInscricoes inscricao={inscricao} />
                   </p>
                   <Botao
                     aria-label={`Ver curso ${inscricao.titulo}`}
@@ -1067,7 +1098,7 @@ function VistaGestorMatriculas({ onNavigate, onSessionExpired }) {
                         {inscricao.modeloCurso === MODELO_GRATUITO ? "—" : inscricao.pendentes}
                       </span>
                     </td>
-                    <td data-label="Receita">{inscricao.modeloCurso === MODELO_GRATUITO ? "—" : formatMoney(inscricao.receita)}</td>
+                    <td data-label="Receita"><ReceitaCursoInscricoes inscricao={inscricao} /></td>
                     <td data-label="">
                       <Botao
                         aria-label={`Ver curso ${inscricao.titulo}`}

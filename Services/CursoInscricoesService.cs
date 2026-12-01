@@ -91,6 +91,25 @@ public class CursoInscricoesService : ICursoInscricoesService
             .Select(grupo => new { CursoId = grupo.Key, Total = grupo.Sum(item => item.Valor) })
             .ToDictionaryAsync(item => item.CursoId, item => item.Total);
 
+        // Tentativas extras pagas (30/11): receita separada, mesmo periodo,
+        // pela data da compra.
+        var extrasQuery = _context.TentativasExtrasCompradas.AsNoTracking().AsQueryable();
+        if (de.HasValue)
+        {
+            extrasQuery = extrasQuery.Where(extra => extra.CompradaEm >= de.Value);
+        }
+        if (ate.HasValue)
+        {
+            var fimDoDiaExtras = ate.Value.Date.AddDays(1);
+            extrasQuery = extrasQuery.Where(extra => extra.CompradaEm < fimDoDiaExtras);
+        }
+
+        var extrasPorCursoId = await extrasQuery
+            .Join(_context.Matriculas.AsNoTracking(), extra => extra.MatriculaId, matricula => matricula.Id, (extra, matricula) => new { extra.Valor, matricula.CursoId })
+            .GroupBy(item => item.CursoId)
+            .Select(grupo => new { CursoId = grupo.Key, Quantidade = grupo.Count(), Total = grupo.Sum(item => item.Valor) })
+            .ToDictionaryAsync(item => item.CursoId, item => new { item.Quantidade, item.Total });
+
         var matriculasPorCursoId = matriculas.ToLookup(matricula => matricula.CursoId);
 
         var resultado = cursos.Select(curso =>
@@ -130,7 +149,9 @@ public class CursoInscricoesService : ICursoInscricoesService
                 Cancelados = pagamentosDoCurso.Count(pagamento => pagamento.Status == StatusPagamento.Cancelado),
                 ValorCancelado = pagamentosDoCurso.Where(pagamento => pagamento.Status == StatusPagamento.Cancelado).Sum(pagamento => pagamento.Valor),
                 TentativasCompra = tentativasCompra,
-                Compraram = compraram
+                Compraram = compraram,
+                TentativasExtrasVendidas = extrasPorCursoId.TryGetValue(curso.Id, out var extras) ? extras.Quantidade : 0,
+                ReceitaTentativasExtras = extras?.Total ?? 0m
             };
         })
         .OrderByDescending(item => item.Inscritos)

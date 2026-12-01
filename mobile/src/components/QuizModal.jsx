@@ -8,7 +8,7 @@ import Toast from "./Toast.jsx";
 import { apiRequest, ApiError, obterTokenValido } from "../lib/api.js";
 import { resolverUrlArquivo } from "../lib/arquivos.js";
 import { criarRespostasIniciais } from "../lib/avaliacoes.js";
-import { formatarTempoRestante, formatPercent, formatScore, normalizeEvaluationType, normalizeQuestionType } from "../lib/format.js";
+import { formatarTempoRestante, formatMoney, formatPercent, formatScore, normalizeEvaluationType, normalizeQuestionType } from "../lib/format.js";
 import { hapticErro, hapticSelecao, hapticSucesso } from "../lib/haptics.js";
 import { rascunhoAvaliacaoValido, removerRascunhoAvaliacao, salvarRascunhoAvaliacao } from "../lib/quizRascunho.js";
 import { cores, espacamentos, raios, tipografia } from "../lib/theme.js";
@@ -48,6 +48,11 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
   const [tentativaOffset, setTentativaOffset] = useState(0);
   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
   const [tokenArquivos, setTokenArquivos] = useState(null);
+  // Tentativa extra paga (30/11): "inicio" -> "confirmar" -> "enviando".
+  // extrasCompradasAqui libera o "Iniciar" logo depois da compra, sem esperar
+  // a lista recarregar.
+  const [faseCompraExtra, setFaseCompraExtra] = useState("inicio");
+  const [extrasCompradasAqui, setExtrasCompradasAqui] = useState(0);
   const prazoFinalRef = useRef(null);
   const insets = useSafeAreaInsets();
 
@@ -282,6 +287,26 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
 
   const totalRespondidas = questoes.filter(questaoRespondida).length;
 
+  async function comprarTentativaExtra() {
+    setFaseCompraExtra("enviando");
+    setErro("");
+    try {
+      await apiRequest("/TentativasExtras", { method: "POST", body: JSON.stringify({ avaliacaoId: avaliacao.id }) });
+      hapticSucesso();
+      setExtrasCompradasAqui((atual) => atual + 1);
+      setFaseCompraExtra("inicio");
+      onConcluido?.();
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        onSessionExpired?.();
+        return;
+      }
+      hapticErro();
+      setErro(err.message || "Não foi possível comprar a tentativa agora.");
+      setFaseCompraExtra("confirmar");
+    }
+  }
+
   if (!avaliacao) {
     return null;
   }
@@ -291,7 +316,7 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
   const ehUltimaQuestao = indiceAtual === questoes.length - 1;
   const corrigida = resultado ? Number(resultado.statusTentativa) === 3 : false;
   const porcentagem = resultado && Number(resultado.notaMaxima) > 0 ? (Number(resultado.notaBruta) / Number(resultado.notaMaxima)) * 100 : 0;
-  const tentativasPermitidas = avaliacao.tentativasPermitidas || 1;
+  const tentativasPermitidas = (avaliacao.tentativasPermitidas || 1) + extrasCompradasAqui;
   const tentativasRealizadas = avaliacao.tentativasRealizadas || 0;
   const tentativasEsgotadas = tentativasRealizadas >= tentativasPermitidas;
   const tentativaNumeroAtual = Math.min(tentativasRealizadas + 1 + tentativaOffset, tentativasPermitidas);
@@ -354,7 +379,23 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
               ))}
             </View>
 
-            {tentativasEsgotadas ? (
+            {tentativasEsgotadas && avaliacao.reprovada ? (
+              <View style={estilos.sheetAvisoReprovada}>
+                <View style={estilos.sheetAvisoReprovadaLinha}>
+                  <Ionicons color={cores.erro} name="close-circle-outline" size={18} />
+                  <Text style={estilos.sheetAvisoReprovadaTitulo}>Você ficou abaixo de 7,0 e usou todas as tentativas.</Text>
+                </View>
+                <Text style={estilos.sheetAvisoReprovadaTexto}>
+                  {avaliacao.podeComprarTentativaExtra
+                    ? faseCompraExtra === "inicio"
+                      ? `Compre uma nova tentativa para melhorar sua nota (vale a maior nota). Tentativas extras: ${avaliacao.tentativasExtrasCompradas || 0} de ${avaliacao.maximoTentativasExtras || 2}.`
+                      : `Tentativa extra ${(avaliacao.tentativasExtrasCompradas || 0) + 1} de ${avaliacao.maximoTentativasExtras || 2} · Total ${formatMoney(avaliacao.precoTentativaExtra)}. Pagamento simulado, nenhuma cobrança real é feita.`
+                    : Number(avaliacao.tentativasExtrasCompradas || 0) >= Number(avaliacao.maximoTentativasExtras || 2)
+                    ? `Você já usou as ${avaliacao.maximoTentativasExtras || 2} tentativas extras desta avaliação.`
+                    : "O período desta avaliação já foi encerrado."}
+                </Text>
+              </View>
+            ) : tentativasEsgotadas ? (
               <View style={estilos.sheetAvisoCartaoEsgotado}>
                 <Ionicons color={cores.aviso} name="alert-circle-outline" size={18} />
                 <Text style={estilos.sheetAvisoEsgotadoTexto}>Você já utilizou todas as tentativas permitidas para esta avaliação.</Text>
@@ -371,9 +412,28 @@ export default function QuizModal({ avaliacao, onConcluido, onFechar, onSessionE
 
             <Toast mensagem={erro} onFechar={() => setErro("")} tipo="erro" />
 
-            <Botao disabled={tentativasEsgotadas} icone="play" onPress={iniciar} style={estilos.sheetBotaoIniciar} variante="primario">
-              Iniciar avaliação
-            </Botao>
+            {tentativasEsgotadas && avaliacao.reprovada && avaliacao.podeComprarTentativaExtra ? (
+              faseCompraExtra === "inicio" ? (
+                <Botao icone="refresh" onPress={() => setFaseCompraExtra("confirmar")} style={estilos.sheetBotaoIniciar} variante="primario">
+                  {`Comprar nova tentativa · ${formatMoney(avaliacao.precoTentativaExtra)}`}
+                </Botao>
+              ) : (
+                <Botao
+                  carregando={faseCompraExtra === "enviando"}
+                  disabled={faseCompraExtra === "enviando"}
+                  icone="card"
+                  onPress={comprarTentativaExtra}
+                  style={estilos.sheetBotaoIniciar}
+                  variante="primario"
+                >
+                  Confirmar compra
+                </Botao>
+              )
+            ) : (
+              <Botao disabled={tentativasEsgotadas} icone="play" onPress={iniciar} style={estilos.sheetBotaoIniciar} variante="primario">
+                Iniciar avaliação
+              </Botao>
+            )}
             <Botao onPress={onFechar} variante="fantasma">Agora não</Botao>
           </View>
         </View>
@@ -749,6 +809,10 @@ const estilos = StyleSheet.create({
   sheetAvisoTexto: { color: cores.textoSuave, fontSize: tipografia.corpo, lineHeight: 18 },
   sheetAvisoCartaoEsgotado: { flexDirection: "row", alignItems: "center", gap: espacamentos.sm, backgroundColor: cores.avisoFundo, borderRadius: raios.md, padding: espacamentos.md, marginBottom: espacamentos.lg },
   sheetAvisoEsgotadoTexto: { color: cores.aviso, flex: 1, lineHeight: 20 },
+  sheetAvisoReprovada: { gap: espacamentos.xs, backgroundColor: cores.erroFundo, borderRadius: raios.md, padding: espacamentos.md, marginBottom: espacamentos.lg },
+  sheetAvisoReprovadaLinha: { flexDirection: "row", alignItems: "center", gap: espacamentos.sm },
+  sheetAvisoReprovadaTitulo: { color: cores.texto, flex: 1, fontWeight: "700", lineHeight: 20 },
+  sheetAvisoReprovadaTexto: { color: cores.textoSuave, lineHeight: 20 },
   sheetBotaoIniciar: { minHeight: 48, marginBottom: espacamentos.xs },
   passos: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
   contador: { color: cores.textoSuave },

@@ -37,4 +37,11 @@ public class CursoInscricoesResponseDto
     /// </summary>
     public int TentativasCompra { get; set; }
     public int Compraram { get; set; }
+
+    /// <summary>
+    /// Tentativas extras pagas (30/11) vendidas no curso, separadas da venda
+    /// do curso. Mesmo filtro de periodo da Receita, pela data da compra.
+    /// </summary>
+    public int TentativasExtrasVendidas { get; set; }
+    public decimal ReceitaTentativasExtras { get; set; }
 }
