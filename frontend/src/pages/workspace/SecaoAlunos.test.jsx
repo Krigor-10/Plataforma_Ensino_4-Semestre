@@ -372,3 +372,52 @@ describe("SecaoAlunos - revogar certificado (Admin)", () => {
   });
 });
 
+
+async function escolherCurso(rotulo) {
+  await userEvent.click(screen.getByLabelText("Curso"));
+  await userEvent.click(await screen.findByRole("option", { name: rotulo }));
+}
+
+// Pendencia 4 de 28/11: filtro por curso a direita dos chips - so alunos com
+// matricula Aprovada no curso; abas e chips contam dentro do curso.
+describe("SecaoAlunos - filtro por curso", () => {
+  const CURSOS = [
+    { id: 1, titulo: "Python" },
+    { id: 2, titulo: "Redes" }
+  ];
+  const ALUNOS = [
+    alunoBase({ id: 10, nome: "Maria Aluna", email: "maria@teste.local" }),
+    alunoBase({ id: 11, nome: "Joao Aluno", email: "joao@teste.local" }),
+    alunoBase({ id: 12, nome: "Ana Inativa", email: "ana@teste.local", ativo: false })
+  ];
+  const MATRICULAS = [
+    { id: 100, alunoId: 10, cursoId: 1, status: 1 },
+    { id: 101, alunoId: 11, cursoId: 1, status: 0 },
+    { id: 102, alunoId: 12, cursoId: 1, status: 1 },
+    { id: 103, alunoId: 11, cursoId: 2, status: 1 }
+  ];
+
+  test("mostra so quem tem inscricao aprovada no curso e conta dentro dele", async () => {
+    renderSecao({ alunos: ALUNOS, cursos: CURSOS, matriculas: MATRICULAS });
+
+    await escolherCurso("Python");
+
+    expect(screen.getByText("Maria Aluna")).toBeInTheDocument();
+    expect(screen.queryByText("Joao Aluno")).not.toBeInTheDocument();
+    expect(screen.getByText("2 inscritos no curso")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Ativos\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Inativos\s*1/ })).toBeInTheDocument();
+  });
+
+  test("Limpar filtros volta para todos os cursos", async () => {
+    renderSecao({ alunos: ALUNOS, cursos: CURSOS, matriculas: MATRICULAS });
+
+    await escolherCurso("Redes");
+    expect(screen.queryByText("Maria Aluna")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    expect(screen.getByLabelText("Curso")).toHaveTextContent("Todos os cursos");
+    expect(screen.getByText("Maria Aluna")).toBeInTheDocument();
+    expect(screen.getByText("3 cadastrados")).toBeInTheDocument();
+  });
+});

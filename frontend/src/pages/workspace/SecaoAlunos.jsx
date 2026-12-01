@@ -4,6 +4,7 @@ import { TbCheck, TbChevronDown, TbChevronUp, TbChevronLeft, TbChevronRight, TbL
 import Botao from "../../components/Botao.jsx";
 import Insignia from "../../components/Insignia.jsx";
 import MenuKebabTabela from "../../components/MenuKebabTabela.jsx";
+import SelectSimples from "../../components/SelectSimples.jsx";
 import Modal from "../../components/Modal.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import { useIndicadorRolagemHorizontal } from "../../hooks/useIndicadorRolagemHorizontal.js";
@@ -50,6 +51,8 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
   const souAdmin = usuario?.tipoUsuario === "Admin";
 
   const [busca, setBusca] = useState("");
+  // Pendencia 4 de 28/11: filtro por curso - "" = todos os cursos.
+  const [cursoFiltro, setCursoFiltro] = useState("");
   const [abaStatus, setAbaStatus] = useState("ativos");
   const [direcao, setDirecao] = useState("asc");
   const [pagina, setPagina] = useState(1);
@@ -106,9 +109,39 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
     return mapa;
   }, [cursoPorId, matriculas]);
 
+  // Opcoes do select, em ordem alfabetica. Titulo repetido (ha cursos com o
+  // mesmo nome) ganha o numero do curso pra dar pra diferenciar.
+  const opcoesCurso = useMemo(() => {
+    const repeticoes = new Map();
+    cursos.forEach((curso) => repeticoes.set(curso.titulo, (repeticoes.get(curso.titulo) || 0) + 1));
+
+    return [...cursos]
+      .sort((left, right) => String(left.titulo || "").localeCompare(String(right.titulo || ""), "pt-BR"))
+      .map((curso) => ({
+        valor: String(curso.id),
+        rotulo: repeticoes.get(curso.titulo) > 1 ? `${curso.titulo} · nº ${curso.id}` : curso.titulo
+      }));
+  }, [cursos]);
+
+  // Com um curso escolhido, so ficam os alunos com matricula Aprovada nele
+  // (inscricao ativa); abas e chips passam a contar dentro do curso.
+  const alunosDaBase = useMemo(() => {
+    if (!cursoFiltro) {
+      return alunos;
+    }
+
+    const idsNoCurso = new Set(
+      matriculas
+        .filter((matricula) => Number(matricula.cursoId) === Number(cursoFiltro) && normalizeStatus(matricula.status) === "Aprovada")
+        .map((matricula) => Number(matricula.alunoId))
+    );
+
+    return alunos.filter((aluno) => idsNoCurso.has(Number(aluno.id)));
+  }, [alunos, cursoFiltro, matriculas]);
+
   const termoBusca = useMemo(() => normalizarBusca(busca), [busca]);
   const alunosFiltrados = useMemo(() => {
-    let proximos = alunos.filter((aluno) => Boolean(aluno.ativo) === (abaStatus === "ativos"));
+    let proximos = alunosDaBase.filter((aluno) => Boolean(aluno.ativo) === (abaStatus === "ativos"));
 
     if (termoBusca) {
       proximos = proximos.filter((aluno) => {
@@ -121,14 +154,14 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
       const comparacao = String(left.nome || "").localeCompare(String(right.nome || ""), "pt-BR");
       return direcao === "asc" ? comparacao : -comparacao;
     });
-  }, [abaStatus, alunos, direcao, termoBusca]);
+  }, [abaStatus, alunosDaBase, direcao, termoBusca]);
 
   const totalPaginas = Math.max(1, Math.ceil(alunosFiltrados.length / ITENS_POR_PAGINA));
   const paginaSegura = Math.min(pagina, totalPaginas);
   const inicio = (paginaSegura - 1) * ITENS_POR_PAGINA;
   const itensPagina = alunosFiltrados.slice(inicio, inicio + ITENS_POR_PAGINA);
-  const totalAtivos = alunos.filter((aluno) => aluno.ativo).length;
-  const totalInativos = alunos.length - totalAtivos;
+  const totalAtivos = alunosDaBase.filter((aluno) => aluno.ativo).length;
+  const totalInativos = alunosDaBase.length - totalAtivos;
   const colunas = souAdmin ? 6 : 5;
 
   const {
@@ -148,6 +181,7 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
 
   function limparFiltros() {
     setBusca("");
+    setCursoFiltro("");
     setPagina(1);
   }
 
@@ -486,14 +520,37 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
           </button>
         </nav>
         <div className="indicadores-status">
-          <Insignia texto={`${alunos.length} cadastrado${alunos.length === 1 ? "" : "s"}`} variante="neutro" />
+          <Insignia
+            texto={
+              cursoFiltro
+                ? `${alunosDaBase.length} inscrito${alunosDaBase.length === 1 ? "" : "s"} no curso`
+                : `${alunos.length} cadastrado${alunos.length === 1 ? "" : "s"}`
+            }
+            variante="neutro"
+          />
           <Insignia texto={`${totalAtivos} ativo${totalAtivos === 1 ? "" : "s"}`} variante="sucesso" />
           <Insignia texto={`${totalInativos} inativo${totalInativos === 1 ? "" : "s"}`} variante="neutro" />
+        </div>
+        <div className="filtro-curso-alunos">
+          <label className="filtro-curso-alunos__rotulo" htmlFor="filtro-curso-alunos">
+            Curso
+          </label>
+          <div className="barra-filtros__select">
+            <SelectSimples
+              id="filtro-curso-alunos"
+              onChange={(valor) => {
+                setCursoFiltro(valor);
+                setPagina(1);
+              }}
+              opcoes={[{ valor: "", rotulo: "Todos os cursos" }, ...opcoesCurso]}
+              value={cursoFiltro}
+            />
+          </div>
         </div>
       </div>
 
       <div className="barra-filtros">
-        <Botao disabled={!termoBusca} onClick={limparFiltros} tamanho="pequeno" variante="fantasma">
+        <Botao disabled={!termoBusca && !cursoFiltro} onClick={limparFiltros} tamanho="pequeno" variante="fantasma">
           Limpar filtros
         </Botao>
 
@@ -556,7 +613,13 @@ export function SecaoAlunos({ alunos, cursos = [], matriculas = [], onRefresh, o
             {itensPagina.length === 0 ? (
               <tr className="tabela-dados--sem-dados">
                 <td colSpan={colunas}>
-                  {abaStatus === "ativos" ? "Nenhum aluno ativo encontrado." : "Nenhum aluno inativo."}
+                  {cursoFiltro
+                    ? abaStatus === "ativos"
+                      ? "Nenhum aluno ativo inscrito neste curso."
+                      : "Nenhum aluno inativo inscrito neste curso."
+                    : abaStatus === "ativos"
+                      ? "Nenhum aluno ativo encontrado."
+                      : "Nenhum aluno inativo."}
                 </td>
               </tr>
             ) : (

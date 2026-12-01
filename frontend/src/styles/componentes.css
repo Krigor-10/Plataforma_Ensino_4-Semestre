@@ -89,6 +89,28 @@
   margin-top: 0;
 }
 
+/* Filtro por curso na tela Alunos (pendencia 4 de 28/11): a direita dos
+   chips de status, na mesma linha. */
+.filtro-curso-alunos {
+  align-items: center;
+  display: flex;
+  gap: var(--espaco-sm);
+  margin-left: auto;
+}
+
+/* Mais largo que o select padrao das barras de filtro: nome de curso e
+   longo e quebrava em 2 linhas na lista. */
+.filtro-curso-alunos .barra-filtros__select {
+  max-width: 100%;
+  width: 18rem;
+}
+
+.filtro-curso-alunos__rotulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 /* ------------------------------------------------------------
    BOTÕES
    ------------------------------------------------------------ */

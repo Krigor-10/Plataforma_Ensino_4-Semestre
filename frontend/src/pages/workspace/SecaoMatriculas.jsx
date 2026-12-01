@@ -37,6 +37,25 @@ import { resolverImagemCurso } from "../../lib/courseImage.js";
 const PAGAMENTO_PENDENTE = 1;
 const MODELO_ACOMPANHADO = 3;
 
+/* Filtro por tipo no Catalogo do aluno (pendencia 5 de 28/11). Decisao do
+   usuario (30/11): "Com acompanhamento" e um tipo a parte, independente do
+   preco - o Acompanhado so aparece no chip dele (mesmo o de R$ 0), e Gratis/
+   Pagos ficam so com os cursos sem acompanhamento. */
+const TIPOS_CATALOGO = [
+  { id: "todos", rotulo: "Todos", vazio: "Nenhum curso encontrado." },
+  { id: "gratis", rotulo: "Grátis", vazio: "Nenhum curso grátis encontrado." },
+  { id: "pagos", rotulo: "Pagos", vazio: "Nenhum curso pago encontrado." },
+  { id: "acompanhado", rotulo: "Com acompanhamento", vazio: "Nenhum curso com acompanhamento encontrado." }
+];
+
+function tipoNoCatalogo(curso) {
+  if (Number(curso.modeloCurso) === MODELO_ACOMPANHADO) {
+    return "acompanhado";
+  }
+
+  return curso.ehGratuito ? "gratis" : "pagos";
+}
+
 export function SecaoMatriculas({ cursos, ehAluno, linhasMatriculas, onNavigate, onRefresh, onSessionExpired, usuario }) {
   if (ehAluno) {
     return (
@@ -321,19 +340,34 @@ export function SecaoMeusCursosMatriculados({ cursos = [], linhasMatriculas = []
 function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRefresh, onSessionExpired, usuario }) {
   const { mostrarToast } = useToast();
   const [busca, setBusca] = useState("");
+  const [tipoFiltro, setTipoFiltro] = useState("todos");
   const [cursoComecando, setCursoComecando] = useState(null);
   const [cursoParaComprar, setCursoParaComprar] = useState(null);
   const [popupMatricula, setPopupMatricula] = useState(null);
 
   const matriculaPorCursoId = useMemo(() => criarMatriculaPorCursoId(linhasMatriculas), [linhasMatriculas]);
 
-  const cursosFiltrados = useMemo(
+  // Busca primeiro; as contagens dos chips acompanham o que foi digitado.
+  const cursosDaBusca = useMemo(
     () =>
       cursos
         .filter(isCursoVisivelNoCatalogoPublico)
         .filter((curso) => !matriculaPorCursoId.has(curso.id))
         .filter((curso) => curso.titulo.toLowerCase().includes(busca.toLowerCase())),
     [busca, cursos, matriculaPorCursoId]
+  );
+
+  const contagemPorTipo = useMemo(() => {
+    const total = { todos: cursosDaBusca.length, gratis: 0, pagos: 0, acompanhado: 0 };
+    cursosDaBusca.forEach((curso) => {
+      total[tipoNoCatalogo(curso)] += 1;
+    });
+    return total;
+  }, [cursosDaBusca]);
+
+  const cursosFiltrados = useMemo(
+    () => (tipoFiltro === "todos" ? cursosDaBusca : cursosDaBusca.filter((curso) => tipoNoCatalogo(curso) === tipoFiltro)),
+    [cursosDaBusca, tipoFiltro]
   );
 
   async function comecarGratis(curso) {
@@ -383,8 +417,24 @@ function VistaAlunoMatriculas({ cursos = [], linhasMatriculas, onNavigate, onRef
         </div>
       </header>
 
+      <div className="linha-abas-status">
+        <div aria-label="Filtrar por tipo de curso" className="abas-matriculas" role="group">
+          {TIPOS_CATALOGO.map((tipo) => (
+            <button
+              aria-pressed={tipoFiltro === tipo.id}
+              className={`abas-matriculas__aba${tipoFiltro === tipo.id ? " abas-matriculas__aba--ativa" : ""}`}
+              key={tipo.id}
+              onClick={() => setTipoFiltro(tipo.id)}
+              type="button"
+            >
+              {tipo.rotulo} <span className="abas-matriculas__contagem">{contagemPorTipo[tipo.id]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       {cursosFiltrados.length === 0 ? (
-        <EmptyState message="Nenhum curso encontrado." />
+        <EmptyState message={TIPOS_CATALOGO.find((tipo) => tipo.id === tipoFiltro).vazio} />
       ) : (
         <ul aria-label="Catálogo de cursos" className="catalogo-grade" role="list">
           {cursosFiltrados.map((curso) => (

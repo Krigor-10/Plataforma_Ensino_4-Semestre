@@ -522,3 +522,56 @@ describe("SecaoMeusCursosMatriculados - comprar de novo depois de cancelado", ()
     expect(apiRequest).toHaveBeenCalledWith("/Matriculas/comprar", { method: "POST", body: JSON.stringify({ cursoId: 10 }) });
   });
 });
+
+// Pendencia 5 de 28/11: filtro por tipo no Catalogo do aluno. "Com
+// acompanhamento" e tipo a parte (decisao de 30/11): o Acompanhado de R$ 0
+// nao entra em Gratis.
+describe("SecaoMatriculas - catalogo do aluno, filtro por tipo", () => {
+  const PUBLICADO = "2026-11-01T00:00:00Z";
+  const CURSOS = [
+    { id: 1, titulo: "Python Gratis", modeloCurso: 1, ehGratuito: true, preco: 0, publicadoParaVendaEm: PUBLICADO },
+    { id: 2, titulo: "Java Pago", modeloCurso: 2, ehGratuito: false, preco: 49.9, publicadoParaVendaEm: PUBLICADO },
+    { id: 3, titulo: "Redes Acompanhado", modeloCurso: 3, ehGratuito: false, preco: 59.9 },
+    { id: 4, titulo: "Chatbot Acompanhado", modeloCurso: 3, ehGratuito: true, preco: 0 }
+  ];
+
+  function renderCatalogo() {
+    return render(
+      <ToastProvider>
+        <AssistenteChatbotProvider>
+          <SecaoMatriculas cursos={CURSOS} ehAluno linhasMatriculas={[]} onNavigate={vi.fn()} onSessionExpired={vi.fn()} usuario={{ id: 1 }} />
+        </AssistenteChatbotProvider>
+      </ToastProvider>
+    );
+  }
+
+  function titulosNoCatalogo() {
+    return within(screen.getByRole("list", { name: "Catálogo de cursos" }))
+      .getAllByRole("heading")
+      .map((titulo) => titulo.textContent);
+  }
+
+  test("conta cada tipo e o Acompanhado de R$ 0 fica so em Com acompanhamento", async () => {
+    renderCatalogo();
+
+    expect(screen.getByRole("button", { name: /Todos\s*4/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Grátis\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Pagos\s*1/ })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Com acompanhamento\s*2/ }));
+    expect(titulosNoCatalogo()).toEqual(["Redes Acompanhado", "Chatbot Acompanhado"]);
+
+    await userEvent.click(screen.getByRole("button", { name: /Grátis/ }));
+    expect(titulosNoCatalogo()).toEqual(["Python Gratis"]);
+  });
+
+  test("soma com a busca e avisa quando o tipo fica vazio", async () => {
+    renderCatalogo();
+
+    await userEvent.type(screen.getByLabelText("Buscar curso"), "Redes");
+    expect(screen.getByRole("button", { name: /Todos\s*1/ })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Pagos/ }));
+    expect(screen.getByText("Nenhum curso pago encontrado.")).toBeInTheDocument();
+  });
+});
