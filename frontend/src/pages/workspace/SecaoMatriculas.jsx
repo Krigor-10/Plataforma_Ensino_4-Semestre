@@ -9,6 +9,7 @@ import {
   TbCircleX,
   TbClock,
   TbCreditCard,
+  TbEye,
   TbFilter,
   TbMedal,
   TbPlayerPlay,
@@ -78,7 +79,10 @@ function criarMatriculaPorCursoId(linhasMatriculas) {
    (upload real do Admin), com fallback pro dicionario estatico por titulo
    (getCourseCover), garantindo que as tres telas mostrem sempre a mesma
    imagem por curso. */
-export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCancelar, onComecarGratis, onComprar, onConcluirCompra, onDesistir, onEntrarNoCurso, onReabrir, processando }) {
+// `concluido` (aba Encerrados do aluno, pedido de 01/12): o curso ja tem
+// certificado emitido - o botao vira "Revisar curso" e a capa ganha o selo
+// "Certificado".
+export function CartaoCursoMatricula({ compacto = false, concluido = false, curso, matricula, onCancelar, onComecarGratis, onComprar, onConcluirCompra, onDesistir, onEntrarNoCurso, onReabrir, processando }) {
   const [confirmandoDesistencia, setConfirmandoDesistencia] = useState(false);
   const temPagamentoPendente = matricula?.status === "Aprovada" && matricula.pagamentoStatus === PAGAMENTO_PENDENTE;
   // Gratuito ou com Pagamento Pago confirmado - "so Cancelado" (desistiu/
@@ -86,7 +90,7 @@ export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCan
   const acessoLiberado = matricula?.acessoLiberado ?? true;
   const precisaComprar = matricula?.status === "Aprovada" && !temPagamentoPendente && !acessoLiberado;
   const progresso = clampPercent(matricula?.progresso);
-  const rotuloEntrada = progresso > 0 ? "Continuar curso" : "Iniciar curso";
+  const rotuloEntrada = concluido ? "Revisar curso" : progresso > 0 ? "Continuar curso" : "Iniciar curso";
   const ehAcompanhado = Number(curso.modeloCurso) === MODELO_ACOMPANHADO;
   const pagueAte = temPagamentoPendente && matricula.pagamentoVenceEm ? formatDayMonth(matricula.pagamentoVenceEm) : null;
 
@@ -107,6 +111,11 @@ export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCan
           event.currentTarget.src = getCourseCover(curso);
         }}
       />
+      {concluido ? (
+        <span className="catalogo-card__selo-certificado">
+          <span aria-hidden="true">🏆</span> Certificado
+        </span>
+      ) : null}
       <div className="catalogo-card__corpo">
         <div className="meus-cursos__titulo-linha">
           <h3 className="catalogo-card__titulo" title={curso.titulo}>{curso.titulo}</h3>
@@ -183,8 +192,10 @@ export function CartaoCursoMatricula({ compacto = false, curso, matricula, onCan
                 </Botao>
               ) : null}
               {matricula.status === "Aprovada" && !temPagamentoPendente && acessoLiberado && onEntrarNoCurso ? (
-                <Botao onClick={onEntrarNoCurso} tamanho="pequeno" variante="primario">
-                  {rotuloEntrada} <TbArrowRight aria-hidden="true" size={14} />
+                <Botao onClick={onEntrarNoCurso} tamanho="pequeno" variante={concluido ? "secundario" : "primario"}>
+                  {concluido ? <TbEye aria-hidden="true" size={14} /> : null}
+                  {rotuloEntrada}
+                  {concluido ? null : <TbArrowRight aria-hidden="true" size={14} />}
                 </Botao>
               ) : null}
             </footer>

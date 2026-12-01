@@ -2262,6 +2262,7 @@ export function SecaoConteudosAluno({
                 .map((curso) => (
                   <CartaoCursoMatricula
                     compacto
+                    concluido={abaAlunoDoCurso(curso) === "encerrados"}
                     curso={curso}
                     key={curso.id}
                     matricula={{ status: "Aprovada", progresso: curso.progresso }}

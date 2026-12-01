@@ -8355,6 +8355,25 @@
   }
 }
 
+/* Selo "Certificado" na capa dos cursos encerrados do aluno (01/12). */
+.catalogo-card__selo-certificado {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 999px;
+  background: rgba(17, 19, 25, 0.82);
+  color: #fbbf24;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
 .catalogo-card__imagem {
   width: 100%;
   aspect-ratio: 16 / 9;
