@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:">
+<title>Sem conexão | CodeRyse Academy</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #0e0e14; color: #ecebf5;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 440px; padding: 32px; text-align: center; }
+  img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 22px; margin: 20px 0 8px; }
+  p { color: #a9a7bd; line-height: 1.5; margin: 0 0 24px; }
+  button {
+    font: inherit; font-weight: 700; color: #fff; cursor: pointer;
+    background: #7b2ff7; border: 0; border-radius: 999px; padding: 11px 26px;
+  }
+  button:hover { background: #8d47ff; }
+  small { display: block; margin-top: 16px; color: #75738a; }
+</style>
+</head>
+<body>
+<main>
+  <img alt="" src="build/icon.png">
+  <h1>Sem conexão com a CodeRyse</h1>
+  <p>Não foi possível abrir a plataforma. Confira a sua internet; o app tenta de novo sozinho assim que a conexão voltar.</p>
+  <button id="tentar" type="button">Tentar novamente</button>
+  <small id="detalhe"></small>
+</main>
+<script>
+  // O main.js abre esta tela com ?url=<endereco da plataforma>&erro=<descricao>.
+  const parametros = new URLSearchParams(location.search);
+  const destino = parametros.get("url");
+  const erro = parametros.get("erro");
+  if (erro) document.getElementById("detalhe").textContent = `Detalhe: ${erro}`;
+  function tentar() {
+    if (destino) location.href = destino;
+  }
+  document.getElementById("tentar").addEventListener("click", tentar);
+  window.addEventListener("online", tentar);
+</script>
+</body>
+</html>

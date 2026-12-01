@@ -9,6 +9,18 @@ const path = require("path");
 // dele) — pra rodar em dev contra o backend local, defina DESKTOP_APP_URL
 // (ver desktop/README.md).
 const APP_URL = process.env.DESKTOP_APP_URL || "https://app-coderyse-academy.azurewebsites.net";
+const ORIGEM_APP = new URL(APP_URL).origin;
+const ICONE = path.join(__dirname, "build", "icon.png");
+const PAGINA_OFFLINE = path.join(__dirname, "offline.html");
+
+// Busca de CEP do cadastro e da tela de Coordenadores (useConsultaCep.js).
+// E a unica origem externa que a SPA chama; sem ela na CSP o CEP nao
+// preenche o endereco no desktop.
+const ORIGENS_EXTERNAS_API = ["https://viacep.com.br"];
+
+// Codigo -3 (ERR_ABORTED) aparece em navegacao cancelada/redirecionada e
+// nao e falta de conexao.
+const ERRO_NAVEGACAO_ABORTADA = -3;
 
 function criarJanelaPrincipal() {
   const janela = new BrowserWindow({
@@ -16,8 +28,9 @@ function criarJanelaPrincipal() {
     height: 800,
     minWidth: 960,
     minHeight: 600,
-    title: "PlataformaEnsino",
-    icon: path.join(__dirname, "..", "frontend", "src", "assets", "icon.svg"),
+    title: "CodeRyse Academy",
+    icon: ICONE,
+    backgroundColor: "#0e0e14",
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -36,10 +49,19 @@ function criarJanelaPrincipal() {
   // Restringe navegacao de topo a origem do proprio app (defesa em profundidade
   // complementar a CSP abaixo, que so cobre carregamento de recursos).
   janela.webContents.on("will-navigate", (event, url) => {
-    if (new URL(url).origin !== new URL(APP_URL).origin) {
+    if (new URL(url).origin !== ORIGEM_APP) {
       event.preventDefault();
       shell.openExternal(url);
     }
+  });
+
+  // Sem internet (ou servidor fora do ar) a janela ficava em branco: mostra
+  // uma tela local com "Tentar novamente", que volta sozinha quando a
+  // conexao retorna.
+  janela.webContents.on("did-fail-load", (_event, codigo, descricao, urlComFalha, ehQuadroPrincipal) => {
+    if (!ehQuadroPrincipal || codigo === ERRO_NAVEGACAO_ABORTADA) return;
+    if (!urlComFalha.startsWith(ORIGEM_APP)) return;
+    janela.loadFile(PAGINA_OFFLINE, { query: { url: APP_URL, erro: descricao } });
   });
 
   janela.loadURL(APP_URL);
@@ -58,7 +80,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self' ${ORIGENS_EXTERNAS_API.join(" ")}`,
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'"
@@ -66,6 +88,12 @@ const CSP = [
 
 app.whenReady().then(() => {
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    // A CSP vale so para as paginas da plataforma; respostas de outras
+    // origens (ex.: viacep) passam como vieram.
+    if (!details.url.startsWith(ORIGEM_APP)) {
+      callback({ responseHeaders: details.responseHeaders });
+      return;
+    }
     callback({
       responseHeaders: {
         ...details.responseHeaders,
