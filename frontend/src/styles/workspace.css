@@ -10392,8 +10392,6 @@
     position: sticky;
     top: var(--altura-topbar);
     z-index: 5;
-    padding-top: var(--espaco-sm);
-    background: var(--cor-fundo);
   }
 
   .layout-principal--com-tabs .painel-itens-modulo__cabecalho {
@@ -10401,23 +10399,38 @@
   }
 }
 
+/* Cabecalho do modulo em cartao com toque roxo (pendencia 9 de 30/11,
+   opcao B): antes era uma faixa com fundo solido var(--cor-fundo) - pra
+   cobrir os itens ao grudar no topo - que ficava escura em cima do
+   degrade da pagina. O cartao e opaco, entao continua cobrindo os itens
+   quando gruda, e o roxo (mais leve que o do cartao do curso) separa o
+   cabecalho das linhas dos itens. */
 .painel-itens-modulo__cabecalho {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espaco-sm);
   flex-shrink: 0;
-  padding-bottom: var(--espaco-md);
-  border-bottom: 1px solid var(--cor-borda);
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid color-mix(in srgb, var(--cor-marca-clara) 22%, transparent);
+  border-radius: var(--raio-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-marca) 16%, var(--cor-fundo-elevado)), var(--cor-fundo-elevado) 55%);
+  box-shadow: var(--relevo-card-topo);
 }
 
-/* Numero do modulo discreto (docs/TelaConteudosProfessor/PROMPT-agente-
-   tela-modulo-hierarquia-curso-kpis.md, item 3): reaproveita NumeroModulo.jsx
-   (mesmo quadradinho da trilha), so que 30px em vez do padrao da coluna de
-   conteudo - escopado aqui pra nao afetar os outros usos do componente. */
+/* Numero do modulo (pendencia 9 de 30/11, docs/TelaConteudosProfessor/
+   PROMPT-agente-cabecalho-modulo-sem-redundancia.md): ~44px, perto dos 48px
+   dos icones dos itens logo abaixo (antes 30px). Escopado aqui pra nao
+   afetar os outros usos do NumeroModulo (lista de modulos etc.). */
 .painel-itens-modulo__cabecalho .conteudos-modulo__numero,
 .painel-itens-modulo__cabecalho .conteudos-modulo__icone--caixa {
-  --coluna-icone-conteudo: 1.875rem;
+  --coluna-icone-conteudo: 2.75rem;
+  border-radius: var(--raio-md);
+}
+
+.painel-itens-modulo__cabecalho .conteudos-modulo__numero {
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .painel-itens-modulo__cabecalho-texto {
@@ -10428,17 +10441,9 @@
   flex: 1;
 }
 
-.painel-itens-modulo__rotulo-modulo {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cor-texto-suave);
-}
-
 .painel-itens-modulo__titulo {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--cor-texto-forte);
 }
@@ -10498,16 +10503,6 @@
 .painel-itens-modulo__resumo-parte--aviso,
 .painel-itens-modulo__resumo-parte--aviso svg {
   color: var(--cor-aviso);
-}
-
-.painel-itens-modulo__pilula {
-  flex-shrink: 0;
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--raio-circular);
-  background: var(--cor-fundo-elevado);
-  color: var(--cor-texto-suave);
-  font-size: 0.78rem;
-  font-weight: 600;
 }
 
 .painel-itens-modulo__selecionar {

@@ -411,7 +411,6 @@ export default function TelaModuloGestaoAluno({
               texto: `${totalConcluidos} de ${totalItensModulo} concluídos`
             }
           ]}
-          totalItens={totalItensModulo}
         />
       </div>
 

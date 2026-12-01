@@ -373,7 +373,6 @@ export default function TelaModuloGestaoProfessor({
   const moduloVazio = itensOrdenados.length === 0;
   const totalConteudos = conteudosDoModulo.length;
   const totalQuizzes = quizzesDoModulo.length;
-  const totalItensModulo = totalConteudos + totalQuizzes;
   const totalRascunhosModulo = [...conteudosDoModulo, ...quizzesDoModulo].filter(
     (item) => Number(item.statusPublicacao) === STATUS_RASCUNHO
   ).length;
@@ -679,7 +678,6 @@ export default function TelaModuloGestaoProfessor({
                 ]
               : [])
           ]}
-          totalItens={totalItensModulo}
           totalRascunhosModulo={totalRascunhosModulo}
         />
       </div>

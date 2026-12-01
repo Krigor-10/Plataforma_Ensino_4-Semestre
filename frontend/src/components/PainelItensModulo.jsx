@@ -5,8 +5,10 @@ import NumeroModulo from "./NumeroModulo.jsx";
 /* Painel do modulo aberto (Professor/Coordenador/Admin), docs/
    TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md, item 1
    + PROMPT-agente-tela-modulo-hierarquia-curso-kpis.md, item 3 - cabecalho
-   discreto (quadradinho com o numero do modulo + rotulo "Módulo NN" em cima
-   do titulo, que fica menor que o cartao do curso acima) e linhas grandes
+   discreto (quadrado com o numero do modulo + titulo, menor que o cartao do
+   curso acima; pendencia 9 de 30/11: sem o rotulo "Módulo NN" repetido e
+   sem a pilula "N itens", que repetia o resumo - docs/TelaConteudosProfessor/
+   PROMPT-agente-cabecalho-modulo-sem-redundancia.md) e linhas grandes
    (uma por conteudo/quiz, na ordem de hoje). Clicar na linha inteira abre
    JanelaPreviaItem.jsx (quem chama decide o que "abrir" significa, via
    `linha.onAbrir`) - este componente e so a casca visual + selecao em lote,
@@ -71,7 +73,6 @@ export default function PainelItensModulo({
   onSelecionarItem,
   resumoModulo,
   resumoPartes,
-  totalItens,
   totalRascunhosModulo
 }) {
   return (
@@ -79,7 +80,6 @@ export default function PainelItensModulo({
       <header className="painel-itens-modulo__cabecalho">
         <NumeroModulo indice={moduloIndice} />
         <div className="painel-itens-modulo__cabecalho-texto">
-          <span className="painel-itens-modulo__rotulo-modulo">Módulo {String(moduloIndice + 1).padStart(2, "0")}</span>
           <h2 className="painel-itens-modulo__titulo">
             {moduloTitulo}
             {resumoPartes ? null : <span className="painel-itens-modulo__resumo-inline"> · {resumoModulo}</span>}
@@ -103,7 +103,6 @@ export default function PainelItensModulo({
             ))}
           </div>
         ) : null}
-        <span className="painel-itens-modulo__pilula">{totalItens} {totalItens === 1 ? "item" : "itens"}</span>
         {mostrarSelecionar && !moduloVazio ? (
           <button className="painel-itens-modulo__selecionar" onClick={onEntrarSelecao} type="button">
             <TbListCheck aria-hidden="true" size={15} /> Selecionar

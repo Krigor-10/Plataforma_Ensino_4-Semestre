@@ -266,7 +266,6 @@ export default function TelaModuloGestao({
             mostrarSelecionar={false}
             resumoModulo={resumoModulo}
             resumoPartes={resumoPartes}
-            totalItens={totalConteudos + totalQuizzes}
           />
         )}
       </div>

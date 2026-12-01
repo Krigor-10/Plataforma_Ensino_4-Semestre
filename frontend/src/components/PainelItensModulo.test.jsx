@@ -28,7 +28,6 @@ function renderPainel(linhas) {
       moduloIndice={0}
       moduloTitulo="Modulo 1"
       resumoModulo=""
-      totalItens={linhas.length}
     />
   );
 }
@@ -51,5 +50,28 @@ describe("PainelItensModulo - quiz vinculado", () => {
     // o ultimo da Aula 1, o da Aula 2 e o solto nao.
     expect(continua).toEqual([false, true, false, false, false]);
     expect(itens[2]).toHaveClass("painel-itens-modulo__item--vinculado");
+  });
+});
+
+// Pendencia 9 de 30/11 (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-
+// modulo-sem-redundancia.md): sem o rotulo "Módulo 01" repetido e sem a pilula
+// "N itens"; o numero fica so no quadrado, com nome acessivel "Módulo 01".
+describe("PainelItensModulo - cabecalho do modulo", () => {
+  test("mostra o numero so no quadrado, o titulo e o resumo, sem rotulo nem pilula", () => {
+    const { container } = render(
+      <PainelItensModulo
+        linhas={[linha("aula-1"), linha("quiz-a")]}
+        mensagemVazia="Vazio"
+        moduloIndice={0}
+        moduloTitulo="Fundamentos"
+        resumoModulo="1 conteúdo · 1 quiz"
+      />
+    );
+
+    const cabecalho = container.querySelector(".painel-itens-modulo__cabecalho");
+    expect(cabecalho.querySelector(".conteudos-modulo__numero")).toHaveTextContent("Módulo 01");
+    expect(cabecalho.querySelector(".painel-itens-modulo__rotulo-modulo")).toBeNull();
+    expect(cabecalho).not.toHaveTextContent(/\d+ itens?\b/);
+    expect(cabecalho.querySelector("h2")).toHaveTextContent("Fundamentos · 1 conteúdo · 1 quiz");
   });
 });
