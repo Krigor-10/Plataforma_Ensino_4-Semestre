@@ -80,3 +80,27 @@ describe("GradeCursosProfessor com abas", () => {
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   });
 });
+
+// Pendencia 6 de 30/11: "Pesquisar cursos" a direita do titulo; a busca vale
+// antes das abas (as contagens acompanham) e ignora acento e maiusculas.
+describe("GradeCursosProfessor com busca", () => {
+  const COM_ACENTO = [
+    ...CURSOS,
+    { curso: { id: 5, titulo: "Introdução à Programação", situacao: "EmAndamento" }, resumo: "r5", rodapeEsquerda: "e5" }
+  ];
+
+  test("filtra pelo titulo sem acento e as contagens das abas acompanham", () => {
+    render(<GradeCursosProfessor busca="INTRODUCAO" comAbas cursos={COM_ACENTO} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+
+    expect(titulosNaGrade()).toEqual(["Introdução à Programação"]);
+    expect(screen.getByRole("tab", { name: /Em andamento\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Encerrados\s*0/ })).toBeInTheDocument();
+  });
+
+  test("sem resultado na aba, avisa o que foi buscado", () => {
+    render(<GradeCursosProfessor busca="Vendendo" comAbas cursos={CURSOS} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+
+    expect(screen.getByText('Nenhum curso em andamento encontrado para "Vendendo".')).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Encerrados\s*1/ })).toBeInTheDocument();
+  });
+});

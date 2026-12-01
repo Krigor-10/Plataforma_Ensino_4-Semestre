@@ -102,6 +102,7 @@ const MODELO_ACOMPANHADO = 3;
    as classes CSS atividades-curso__* e conteudos-modulo__*, so trocando as acoes de
    "Concluir" por gerenciamento (editar, publicar/despublicar, excluir, reordenar). */
 export function SecaoConteudosProfessor({
+  buscaCursos = "",
   avaliacoes = [],
   conteudos,
   cursoIdSelecionado = null,
@@ -737,6 +738,7 @@ export function SecaoConteudosProfessor({
     <div className="tela-conteudos">
       {!cursoAtivo ? (
         <GradeCursosProfessor
+          busca={buscaCursos}
           comAbas
           cursos={cursosDoProfessor.map(({ curso, totalConteudos, totalModulos, totalPublicados }) => ({
             curso,

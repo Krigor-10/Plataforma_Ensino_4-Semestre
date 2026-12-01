@@ -93,7 +93,7 @@ function validarRascunhoAjustes(rascunho) {
   return { valores: { titulo, tentativasPermitidas, tempoLimiteMinutos } };
 }
 
-export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSelecionado = null, cursos, modulos, onNavigate, onRefresh, onSessionExpired }) {
+export function SecaoAvaliacoesProfessor({ avaliacoes, buscaCursos = "", conteudos = [], cursoIdSelecionado = null, cursos, modulos, onNavigate, onRefresh, onSessionExpired }) {
   const { mostrarToast } = useToast();
   // Assistente de criacao/edicao de avaliacao/quiz — componente compartilhado
   // (AssistenteQuizAvaliacao.jsx), tambem montado direto por
@@ -455,6 +455,7 @@ export function SecaoAvaliacoesProfessor({ avaliacoes, conteudos = [], cursoIdSe
     <div className="tela-avaliacoes tela-avaliacoes-professor">
       {!cursoAtivo ? (
         <GradeCursosProfessor
+          busca={buscaCursos}
           comAbas
           cursos={cursosDoProfessor.map(({ curso, totalAvaliacoes, totalPublicadas }) => ({
             curso,

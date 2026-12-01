@@ -27,6 +27,16 @@ const ABAS = [
   { id: "encerrados", rotulo: "Encerrados", vazio: "Nenhum curso encerrado." }
 ];
 
+// Busca por titulo (pendencia 6 de 30/11), sem acento e sem diferenciar
+// maiusculas, igual a tela Cursos do Admin/Coordenador.
+function normalizarBusca(valor) {
+  return String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 function lerAbaGuardada() {
   try {
     return sessionStorage.getItem(CHAVE_ABA) === "encerrados" ? "encerrados" : "andamento";
@@ -35,16 +45,24 @@ function lerAbaGuardada() {
   }
 }
 
-export default function GradeCursosProfessor({ comAbas = false, cursos, mensagemVazia, onSelecionar }) {
+export default function GradeCursosProfessor({ busca = "", comAbas = false, cursos, mensagemVazia, onSelecionar }) {
   const [aba, setAba] = useState(lerAbaGuardada);
+  const termo = normalizarBusca(busca);
+
+  // A busca vale antes das abas: as contagens mostram quantos cursos de cada
+  // aba batem com o que foi digitado.
+  const encontrados = useMemo(
+    () => (termo ? cursos.filter(({ curso }) => normalizarBusca(curso.titulo).includes(termo)) : cursos),
+    [cursos, termo]
+  );
 
   const contagem = useMemo(() => {
     const total = { andamento: 0, encerrados: 0 };
-    cursos.forEach(({ curso }) => {
+    encontrados.forEach(({ curso }) => {
       total[abaProfessorDoCurso(curso)] += 1;
     });
     return total;
-  }, [cursos]);
+  }, [encontrados]);
 
   if (!cursos.length) {
     return <EmptyState message={mensagemVazia} />;
@@ -59,8 +77,13 @@ export default function GradeCursosProfessor({ comAbas = false, cursos, mensagem
     }
   }
 
-  const visiveis = comAbas ? cursos.filter(({ curso }) => abaProfessorDoCurso(curso) === aba) : cursos;
+  const visiveis = comAbas ? encontrados.filter(({ curso }) => abaProfessorDoCurso(curso) === aba) : encontrados;
   const abaAtual = ABAS.find((item) => item.id === aba);
+  const mensagemSemResultado = termo
+    ? `Nenhum curso${comAbas ? (aba === "encerrados" ? " encerrado" : " em andamento") : ""} encontrado para "${busca.trim()}".`
+    : comAbas
+      ? abaAtual.vazio
+      : mensagemVazia;
 
   return (
     <>
@@ -84,7 +107,7 @@ export default function GradeCursosProfessor({ comAbas = false, cursos, mensagem
       ) : null}
 
       {visiveis.length === 0 ? (
-        <EmptyState message={abaAtual.vazio} />
+        <EmptyState message={mensagemSemResultado} />
       ) : (
         <ul aria-label="Cursos do professor" className="catalogo-grade" role="list">
           {visiveis.map(({ badge, curso, percentual, resumo, rodapeEsquerda }) => (

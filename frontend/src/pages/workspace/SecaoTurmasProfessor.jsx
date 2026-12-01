@@ -3,6 +3,7 @@ import { TbAward, TbCertificate, TbCircleCheck, TbDownload, TbUsers } from "reac
 import Botao from "../../components/Botao.jsx";
 import BotaoVoltar from "../../components/BotaoVoltar.jsx";
 import CartaoCursoModulo from "../../components/CartaoCursoModulo.jsx";
+import CampoBuscaCursos from "../../components/CampoBuscaCursos.jsx";
 import GradeCursosProfessor from "../../components/GradeCursosProfessor.jsx";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
@@ -26,6 +27,7 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
   const [cursoSelecionadoId, setCursoSelecionadoId] = useState(null);
   const [exportando, setExportando] = useState(false);
   const [erroExportacao, setErroExportacao] = useState("");
+  const [buscaCursos, setBuscaCursos] = useState("");
 
   useEffect(() => {
     let ativo = true;
@@ -137,14 +139,16 @@ export function SecaoTurmasProfessor({ cursoPorId, onSessionExpired }) {
         <p className="texto-vazio texto-vazio--central" role="status">Carregando progresso dos cursos...</p>
       ) : !cursoSelecionado ? (
         <>
-          <header className="cabecalho-pagina">
+          <header className="cabecalho-pagina cabecalho-pagina--centralizado">
             <div>
               <h2 className="cabecalho-pagina__titulo">Progresso</h2>
               <p className="cabecalho-pagina__subtitulo">Análise de progresso e desempenho dos meus cursos.</p>
             </div>
+            <CampoBuscaCursos onChange={setBuscaCursos} valor={buscaCursos} />
           </header>
 
           <GradeCursosProfessor
+            busca={buscaCursos}
             comAbas
             cursos={cursosDesempenho.map((curso) => ({
               curso: cursoPorId.get(curso.cursoId) || { id: curso.cursoId, titulo: curso.cursoTitulo, descricao: "" },

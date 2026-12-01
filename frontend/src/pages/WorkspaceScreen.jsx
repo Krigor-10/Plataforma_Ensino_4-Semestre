@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { TbRefresh, TbX } from "react-icons/tb";
 import Botao from "../components/Botao.jsx";
+import CampoBuscaCursos from "../components/CampoBuscaCursos.jsx";
 import ErrorBoundary from "../components/ErrorBoundary.jsx";
 import { InlineMessage, PanelCard } from "../components/Primitives.jsx";
 import { useFocusTrap } from "../hooks/useFocusTrap.js";
@@ -136,6 +137,18 @@ export default function WorkspaceScreen({
     "cursos-matriculados",
     "chamados"
   ];
+  // Busca da grade de cursos do professor em Cursos e Avaliacoes (pendencia
+  // 6 de 30/11): o titulo dessas duas telas e este cabecalho generico, entao o
+  // campo fica aqui, a direita do titulo, e o texto desce pra grade. Progresso
+  // tem cabecalho proprio (SecaoTurmasProfessor) e guarda a busca la.
+  const [buscaCursosProfessor, setBuscaCursosProfessor] = useState("");
+  const mostrarBuscaCursosProfessor =
+    isProfessor && (activeSection === "conteudos" || activeSection === "avaliacoes") && !route.param;
+
+  useEffect(() => {
+    setBuscaCursosProfessor("");
+  }, [activeSection]);
+
   const ocultarHeroGenerico =
     (isStudent && (activeSection === "conteudos" || activeSection === "avaliacoes" || activeSection === "meus-cursos") && Boolean(route.param)) ||
     (isProfessor && (activeSection === "conteudos" || activeSection === "avaliacoes") && Boolean(route.param)) ||
@@ -671,6 +684,9 @@ export default function WorkspaceScreen({
               <h1>{sectionMeta.title}</h1>
               <p>{sectionMeta.description}</p>
             </div>
+            {mostrarBuscaCursosProfessor ? (
+              <CampoBuscaCursos onChange={setBuscaCursosProfessor} valor={buscaCursosProfessor} />
+            ) : null}
           </header>
         ) : null}
 
@@ -832,6 +848,7 @@ export default function WorkspaceScreen({
             {activeSection === "conteudos" ? (
               isProfessor ? (
                 <SecaoConteudosProfessor
+                  buscaCursos={buscaCursosProfessor}
                   avaliacoes={snapshot.avaliacoes}
                   conteudos={snapshot.conteudos}
                   cursoIdSelecionado={route.param ? Number(route.param) : null}
@@ -866,6 +883,7 @@ export default function WorkspaceScreen({
             {activeSection === "avaliacoes" ? (
               isProfessor ? (
                 <SecaoAvaliacoesProfessor
+                  buscaCursos={buscaCursosProfessor}
                   avaliacoes={snapshot.avaliacoes}
                   conteudos={snapshot.conteudos}
                   cursoIdSelecionado={route.param ? Number(route.param) : null}
