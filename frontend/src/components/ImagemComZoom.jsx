@@ -1,9 +1,13 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TbArrowsMaximize, TbMinus, TbPlus } from "react-icons/tb";
 
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 4;
 const ZOOM_PASSO = 0.25;
+
+function limitarEscala(valor) {
+  return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, +valor.toFixed(2)));
+}
 
 /* Imagem com zoom e arraste, usada dentro de JanelaPreviaItem.jsx (docs/
    TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md, item 4)
@@ -17,26 +21,48 @@ export default function ImagemComZoom({ alt, url }) {
   const [escala, setEscala] = useState(1);
   const [posicao, setPosicao] = useState({ x: 0, y: 0 });
   const arrastoRef = useRef(null);
+  const areaRef = useRef(null);
 
   function aplicarEscala(novaEscala) {
-    const escalaClamp = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, +novaEscala.toFixed(2)));
+    const escalaClamp = limitarEscala(novaEscala);
     setEscala(escalaClamp);
     if (escalaClamp <= 1) {
       setPosicao({ x: 0, y: 0 });
     }
   }
 
+  // Ctrl + rodinha (pendencia 15 de 30/11): o onWheel do React e um ouvinte
+  // passivo, entao o preventDefault() era ignorado e o navegador dava zoom na
+  // pagina toda. Registrado direto no elemento com passive:false, o Ctrl +
+  // rodinha so muda a imagem; rodinha sem Ctrl continua rolando normal.
+  useEffect(() => {
+    const area = areaRef.current;
+    if (!area) {
+      return undefined;
+    }
+
+    function aoRodarRoda(evento) {
+      if (!evento.ctrlKey) {
+        return;
+      }
+      evento.preventDefault();
+      const passo = evento.deltaY < 0 ? ZOOM_PASSO : -ZOOM_PASSO;
+      setEscala((atual) => {
+        const proxima = limitarEscala(atual + passo);
+        if (proxima <= 1) {
+          setPosicao({ x: 0, y: 0 });
+        }
+        return proxima;
+      });
+    }
+
+    area.addEventListener("wheel", aoRodarRoda, { passive: false });
+    return () => area.removeEventListener("wheel", aoRodarRoda);
+  }, []);
+
   function ajustarATela() {
     setEscala(1);
     setPosicao({ x: 0, y: 0 });
-  }
-
-  function aoRodarRoda(evento) {
-    if (!evento.ctrlKey) {
-      return;
-    }
-    evento.preventDefault();
-    aplicarEscala(escala + (evento.deltaY < 0 ? ZOOM_PASSO : -ZOOM_PASSO));
   }
 
   function aoIniciarArrasto(evento) {
@@ -67,7 +93,7 @@ export default function ImagemComZoom({ alt, url }) {
         onMouseLeave={aoSoltarArrasto}
         onMouseMove={aoMoverArrasto}
         onMouseUp={aoSoltarArrasto}
-        onWheel={aoRodarRoda}
+        ref={areaRef}
       >
         <img
           alt={alt}
