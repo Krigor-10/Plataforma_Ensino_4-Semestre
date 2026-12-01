@@ -838,6 +838,7 @@ export default function WorkspaceScreen({
                 usuario={usuario}
                 ehAdmin={role === "Admin"}
                 coordenadores={snapshot.coordenadores}
+                cursos={snapshot.cursos}
                 chamadoIdSelecionado={route.param ? Number(route.param) : null}
                 onAbrirConfiguracaoAssistente={() => abrirPerfil("configuracoes")}
                 onRefresh={() => setRefreshKey((current) => current + 1)}

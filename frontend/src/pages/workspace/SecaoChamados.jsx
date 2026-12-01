@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { TbArrowLeft, TbCheck, TbSend2, TbSettings } from "react-icons/tb";
+import { TbArrowForwardUp, TbArrowLeft, TbCheck, TbSend2, TbSettings } from "react-icons/tb";
 import Botao from "../../components/Botao.jsx";
 import Insignia from "../../components/Insignia.jsx";
+import Modal from "../../components/Modal.jsx";
+import SelectSimples from "../../components/SelectSimples.jsx";
 import { InlineMessage } from "../../components/Primitives.jsx";
 import { useIndicadorRolagemHorizontal } from "../../hooks/useIndicadorRolagemHorizontal.js";
 import { useToast } from "../../hooks/useToast.jsx";
 import { ApiError } from "../../lib/api.js";
 import { formatDate } from "../../lib/format.js";
-import { listarChamadosParaStaff, obterChamado, resolverChamado, responderChamado } from "../../lib/chamadosApi.js";
+import { encaminharChamado, listarChamadosParaStaff, obterChamado, resolverChamado, responderChamado } from "../../lib/chamadosApi.js";
+import { rotuloAssuntoChamado } from "../../../../shared/assuntosChamado.js";
 
 const LIMITE_CARACTERES_RESPOSTA = 1000;
 
@@ -21,7 +24,7 @@ const ABAS_STATUS = [
 ];
 const ROTULO_POR_STATUS = { 1: "Aberto", 2: "Respondido", 3: "Resolvido" };
 
-export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdSelecionado = null, onAbrirConfiguracaoAssistente, onRefresh, onSessionExpired }) {
+export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], cursos = [], chamadoIdSelecionado = null, onAbrirConfiguracaoAssistente, onRefresh, onSessionExpired }) {
   const { mostrarToast } = useToast();
   const [abaStatus, setAbaStatus] = useState("abertos");
   const [chamados, setChamados] = useState([]);
@@ -31,6 +34,11 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
   const [textoResposta, setTextoResposta] = useState("");
   const [enviandoResposta, setEnviandoResposta] = useState(false);
   const [resolvendo, setResolvendo] = useState(false);
+  // Encaminhar (30/11): { destino: "Admin" | "Coordenador" } enquanto a
+  // confirmacao esta aberta; cursoParaEncaminhar so quando o chamado nao tem curso.
+  const [encaminhamento, setEncaminhamento] = useState(null);
+  const [cursoParaEncaminhar, setCursoParaEncaminhar] = useState("");
+  const [encaminhando, setEncaminhando] = useState(false);
   const refAbas = useRef(null);
   const abasTemConteudoEscondido = useIndicadorRolagemHorizontal(refAbas);
 
@@ -142,6 +150,52 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
     }
   }
 
+  // Cursos com coordenador (o Admin escolhe um quando o chamado nao tem curso).
+  const opcoesCursoComCoordenador = useMemo(
+    () =>
+      cursos
+        .filter((curso) => curso.coordenadorId)
+        .map((curso) => ({ valor: String(curso.id), rotulo: curso.titulo }))
+        .sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt-BR")),
+    [cursos]
+  );
+
+  function abrirEncaminhamento(destino) {
+    setCursoParaEncaminhar("");
+    setEncaminhamento({ destino });
+  }
+
+  async function confirmarEncaminhamento() {
+    if (!chamadoSelecionado || !encaminhamento || encaminhando) return;
+
+    setEncaminhando(true);
+
+    try {
+      await encaminharChamado(
+        chamadoSelecionado.id,
+        encaminhamento.destino,
+        cursoParaEncaminhar ? Number(cursoParaEncaminhar) : null
+      );
+      mostrarToast("Chamado encaminhado.", "sucesso");
+      setEncaminhamento(null);
+      onRefresh?.();
+      // O coordenador perde o acesso ao chamado que devolveu pro Admin.
+      if (!ehAdmin) {
+        setChamadoSelecionadoId(null);
+      }
+      await carregar(abaStatus);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        onSessionExpired?.();
+        return;
+      }
+
+      mostrarToast(err.message || "Não foi possível encaminhar o chamado agora.", "erro");
+    } finally {
+      setEncaminhando(false);
+    }
+  }
+
   function selecionarAba(chaveAba) {
     setAbaStatus(chaveAba);
     setChamadoSelecionadoId(null);
@@ -211,7 +265,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
                       <span className="tela-chamados__item-data">{formatDate(chamado.atualizadoEm)}</span>
                     </span>
                     <span className="tela-chamados__item-assunto">{chamado.resumo}</span>
-                    <span className="tela-chamados__item-curso">{chamado.cursoTitulo || "Plataforma / conta"}</span>
+                    <span className="tela-chamados__item-curso">{rotuloAssuntoChamado(chamado)}</span>
                   </button>
                 </li>
               ))}
@@ -231,7 +285,7 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
               <header className="tela-chamados__detalhe-cabecalho">
                 <div>
                   <h3>{chamadoSelecionado.alunoNome}</h3>
-                  <p>{chamadoSelecionado.cursoTitulo || "Plataforma / conta"}</p>
+                  <p>{rotuloAssuntoChamado(chamadoSelecionado)}</p>
                 </div>
                 <Insignia texto={ROTULO_POR_STATUS[chamadoSelecionado.status] || "Aberto"} />
               </header>
@@ -242,6 +296,20 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
                     ? `Encaminhado para ${nomeCoordenadorPorId.get(chamadoSelecionado.coordenadorDestinoId) || "o coordenador do curso"} · Admin acompanha`
                     : "Encaminhado para a administração da plataforma · Admin acompanha"}
                 </p>
+              ) : null}
+
+              {chamadoSelecionado.status !== 3 ? (
+                <div className="tela-chamados__encaminhar">
+                  {chamadoSelecionado.coordenadorDestinoId ? (
+                    <Botao onClick={() => abrirEncaminhamento("Admin")} tamanho="pequeno" type="button" variante="fantasma">
+                      <TbArrowForwardUp aria-hidden="true" size={15} /> {ehAdmin ? "Trazer para a administração" : "Encaminhar para a administração"}
+                    </Botao>
+                  ) : ehAdmin ? (
+                    <Botao onClick={() => abrirEncaminhamento("Coordenador")} tamanho="pequeno" type="button" variante="fantasma">
+                      <TbArrowForwardUp aria-hidden="true" size={15} /> Encaminhar ao coordenador do curso
+                    </Botao>
+                  ) : null}
+                </div>
               ) : null}
 
               <section className="tela-chamados__resumo">
@@ -310,6 +378,51 @@ export function SecaoChamados({ usuario, ehAdmin, coordenadores = [], chamadoIdS
           )}
         </div>
       </div>
+
+      {encaminhamento && chamadoSelecionado ? (
+        <Modal
+          onFechar={() => !encaminhando && setEncaminhamento(null)}
+          titulo={encaminhamento.destino === "Admin" ? "Encaminhar para a administração?" : "Encaminhar ao coordenador do curso?"}
+          rodape={
+            <footer className="modal-rodape">
+              <Botao disabled={encaminhando} onClick={() => setEncaminhamento(null)} variante="fantasma">
+                Cancelar
+              </Botao>
+              <Botao
+                disabled={encaminhando || (encaminhamento.destino === "Coordenador" && !chamadoSelecionado.cursoId && !cursoParaEncaminhar)}
+                onClick={confirmarEncaminhamento}
+                variante="primario"
+              >
+                {encaminhando ? "Encaminhando..." : "Encaminhar"}
+              </Botao>
+            </footer>
+          }
+        >
+          {encaminhamento.destino === "Admin" ? (
+            <p>
+              {ehAdmin
+                ? "O chamado sai do coordenador e passa a ser respondido pela administração."
+                : "O chamado passa a ser respondido pela administração e sai da sua lista. O aluno vê um aviso na conversa."}
+            </p>
+          ) : chamadoSelecionado.cursoId ? (
+            <p>
+              O chamado vai para a coordenação do curso <strong>{chamadoSelecionado.cursoTitulo}</strong>. O aluno vê um aviso na conversa.
+            </p>
+          ) : (
+            <div className="tela-chamados__encaminhar-curso">
+              <p>Este chamado não tem curso. Escolha o curso para encaminhar ao coordenador dele.</p>
+              <label className="campo__rotulo" htmlFor="encaminhar-chamado-curso">Curso</label>
+              <SelectSimples
+                id="encaminhar-chamado-curso"
+                onChange={setCursoParaEncaminhar}
+                opcoes={opcoesCursoComCoordenador}
+                placeholder="Escolha o curso"
+                value={cursoParaEncaminhar}
+              />
+            </div>
+          )}
+        </Modal>
+      ) : null}
     </div>
   );
 }

@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { TbArrowLeft, TbRefresh, TbSend2 } from "react-icons/tb";
+import { TbArrowLeft, TbPlus, TbRefresh, TbSend2 } from "react-icons/tb";
+import Botao from "../Botao.jsx";
 import Insignia from "../Insignia.jsx";
+import FormularioChamado from "./FormularioChamado.jsx";
 import { listarMeusChamados, reabrirChamado, responderChamado } from "../../lib/chamadosApi.js";
+import { rotuloAssuntoChamado } from "../../../../shared/assuntosChamado.js";
 
 const LIMITE_CARACTERES_RESPOSTA = 1000;
 const PRAZO_REABERTURA_DIAS = 7;
@@ -22,8 +25,11 @@ function dentroDoPrazoDeReabertura(chamado) {
   return diasDesdeResolucao <= PRAZO_REABERTURA_DIAS;
 }
 
-export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
+export default function AbaMeusChamados({ usuarioId, chamadoInicialId, contexto = null }) {
   const [chamados, setChamados] = useState([]);
+  // "Novo chamado" (30/11): o formulario abre aqui mesmo, sem voltar pra
+  // aba Conversa; ao criar, o chamado entra no topo da lista e ja abre.
+  const [criandoChamado, setCriandoChamado] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
   const [chamadoSelecionadoId, setChamadoSelecionadoId] = useState(null);
@@ -114,12 +120,37 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
     return <p className="assistente-painel__estado">{erro}</p>;
   }
 
+  if (criandoChamado) {
+    return (
+      <div className="meus-chamados">
+        <FormularioChamado
+          contexto={contexto}
+          usuarioId={usuarioId}
+          onCancelar={() => setCriandoChamado(false)}
+          onCriado={(chamado) => {
+            setChamados((atual) => [chamado, ...atual.filter((item) => item.id !== chamado.id)]);
+            setCriandoChamado(false);
+            setChamadoSelecionadoId(chamado.id);
+          }}
+        />
+      </div>
+    );
+  }
+
   if (!chamadoSelecionado) {
     return (
       <div className="meus-chamados">
+        <div className="meus-chamados__topo">
+          <span className="meus-chamados__quantidade">
+            {chamados.length} chamado{chamados.length === 1 ? "" : "s"}
+          </span>
+          <Botao onClick={() => setCriandoChamado(true)} tamanho="pequeno" type="button" variante="primario">
+            <TbPlus aria-hidden="true" size={14} /> Novo chamado
+          </Botao>
+        </div>
         {chamados.length === 0 ? (
           <p className="assistente-painel__estado">
-            Você ainda não abriu nenhum chamado. Use "Falar com o suporte" na aba Conversa.
+            Você ainda não abriu nenhum chamado. Use "Novo chamado" para falar com a nossa equipe.
           </p>
         ) : (
           <ul className="meus-chamados__lista">
@@ -132,7 +163,7 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
                 >
                   <span className="meus-chamados__item-assunto">{chamado.resumo}</span>
                   <span className="meus-chamados__item-meta">
-                    <span>{chamado.cursoTitulo || "Plataforma / conta"}</span>
+                    <span>{rotuloAssuntoChamado(chamado)}</span>
                     <Insignia texto={ROTULO_POR_STATUS[chamado.status] || "Aberto"} />
                   </span>
                   <span className="meus-chamados__item-data">{formatarData(chamado.atualizadoEm)}</span>
@@ -155,7 +186,7 @@ export default function AbaMeusChamados({ usuarioId, chamadoInicialId }) {
       </button>
 
       <div className="meus-chamados__detalhe-cabecalho">
-        <span>{chamadoSelecionado.cursoTitulo || "Plataforma / conta"}</span>
+        <span>{rotuloAssuntoChamado(chamadoSelecionado)}</span>
         <Insignia texto={ROTULO_POR_STATUS[chamadoSelecionado.status] || "Aberto"} />
       </div>
 

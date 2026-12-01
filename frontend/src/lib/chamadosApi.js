@@ -1,9 +1,10 @@
 import { apiRequest } from "./api.js";
 
-export async function abrirChamado({ texto, cursoId = null, conversaId = null }) {
+// `assunto` (30/11) decide quem responde: so o de curso vai pro coordenador.
+export async function abrirChamado({ texto, cursoId = null, conversaId = null, assunto = null }) {
   return apiRequest("/Chamados", {
     method: "POST",
-    body: JSON.stringify({ texto, cursoId, conversaId })
+    body: JSON.stringify({ texto, cursoId, conversaId, assunto })
   });
 }
 
@@ -31,6 +32,15 @@ export async function reabrirChamado(chamadoId) {
 export async function listarChamadosParaStaff(status = null) {
   const query = status != null ? `?status=${status}` : "";
   return apiRequest(`/Chamados${query}`);
+}
+
+// Encaminhar (30/11): destino "Admin" ou "Coordenador" (so o Admin manda pro
+// coordenador; cursoId so quando o chamado ainda nao tem curso).
+export async function encaminharChamado(chamadoId, destino, cursoId = null) {
+  return apiRequest(`/Chamados/${chamadoId}/encaminhar`, {
+    method: "POST",
+    body: JSON.stringify({ destino, cursoId })
+  });
 }
 
 export async function resolverChamado(chamadoId) {

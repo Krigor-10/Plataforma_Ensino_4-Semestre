@@ -309,6 +309,164 @@ public class ChamadoSuporteServiceTests
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.ReabrirAsync(chamado.Id, aluno.Id));
     }
+
+    // ---- Assunto escolhido pelo aluno + Encaminhar (30/11) ----
+
+    private static void Inscrever(PlataformaContext context, Aluno aluno, Curso curso)
+    {
+        context.Matriculas.Add(new Matricula { AlunoId = aluno.Id, CursoId = curso.Id, CodigoRegistro = $"MAT-{Guid.NewGuid():N}"[..10] });
+        context.SaveChanges();
+    }
+
+    [Fact]
+    public async Task AbrirAsync_AssuntoDeCurso_VaiParaOCoordenadorDoCursoEscolhido()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+        Inscrever(context, aluno, curso);
+
+        var chamado = await CriarService(context).AbrirAsync(aluno.Id, new AbrirChamadoDto
+        {
+            Assunto = AssuntoChamadoSuporte.CursoConteudo,
+            CursoId = curso.Id,
+            Texto = "Nao consigo refazer a avaliacao."
+        });
+
+        Assert.Equal(coordenador.Id, chamado.CoordenadorDestinoId);
+        Assert.Equal(AssuntoChamadoSuporte.CursoConteudo, chamado.Assunto);
+    }
+
+    [Fact]
+    public async Task AbrirAsync_PagamentoAbertoDeDentroDoCurso_VaiParaOAdminMesmoComCoordenador()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var admin = CriarAdmin(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+
+        var chamado = await CriarService(context).AbrirAsync(aluno.Id, new AbrirChamadoDto
+        {
+            Assunto = AssuntoChamadoSuporte.Pagamento,
+            CursoId = curso.Id,
+            Texto = "Paguei e nao liberou."
+        });
+
+        Assert.Null(chamado.CoordenadorDestinoId);
+        Assert.Contains(context.Notificacoes, notificacao => notificacao.UsuarioId == admin.Id);
+        Assert.DoesNotContain(context.Notificacoes, notificacao => notificacao.UsuarioId == coordenador.Id);
+    }
+
+    [Fact]
+    public async Task AbrirAsync_AssuntoDeCursoSemCurso_LancaArgumentException()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => CriarService(context).AbrirAsync(aluno.Id, new AbrirChamadoDto
+        {
+            Assunto = AssuntoChamadoSuporte.CursoConteudo,
+            Texto = "Duvida da aula."
+        }));
+    }
+
+    [Fact]
+    public async Task AbrirAsync_AssuntoDeCursoEmCursoSemInscricao_LancaArgumentException()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var curso = CriarCurso(context, CriarCoordenador(context).Id);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => CriarService(context).AbrirAsync(aluno.Id, new AbrirChamadoDto
+        {
+            Assunto = AssuntoChamadoSuporte.CursoConteudo,
+            CursoId = curso.Id,
+            Texto = "Duvida da aula."
+        }));
+    }
+
+    [Fact]
+    public async Task EncaminharAsync_CoordenadorDevolveParaOAdmin_PerdeOAcessoEAvisaNaConversa()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var admin = CriarAdmin(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+        var chamado = ChamadoSuporte.Abrir(aluno.Id, curso.Id, coordenador.Id, "Pagamento nao liberou.", conversaId: null, AssuntoChamadoSuporte.CursoConteudo);
+        context.ChamadosSuporte.Add(chamado);
+        context.SaveChanges();
+
+        var service = CriarService(context);
+        var resultado = await service.EncaminharAsync(chamado.Id, ComoUsuario(coordenador.Id, "Coordenador"), new EncaminharChamadoDto { Destino = "Admin" });
+
+        Assert.Null(resultado.CoordenadorDestinoId);
+        Assert.Equal(StatusChamadoSuporte.Aberto, resultado.Status);
+        Assert.Contains(resultado.Mensagens, mensagem => mensagem.Texto == "Chamado encaminhado para a administração.");
+        Assert.Contains(context.Notificacoes, notificacao => notificacao.UsuarioId == admin.Id);
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => service.ObterPorIdAsync(chamado.Id, ComoUsuario(coordenador.Id, "Coordenador")));
+    }
+
+    [Fact]
+    public async Task EncaminharAsync_AdminMandaParaOCoordenador_EscolhendoOCursoQuandoNaoTem()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var admin = CriarAdmin(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+        var chamado = ChamadoSuporte.Abrir(aluno.Id, cursoId: null, coordenadorDestinoId: null, "Duvida da aula.", conversaId: null, AssuntoChamadoSuporte.Plataforma);
+        context.ChamadosSuporte.Add(chamado);
+        context.SaveChanges();
+
+        var resultado = await CriarService(context).EncaminharAsync(
+            chamado.Id,
+            ComoUsuario(admin.Id, "Admin"),
+            new EncaminharChamadoDto { Destino = "Coordenador", CursoId = curso.Id });
+
+        Assert.Equal(coordenador.Id, resultado.CoordenadorDestinoId);
+        Assert.Equal(curso.Id, resultado.CursoId);
+        Assert.Equal(AssuntoChamadoSuporte.CursoConteudo, resultado.Assunto);
+        Assert.Contains(context.Notificacoes, notificacao => notificacao.UsuarioId == coordenador.Id && notificacao.Tipo == TipoNotificacao.ChamadoNovo);
+    }
+
+    [Fact]
+    public async Task EncaminharAsync_CoordenadorTentaMandarParaCoordenador_LancaInvalidOperation()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+        var chamado = ChamadoSuporte.Abrir(aluno.Id, curso.Id, coordenador.Id, "Resumo.", conversaId: null);
+        context.ChamadosSuporte.Add(chamado);
+        context.SaveChanges();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => CriarService(context).EncaminharAsync(
+            chamado.Id,
+            ComoUsuario(coordenador.Id, "Coordenador"),
+            new EncaminharChamadoDto { Destino = "Coordenador" }));
+    }
+
+    [Fact]
+    public async Task EncaminharAsync_ChamadoResolvido_LancaInvalidOperation()
+    {
+        var context = TestContextFactory.Criar();
+        var aluno = CriarAluno(context);
+        var admin = CriarAdmin(context);
+        var coordenador = CriarCoordenador(context);
+        var curso = CriarCurso(context, coordenador.Id);
+        var chamado = ChamadoSuporte.Abrir(aluno.Id, curso.Id, coordenador.Id, "Resumo.", conversaId: null);
+        chamado.Resolver();
+        context.ChamadosSuporte.Add(chamado);
+        context.SaveChanges();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => CriarService(context).EncaminharAsync(
+            chamado.Id,
+            ComoUsuario(admin.Id, "Admin"),
+            new EncaminharChamadoDto { Destino = "Admin" }));
+    }
 }
 
 /// <summary>Fake da IA do chat cujo resumo automatico sempre falha - forca o fallback de ChamadoSuporteService.</summary>

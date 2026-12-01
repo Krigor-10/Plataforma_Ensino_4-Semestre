@@ -80,6 +80,15 @@ public class ChamadosController : ControllerBase
         return NoContent();
     }
 
+    // Encaminhar (30/11): Coordenador devolve pro Admin; Admin manda pro
+    // Coordenador do curso. Fica uma mensagem na conversa avisando.
+    [HttpPost("{id:int}/encaminhar")]
+    [Authorize(Roles = "Admin,Coordenador")]
+    public async Task<IActionResult> Encaminhar(int id, [FromBody] EncaminharChamadoDto dto)
+    {
+        return Ok(await _chamadoSuporteService.EncaminharAsync(id, User, dto));
+    }
+
     [HttpPost("{id:int}/reabrir")]
     [Authorize(Roles = "Aluno")]
     public async Task<IActionResult> Reabrir(int id)

@@ -104,11 +104,38 @@ describe("AssistenteModal", () => {
 
     await fireEvent.press(screen.getByText("Falar com o suporte"));
     expect(screen.getByLabelText("Descreva sua dúvida ou problema").props.value).toBe("Meu certificado sumiu");
+    // 30/11: o assunto e obrigatorio e decide quem responde.
+    await fireEvent.press(screen.getByLabelText("Certificado"));
+    expect(screen.getByText("Quem responde é a administração da plataforma.")).toBeTruthy();
     await fireEvent.press(screen.getByText("Abrir chamado"));
 
     expect(await screen.findByText("Já liberamos, confira de novo.")).toBeTruthy();
     const criacao = apiRequest.mock.calls.find(([rota, opcoes]) => rota === "/Chamados" && opcoes?.method === "POST");
-    expect(JSON.parse(criacao[1].body)).toEqual({ texto: "Meu certificado sumiu", cursoId: null, conversaId: 3 });
+    expect(JSON.parse(criacao[1].body)).toEqual({ texto: "Meu certificado sumiu", assunto: 3, cursoId: null, conversaId: 3 });
+  });
+
+  test("'Novo chamado' em Meus chamados abre o formulario na aba e mostra o assunto na lista", async () => {
+    rotear([
+      ["/Chatbot/conversas/atual", { resposta: null }],
+      ["/Chamados/meus", { resposta: [{ ...CHAMADO, assunto: 2, cursoTitulo: null }] }],
+      ["/Chamados", { metodo: "POST", resposta: { ...CHAMADO, id: 77, assunto: 4, cursoTitulo: null } }]
+    ]);
+    await renderizar();
+
+    await fireEvent.press(screen.getByText("Meus chamados"));
+    expect(await screen.findByText("1 chamado")).toBeTruthy();
+    expect(screen.getByText("Pagamento")).toBeTruthy();
+
+    await fireEvent.press(screen.getByText("+ Novo chamado"));
+    await fireEvent.press(screen.getByLabelText("Conta e acesso"));
+    await fireEvent.changeText(screen.getByLabelText("Descreva sua dúvida ou problema"), "Nao consigo trocar a senha");
+    await fireEvent.press(screen.getByText("Abrir chamado"));
+
+    await waitFor(() => expect(apiRequest.mock.calls.some(([rota, opcoes]) => rota === "/Chamados" && opcoes?.method === "POST")).toBe(true));
+    const criacao = apiRequest.mock.calls.find(([rota, opcoes]) => rota === "/Chamados" && opcoes?.method === "POST");
+    expect(JSON.parse(criacao[1].body)).toEqual({ texto: "Nao consigo trocar a senha", assunto: 4, cursoId: null, conversaId: null });
+    // O chamado criado abre direto (detalhe com "Voltar para Meus chamados").
+    expect(await screen.findByLabelText("Voltar para Meus chamados")).toBeTruthy();
   });
 
   test("notificacao de chamado abre direto o chamado; resolvido ha pouco pode reabrir", async () => {

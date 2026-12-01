@@ -25,4 +25,7 @@ public interface IChamadoSuporteService
 
     /// <summary>So o Aluno dono, e so em ate 7 dias depois de ResolvidoEm.</summary>
     Task ReabrirAsync(int chamadoId, int alunoId);
+
+    /// <summary>Admin manda pro Coordenador do curso; Coordenador devolve pro Admin.</summary>
+    Task<ChamadoSuporteResponseDto> EncaminharAsync(int chamadoId, ClaimsPrincipal usuario, EncaminharChamadoDto dto);
 }

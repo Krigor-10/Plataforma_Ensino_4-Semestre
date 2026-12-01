@@ -264,7 +264,7 @@ export default function PainelAssistente({
 
       {abaAtiva === "chamados" ? (
         <div className="assistente-painel__mensagens assistente-painel__mensagens--chamados">
-          <AbaMeusChamados usuarioId={usuarioId} chamadoInicialId={chamadoParaFocar} />
+          <AbaMeusChamados usuarioId={usuarioId} chamadoInicialId={chamadoParaFocar} contexto={contexto} />
         </div>
       ) : mostrandoFormularioChamado ? (
         <div className="assistente-painel__mensagens">
@@ -272,6 +272,7 @@ export default function PainelAssistente({
             contexto={contexto}
             conversaId={conversaId}
             textoInicial={textoChamadoNovo ?? ultimaPerguntaDoAluno}
+            usuarioId={usuarioId}
             onCancelar={() => {
               setTextoChamadoNovo(null);
               setMostrandoFormularioChamado(false);

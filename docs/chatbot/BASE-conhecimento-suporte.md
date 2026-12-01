@@ -88,9 +88,10 @@ O aluno acessa pelo site e pelo app no celular, com a mesma conta.
 
 ## 8. Suporte
 
-- Quando o assistente não conseguir resolver, o aluno pode clicar em **"Falar com o suporte"**. A dúvida vai, com o resumo da conversa, para a equipe:
-  - assuntos de **conta, pagamento ou plataforma** vão para a administração;
-  - assuntos de **um curso** (avaliação, material, progresso) vão para o coordenador do curso.
+- Quando o assistente não conseguir resolver, o aluno pode clicar em **"Falar com o suporte"** (aba Conversa) ou em **"Novo chamado"** (aba "Meus chamados"). No formulário ele escolhe o **assunto**, e é o assunto que decide quem responde:
+  - **"Aula, conteúdo ou avaliação"**: o aluno escolhe também o **curso**, e o chamado vai para a coordenação desse curso;
+  - **pagamento ou compra, certificado, conta e acesso, problema no site ou no app**: vão para a administração.
+- Se o assunto foi escolhido errado, a equipe pode **encaminhar** o chamado (da coordenação para a administração ou o contrário), e o aluno vê um aviso na conversa do chamado.
 - A resposta chega pelo **sino de notificações** e fica em **"Meus chamados"**, no painel do assistente. O aluno pode **responder no mesmo chamado** até o problema ser resolvido e pode **reabrir** um chamado resolvido em até 7 dias.
 - **Prazo de resposta:** a equipe responde em **até 2 dias úteis**.
 

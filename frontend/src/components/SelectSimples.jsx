@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { TbChevronDown } from "react-icons/tb";
 
 export default function SelectSimples({ id, value, opcoes, onChange, placeholder = "Selecione", required, erro, disabled = false }) {
@@ -97,7 +98,10 @@ export default function SelectSimples({ id, value, opcoes, onChange, placeholder
         />
       </button>
 
-      {aberto && (
+      {/* A lista vai direto pro <body> (30/11): dentro de um container com
+          transform (ex.: painel do Assistente CodeRyse), position:fixed passa
+          a contar a partir do container e a lista abria fora da tela. */}
+      {aberto && createPortal(
         <div
           ref={painelRef}
           className="sel-simples__painel"
@@ -121,7 +125,8 @@ export default function SelectSimples({ id, value, opcoes, onChange, placeholder
               </li>
             ))}
           </ul>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -64,8 +64,9 @@ export function enviarFeedback(mensagemId, util) {
   });
 }
 
-export function abrirChamado({ texto, cursoId = null, conversaId = null }) {
-  return apiRequest("/Chamados", { method: "POST", body: JSON.stringify({ texto, cursoId, conversaId }) });
+// `assunto` (30/11) decide quem responde: so o de curso vai pro coordenador.
+export function abrirChamado({ texto, cursoId = null, conversaId = null, assunto = null }) {
+  return apiRequest("/Chamados", { method: "POST", body: JSON.stringify({ texto, cursoId, conversaId, assunto }) });
 }
 
 export function listarMeusChamados() {

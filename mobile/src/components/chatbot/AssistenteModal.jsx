@@ -266,7 +266,7 @@ export default function AssistenteModal({
 
         {aba === ABA_CHAMADOS ? (
           <View style={estilos.corpo}>
-            <MeusChamados chamadoParaFocar={chamadoParaFocar} onSessionExpired={onSessionExpired} usuarioId={usuarioId} />
+            <MeusChamados chamadoParaFocar={chamadoParaFocar} contexto={obterContexto?.() ?? null} onSessionExpired={onSessionExpired} usuarioId={usuarioId} />
           </View>
         ) : formularioAberto ? (
           <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + espacamentos.xl }} style={estilos.corpo}>
@@ -277,6 +277,7 @@ export default function AssistenteModal({
               onCriado={chamadoCriado}
               onSessionExpired={onSessionExpired}
               textoInicial={ultimaPergunta}
+              usuarioId={usuarioId}
             />
           </ScrollView>
         ) : (

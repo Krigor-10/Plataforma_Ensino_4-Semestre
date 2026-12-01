@@ -308,6 +308,9 @@ namespace Sistema_Academico_Integrado.Migrations
                     b.Property<int>("AlunoId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Assunto")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("AtualizadoEm")
                         .HasColumnType("datetime2");
 

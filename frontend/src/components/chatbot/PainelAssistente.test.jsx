@@ -237,6 +237,8 @@ describe("PainelAssistente", () => {
 
     const usuario = userEvent.setup();
     await usuario.click(screen.getByRole("button", { name: "Falar com o suporte" }));
+    await usuario.click(screen.getByLabelText("Assunto *"));
+    await usuario.click(await screen.findByRole("option", { name: "Problema no site ou no app" }));
     await usuario.type(screen.getByLabelText("Descreva sua dúvida ou problema"), "Duvida qualquer");
     await usuario.click(screen.getByRole("button", { name: "Abrir chamado" }));
 

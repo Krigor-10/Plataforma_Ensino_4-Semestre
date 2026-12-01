@@ -2,12 +2,13 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import AbaMeusChamados from "./AbaMeusChamados.jsx";
-import { listarMeusChamados, reabrirChamado, responderChamado } from "../../lib/chamadosApi.js";
+import { abrirChamado, listarMeusChamados, reabrirChamado, responderChamado } from "../../lib/chamadosApi.js";
 
 vi.mock("../../lib/chamadosApi.js", () => ({
   listarMeusChamados: vi.fn(),
   reabrirChamado: vi.fn(),
-  responderChamado: vi.fn()
+  responderChamado: vi.fn(),
+  abrirChamado: vi.fn()
 }));
 
 const ALUNO_ID = 1;
@@ -113,5 +114,44 @@ describe("AbaMeusChamados", () => {
     expect(screen.queryByRole("button", { name: /Reabrir/ })).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Responder ao chamado")).not.toBeInTheDocument();
     expect(screen.getByText(/resolvido há mais de 7 dias/i)).toBeInTheDocument();
+  });
+});
+
+// 30/11: botao "Novo chamado" na propria aba e assunto em cada chamado.
+describe("AbaMeusChamados - novo chamado e assunto", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  test("mostra a quantidade, o assunto de cada chamado e o curso so no assunto de curso", async () => {
+    listarMeusChamados.mockResolvedValue([
+      chamadoBase({ id: 1, assunto: 1 }),
+      chamadoBase({ id: 2, assunto: 2, resumo: "Pagamento nao liberou" }),
+      chamadoBase({ id: 3, assunto: 0, cursoId: null, cursoTitulo: null, resumo: "Chamado antigo" })
+    ]);
+
+    render(<AbaMeusChamados usuarioId={ALUNO_ID} chamadoInicialId={null} />);
+
+    expect(await screen.findByText("3 chamados")).toBeInTheDocument();
+    expect(screen.getByText("Aula ou avaliação · Desenvolvimento Web")).toBeInTheDocument();
+    expect(screen.getByText("Pagamento")).toBeInTheDocument();
+    expect(screen.getByText("Outro assunto")).toBeInTheDocument();
+  });
+
+  test("Novo chamado abre o formulario na aba e o chamado criado ja abre", async () => {
+    listarMeusChamados.mockResolvedValue([]);
+    abrirChamado.mockResolvedValue(chamadoBase({ id: 42, assunto: 4, resumo: "Nao consigo trocar a senha" }));
+    const usuario = userEvent.setup();
+
+    render(<AbaMeusChamados usuarioId={ALUNO_ID} chamadoInicialId={null} />);
+    await usuario.click(await screen.findByRole("button", { name: /Novo chamado/ }));
+
+    await usuario.click(screen.getByLabelText("Assunto *"));
+    await usuario.click(await screen.findByRole("option", { name: "Conta e acesso" }));
+    await usuario.type(screen.getByLabelText("Descreva sua dúvida ou problema"), "Nao consigo trocar a senha");
+    await usuario.click(screen.getByRole("button", { name: "Abrir chamado" }));
+
+    await waitFor(() => expect(screen.getByRole("button", { name: /Meus chamados/ })).toBeInTheDocument());
+    expect(screen.getByText("Conta e acesso")).toBeInTheDocument();
   });
 });

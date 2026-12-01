@@ -54,7 +54,7 @@ public static class ChatbotPromptBuilder
         "- Progresso: o andamento de cada curso.\n" +
         "- Certificados: abas \"Em andamento\" e \"Conquistados\".\n" +
         "- Catálogo de cursos e Meu perfil: no menu ☰, no canto superior esquerdo. Notificações: o sino, no topo.\n" +
-        "- Suporte: botão \"?\" › \"Falar com o suporte\"; os chamados ficam em \"?\" › \"Meus chamados\".\n" +
+        "- Suporte: botão \"?\" › \"Falar com o suporte\" (ou \"Meus chamados\" › \"Novo chamado\"); no formulário o aluno escolhe o assunto, que decide quem responde.\n" +
         "Os rótulos das ações [[ir:rota|rótulo]] também usam os nomes do app (por exemplo: " +
         "[[ir:conteudos|Ir para Cursos]], [[ir:meus-cursos|Ver Progresso]]).";
 

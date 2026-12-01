@@ -2310,9 +2310,17 @@
   color: var(--cor-texto-suave);
 }
 
-.formulario-chamado__curso {
-  font-size: 0.8125rem;
-  color: var(--cor-texto-forte);
+/* Assunto e Curso (30/11): rotulo em cima do select. */
+.formulario-chamado__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--espaco-xs);
+}
+
+.formulario-chamado__dica {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
 }
 
 .formulario-chamado label {
@@ -2360,6 +2368,20 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+/* Topo da lista (30/11): quantidade + botao "Novo chamado". */
+.meus-chamados__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+}
+
+.meus-chamados__quantidade {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
 }
 
 .meus-chamados__lista {
@@ -3120,6 +3142,17 @@
   font-size: 0.8125rem;
   color: var(--cor-texto-mudo);
   font-style: italic;
+}
+
+/* Encaminhar (30/11): acao discreta logo abaixo do destino. */
+.tela-chamados__encaminhar {
+  display: flex;
+}
+
+.tela-chamados__encaminhar-curso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
 }
 
 .tela-chamados__resumo h4,

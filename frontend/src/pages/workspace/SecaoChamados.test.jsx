@@ -4,13 +4,14 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { SecaoChamados } from "./SecaoChamados.jsx";
 import { ToastProvider } from "../../hooks/useToast.jsx";
 import { ApiError } from "../../lib/api.js";
-import { listarChamadosParaStaff, obterChamado, resolverChamado, responderChamado } from "../../lib/chamadosApi.js";
+import { encaminharChamado, listarChamadosParaStaff, obterChamado, resolverChamado, responderChamado } from "../../lib/chamadosApi.js";
 
 vi.mock("../../lib/chamadosApi.js", () => ({
   listarChamadosParaStaff: vi.fn(),
   obterChamado: vi.fn(),
   responderChamado: vi.fn(),
-  resolverChamado: vi.fn()
+  resolverChamado: vi.fn(),
+  encaminharChamado: vi.fn()
 }));
 
 const ADMIN = { id: 1, nome: "Admin Teste", tipoUsuario: "Admin" };
@@ -169,5 +170,47 @@ describe("SecaoChamados", () => {
     renderSecao({ onSessionExpired });
 
     await waitFor(() => expect(onSessionExpired).toHaveBeenCalled());
+  });
+});
+
+// 30/11: Encaminhar - coordenador devolve pro Admin; Admin manda pro
+// coordenador (escolhendo o curso quando o chamado nao tem).
+describe("SecaoChamados - encaminhar", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  test("coordenador encaminha para a administracao e o chamado sai da tela", async () => {
+    listarChamadosParaStaff.mockResolvedValueOnce([chamadoBase({ assunto: 1 })]).mockResolvedValue([]);
+    encaminharChamado.mockResolvedValue(chamadoBase({ coordenadorDestinoId: null }));
+    const usuario = userEvent.setup();
+    renderSecao({ usuario: COORDENADOR, ehAdmin: false });
+
+    await usuario.click(await screen.findByText("Nao consigo acessar a prova final."));
+    expect(screen.getAllByText("Aula ou avaliação · Desenvolvimento Web").length).toBeGreaterThan(0);
+    await usuario.click(screen.getByRole("button", { name: /Encaminhar para a administração/ }));
+    await usuario.click(screen.getByRole("button", { name: "Encaminhar" }));
+
+    await waitFor(() => expect(encaminharChamado).toHaveBeenCalledWith(10, "Admin", null));
+    expect(await screen.findByText("Selecione um chamado para ver a conversa.")).toBeInTheDocument();
+  });
+
+  test("Admin encaminha ao coordenador escolhendo o curso quando o chamado nao tem", async () => {
+    const semCurso = chamadoBase({ cursoId: null, cursoTitulo: null, coordenadorDestinoId: null, assunto: 5 });
+    listarChamadosParaStaff.mockResolvedValue([semCurso]);
+    encaminharChamado.mockResolvedValue({ ...semCurso, cursoId: 3, coordenadorDestinoId: 2 });
+    const usuario = userEvent.setup();
+    renderSecao({ cursos: [{ id: 3, titulo: "Desenvolvimento Web", coordenadorId: 2 }, { id: 4, titulo: "Sem coordenador", coordenadorId: null }] });
+
+    await usuario.click(await screen.findByText("Nao consigo acessar a prova final."));
+    await usuario.click(screen.getByRole("button", { name: /Encaminhar ao coordenador do curso/ }));
+    expect(screen.getByRole("button", { name: "Encaminhar" })).toBeDisabled();
+
+    await usuario.click(screen.getByLabelText("Curso"));
+    expect(screen.getAllByRole("option").map((opcao) => opcao.textContent)).toEqual(["Desenvolvimento Web"]);
+    await usuario.click(screen.getByRole("option", { name: "Desenvolvimento Web" }));
+    await usuario.click(screen.getByRole("button", { name: "Encaminhar" }));
+
+    await waitFor(() => expect(encaminharChamado).toHaveBeenCalledWith(10, "Coordenador", 3));
   });
 });

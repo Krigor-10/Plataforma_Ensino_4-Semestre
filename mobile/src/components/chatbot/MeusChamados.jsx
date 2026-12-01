@@ -14,6 +14,8 @@ import {
   STATUS_CHAMADO_RESOLVIDO
 } from "../../lib/chatbot.js";
 import { formatDate } from "../../lib/format.js";
+import FormularioChamado from "./FormularioChamado.jsx";
+import { rotuloAssuntoChamado } from "../../../../shared/assuntosChamado.js";
 import { cores, espacamentos, raios, tipografia } from "../../lib/theme.js";
 
 const COR_STATUS = {
@@ -34,8 +36,11 @@ function SeloStatus({ status }) {
 /* Aba "Meus chamados" - lista, conversa, responder e reabrir em ate 7 dias
    (mesmas regras do web, AbaMeusChamados.jsx). `chamadoParaFocar` abre um
    chamado direto (notificacao de chamado ou chamado recem-aberto). */
-export default function MeusChamados({ chamadoParaFocar, onSessionExpired, usuarioId }) {
+export default function MeusChamados({ chamadoParaFocar, contexto = null, onSessionExpired, usuarioId }) {
   const [chamados, setChamados] = useState([]);
+  // "Novo chamado" (30/11): o formulario abre aqui mesmo; ao criar, o
+  // chamado entra no topo da lista e ja abre.
+  const [criandoChamado, setCriandoChamado] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [selecionadoId, setSelecionadoId] = useState(null);
@@ -132,11 +137,37 @@ export default function MeusChamados({ chamadoParaFocar, onSessionExpired, usuar
     return <Text style={estilos.estado}>{erro}</Text>;
   }
 
+  if (criandoChamado) {
+    return (
+      <ScrollView>
+        <FormularioChamado
+          contexto={contexto}
+          onCancelar={() => setCriandoChamado(false)}
+          onCriado={(chamado) => {
+            setChamados((atual) => [chamado, ...atual.filter((item) => item.id !== chamado.id)]);
+            setCriandoChamado(false);
+            setSelecionadoId(chamado.id);
+          }}
+          onSessionExpired={onSessionExpired}
+          usuarioId={usuarioId}
+        />
+      </ScrollView>
+    );
+  }
+
   if (!selecionado) {
     return (
       <ScrollView contentContainerStyle={estilos.lista}>
+        <View style={estilos.topo}>
+          <Text style={estilos.quantidade}>
+            {chamados.length} chamado{chamados.length === 1 ? "" : "s"}
+          </Text>
+          <Botao onPress={() => setCriandoChamado(true)} style={estilos.novoChamado} variante="primario">
+            + Novo chamado
+          </Botao>
+        </View>
         {chamados.length === 0 ? (
-          <Text style={estilos.estado}>Você ainda não abriu nenhum chamado. Use “Falar com o suporte” na aba Conversa.</Text>
+          <Text style={estilos.estado}>Você ainda não abriu nenhum chamado. Use “Novo chamado” para falar com a nossa equipe.</Text>
         ) : (
           chamados.map((chamado) => (
             <TouchableOpacity
@@ -152,7 +183,7 @@ export default function MeusChamados({ chamadoParaFocar, onSessionExpired, usuar
               </Text>
               <View style={estilos.itemMeta}>
                 <Text numberOfLines={1} style={estilos.itemCurso}>
-                  {chamado.cursoTitulo || "Plataforma / conta"}
+                  {rotuloAssuntoChamado(chamado)}
                 </Text>
                 <SeloStatus status={chamado.status} />
               </View>
@@ -182,7 +213,7 @@ export default function MeusChamados({ chamadoParaFocar, onSessionExpired, usuar
 
       <View style={estilos.detalheCabecalho}>
         <Text numberOfLines={1} style={estilos.itemCurso}>
-          {selecionado.cursoTitulo || "Plataforma / conta"}
+          {rotuloAssuntoChamado(selecionado)}
         </Text>
         <SeloStatus status={selecionado.status} />
       </View>
@@ -248,6 +279,9 @@ const estilos = StyleSheet.create({
   carregando: { marginTop: 40 },
   estado: { color: cores.textoSuave, fontSize: tipografia.corpo, textAlign: "center", padding: espacamentos.xl, lineHeight: 20 },
   lista: { padding: espacamentos.xl, gap: espacamentos.sm },
+  topo: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: espacamentos.sm, marginBottom: espacamentos.sm },
+  quantidade: { color: cores.textoRotulo, fontSize: tipografia.legenda },
+  novoChamado: { paddingHorizontal: espacamentos.lg },
   item: { backgroundColor: cores.fundoCartao, borderColor: cores.bordaCartao, borderWidth: 1, borderRadius: raios.md, padding: espacamentos.lg, gap: 6 },
   itemAssunto: { color: cores.texto, fontWeight: "700", fontSize: tipografia.corpo },
   itemMeta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: espacamentos.sm },

@@ -36,20 +36,43 @@ public class ChamadoSuporteService : IChamadoSuporteService
             throw new ArgumentException("Descreva o problema antes de abrir o chamado.");
         }
 
-        // Rota: assunto de um curso com coordenador vai pro Coordenador daquele
-        // curso; conta/pagamento/plataforma ou curso sem coordenador vai pro Admin.
-        int? coordenadorDestinoId = null;
-        if (dto.CursoId.HasValue)
+        // Rota (30/11): quem decide e o assunto escolhido pelo aluno, nao a tela
+        // de onde ele abriu. "Aula, conteudo ou avaliacao" vai pro Coordenador
+        // do curso escolhido (ou pro Admin, se o curso nao tiver coordenador);
+        // pagamento, certificado, conta e plataforma vao pro Admin. Sem assunto
+        // (app antigo) fica a regra de antes: com curso, Coordenador do curso.
+        var assunto = dto.Assunto ?? AssuntoChamadoSuporte.Outro;
+        if (!Enum.IsDefined(assunto))
         {
-            coordenadorDestinoId = await _context.Cursos
-                .Where(curso => curso.Id == dto.CursoId.Value)
-                .Select(curso => curso.CoordenadorId)
-                .FirstOrDefaultAsync(cancellationToken);
+            throw new ArgumentException("Escolha um assunto válido para o chamado.");
+        }
+
+        int? coordenadorDestinoId = null;
+        if (assunto == AssuntoChamadoSuporte.CursoConteudo)
+        {
+            if (!dto.CursoId.HasValue)
+            {
+                throw new ArgumentException("Escolha o curso do seu chamado.");
+            }
+
+            var inscritoNoCurso = await _context.Matriculas.AnyAsync(
+                matricula => matricula.AlunoId == alunoId && matricula.CursoId == dto.CursoId.Value,
+                cancellationToken);
+            if (!inscritoNoCurso)
+            {
+                throw new ArgumentException("Escolha um curso em que você está inscrito.");
+            }
+
+            coordenadorDestinoId = await BuscarCoordenadorDoCursoAsync(dto.CursoId.Value, cancellationToken);
+        }
+        else if (assunto == AssuntoChamadoSuporte.Outro && dto.CursoId.HasValue)
+        {
+            coordenadorDestinoId = await BuscarCoordenadorDoCursoAsync(dto.CursoId.Value, cancellationToken);
         }
 
         var resumo = await MontarResumoAsync(dto.ConversaId, dto.Texto, cancellationToken);
 
-        var chamado = ChamadoSuporte.Abrir(alunoId, dto.CursoId, coordenadorDestinoId, resumo, dto.ConversaId);
+        var chamado = ChamadoSuporte.Abrir(alunoId, dto.CursoId, coordenadorDestinoId, resumo, dto.ConversaId, assunto);
         _context.ChamadosSuporte.Add(chamado);
         await _context.SaveChangesAsync(cancellationToken);
 
@@ -168,6 +191,69 @@ public class ChamadoSuporteService : IChamadoSuporteService
         await NotificarDestinoAsync(chamado, "Chamado de suporte reaberto", Truncar(chamado.Resumo, 200), TipoNotificacao.ChamadoNovaMensagem);
     }
 
+    public async Task<ChamadoSuporteResponseDto> EncaminharAsync(int chamadoId, ClaimsPrincipal usuario, EncaminharChamadoDto dto)
+    {
+        if (usuario.IsInRole("Aluno"))
+        {
+            throw new KeyNotFoundException("Chamado não encontrado.");
+        }
+
+        var chamado = await _context.ChamadosSuporte.FirstOrDefaultAsync(chamado => chamado.Id == chamadoId)
+            ?? throw new KeyNotFoundException("Chamado não encontrado.");
+
+        VerificarAcesso(usuario, chamado);
+
+        var autorId = usuario.ObterUsuarioId()
+            ?? throw new InvalidOperationException("Não foi possível identificar o usuário autenticado.");
+
+        string aviso;
+        if (string.Equals(dto.Destino, "Admin", StringComparison.OrdinalIgnoreCase))
+        {
+            chamado.EncaminharParaAdmin();
+            aviso = "Chamado encaminhado para a administração.";
+        }
+        else if (string.Equals(dto.Destino, "Coordenador", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!usuario.IsInRole("Admin"))
+            {
+                throw new InvalidOperationException("Só a administração encaminha um chamado para o coordenador.");
+            }
+
+            var cursoId = chamado.CursoId ?? dto.CursoId
+                ?? throw new ArgumentException("Escolha o curso para encaminhar ao coordenador.");
+            var curso = await _context.Cursos.AsNoTracking()
+                .Where(curso => curso.Id == cursoId)
+                .Select(curso => new { curso.Titulo, curso.CoordenadorId })
+                .FirstOrDefaultAsync()
+                ?? throw new KeyNotFoundException("Curso não encontrado.");
+            if (curso.CoordenadorId is null)
+            {
+                throw new InvalidOperationException("Este curso não tem coordenador.");
+            }
+
+            chamado.EncaminharParaCoordenador(cursoId, curso.CoordenadorId.Value);
+            aviso = $"Chamado encaminhado para a coordenação do curso {curso.Titulo}.";
+        }
+        else
+        {
+            throw new ArgumentException("Escolha para quem encaminhar o chamado.");
+        }
+
+        // Fica registrado na conversa, pro aluno e pra quem recebe saberem.
+        _context.MensagensChamado.Add(MensagemChamado.Criar(chamado.Id, autorId, aviso));
+        await _context.SaveChangesAsync();
+
+        await NotificarDestinoAsync(chamado, "Chamado de suporte encaminhado para você", Truncar(chamado.Resumo, 200), TipoNotificacao.ChamadoNovo);
+
+        return await ObterDtoAsync(chamado.Id);
+    }
+
+    private async Task<int?> BuscarCoordenadorDoCursoAsync(int cursoId, CancellationToken cancellationToken) =>
+        await _context.Cursos
+            .Where(curso => curso.Id == cursoId)
+            .Select(curso => curso.CoordenadorId)
+            .FirstOrDefaultAsync(cancellationToken);
+
     private IQueryable<ChamadoSuporte> ConsultaBase() =>
         _context.ChamadosSuporte
             .AsNoTracking()
@@ -277,6 +363,7 @@ public class ChamadoSuporteService : IChamadoSuporteService
             CursoId = chamado.CursoId,
             CursoTitulo = chamado.Curso?.Titulo,
             CoordenadorDestinoId = chamado.CoordenadorDestinoId,
+            Assunto = chamado.Assunto,
             Status = chamado.Status,
             Resumo = chamado.Resumo,
             CriadoEm = chamado.CriadoEm,
