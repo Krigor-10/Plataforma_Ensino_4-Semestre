@@ -70,7 +70,10 @@ export default function WorkspaceScreen({
   const isProfessor = role === "Professor";
   const isStudent = role === "Aluno";
 
-  const [contadorChamadosAbertos, setContadorChamadosAbertos] = useState(0);
+  // Lista (e não só o total): o Panorama do Admin/Coordenador resume os
+  // assuntos e a idade do chamado mais antigo (docs/dashboards, 01/12).
+  const [chamadosAbertos, setChamadosAbertos] = useState([]);
+  const contadorChamadosAbertos = chamadosAbertos.length;
 
   // Independente da secao atual - o contador no menu lateral precisa
   // atualizar mesmo quando o Admin/Coordenador esta em outra tela.
@@ -80,7 +83,7 @@ export default function WorkspaceScreen({
     let ignore = false;
     listarChamadosParaStaff(1)
       .then((lista) => {
-        if (!ignore) setContadorChamadosAbertos(lista.length);
+        if (!ignore) setChamadosAbertos(Array.isArray(lista) ? lista : []);
       })
       .catch(() => {});
 
@@ -729,28 +732,34 @@ export default function WorkspaceScreen({
               isProfessor ? (
                 <DashboardProfessor
                   avaliacoes={snapshot.avaliacoes}
+                  conteudos={snapshot.conteudos}
                   cursos={professorCursos}
+                  modulos={snapshot.modulos}
                   onMudarSecao={(secao) => onNavigate(`/app/${secao}`)}
-                  turmas={professorTurmas}
+                  onNavigate={onNavigate}
                   usuario={usuario}
                 />
               ) : role === "Admin" ? (
                 <DashboardAdmin
                   alunos={snapshot.alunos}
+                  chamadosAbertos={chamadosAbertos}
                   coordenadores={snapshot.coordenadores}
                   cursos={snapshot.cursos}
                   matriculas={matriculaRows}
                   onMudarSecao={(secao) => onNavigate(`/app/${secao}`)}
+                  onNavigate={onNavigate}
                   onSessionExpired={onSessionExpired}
                   professores={snapshot.professores}
                   usuario={usuario}
                 />
               ) : role === "Coordenador" ? (
                 <DashboardCoordenador
+                  chamadosAbertos={chamadosAbertos}
                   cursos={coordenadorCursos}
                   matriculas={matriculaRows}
                   onAbrirCurso={(cursoId) => onNavigate(`/app/cursos/${cursoId}`)}
                   onMudarSecao={(secao) => onNavigate(`/app/${secao}`)}
+                  onNavigate={onNavigate}
                   onSessionExpired={onSessionExpired}
                   professores={snapshot.professores}
                   turmas={coordenadorTurmas}
@@ -901,6 +910,7 @@ export default function WorkspaceScreen({
                   avaliacoes={snapshot.avaliacoes}
                   cursoIdSelecionado={route.param ? Number(route.param) : null}
                   cursos={snapshot.cursos}
+                  matriculas={snapshot.matriculas}
                   onNavigate={onNavigate}
                   onRefresh={() => setRefreshKey((current) => current + 1)}
                   onSessionExpired={onSessionExpired}

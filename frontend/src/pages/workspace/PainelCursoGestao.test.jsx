@@ -511,7 +511,8 @@ describe("PainelCursoGestao - devolver ao professor", () => {
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancelar" }));
 
     expect(onDevolverAoProfessor).not.toHaveBeenCalled();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // Gaveta lateral (01/12): some depois da animacao de saida.
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   test("confirmar com motivo preenchido chama onDevolverAoProfessor com o texto digitado e fecha a janela", async () => {

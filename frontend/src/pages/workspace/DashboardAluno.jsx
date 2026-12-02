@@ -88,22 +88,32 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
 
   const cursoParaComecar = moduloEmAndamento ? null : cursosAtivos.find((curso) => curso.percentual === 0) || null;
 
-  const conteudosConcluidos = progressosConteudos.filter(
-    (item) => normalizeProgressStatus(item.statusProgresso) === "Concluido"
-  ).length;
   // Pendencia 10 (30/11): "Itens concluidos" (conteudos + quizzes enviados),
-  // igual ao KPI do Progresso do aluno. So quizzes dos cursos com acesso.
+  // igual ao KPI do Progresso do aluno. 01/12: o cartao mostra tambem o total
+  // ("19 de 25"), entao os concluidos sao contados DENTRO da mesma lista do
+  // total - conteudos e quizzes publicados (a API do aluno so devolve os
+  // publicados) dos cursos com acesso. Assim nunca aparece "26 de 25".
   const cursosComAcesso = new Set(matriculasAprovadas.map((matricula) => Number(matricula.cursoId)));
-  const quizzesEnviados = avaliacoes.filter(
-    (avaliacao) =>
-      Number(avaliacao.tipoAvaliacao) === TIPO_QUIZ &&
-      Number(avaliacao.tentativasRealizadas || 0) > 0 &&
-      cursosComAcesso.has(Number(avaliacao.cursoId))
+  const conteudosDosCursos = conteudos.filter((conteudo) => cursosComAcesso.has(Number(conteudo.cursoId)));
+  const quizzesDosCursos = avaliacoes.filter(
+    (avaliacao) => Number(avaliacao.tipoAvaliacao) === TIPO_QUIZ && cursosComAcesso.has(Number(avaliacao.cursoId))
+  );
+  const conteudosConcluidos = conteudosDosCursos.filter(
+    (conteudo) => normalizeProgressStatus(progressoConteudoPorId.get(Number(conteudo.id))?.statusProgresso) === "Concluido"
   ).length;
+  const quizzesEnviados = quizzesDosCursos.filter((avaliacao) => Number(avaliacao.tentativasRealizadas || 0) > 0).length;
   const itensConcluidos = conteudosConcluidos + quizzesEnviados;
-  const modulosConcluidos = progressosModulos.filter(
-    (item) => normalizeProgressStatus(item.statusProgresso) === "Concluido"
-  ).length;
+  const totalItens = conteudosDosCursos.length + quizzesDosCursos.length;
+
+  // Modulos: os dos cursos com acesso; concluido pelo progresso da matricula
+  // daquele curso.
+  const matriculaPorCursoId = new Map(matriculasAprovadas.map((matricula) => [Number(matricula.cursoId), matricula]));
+  const modulosDosCursos = modulos.filter((modulo) => cursosComAcesso.has(Number(modulo.cursoId)));
+  const modulosConcluidos = modulosDosCursos.filter((modulo) => {
+    const matricula = matriculaPorCursoId.get(Number(modulo.cursoId));
+    const progresso = matricula ? progressoModuloPorChave.get(`${matricula.id}-${modulo.id}`) : null;
+    return normalizeProgressStatus(progresso?.statusProgresso) === "Concluido";
+  }).length;
   const cursosEmAndamento = cursosAtivos.filter((item) => item.percentual > 0 && item.percentual < 100).length;
   const progressoGeral = progressosCursos.length
     ? Math.round(
@@ -128,17 +138,24 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
       <section aria-labelledby="titulo-stats-aluno" className="dashboard-aluno__kpis">
         <h2 className="visualmente-oculto" id="titulo-stats-aluno">Resumo de atividades</h2>
         <div className="grade-estatisticas grade-estatisticas--compacta">
-          <CartaoEstatistica icone={<TbBooks size={20} />} rotulo="Cursos em andamento" valor={cursosEmAndamento} />
+          <CartaoEstatistica
+            icone={<TbBooks size={20} />}
+            rotulo="Cursos em andamento"
+            total={cursosAtivos.length}
+            valor={cursosEmAndamento}
+          />
           <CartaoEstatistica
             corBorda="var(--cor-sucesso)"
             icone={<TbCheck size={20} />}
             rotulo="Itens concluídos"
+            total={totalItens}
             valor={itensConcluidos}
           />
           <CartaoEstatistica
             corBorda="var(--cor-info)"
             icone={<TbStack size={20} />}
             rotulo="Módulos concluídos"
+            total={modulosDosCursos.length}
             valor={modulosConcluidos}
           />
           <CartaoEstatistica

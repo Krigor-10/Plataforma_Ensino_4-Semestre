@@ -138,3 +138,35 @@ describe("GradeCursosProfessor - situacao do coordenador", () => {
     expect(apiRequest).not.toHaveBeenCalled();
   });
 });
+
+// Pedido de 01/12: as mesmas abas nas telas Avaliações e Progresso do aluno,
+// com a regra da tela Cursos do aluno (Encerrados = certificado emitido e
+// válido). A aba é guardada na mesma chave da tela Cursos do aluno.
+describe("GradeCursosProfessor - abas do aluno", () => {
+  const CURSOS_ALUNO = [
+    { aba: "andamento", curso: { id: 11, titulo: "Cursando" }, resumo: "2 módulos", rodapeEsquerda: "" },
+    { aba: "encerrados", curso: { id: 12, titulo: "Certificado" }, resumo: "3 módulos", rodapeEsquerda: "" }
+  ];
+
+  test("separa pelo `aba` de cada item, guarda a escolha e não busca dados do coordenador", async () => {
+    apiRequest.mockClear();
+    const usuario = userEvent.setup();
+    render(<GradeCursosProfessor abasAluno cursos={CURSOS_ALUNO} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+
+    const grade = () => within(screen.getByRole("list", { name: "Meus cursos" }));
+    expect(screen.getByRole("tab", { name: /Em andamento\s*1/ })).toHaveAttribute("aria-selected", "true");
+    expect(grade().getByText("Cursando")).toBeInTheDocument();
+    expect(grade().queryByText("Certificado")).not.toBeInTheDocument();
+
+    await usuario.click(screen.getByRole("tab", { name: /Encerrados\s*1/ }));
+    expect(grade().getByText("Certificado")).toBeInTheDocument();
+    expect(sessionStorage.getItem("coderyse:aba-cursos-aluno")).toBe("encerrados");
+    expect(apiRequest).not.toHaveBeenCalled();
+  });
+
+  test("aba vazia do aluno explica onde aparecem os encerrados", async () => {
+    sessionStorage.setItem("coderyse:aba-cursos-aluno", "encerrados");
+    render(<GradeCursosProfessor abasAluno cursos={[CURSOS_ALUNO[0]]} mensagemVazia="vazio" onSelecionar={vi.fn()} />);
+    expect(screen.getByText("Nenhum curso encerrado ainda. Os cursos com certificado emitido aparecem aqui.")).toBeInTheDocument();
+  });
+});

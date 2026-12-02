@@ -22,12 +22,24 @@ import { abaProfessorDoCurso, rotuloAvisoCoordenador } from "../lib/situacaoCurs
    mesmo estilo das abas do Coordenador (abas-matriculas). A aba escolhida
    fica guardada na sessao e vale para as tres telas do professor, para o
    "Voltar" de dentro de um curso cair na mesma aba. A grade do aluno nao
-   passa `comAbas` e continua igual. */
+   passa `comAbas` e continua igual.
+
+   `abasAluno` (pedido de 01/12): as mesmas abas nas telas Avaliações e
+   Progresso do aluno, com a regra da tela Cursos do aluno (Encerrados =
+   certificado emitido e válido, abaAlunoDoCurso). Cada item informa a sua
+   aba em `aba` (a grade não conhece a matrícula). A aba fica guardada na
+   mesma chave da tela Cursos do aluno, então vale para as três telas. */
 const CHAVE_ABA = "coderyse:aba-cursos-professor";
+const CHAVE_ABA_ALUNO = "coderyse:aba-cursos-aluno";
 
 const ABAS = [
   { id: "andamento", rotulo: "Em andamento", vazio: "Nenhum curso em andamento." },
   { id: "encerrados", rotulo: "Encerrados", vazio: "Nenhum curso encerrado." }
+];
+
+const ABAS_ALUNO = [
+  { id: "andamento", rotulo: "Em andamento", vazio: "Nenhum curso em andamento." },
+  { id: "encerrados", rotulo: "Encerrados", vazio: "Nenhum curso encerrado ainda. Os cursos com certificado emitido aparecem aqui." }
 ];
 
 // Busca por titulo (pendencia 6 de 30/11), sem acento e sem diferenciar
@@ -40,9 +52,9 @@ function normalizarBusca(valor) {
     .trim();
 }
 
-function lerAbaGuardada() {
+function lerAbaGuardada(chave) {
   try {
-    return sessionStorage.getItem(CHAVE_ABA) === "encerrados" ? "encerrados" : "andamento";
+    return sessionStorage.getItem(chave) === "encerrados" ? "encerrados" : "andamento";
   } catch {
     return "andamento";
   }
@@ -73,9 +85,14 @@ function useSituacaoCoordenador(ativo) {
   return porCursoId;
 }
 
-export default function GradeCursosProfessor({ busca = "", comAbas = false, cursos, mensagemVazia, onSelecionar }) {
-  const [aba, setAba] = useState(lerAbaGuardada);
-  const situacaoCoordenadorPorCursoId = useSituacaoCoordenador(comAbas);
+export default function GradeCursosProfessor({ abasAluno = false, busca = "", comAbas = false, cursos, mensagemVazia, onSelecionar }) {
+  const chaveAba = abasAluno ? CHAVE_ABA_ALUNO : CHAVE_ABA;
+  const [aba, setAba] = useState(() => lerAbaGuardada(chaveAba));
+  // Aviso/nota do coordenador: só nas telas do professor.
+  const situacaoCoordenadorPorCursoId = useSituacaoCoordenador(comAbas && !abasAluno);
+  const temAbas = comAbas || abasAluno;
+  const listaAbas = abasAluno ? ABAS_ALUNO : ABAS;
+  const abaDoItem = (item) => (abasAluno ? item.aba || "andamento" : abaProfessorDoCurso(item.curso));
   const termo = normalizarBusca(busca);
 
   // A busca vale antes das abas: as contagens mostram quantos cursos de cada
@@ -87,11 +104,13 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
 
   const contagem = useMemo(() => {
     const total = { andamento: 0, encerrados: 0 };
-    encontrados.forEach(({ curso }) => {
-      total[abaProfessorDoCurso(curso)] += 1;
+    encontrados.forEach((item) => {
+      total[abaDoItem(item)] += 1;
     });
     return total;
-  }, [encontrados]);
+    // abaDoItem só depende de abasAluno.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [encontrados, abasAluno]);
 
   if (!cursos.length) {
     return <EmptyState message={mensagemVazia} />;
@@ -100,26 +119,26 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
   function selecionarAba(proxima) {
     setAba(proxima);
     try {
-      sessionStorage.setItem(CHAVE_ABA, proxima);
+      sessionStorage.setItem(chaveAba, proxima);
     } catch {
       // sem sessionStorage (modo restrito): a aba so nao fica guardada
     }
   }
 
-  const visiveis = comAbas ? encontrados.filter(({ curso }) => abaProfessorDoCurso(curso) === aba) : encontrados;
-  const abaAtual = ABAS.find((item) => item.id === aba);
+  const visiveis = temAbas ? encontrados.filter((item) => abaDoItem(item) === aba) : encontrados;
+  const abaAtual = listaAbas.find((item) => item.id === aba);
   const mensagemSemResultado = termo
-    ? `Nenhum curso${comAbas ? (aba === "encerrados" ? " encerrado" : " em andamento") : ""} encontrado para "${busca.trim()}".`
-    : comAbas
+    ? `Nenhum curso${temAbas ? (aba === "encerrados" ? " encerrado" : " em andamento") : ""} encontrado para "${busca.trim()}".`
+    : temAbas
       ? abaAtual.vazio
       : mensagemVazia;
 
   return (
     <>
-      {comAbas ? (
+      {temAbas ? (
         <div className="linha-abas-status">
           <nav aria-label="Situação dos cursos" className="abas-matriculas" role="tablist">
-            {ABAS.map((item) => (
+            {listaAbas.map((item) => (
               <button
                 aria-selected={aba === item.id}
                 className={`abas-matriculas__aba${aba === item.id ? " abas-matriculas__aba--ativa" : ""}`}
@@ -138,10 +157,10 @@ export default function GradeCursosProfessor({ busca = "", comAbas = false, curs
       {visiveis.length === 0 ? (
         <EmptyState message={mensagemSemResultado} />
       ) : (
-        <ul aria-label="Cursos do professor" className="catalogo-grade" role="list">
+        <ul aria-label={abasAluno ? "Meus cursos" : "Cursos do professor"} className="catalogo-grade" role="list">
           {visiveis.map(({ badge, curso, percentual, resumo, rodapeEsquerda }) => {
             const situacaoCoordenador = situacaoCoordenadorPorCursoId.get(Number(curso.id));
-            const emEncerrados = abaProfessorDoCurso(curso) === "encerrados";
+            const emEncerrados = !abasAluno && abaProfessorDoCurso(curso) === "encerrados";
             const nota = emEncerrados ? situacaoCoordenador?.notaEncerramento : null;
             const aviso = !emEncerrados ? situacaoCoordenador?.aviso : null;
             return (

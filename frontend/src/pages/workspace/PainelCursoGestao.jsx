@@ -26,6 +26,7 @@ import {
 } from "react-icons/tb";
 import BarraProgresso from "../../components/BarraProgresso.jsx";
 import AvaliacoesCursoCoordenador from "../../components/AvaliacoesCursoCoordenador.jsx";
+import GavetaLateral from "../../components/GavetaLateral.jsx";
 import useFeedbacksCurso from "../../hooks/useFeedbacksCurso.js";
 import BlocoProfessoresCurso from "../../components/BlocoProfessoresCurso.jsx";
 import Botao from "../../components/Botao.jsx";
@@ -1131,44 +1132,47 @@ export default function PainelCursoGestao({
         </Modal>
       ) : null}
 
-      {confirmandoDevolver ? (
-        <Modal
-          onFechar={fecharConfirmacaoDevolver}
-          titulo={
-            <span className="linha-icone-texto">
-              <TbArrowBackUp aria-hidden="true" size={18} /> Devolver "{curso.titulo}" ao professor?
-            </span>
-          }
-          rodape={
-            <footer className="modal-rodape">
-              <Botao disabled={processandoConfirmacaoCiclo} onClick={fecharConfirmacaoDevolver} variante="fantasma">
-                Cancelar
-              </Botao>
-              <Botao disabled={processandoConfirmacaoCiclo} onClick={confirmarDevolucao} variante="primario">
-                {processandoConfirmacaoCiclo ? "Devolvendo..." : "Devolver ao professor"}
-              </Botao>
-            </footer>
-          }
-        >
-          <p style={{ color: "var(--cor-texto-suave)" }}>
-            O curso volta para "Em andamento", a edição é destravada e o professor é avisado. Ele precisa concluir de novo quando terminar os ajustes.
-          </p>
-          <div className="campo">
-            <label className="campo__rotulo" htmlFor="devolver-curso-motivo">Motivo (opcional)</label>
-            <textarea
-              className="campo__entrada"
-              disabled={processandoConfirmacaoCiclo}
-              id="devolver-curso-motivo"
-              maxLength={TAMANHO_MAXIMO_TEXTO_AVALIACAO}
-              onChange={(event) => setMotivoDevolucao(event.target.value)}
-              placeholder="O que precisa ser ajustado antes de concluir de novo?"
-              rows={3}
-              value={motivoDevolucao}
-            />
-          </div>
-          {secaoAvaliacaoCurso}
-        </Modal>
-      ) : null}
+      {/* Gaveta lateral (pedido de 01/12), igual as "Avaliacoes do curso".
+          Clicar no fundo nao fecha: e um formulario, so X, Esc ou Cancelar. */}
+      <GavetaLateral
+        aberto={confirmandoDevolver}
+        fecharAoClicarFora={false}
+        onFechar={fecharConfirmacaoDevolver}
+        rotuloFechar="Fechar"
+        titulo={
+          <span className="linha-icone-texto">
+            <TbArrowBackUp aria-hidden="true" size={18} /> Devolver "{curso.titulo}" ao professor?
+          </span>
+        }
+        rodape={
+          <footer className="modal-rodape">
+            <Botao disabled={processandoConfirmacaoCiclo} onClick={fecharConfirmacaoDevolver} variante="fantasma">
+              Cancelar
+            </Botao>
+            <Botao disabled={processandoConfirmacaoCiclo} onClick={confirmarDevolucao} variante="primario">
+              {processandoConfirmacaoCiclo ? "Devolvendo..." : "Devolver ao professor"}
+            </Botao>
+          </footer>
+        }
+      >
+        <p style={{ color: "var(--cor-texto-suave)" }}>
+          O curso volta para "Em andamento", a edição é destravada e o professor é avisado. Ele precisa concluir de novo quando terminar os ajustes.
+        </p>
+        <div className="campo">
+          <label className="campo__rotulo" htmlFor="devolver-curso-motivo">Motivo (opcional)</label>
+          <textarea
+            className="campo__entrada"
+            disabled={processandoConfirmacaoCiclo}
+            id="devolver-curso-motivo"
+            maxLength={TAMANHO_MAXIMO_TEXTO_AVALIACAO}
+            onChange={(event) => setMotivoDevolucao(event.target.value)}
+            placeholder="O que precisa ser ajustado antes de concluir de novo?"
+            rows={3}
+            value={motivoDevolucao}
+          />
+        </div>
+        {secaoAvaliacaoCurso}
+      </GavetaLateral>
 
       {modalProfessoresAberto ? (
         <Modal

@@ -10,7 +10,8 @@ vi.mock("../lib/api.js", async () => {
   return { ...real, apiRequest: vi.fn() };
 });
 
-// Item 18 das pendencias (30/11): botao "Avaliacoes" + painel a direita;
+// Item 18 das pendencias (30/11): botao "Avaliacoes" + painel a direita
+// (01/12: gaveta lateral);
 // Encerramento = Aprovada, Devolucao = Devolvido; editar guarda versao.
 const DEVOLUCAO = {
   id: 2,
@@ -141,5 +142,29 @@ describe("AvaliacoesCursoCoordenador", () => {
       motivoDevolucao: "Ajustar a aula 1."
     });
     await waitFor(() => expect(onAtualizado).toHaveBeenCalled());
+  });
+  // 01/12: o painel virou gaveta lateral (portal no <body>), com fundo
+  // escurecido, Esc, trava a rolagem da pagina e devolve o foco ao botao.
+  test("gaveta: abre no body, fecha pelo fundo e pelo Esc, trava a rolagem e devolve o foco", async () => {
+    const usuario = userEvent.setup();
+    const { container } = renderPainel();
+    const botao = screen.getByRole("button", { name: /Avaliações/ });
+
+    await usuario.click(botao);
+    const gaveta = screen.getByRole("dialog", { name: "Avaliações do curso" });
+    expect(gaveta).toHaveAttribute("aria-modal", "true");
+    expect(container.contains(gaveta)).toBe(false);
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(screen.getByRole("button", { name: "Fechar avaliações" })).toHaveFocus();
+
+    await usuario.click(document.querySelector(".gaveta-lateral__fundo"));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(document.body.style.overflow).toBe("");
+    expect(botao).toHaveFocus();
+
+    await usuario.click(botao);
+    expect(screen.getByRole("dialog", { name: "Avaliações do curso" })).toBeInTheDocument();
+    await usuario.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 });

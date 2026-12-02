@@ -316,7 +316,9 @@ export function SecaoCursosAluno({
     <div className="tela-progresso">
       {!detalheCursoSelecionado ? (
         <GradeCursosProfessor
+          abasAluno
           cursos={linhasMatriculasAprovadas.map((linha) => ({
+            aba: abaAlunoDoCurso(linha),
             curso: cursoPorId.get(linha.cursoId) || { id: linha.cursoId, titulo: linha.curso, descricao: "" },
             resumo: `${linha.modulos} módulo${linha.modulos === 1 ? "" : "s"}`,
             rodapeEsquerda: linha.turma,
@@ -1393,7 +1395,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
    com as acoes do aluno (Realizar avaliacao) em vez das de gerenciamento. Ver
    SecaoAvaliacoesProfessor.jsx para o padrao original. Avaliacoes ja vem
    pre-filtradas pra turmas aprovadas do aluno (endpoint /Avaliacoes/aluno). */
-export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cursos = [], onNavigate, onRefresh, onSessionExpired }) {
+export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cursos = [], matriculas = [], onNavigate, onRefresh, onSessionExpired }) {
   const { porCursoId: statusCertificadoPorCursoId } = useStatusCertificados(onSessionExpired);
   const assistente = useAssistenteChatbotOpcional();
   const { abrirConfirmacaoAvaliacao, carregandoQuestoes, enviandoRespostas, mensagem, modaisExecucaoAvaliacao } = useExecucaoAvaliacao({
@@ -1406,6 +1408,18 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
   const { mostrarToast } = useToast();
 
   const cursoPorId = useMemo(() => mapById(cursos), [cursos]);
+  // Abas Em andamento | Encerrados (01/12): a matrícula aprovada do curso diz
+  // se o certificado foi emitido. Com mais de uma, vale a que tem certificado.
+  const matriculaPorCursoId = useMemo(() => {
+    const porCurso = new Map();
+    matriculas
+      .filter((matricula) => normalizeStatus(matricula.status) === "Aprovada")
+      .forEach((matricula) => {
+        const atual = porCurso.get(Number(matricula.cursoId));
+        if (!atual || abaAlunoDoCurso(matricula) === "encerrados") porCurso.set(Number(matricula.cursoId), matricula);
+      });
+    return porCurso;
+  }, [matriculas]);
 
   const cursosComAvaliacao = useMemo(() => {
     const agrupados = new Map();
@@ -1488,7 +1502,9 @@ export function SecaoAvaliacoesAluno({ avaliacoes, cursoIdSelecionado = null, cu
     <div className="tela-avaliacoes tela-avaliacoes-aluno">
       {!cursoAtivo ? (
         <GradeCursosProfessor
+          abasAluno
           cursos={cursosComAvaliacao.map(({ cursoId, cursoTitulo, disponiveis, total }) => ({
+            aba: abaAlunoDoCurso(matriculaPorCursoId.get(Number(cursoId))),
             curso: cursoPorId.get(cursoId) || { id: cursoId, titulo: cursoTitulo, descricao: "" },
             resumo: `${total} ${total === 1 ? "avaliação" : "avaliações"}`,
             rodapeEsquerda: `${disponiveis} ${disponiveis === 1 ? "disponível" : "disponíveis"}`,

@@ -12356,3 +12356,379 @@
 .selo-destaque-home svg {
   vertical-align: -1px;
 }
+
+/* ===== Panoramas de Admin, Coordenador e Professor (docs/dashboards, 01/12) ===== */
+.painel-atencao {
+  margin-top: var(--espaco-xl);
+  border-left: 4px solid var(--cor-aviso);
+}
+
+.painel-atencao__contagem {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--cor-aviso);
+  color: #1b1300;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.5;
+  vertical-align: 2px;
+}
+
+.painel-atencao__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.painel-atencao__item {
+  display: grid;
+  grid-template-columns: 2.125rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.painel-atencao__item:last-child {
+  border-bottom: 0;
+}
+
+.painel-atencao__icone {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.625rem;
+}
+
+.painel-atencao__icone--aviso { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+.painel-atencao__icone--erro { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+.painel-atencao__icone--info { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+.painel-atencao__icone--marca { background: rgba(123, 47, 247, 0.2); color: #c4a5ff; }
+
+[data-tema="claro"] .painel-atencao__icone--aviso { color: #b45309; }
+[data-tema="claro"] .painel-atencao__icone--erro { color: #b91c1c; }
+[data-tema="claro"] .painel-atencao__icone--info { color: #1d4ed8; }
+[data-tema="claro"] .painel-atencao__icone--marca { color: #6d28d9; }
+
+.painel-atencao__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.painel-atencao__titulo {
+  color: var(--cor-texto-forte);
+  font-size: 0.875rem;
+}
+
+.painel-atencao__detalhe {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.painel-atencao__vazio {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+/* Linha de curso com alunos, % concluíram e situação. */
+.linha-curso-panorama {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem auto;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--cor-borda);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lista-cursos-panorama li:last-child .linha-curso-panorama {
+  border-bottom: 0;
+}
+
+.linha-curso-panorama:hover .linha-curso-panorama__nome {
+  color: var(--cor-marca-clara);
+}
+
+.linha-curso-panorama:focus-visible {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+  border-radius: var(--raio-sm);
+}
+
+.lista-cursos-panorama {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linha-curso-panorama__nome {
+  display: block;
+  color: var(--cor-texto-forte);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.linha-curso-panorama__sub {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.linha-curso-panorama__barra {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+[data-tema="claro"] .linha-curso-panorama__barra {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.linha-curso-panorama__barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cor-marca);
+}
+
+.linha-curso-panorama__pct {
+  margin-top: 0.2rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .linha-curso-panorama {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .linha-curso-panorama__progresso {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .painel-atencao__item {
+    grid-template-columns: 2.125rem minmax(0, 1fr);
+  }
+
+  .painel-atencao__item > .botao {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* "19 de 25" nos cartões de KPI (Panorama do aluno, 01/12): o total fica
+   menor e mais apagado ao lado do número. */
+.cartao-estatistica__total {
+  font-size: 0.62em;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  letter-spacing: 0;
+}
+
+/* ===== Gaveta lateral (components/GavetaLateral.jsx, pedido de 01/12) =====
+   Desliza da direita sobre a página, altura total, cabeçalho e rodapé fixos e
+   só o corpo rola. Fica abaixo da janela Modal (.modal-fundo, 1000). */
+.gaveta-lateral__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 890;
+  background: rgba(8, 8, 12, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.gaveta-lateral {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100vw);
+  border-left: 1px solid var(--cor-borda-forte, var(--cor-borda));
+  background: var(--cor-fundo-elevado);
+  box-shadow: -24px 0 48px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.gaveta-lateral__topo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.gaveta-lateral__linha-titulo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gaveta-lateral__titulos {
+  min-width: 0;
+}
+
+.gaveta-lateral__titulo {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--cor-texto-forte);
+  overflow-wrap: anywhere;
+}
+
+.gaveta-lateral__subtitulo {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--cor-texto-suave);
+}
+
+.gaveta-lateral__fechar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: var(--raio-sm);
+  background: none;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.gaveta-lateral__fechar:hover,
+.gaveta-lateral__fechar:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cor-texto-forte);
+}
+
+.gaveta-lateral__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gaveta-lateral__rodape {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-elevado);
+}
+
+.gaveta-lateral__rodape .modal-rodape {
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .gaveta-lateral {
+    width: 100vw;
+    border-left: none;
+  }
+
+  .gaveta-lateral__corpo {
+    padding: 14px 16px 24px;
+  }
+}
+
+/* Avaliações do curso dentro da gaveta: o corpo do componente já tem o
+   próprio espaçamento. */
+.avaliacoes-curso__gaveta .gaveta-lateral__corpo .avaliacoes-curso__curso {
+  margin: 0;
+}
+
+/* Pontos positivos / de melhoria / observações: cartões empilhados. */
+.avaliacoes-curso__gaveta .avaliacoes-curso__blocos {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.avaliacoes-curso__gaveta .avaliacoes-curso__bloco,
+.avaliacoes-curso__gaveta .avaliacoes-curso__bloco:first-child {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md, 10px);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+[data-tema="claro"] .avaliacoes-curso__gaveta .avaliacoes-curso__bloco {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.avaliacoes-curso__gaveta .avaliacoes-curso__bloco p {
+  font-size: 0.875rem;
+}
+
+/* Histórico como linha do tempo: um ponto por avaliação, ligado por uma
+   linha vertical; a cor do ponto é a situação. */
+.avaliacoes-curso__linha-tempo {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.avaliacoes-curso__linha-tempo::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 16px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cor-borda);
+}
+
+.avaliacoes-curso__historico .avaliacoes-curso__linha-tempo li + li {
+  border-top: none;
+}
+
+.avaliacoes-curso__marco .avaliacoes-curso__historico-item {
+  position: relative;
+  padding: 8px 8px 8px 2px;
+}
+
+.avaliacoes-curso__marco .avaliacoes-curso__historico-icone {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--cor-fundo-elevado);
+}
+
+.avaliacoes-curso__historico-nota {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--cor-texto-forte);
+}
+
+
+.avaliacoes-curso__historico-nota small {
+  margin-left: 1px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}

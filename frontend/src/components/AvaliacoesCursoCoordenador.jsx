@@ -9,11 +9,11 @@ import {
   TbNotes,
   TbPencil,
   TbStarFilled,
-  TbTrophy,
-  TbX
+  TbTrophy
 } from "react-icons/tb";
 import Botao from "./Botao.jsx";
 import CamposAvaliacaoCoordenador from "./CamposAvaliacaoCoordenador.jsx";
+import GavetaLateral from "./GavetaLateral.jsx";
 import Modal from "./Modal.jsx";
 import { InlineMessage } from "./Primitives.jsx";
 import { useToast } from "../hooks/useToast.jsx";
@@ -33,7 +33,14 @@ import { iniciaisNome, parseApiDate } from "../lib/format.js";
    "Devolvido" (sem "Reprovada"); editar guarda a versao anterior (o painel
    mostra "versoes anteriores"). So o autor edita (podeEditar do servidor);
    o professor so consulta. Destaque no botao quando ha devolucao nova que a
-   pessoa ainda nao abriu (guardado so neste navegador). */
+   pessoa ainda nao abriu (guardado so neste navegador).
+
+   01/12 (pedido do usuario): o painel virou uma gaveta lateral direita
+   (drawer), sobre a pagina: desliza da direita, fecha no X, no Esc ou no
+   clique no fundo escurecido, cabecalho fixo e so o corpo rola (a pagina
+   de tras fica travada). No celular ocupa a tela toda. Vai direto para o
+   <body> (portal) para nao ficar preso na caixa da tela. A janela "Editar
+   avaliacao" fica numa camada acima da gaveta (components/GavetaLateral.jsx). */
 
 const SITUACAO = {
   Encerramento: { rotulo: "Aprovada", classe: "aprovada", Icone: TbCircleCheckFilled },
@@ -151,29 +158,6 @@ export default function AvaliacoesCursoCoordenador({ cursoId, cursoSubtitulo = "
     setVistoAte(lerVisto(cursoId));
   }, [cursoId]);
 
-  // Fecha ao clicar fora ou com Esc (a janela de edicao tem o proprio Esc).
-  useEffect(() => {
-    if (!aberto || emEdicao) {
-      return undefined;
-    }
-    function aoClicar(evento) {
-      if (refRaiz.current && !refRaiz.current.contains(evento.target)) {
-        setAberto(false);
-      }
-    }
-    function aoTeclar(evento) {
-      if (evento.key === "Escape") {
-        setAberto(false);
-      }
-    }
-    document.addEventListener("mousedown", aoClicar);
-    document.addEventListener("keydown", aoTeclar);
-    return () => {
-      document.removeEventListener("mousedown", aoClicar);
-      document.removeEventListener("keydown", aoTeclar);
-    };
-  }, [aberto, emEdicao]);
-
   if (feedbacks.length === 0) {
     return null;
   }
@@ -285,30 +269,32 @@ export default function AvaliacoesCursoCoordenador({ cursoId, cursoSubtitulo = "
         ) : null}
       </div>
 
-      {aberto ? (
-        <div aria-label="Avaliações do curso" className="avaliacoes-curso__painel" role="dialog">
-          <header className="avaliacoes-curso__painel-topo">
-            <h3 className="linha-icone-texto">
-              <TbMessageStar aria-hidden="true" size={18} /> Avaliações do curso
-            </h3>
-            <button aria-label="Fechar avaliações" className="avaliacoes-curso__fechar" onClick={() => setAberto(false)} type="button">
-              <TbX aria-hidden="true" size={18} />
-            </button>
-          </header>
-
-          <div className="avaliacoes-curso__corpo">
-            {cursoTitulo ? (
-              <div className="avaliacoes-curso__curso">
-                <div>
-                  <strong>{cursoTitulo}</strong>
-                  {cursoSubtitulo ? <small>{cursoSubtitulo}</small> : null}
-                </div>
-                <span className="avaliacoes-curso__registros">
-                  {feedbacks.length} {feedbacks.length === 1 ? "registro" : "registros"}
-                </span>
+      <GavetaLateral
+        aberto={aberto}
+        cabecalho={
+          cursoTitulo ? (
+            <div className="avaliacoes-curso__curso">
+              <div>
+                <strong>{cursoTitulo}</strong>
+                {cursoSubtitulo ? <small>{cursoSubtitulo}</small> : null}
               </div>
-            ) : null}
-
+              <span className="avaliacoes-curso__registros">
+                {feedbacks.length} {feedbacks.length === 1 ? "registro" : "registros"}
+              </span>
+            </div>
+          ) : null
+        }
+        className="avaliacoes-curso__gaveta"
+        onFechar={() => setAberto(false)}
+        rotulo="Avaliações do curso"
+        rotuloFechar="Fechar avaliações"
+        titulo={
+          <span className="linha-icone-texto">
+            <TbMessageStar aria-hidden="true" size={18} /> Avaliações do curso
+          </span>
+        }
+        travarEsc={Boolean(emEdicao)}
+      >
             <section className={`avaliacoes-curso__destaque avaliacoes-curso__destaque--${situacaoDestaque.classe}`}>
               <p className="avaliacoes-curso__destaque-titulo">
                 <situacaoDestaque.Icone aria-hidden="true" size={18} />
@@ -379,14 +365,14 @@ export default function AvaliacoesCursoCoordenador({ cursoId, cursoSubtitulo = "
                 <h4 className="linha-icone-texto">
                   <TbHistory aria-hidden="true" size={16} /> Histórico do curso
                 </h4>
-                <ul role="list">
+                <ol className="avaliacoes-curso__linha-tempo" role="list">
                   {historico.map((feedback) => {
                     const situacao = situacaoDe(feedback);
                     const nota = numeroNota(feedback.nota);
-                    const detalhe = feedback.motivoDevolucao || (nota !== null ? `Nota: ${formatNota(nota)}/10` : "");
+                    const detalhe = feedback.motivoDevolucao || "";
 
                     return (
-                      <li key={feedback.id}>
+                      <li className={`avaliacoes-curso__marco avaliacoes-curso__marco--${situacao.classe}`} key={feedback.id}>
                         <button className="avaliacoes-curso__historico-item" onClick={() => selecionar(feedback)} type="button">
                           <situacao.Icone aria-hidden="true" className={`avaliacoes-curso__historico-icone avaliacoes-curso__historico-icone--${situacao.classe}`} size={18} />
                           <span className="avaliacoes-curso__historico-texto">
@@ -398,17 +384,15 @@ export default function AvaliacoesCursoCoordenador({ cursoId, cursoSubtitulo = "
                               {detalhe ? ` · ${detalhe}` : ""}
                             </small>
                           </span>
-                          <span className={`avaliacoes-curso__selo avaliacoes-curso__selo--${situacao.classe}`}>{situacao.rotulo}</span>
+                          {nota !== null ? <span className="avaliacoes-curso__historico-nota" title="Nota">{formatNota(nota)}<small>/10</small></span> : null}
                         </button>
                       </li>
                     );
                   })}
-                </ul>
+                </ol>
               </section>
             ) : null}
-          </div>
-        </div>
-      ) : null}
+      </GavetaLateral>
 
       {emEdicao && formulario ? (
         <Modal
