@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using PlataformaEnsino.API.Common;
 using PlataformaEnsino.API.Data;
 using PlataformaEnsino.API.DTOs;
 using PlataformaEnsino.API.Interfaces;
@@ -217,8 +218,33 @@ public class AuthService : IAuthService
                 Nome = usuario.Nome,
                 Email = usuario.Email,
                 Cpf = usuario.Cpf,
-                TipoUsuario = usuario.TipoUsuario
+                TipoUsuario = usuario.TipoUsuario,
+                TermosPendentes = usuario.TermosPendentes(TermosVigentes.Versao),
+                TermosVersaoVigente = TermosVigentes.Versao
             }
+        };
+    }
+
+    public async Task<UsuarioSessaoDto> AceitarTermosAsync(int usuarioId)
+    {
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == usuarioId)
+            ?? throw new KeyNotFoundException("Usuário não encontrado.");
+
+        if (usuario.TermosPendentes(TermosVigentes.Versao))
+        {
+            usuario.AceitarTermos(TermosVigentes.Versao);
+            await _context.SaveChangesAsync();
+        }
+
+        return new UsuarioSessaoDto
+        {
+            Id = usuario.Id,
+            Nome = usuario.Nome,
+            Email = usuario.Email,
+            Cpf = usuario.Cpf,
+            TipoUsuario = usuario.TipoUsuario,
+            TermosPendentes = false,
+            TermosVersaoVigente = TermosVigentes.Versao
         };
     }
 

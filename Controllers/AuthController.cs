@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using PlataformaEnsino.API.Common;
 using PlataformaEnsino.API.DTOs;
 using PlataformaEnsino.API.Interfaces;
 
@@ -82,6 +83,22 @@ public class AuthController : ControllerBase
         await _authService.RedefinirSenhaAsync(dto.Token, dto.NovaSenha);
 
         return Ok(new { mensagem = "Senha redefinida com sucesso. Faca login com a nova senha." });
+    }
+
+    // Janela obrigatoria do primeiro acesso (docs/termos, 02/12/2026): todos
+    // os perfis aceitam a versao vigente dos Termos e da Politica.
+    [HttpPost("aceitar-termos")]
+    [Authorize]
+    public async Task<IActionResult> AceitarTermos()
+    {
+        var usuarioId = User.ObterUsuarioId();
+        if (usuarioId is null)
+        {
+            return Unauthorized();
+        }
+
+        var usuario = await _authService.AceitarTermosAsync(usuarioId.Value);
+        return Ok(usuario);
     }
 
     // Uso único: só cria o Admin enquanto o banco não tiver nenhum. Depois do

@@ -255,6 +255,11 @@
   color: var(--cor-erro) !important;
 }
 
+/* "Baixar o app" do aluno, acima do nome (docs/baixar-app, 02/12/2026). */
+.sidebar__item--baixar-app {
+  color: var(--cor-marca-clara);
+}
+
 /* ── Mini card do usuário no rodapé da sidebar ───────────────── */
 .sidebar__mini-usuario {
   display: flex;

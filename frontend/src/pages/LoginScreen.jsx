@@ -60,9 +60,9 @@ export default function LoginScreen({
             <span className="visual-logo__subtitulo">Academy</span>
           </div>
           <ul className="login-aluno__destaques">
-            <li>Acompanhe seu progresso acadêmico em tempo real</li>
-            <li>Solicite inscrição e acompanhe o status em poucos cliques</li>
-            <li>Conteúdos, avaliações e certificados em um só lugar</li>
+            <li>Continue seus cursos de onde parou, módulo a módulo</li>
+            <li>Comece grátis ou compre e acesse o curso na hora</li>
+            <li>Quizzes, avaliações e certificado verificável em um só lugar</li>
           </ul>
         </div>
       </aside>
@@ -76,7 +76,7 @@ export default function LoginScreen({
 
         <div className="tela-login__corpo">
           <h1 className="tela-login__titulo">Entrar na CodeRyse</h1>
-          <p className="tela-login__subtitulo">Use seu e-mail e senha para abrir o ambiente conectado a API.</p>
+          <p className="tela-login__subtitulo">Use seu e-mail e senha para acessar a plataforma.</p>
 
           {isDemoMode ? (
             <InlineMessage tone="info">

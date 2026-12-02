@@ -67,6 +67,14 @@ public abstract class Usuario
     [StringLength(300)]
     public string? MotivoInativacao { get; private set; }
 
+    // Aceite dos Termos de Uso e da Politica de Privacidade (docs/termos,
+    // decisoes de 02/12/2026): guarda so a versao aceita e a data/hora (sem
+    // IP). Versao diferente de TermosVigentes.Versao = aceite pendente.
+    [StringLength(20)]
+    public string? TermosVersaoAceita { get; private set; }
+
+    public DateTime? TermosAceitosEm { get; private set; }
+
     [JsonIgnore]
     public string? TokenRecuperacaoSenhaHash { get; private set; }
 
@@ -146,6 +154,21 @@ public abstract class Usuario
     {
         TokenRecuperacaoSenhaHash = tokenHash;
         TokenRecuperacaoSenhaExpiraEm = expiraEm;
+    }
+
+    public bool TermosPendentes(string versaoVigente) =>
+        !string.Equals(TermosVersaoAceita, versaoVigente, StringComparison.Ordinal);
+
+    /// <summary>Registra o aceite da versao informada, agora (UTC).</summary>
+    public void AceitarTermos(string versao)
+    {
+        if (string.IsNullOrWhiteSpace(versao))
+        {
+            throw new ArgumentException("A versão dos termos é obrigatória.");
+        }
+
+        TermosVersaoAceita = versao.Trim();
+        TermosAceitosEm = DateTime.UtcNow;
     }
 
     public void LimparTokenRecuperacaoSenha()

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { TbArrowRight, TbCertificate, TbChartBar, TbSparkles } from "react-icons/tb";
 import GlobalHeader from "../components/GlobalHeader.jsx";
 import Botao from "../components/Botao.jsx";
+import FaixaBaixarApp from "../components/FaixaBaixarApp.jsx";
 import CarrosselDestaques from "../components/CarrosselDestaques.jsx";
 import ModalCursoPublico from "../components/ModalCursoPublico.jsx";
 import { InlineMessage } from "../components/Primitives.jsx";
@@ -173,6 +174,8 @@ export default function PublicHome({ hasSession, isDemoMode, onNavigate }) {
             </ul>
           </div>
         </motion.section>
+
+        <FaixaBaixarApp animacao={aparecerAoRolar} onNavigate={onNavigate} />
       </main>
 
       <ModalCursoPublico curso={cursoModal} onComprar={comprar} onFechar={() => setCursoModal(null)} />

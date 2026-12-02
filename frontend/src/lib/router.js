@@ -13,6 +13,20 @@ export function readRoute(pathname = window.location.pathname) {
     return { kind: "catalogo" };
   }
 
+  // Termos de Uso e Politica de Privacidade (docs/termos, 02/12/2026).
+  if (normalized === "/termos") {
+    return { kind: "termos" };
+  }
+
+  if (normalized === "/privacidade") {
+    return { kind: "privacidade" };
+  }
+
+  // Download do app Android e do app para Windows (docs/baixar-app, 02/12/2026).
+  if (normalized === "/baixar") {
+    return { kind: "baixar" };
+  }
+
   if (segments[0] === "login") {
     return { kind: "login" };
   }
@@ -52,9 +66,29 @@ export function readRoute(pathname = window.location.pathname) {
   return { kind: "notfound" };
 }
 
+// Tela anterior dentro do app (pendencia 2 de 02/12): o "Voltar" da grade
+// de Cursos do Admin/Coordenador volta para onde a pessoa estava.
+const CHAVE_ROTA_ANTERIOR = "coderyse:rota-anterior";
+
+export function rotaAnterior() {
+  try {
+    return sessionStorage.getItem(CHAVE_ROTA_ANTERIOR);
+  } catch {
+    return null;
+  }
+}
+
 export function navigate(path, setRoute, options = {}) {
   const target = normalizePath(path);
   const method = options.replace ? "replaceState" : "pushState";
+  const atual = window.location.pathname;
+  if (!options.replace && atual !== target) {
+    try {
+      sessionStorage.setItem(CHAVE_ROTA_ANTERIOR, atual);
+    } catch {
+      // sem sessionStorage: o Voltar cai no Panorama
+    }
+  }
   window.history[method](null, "", target);
 
   startTransition(() => {

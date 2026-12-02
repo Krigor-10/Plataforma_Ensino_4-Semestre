@@ -44,7 +44,7 @@ app.use(
           res.writeHead(502, { "Content-Type": "application/json" });
         }
 
-        res.end(JSON.stringify({ erro: "Nao foi possivel se comunicar com a API no momento.", status: 502 }));
+        res.end(JSON.stringify({ erro: "Não foi possível conectar ao servidor agora. Tente de novo em instantes.", status: 502 }));
       }
     }
   })

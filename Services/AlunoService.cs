@@ -147,6 +147,11 @@ public class AlunoService : IAlunoService
     /// </summary>
     public async Task<bool> CadastrarAlunoCompletoAsync(CadastroAlunoDto dto)
     {
+        if (!dto.AceitouTermos)
+        {
+            throw new ArgumentException(TermosVigentes.MensagemAceiteObrigatorio);
+        }
+
         var (emailNormalizado, cpfNormalizado) = await UsuarioValidacao.NormalizarEGarantirDisponivelAsync(_context, dto.Email, dto.Cpf);
 
         var precoCurso = await _context.Cursos
@@ -172,6 +177,7 @@ public class AlunoService : IAlunoService
             Matricula = await GerarCodigoAlunoAsync()
         };
         aluno.ConfigurarAcesso("Aluno", BCrypt.Net.BCrypt.HashPassword(dto.Senha));
+        aluno.AceitarTermos(TermosVigentes.Versao);
 
         _context.Alunos.Add(aluno);
         await _context.SaveChangesAsync();

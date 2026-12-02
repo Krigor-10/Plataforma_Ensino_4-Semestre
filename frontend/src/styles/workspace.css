@@ -12732,3 +12732,23 @@
   font-weight: 600;
   color: var(--cor-texto-suave);
 }
+
+/* Zoom do PDF (pendência 1 de 02/12): dica de Ctrl + rodinha e % atual. */
+.visualizador-pdf__dica {
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.visualizador-pdf__escala {
+  min-width: 2.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-texto-forte);
+}
+
+@media (max-width: 640px) {
+  .visualizador-pdf__dica {
+    display: none;
+  }
+}

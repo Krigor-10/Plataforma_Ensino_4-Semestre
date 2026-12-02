@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { InlineMessage } from "../components/Primitives.jsx";
 
 import Botao from "../components/Botao.jsx";
+import CaixaAceiteTermos from "../components/CaixaAceiteTermos.jsx";
 import CampoSenha from "../components/CampoSenha.jsx";
 import { SIGNUP_INITIAL_STATE, isCursoVisivelNoCatalogoPublico } from "../data/appConfig.js";
+import { MENSAGEM_ACEITE_OBRIGATORIO } from "../data/termos.js";
 import { formatCep, onlyDigits } from "../lib/format.js";
 import { apiRequest } from "../lib/api.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
@@ -26,7 +28,8 @@ const ID_DO_CAMPO = {
   numero: "cad-numero",
   bairro: "cad-bairro",
   cidade: "cad-cidade",
-  estado: "cad-estado"
+  estado: "cad-estado",
+  aceitouTermos: "cad-aceite-termos"
 };
 
 export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
@@ -166,7 +169,8 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
           cidade: form.cidade.trim(),
           estado: form.estado.trim().toUpperCase(),
           cursoId: Number(form.cursoId),
-          senha: form.senha
+          senha: form.senha,
+          aceitouTermos: form.aceitouTermos === true
         })
       });
 
@@ -520,7 +524,31 @@ export default function CadastroScreen({ isDemoMode, onNavigate, cursoId }) {
               </div>
             )}
 
-            {message ? <InlineMessage tone={tone}>{message}</InlineMessage> : null}
+            {abaAtual === 1 ? (
+              <div>
+                <CaixaAceiteTermos
+                  comErro={campoComErro === "aceitouTermos"}
+                  id={ID_DO_CAMPO.aceitouTermos}
+                  idErro={`${ID_DO_CAMPO.aceitouTermos}-erro`}
+                  marcado={form.aceitouTermos === true}
+                  onAlterar={(marcado) => {
+                    // Marcou depois do erro: some o aviso (senao ele volta
+                    // como mensagem solta embaixo da caixa).
+                    if (marcado && campoComErro === "aceitouTermos") {
+                      setMessage("");
+                    }
+                    updateField("aceitouTermos", marcado);
+                  }}
+                />
+                {campoComErro === "aceitouTermos" ? (
+                  <span className="caixa-aceite-erro" id={`${ID_DO_CAMPO.aceitouTermos}-erro`} role="alert">
+                    <span aria-hidden="true">⚠</span> {MENSAGEM_ACEITE_OBRIGATORIO}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
+
+            {message && campoComErro !== "aceitouTermos" ? <InlineMessage tone={tone}>{message}</InlineMessage> : null}
 
             <footer className="formulario-cadastro__rodape">
               {abaAtual === 0 ? (
@@ -591,6 +619,11 @@ function validateSignup(form) {
 
   if (form.senha !== form.confirmarSenha) {
     return { campo: "confirmarSenha", mensagem: "As senhas não coincidem." };
+  }
+
+  // docs/termos (02/12/2026): caixa obrigatoria; o servidor tambem recusa.
+  if (form.aceitouTermos !== true) {
+    return { campo: "aceitouTermos", mensagem: MENSAGEM_ACEITE_OBRIGATORIO };
   }
 
   return null;

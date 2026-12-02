@@ -1461,3 +1461,294 @@ select.campo__entrada option {
   color: var(--cor-marca-clara) !important;
   background: rgba(123, 47, 247, 0.1) !important;
 }
+
+/* ============================================================
+   CAIXA DE ACEITE DOS TERMOS (cadastro e janela do primeiro acesso,
+   docs/termos, 02/12/2026)
+   ============================================================ */
+.caixa-aceite {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem var(--espaco-md);
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-md);
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.caixa-aceite:hover {
+  border-color: var(--cor-borda-forte);
+}
+
+.caixa-aceite--erro {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: var(--cor-erro-fundo);
+}
+
+.caixa-aceite__entrada {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.caixa-aceite__marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 2px solid var(--cor-texto-mudo);
+  color: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.caixa-aceite--erro .caixa-aceite__marca {
+  border-color: #f87171;
+}
+
+.caixa-aceite--marcada .caixa-aceite__marca {
+  background: var(--cor-marca);
+  border-color: var(--cor-marca);
+}
+
+.caixa-aceite__entrada:focus-visible + .caixa-aceite__marca {
+  outline: 2px solid var(--cor-marca-clara);
+  outline-offset: 2px;
+}
+
+.caixa-aceite__link {
+  color: var(--cor-marca-clara);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.caixa-aceite__menor {
+  display: block;
+  margin-top: 4px;
+  color: var(--cor-texto-mudo);
+  font-size: var(--texto-sm);
+}
+
+.caixa-aceite-erro {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  color: #fca5a5;
+  font-size: var(--texto-sm);
+}
+
+/* ============================================================
+   JANELA DE ACEITE DOS TERMOS - primeiro acesso (docs/termos, 02/12/2026)
+   ============================================================ */
+.janela-aceite-termos {
+  z-index: 1200;
+}
+
+.janela-aceite-termos__caixa {
+  max-width: 38.75rem;
+}
+
+.janela-aceite-termos__conteudo {
+  display: grid;
+  gap: var(--espaco-md);
+  overflow-y: auto;
+}
+
+.janela-aceite-termos__intro {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-lg);
+  line-height: 1.55;
+}
+
+.janela-aceite-termos__documentos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.janela-aceite-termos__documento {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto-forte);
+  font-size: var(--texto-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.janela-aceite-termos__documento:hover,
+.janela-aceite-termos__documento:focus-visible {
+  border-color: var(--cor-borda-forte);
+  background: var(--cor-ia-fundo);
+}
+
+.janela-aceite-termos__documento-texto small {
+  display: block;
+  margin-top: 2px;
+  color: var(--cor-texto-mudo);
+  font-size: var(--texto-xs);
+  font-weight: 400;
+}
+
+.janela-aceite-termos__documento-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--cor-ia-fundo);
+  color: var(--cor-marca-clara);
+}
+
+.janela-aceite-termos__documento-seta {
+  flex: none;
+  margin-left: auto;
+  color: var(--cor-texto-mudo);
+}
+
+.janela-aceite-termos__resumo {
+  padding: 0.875rem var(--espaco-md);
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.janela-aceite-termos__resumo-titulo {
+  margin: 0 0 var(--espaco-sm);
+  color: var(--cor-texto-mudo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.janela-aceite-termos__resumo ul {
+  display: grid;
+  gap: var(--espaco-sm);
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-md);
+  line-height: 1.45;
+}
+
+.janela-aceite-termos__resumo li::marker {
+  color: var(--cor-marca-clara);
+}
+
+.janela-aceite-termos__resumo strong {
+  color: var(--cor-texto-forte);
+}
+
+@media (max-width: 560px) {
+  .janela-aceite-termos__documentos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   JANELA "BAIXAR O APP" (docs/baixar-app, aprovada em 02/12/2026)
+   ============================================================ */
+.janela-baixar-app {
+  max-width: 640px;
+  width: 100%;
+}
+
+.janela-baixar-app__opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.janela-baixar-app__opcao {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--cor-fundo-alt);
+  border: 1px solid var(--cor-borda);
+}
+
+.janela-baixar-app__opcao--destaque {
+  border-color: var(--cor-borda-forte);
+  background: linear-gradient(140deg, rgba(123, 47, 247, 0.14), rgba(255, 255, 255, 0.02));
+}
+
+.janela-baixar-app__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.janela-baixar-app__icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.janela-baixar-app__opcao h3 {
+  margin: 0;
+  color: var(--cor-texto-forte);
+  font-size: 1rem;
+}
+
+.janela-baixar-app__opcao small {
+  color: var(--cor-texto-mudo);
+  font-size: var(--texto-xs);
+}
+
+.janela-baixar-app__opcao p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.janela-baixar-app__opcao .qr-baixar-app {
+  justify-self: center;
+  padding: 8px;
+}
+
+.janela-baixar-app__fim {
+  margin-top: auto;
+}
+
+.janela-baixar-app__como {
+  margin-right: auto;
+  align-self: center;
+  color: var(--cor-marca-clara);
+  font-size: var(--texto-sm);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .janela-baixar-app__opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .janela-baixar-app__opcao .qr-baixar-app {
+    display: none;
+  }
+}

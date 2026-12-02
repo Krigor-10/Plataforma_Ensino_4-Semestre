@@ -6,8 +6,10 @@
    conjunto fixo de seções do protótipo.
    ============================================================ */
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import JanelaBaixarApp from "../../components/JanelaBaixarApp.jsx";
 import { useBloqueioScroll } from "../../hooks/useBloqueioScroll.js";
-import { TbBook, TbHeadset, TbUserFilled } from "react-icons/tb";
+import { TbBook, TbBrandAndroid, TbHeadset, TbUserFilled } from "react-icons/tb";
 import {
   MdDashboard,
   MdSchool,
@@ -86,6 +88,9 @@ export default function BarraLateral({
     () => localStorage.getItem("coderyse-sidebar") === "recolhida"
   );
   const [hovering, setHovering] = useState(false);
+  // "Baixar o app" (docs/baixar-app, 02/12/2026): so o Aluno ve o item.
+  const [janelaAppAberta, setJanelaAppAberta] = useState(false);
+  const mostrarBaixarApp = usuario.tipoUsuario === "Aluno";
   const [expandidos, setExpandidos] = useState(() => {
     try {
       return new Set(JSON.parse(localStorage.getItem("coderyse-sidebar-grupos") ?? '["pessoas","academico"]'));
@@ -251,6 +256,21 @@ export default function BarraLateral({
         </nav>
 
         <footer className="sidebar__rodape">
+          {mostrarBaixarApp ? (
+            <button
+              className="sidebar__item sidebar__item--baixar-app"
+              onClick={() => setJanelaAppAberta(true)}
+              title="Baixar o app"
+              type="button"
+              aria-haspopup="dialog"
+            >
+              <span className="sidebar__item-icone" aria-hidden="true">
+                <TbBrandAndroid size={18} />
+              </span>
+              <span className="sidebar__item-rotulo">Baixar o app</span>
+            </button>
+          ) : null}
+
           <button
             type="button"
             className="sidebar__mini-usuario"
@@ -298,6 +318,19 @@ export default function BarraLateral({
           </button>
         </footer>
       </aside>
+
+      {janelaAppAberta
+        ? createPortal(
+            <JanelaBaixarApp
+              onFechar={() => setJanelaAppAberta(false)}
+              onNavigate={(rota) => {
+                onFechar?.();
+                onNavigate(rota);
+              }}
+            />,
+            document.body
+          )
+        : null}
     </>
   );
 }

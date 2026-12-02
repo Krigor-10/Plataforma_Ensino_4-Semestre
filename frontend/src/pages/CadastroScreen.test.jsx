@@ -8,6 +8,11 @@ vi.mock("../lib/api.js", () => ({
   apiRequest: vi.fn()
 }));
 
+// A busca de CEP real chama um servico externo; aqui nao interessa.
+vi.mock("../hooks/useConsultaCep.js", () => ({
+  useConsultaCep: () => ({ status: "idle", mensagem: "", consultarCep: vi.fn() })
+}));
+
 const CURSOS_MOCK = [
   { id: 1, titulo: "Curso Publico Um", descricao: "", preco: 0, ehGratuito: true },
   { id: 2, titulo: "Curso Publico Dois", descricao: "", preco: 199.9, ehGratuito: false },
@@ -74,5 +79,64 @@ describe("CadastroScreen", () => {
 
     expect(screen.getByText("Falha ao carregar cursos")).toBeInTheDocument();
     expect(screen.getAllByText("Preencha todos os campos desta etapa antes de continuar.").length).toBeGreaterThan(0);
+  });
+
+  // docs/termos (02/12/2026): caixa obrigatoria "Li e aceito os Termos de Uso
+  // e a Politica de Privacidade" no fim do cadastro.
+  async function preencherCadastroAteEndereco(usuario) {
+    const select = screen.getByLabelText("Curso desejado");
+    await waitFor(() => expect(select).not.toBeDisabled());
+    await usuario.type(screen.getByLabelText("Nome completo"), "Aluna Nova");
+    await usuario.type(screen.getByLabelText("E-mail"), "aluna@teste.local");
+    await usuario.type(screen.getByLabelText("CPF"), "12345678901");
+    await usuario.type(screen.getByLabelText("Telefone"), "11999990000");
+    await usuario.selectOptions(select, "1");
+    await usuario.type(screen.getByLabelText("Senha"), "Senha@123");
+    await usuario.type(screen.getByLabelText("Confirmar senha"), "Senha@123");
+    await usuario.click(screen.getByRole("button", { name: "Próximo" }));
+    await usuario.type(screen.getByLabelText("CEP"), "01310100");
+    await usuario.type(screen.getByLabelText("Rua"), "Avenida Paulista");
+    await usuario.type(screen.getByLabelText("Número"), "1000");
+    await usuario.type(screen.getByLabelText("Bairro"), "Bela Vista");
+    await usuario.type(screen.getByLabelText("Cidade"), "São Paulo");
+    await usuario.type(screen.getByLabelText("Estado"), "SP");
+  }
+
+  test("sem marcar o aceite dos termos, nao envia e mostra o erro na caixa", async () => {
+    apiRequest.mockResolvedValueOnce(CURSOS_MOCK);
+    const usuario = userEvent.setup();
+    render(<CadastroScreen isDemoMode={false} onNavigate={vi.fn()} cursoId={null} />);
+
+    await preencherCadastroAteEndereco(usuario);
+    const caixa = screen.getByRole("checkbox", { name: /Li e aceito os Termos de Uso e a Política de Privacidade/ });
+    expect(caixa).not.toBeChecked();
+    expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute("href", "/termos");
+    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute("target", "_blank");
+
+    await usuario.click(screen.getByRole("button", { name: "Concluir cadastro" }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Para concluir o cadastro, aceite os Termos de Uso e a Política de Privacidade.");
+    expect(caixa).toHaveAttribute("aria-invalid", "true");
+    expect(apiRequest).toHaveBeenCalledTimes(1); // so o catalogo
+
+    // Marcar depois do erro tira o aviso (sem sobrar mensagem solta).
+    await usuario.click(caixa);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Para concluir o cadastro/)).not.toBeInTheDocument();
+  });
+
+  test("com o aceite marcado, envia aceitouTermos: true", async () => {
+    apiRequest.mockResolvedValueOnce(CURSOS_MOCK).mockResolvedValueOnce({ mensagem: "Cadastro realizado com sucesso." });
+    const usuario = userEvent.setup();
+    render(<CadastroScreen isDemoMode={false} onNavigate={vi.fn()} cursoId={null} />);
+
+    await preencherCadastroAteEndereco(usuario);
+    await usuario.click(screen.getByRole("checkbox", { name: /Li e aceito/ }));
+    await usuario.click(screen.getByRole("button", { name: "Concluir cadastro" }));
+
+    await waitFor(() => expect(apiRequest).toHaveBeenCalledTimes(2));
+    const [rota, opcoes] = apiRequest.mock.calls[1];
+    expect(rota).toBe("/Alunos/cadastro-completo");
+    expect(JSON.parse(opcoes.body).aceitouTermos).toBe(true);
   });
 });

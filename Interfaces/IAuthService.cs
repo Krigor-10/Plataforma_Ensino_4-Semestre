@@ -18,4 +18,11 @@ public interface IAuthService
     /// o e-mail de um aluno e ao inativá-lo (AlunoService).
     /// </summary>
     Task RevogarTodosOsTokensAsync(int usuarioId);
+
+    /// <summary>
+    /// Registra que o usuario aceitou a versao vigente dos Termos de Uso e da
+    /// Politica de Privacidade (janela do primeiro acesso, docs/termos).
+    /// Idempotente: se ja aceitou a versao vigente, nao muda a data.
+    /// </summary>
+    Task<UsuarioSessaoDto> AceitarTermosAsync(int usuarioId);
 }

@@ -30,6 +30,8 @@ public class AlunoServiceTests
         public Task RedefinirSenhaAsync(string token, string novaSenha) => throw new NotImplementedException();
         public Task<AuthResponseDto> BootstrapAdminAsync(BootstrapAdminDto dto) => throw new NotImplementedException();
 
+        public Task<UsuarioSessaoDto> AceitarTermosAsync(int usuarioId) => throw new NotImplementedException();
+
         public Task RevogarTodosOsTokensAsync(int usuarioId)
         {
             TokensRevogadosParaUsuario.Add(usuarioId);
@@ -277,5 +279,34 @@ public class AlunoServiceTests
         Assert.NotNull(dto.InativadoEm);
         Assert.Equal("Admin Lista", dto.InativadoPorNome);
         Assert.Equal("Motivo valido para inativar.", dto.MotivoInativacao);
+    }
+
+    // docs/termos (02/12/2026): o servidor recusa o cadastro sem a caixa
+    // "Li e aceito os Termos de Uso e a Politica de Privacidade".
+    [Fact]
+    public async Task CadastrarAlunoCompletoAsync_SemAceiteDosTermos_Recusa()
+    {
+        var (service, context, _, _) = CriarService();
+        var dto = new CadastroAlunoDto
+        {
+            Nome = "Aluno Sem Aceite",
+            Email = "sem-aceite@teste.local",
+            Cpf = "12345678901",
+            Telefone = "11999990000",
+            Cep = "01001-000",
+            Rua = "Rua Teste",
+            Numero = "1",
+            Bairro = "Centro",
+            Cidade = "Sao Paulo",
+            Estado = "SP",
+            CursoId = 1,
+            Senha = "Senha@123",
+            AceitouTermos = false
+        };
+
+        var erro = await Assert.ThrowsAsync<ArgumentException>(() => service.CadastrarAlunoCompletoAsync(dto));
+
+        Assert.Equal(TermosVigentes.MensagemAceiteObrigatorio, erro.Message);
+        Assert.False(context.Alunos.Any(a => a.Email == "sem-aceite@teste.local"));
     }
 }

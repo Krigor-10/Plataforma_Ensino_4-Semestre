@@ -48,4 +48,10 @@ public class CadastroAlunoDto
     [System.ComponentModel.DataAnnotations.Required]
     [System.ComponentModel.DataAnnotations.MinLength(6)]
     public string Senha { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Caixa "Li e aceito os Termos de Uso e a Politica de Privacidade" do
+    /// cadastro (docs/termos). Sem ela o servidor recusa o cadastro.
+    /// </summary>
+    public bool AceitouTermos { get; set; }
 }

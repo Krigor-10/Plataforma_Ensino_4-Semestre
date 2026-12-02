@@ -1646,6 +1646,13 @@ namespace Sistema_Academico_Integrado.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<DateTime?>("TermosAceitosEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TermosVersaoAceita")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("TipoUsuario")
                         .IsRequired()
                         .HasMaxLength(40)

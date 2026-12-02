@@ -342,4 +342,62 @@ public class AuthServiceTests
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => service.RedefinirSenhaAsync("token-bruto-qualquer", "SenhaNova@123"));
     }
+
+    // docs/termos (02/12/2026): aceite dos Termos de Uso e da Politica de
+    // Privacidade - quem ainda nao aceitou a versao vigente entra com
+    // TermosPendentes = true e o site/app abrem a janela obrigatoria.
+    [Fact]
+    public async Task LoginAsync_SemAceite_SessaoVemComTermosPendentes()
+    {
+        var (service, context) = CriarService();
+        var aluno = CriarAluno(context, "Senha@123");
+
+        var resposta = await service.LoginAsync(aluno.Email!, "Senha@123");
+
+        Assert.True(resposta!.Usuario.TermosPendentes);
+        Assert.Equal(PlataformaEnsino.API.Common.TermosVigentes.Versao, resposta.Usuario.TermosVersaoVigente);
+    }
+
+    [Fact]
+    public async Task AceitarTermosAsync_GravaVersaoEData_ProximoLoginSemPendencia()
+    {
+        var (service, context) = CriarService();
+        var aluno = CriarAluno(context, "Senha@123");
+
+        var sessao = await service.AceitarTermosAsync(aluno.Id);
+
+        Assert.False(sessao.TermosPendentes);
+        var salvo = context.Usuarios.Single(u => u.Id == aluno.Id);
+        Assert.Equal(PlataformaEnsino.API.Common.TermosVigentes.Versao, salvo.TermosVersaoAceita);
+        Assert.NotNull(salvo.TermosAceitosEm);
+
+        var login = await service.LoginAsync(aluno.Email!, "Senha@123");
+        Assert.False(login!.Usuario.TermosPendentes);
+    }
+
+    [Fact]
+    public async Task AceitarTermosAsync_JaAceitouAVersaoVigente_NaoMudaAData()
+    {
+        var (service, context) = CriarService();
+        var aluno = CriarAluno(context, "Senha@123");
+        await service.AceitarTermosAsync(aluno.Id);
+        var primeiraData = context.Usuarios.Single(u => u.Id == aluno.Id).TermosAceitosEm;
+
+        await service.AceitarTermosAsync(aluno.Id);
+
+        Assert.Equal(primeiraData, context.Usuarios.Single(u => u.Id == aluno.Id).TermosAceitosEm);
+    }
+
+    [Fact]
+    public async Task AceitarTermosAsync_VersaoAntiga_FicaPendenteAteAceitarDeNovo()
+    {
+        var (service, context) = CriarService();
+        var aluno = CriarAluno(context, "Senha@123");
+        aluno.AceitarTermos("0.9");
+        context.SaveChanges();
+
+        var login = await service.LoginAsync(aluno.Email!, "Senha@123");
+
+        Assert.True(login!.Usuario.TermosPendentes);
+    }
 }

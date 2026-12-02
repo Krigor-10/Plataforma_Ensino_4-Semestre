@@ -61,7 +61,8 @@ export const SIGNUP_INITIAL_STATE = {
   estado: "",
   cursoId: "",
   senha: "",
-  confirmarSenha: ""
+  confirmarSenha: "",
+  aceitouTermos: false
 };
 
 export const EMPTY_SNAPSHOT = {

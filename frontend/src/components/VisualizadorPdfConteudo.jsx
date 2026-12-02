@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -10,6 +10,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.m
 const ESCALA_MIN = 0.6;
 const ESCALA_MAX = 2.2;
 const ESCALA_PASSO = 0.2;
+
+function limitarEscala(valor) {
+  return Math.min(ESCALA_MAX, Math.max(ESCALA_MIN, +valor.toFixed(2)));
+}
 
 /* Paginas + barra de navegacao/zoom de um PDF, extraido de VisualizadorPdf.jsx
    (que virou so a casca com Modal + "Baixar") pra ser reaproveitado tambem
@@ -24,6 +28,31 @@ export default function VisualizadorPdfConteudo({ url }) {
   const [paginaAtual, setPaginaAtual] = useState(1);
   const [escala, setEscala] = useState(1);
   const [erro, setErro] = useState(null);
+  const areaRef = useRef(null);
+
+  // Ctrl + rodinha (pendencia 1 de 02/12): igual a previa de imagem
+  // (ImagemComZoom.jsx). O onWheel do React e passivo e o preventDefault()
+  // seria ignorado, dando zoom na pagina toda; registrado direto no elemento
+  // com passive:false, o Ctrl + rodinha so muda o tamanho do PDF (o mesmo
+  // zoom das lupas). Rodinha sem Ctrl continua rolando o PDF normalmente.
+  useEffect(() => {
+    const area = areaRef.current;
+    if (!area) {
+      return undefined;
+    }
+
+    function aoRodarRoda(evento) {
+      if (!evento.ctrlKey) {
+        return;
+      }
+      evento.preventDefault();
+      const passo = evento.deltaY < 0 ? ESCALA_PASSO : -ESCALA_PASSO;
+      setEscala((atual) => limitarEscala(atual + passo));
+    }
+
+    area.addEventListener("wheel", aoRodarRoda, { passive: false });
+    return () => area.removeEventListener("wheel", aoRodarRoda);
+  }, []);
 
   function aoCarregar({ numPages }) {
     setTotalPaginas(numPages);
@@ -35,7 +64,7 @@ export default function VisualizadorPdfConteudo({ url }) {
   }
 
   return (
-    <div className="visualizador-pdf-conteudo">
+    <div className="visualizador-pdf-conteudo" ref={areaRef}>
       <div className="visualizador-pdf">
         {erro ? (
           <InlineMessage tone="error">{erro}</InlineMessage>
@@ -67,18 +96,20 @@ export default function VisualizadorPdfConteudo({ url }) {
             </button>
           </div>
           <div className="visualizador-pdf__zoom">
+            <span className="visualizador-pdf__dica">Ctrl + rodinha para zoom</span>
             <button
               aria-label="Reduzir zoom"
               disabled={escala <= ESCALA_MIN}
-              onClick={() => setEscala((atual) => Math.max(ESCALA_MIN, +(atual - ESCALA_PASSO).toFixed(2)))}
+              onClick={() => setEscala((atual) => limitarEscala(atual - ESCALA_PASSO))}
               type="button"
             >
               <TbZoomOut aria-hidden="true" size="1.2rem" />
             </button>
+            <span aria-live="polite" className="visualizador-pdf__escala">{Math.round(escala * 100)}%</span>
             <button
               aria-label="Ampliar zoom"
               disabled={escala >= ESCALA_MAX}
-              onClick={() => setEscala((atual) => Math.min(ESCALA_MAX, +(atual + ESCALA_PASSO).toFixed(2)))}
+              onClick={() => setEscala((atual) => limitarEscala(atual + ESCALA_PASSO))}
               type="button"
             >
               <TbZoomIn aria-hidden="true" size="1.2rem" />

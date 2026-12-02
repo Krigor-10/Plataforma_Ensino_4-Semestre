@@ -695,7 +695,7 @@ export default function WorkspaceScreen({
 
         {exibirCargaInicial ? (
           <div aria-busy="true" aria-live="polite" role="status">
-            <PanelCard description="Buscando informações da API para montar o painel." title="Carregando workspace" />
+            <PanelCard description="Buscando seus cursos e atividades para montar o painel." title="Carregando o painel" />
           </div>
         ) : null}
 

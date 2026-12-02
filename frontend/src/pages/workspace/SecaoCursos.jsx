@@ -15,6 +15,8 @@ import { formatGrade, normalizeStatus } from "../../lib/format.js";
 import { getCourseCover } from "../../data/courseCovers.js";
 import { resolverImagemCurso } from "../../lib/courseImage.js";
 import PainelCursoGestao from "./PainelCursoGestao.jsx";
+import BotaoVoltar from "../../components/BotaoVoltar.jsx";
+import { rotaAnterior } from "../../lib/router.js";
 import SeloSituacaoCurso from "../../components/SeloSituacaoCurso.jsx";
 import {
   abaAdminDoCurso,
@@ -818,8 +820,18 @@ export function SecaoCursos({
     );
   }
 
+  // "Voltar" fixo no topo da grade (pendencia 2 de 02/12, escolha do usuario:
+  // "sempre na grade"): volta para a tela de onde a pessoa veio dentro do
+  // painel; se veio de um curso (ou nao ha tela anterior), vai pro Panorama.
+  function voltarDaGrade() {
+    const anterior = rotaAnterior();
+    const valida = anterior && anterior.startsWith("/app") && !anterior.startsWith("/app/cursos");
+    onNavigate?.(valida ? anterior : "/app");
+  }
+
   return (
     <div className="tela-cursos">
+      <BotaoVoltar caminho="Cursos" destino="a tela anterior" onClick={voltarDaGrade} />
       <header className="cabecalho-pagina cabecalho-pagina--centralizado">
         <div>
           <h2 className="cabecalho-pagina__titulo">Cursos</h2>

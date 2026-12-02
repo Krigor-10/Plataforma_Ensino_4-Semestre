@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import JanelaAceiteTermos from "./components/JanelaAceiteTermos.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import { RouteGate } from "./components/Primitives.jsx";
 import TooltipGlobal from "./components/TooltipGlobal.jsx";
@@ -9,6 +10,8 @@ import EsqueciSenhaScreen from "./pages/EsqueciSenhaScreen.jsx";
 import LoginScreen from "./pages/LoginScreen.jsx";
 import RedefinirSenhaScreen from "./pages/RedefinirSenhaScreen.jsx";
 import NotFoundScreen from "./pages/NotFoundScreen.jsx";
+import PaginaBaixarApp from "./pages/PaginaBaixarApp.jsx";
+import PaginaLegal from "./pages/PaginaLegal.jsx";
 import PublicHome from "./pages/PublicHome.jsx";
 import CatalogoPublico from "./pages/CatalogoPublico.jsx";
 import VerificarCertificadoScreen from "./pages/VerificarCertificadoScreen.jsx";
@@ -20,6 +23,7 @@ import { apiRequest } from "./lib/api.js";
 import { applyPageMetadata } from "./lib/pageMetadata.js";
 import { navigate, readRoute } from "./lib/router.js";
 import { clearSession, persistSession, readSession } from "./lib/session.js";
+import { termosPendentes } from "./data/termos.js";
 
 const SECOES_COM_CURSO_ABERTO_PARA_ASSISTENTE = new Set(["conteudos", "avaliacoes", "meus-cursos"]);
 
@@ -177,23 +181,41 @@ export default function App() {
   } else if (route.kind === "verificar") {
     content = <VerificarCertificadoScreen codigo={route.codigo} onNavigate={handleNavigate} />;
   } else if (route.kind === "app" && session.user) {
+    // Janela obrigatoria dos Termos (docs/termos, 02/12/2026): por cima do
+    // painel, para todos os perfis, ate aceitar a versao vigente.
+    const precisaAceitarTermos = !isDemoMode && termosPendentes(session.user);
     content = (
-      <WorkspaceScreen
-        canDisableDemoMode={canDisableDemoMode}
-        isDemoMode={isDemoMode}
-        onDemoModeExit={handleDemoModeExit}
-        route={route}
-        usuario={session.user}
-        onNavigate={handleNavigate}
-        onLogout={handleLogout}
-        onSessionExpired={handleSessionExpired}
-        onUsuarioAtualizado={handleUsuarioAtualizado}
-      />
+      <>
+        <WorkspaceScreen
+          canDisableDemoMode={canDisableDemoMode}
+          isDemoMode={isDemoMode}
+          onDemoModeExit={handleDemoModeExit}
+          route={route}
+          usuario={session.user}
+          onNavigate={handleNavigate}
+          onLogout={handleLogout}
+          onSessionExpired={handleSessionExpired}
+          onUsuarioAtualizado={handleUsuarioAtualizado}
+        />
+        {precisaAceitarTermos ? (
+          <JanelaAceiteTermos
+            onAceito={(usuario) => handleUsuarioAtualizado({ termosPendentes: false, termosVersaoVigente: usuario?.termosVersaoVigente })}
+            onSair={() => handleLogout("/login")}
+            onSessionExpired={handleSessionExpired}
+          />
+        ) : null}
+      </>
     );
   } else if (route.kind === "chamado") {
     content = <RouteGate title="Abrindo chamado" text="Levando você até o chamado de suporte." />;
   } else if (route.kind === "catalogo") {
     content = <CatalogoPublico hasSession={Boolean(session.user)} isDemoMode={isDemoMode} onNavigate={handleNavigate} />;
+  } else if (route.kind === "termos" || route.kind === "privacidade") {
+    content = (
+      <PaginaLegal documento={route.kind} hasSession={Boolean(session.user)} isDemoMode={isDemoMode} onNavigate={handleNavigate} />
+    );
+  } else if (route.kind === "baixar") {
+    content = <PaginaBaixarApp hasSession={Boolean(session.user)} isDemoMode={isDemoMode} onNavigate={handleNavigate} />;
   } else if (route.kind === "notfound") {
     content = <NotFoundScreen onNavigate={handleNavigate} />;
   } else {

@@ -29,6 +29,18 @@ const METADADOS_POR_ROTA = {
     titulo: `Verificar certificado | ${TITULO_BASE}`,
     descricao: "Confira a autenticidade de um certificado emitido pela CodeRyse Academy."
   },
+  termos: {
+    titulo: `Termos de Uso | ${TITULO_BASE}`,
+    descricao: "Termos de Uso da CodeRyse Academy: conta, cursos, pagamentos simulados, certificados e uso correto da plataforma."
+  },
+  privacidade: {
+    titulo: `Política de Privacidade | ${TITULO_BASE}`,
+    descricao: "Política de Privacidade da CodeRyse Academy: dados coletados, finalidades, compartilhamento e direitos do titular (LGPD)."
+  },
+  baixar: {
+    titulo: `Baixar o app | ${TITULO_BASE}`,
+    descricao: "Baixe o app da CodeRyse Academy para Android ou para Windows e veja como instalar."
+  },
   notfound: {
     titulo: `Página não encontrada | ${TITULO_BASE}`,
     descricao: "A página que você procura não existe ou foi movida."
