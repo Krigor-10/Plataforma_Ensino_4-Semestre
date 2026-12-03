@@ -255,7 +255,7 @@
   color: var(--cor-erro) !important;
 }
 
-/* "Baixar o app" do aluno, acima do nome (docs/baixar-app, 02/12/2026). */
+/* "Baixar o app" do aluno, acima do nome (docs/historico/baixar-app, 02/12/2026). */
 .sidebar__item--baixar-app {
   color: var(--cor-marca-clara);
 }
@@ -1317,7 +1317,7 @@
   }
 }
 
-/* Abas mais compactas so na grade de Cursos do Admin (rodada 2, docs/bugs/
+/* Abas mais compactas so na grade de Cursos do Admin (rodada 2, docs/historico/bugs/
    PROMPT-agente-filtros-cursos-admin-rodada2.md) - sobra espaco pro grupo
    de filtros de largura fixa ficar na mesma linha. Mesmo visual (cores e
    destaque da aba ativa inalterados), so fonte e padding menores. */

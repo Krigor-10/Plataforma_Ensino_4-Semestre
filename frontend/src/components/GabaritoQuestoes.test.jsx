@@ -39,7 +39,7 @@ describe("GabaritoQuestoes - padrao (usado pela previa do Professor)", () => {
     expect(letra).not.toBe(texto);
   });
 
-  // docs/TelaConteudosAlunos/PROMPT-agente-revisao-aluno-layout-professor.md,
+  // docs/historico/TelaConteudosAlunos/PROMPT-agente-revisao-aluno-layout-professor.md,
   // item 4: letra em circulo com borda, cor verde quando correta - a classe
   // --correta do item (que colore o circulo via CSS) e o que garante isso.
   test("a letra da alternativa correta fica no circulo verde (classe item--correta no quiz do professor)", () => {
@@ -94,7 +94,7 @@ describe("GabaritoQuestoes - compacto (usado so pela leitura do modulo)", () => 
   });
 });
 
-// docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md +
+// docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md +
 // ...-avaliacao-tela-limpa.md + ...-avaliacao-figura-layout.md: pontos/
 // dificuldade, contexto, anexos (imagem separada do arquivo, numa estrutura
 // de 2 colunas quando ha figura) e as referencias bibliograficas num

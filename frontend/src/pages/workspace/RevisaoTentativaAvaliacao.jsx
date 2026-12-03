@@ -209,7 +209,7 @@ function QuestaoRevisao({ indice, onAmpliarImagem, questao, total }) {
    mostrada automaticamente. So funciona para tentativas ja corrigidas (o
    backend recusa com 422 caso contrario).
 
-   Layout igual ao quiz do professor (docs/TelaConteudosAlunos/PROMPT-
+   Layout igual ao quiz do professor (docs/historico/TelaConteudosAlunos/PROMPT-
    agente-revisao-aluno-layout-professor.md): lista de questoes a esquerda
    (.janela-previa-item__quiz*, de JanelaPreviaItem.jsx) + uma questao por
    vez a direita, nav propria (indiceQuestao) independente da paginacao de

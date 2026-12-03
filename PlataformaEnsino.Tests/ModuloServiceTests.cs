@@ -158,7 +158,7 @@ public class ModuloServiceTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.ExcluirModuloAsync(modulo.Id));
     }
 
-    // docs/TelaConteudosProfessor/PROMPT-agente-excluir-modulo-vazio.md: o
+    // docs/historico/TelaConteudosProfessor/PROMPT-agente-excluir-modulo-vazio.md: o
     // ProgressoModuloAluno 0% automatico (RecalcularProgressoDoCursoAsync cria
     // um por matricula em TODO modulo, mesmo vazio) nao pode prender a
     // exclusao, senao nenhum modulo novo seria excluivel num curso com alunos.

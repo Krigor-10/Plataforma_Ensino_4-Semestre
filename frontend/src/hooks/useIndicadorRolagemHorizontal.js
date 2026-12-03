@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
    tem conteudo escondido pra rolar - usado pra ligar/desligar a pista visual
    (degrade na borda, ex. .abas-matriculas--mais-a-direita) so quando ha algo
    realmente escondido, em vez de sempre (ver "bug: borda direita esmaecida
-   nas abas Ativos/Inativos", docs/bugs/PROMPT-agente-abas-borda-direita-
+   nas abas Ativos/Inativos", docs/historico/bugs/PROMPT-agente-abas-borda-direita-
    esmaecida.md). Recalcula ao rolar o proprio elemento, quando o tamanho dele
    muda (ResizeObserver - cobre abrir/fechar a sidebar, redimensionar a
    janela) e quando o conteudo interno muda (MutationObserver - o numero de

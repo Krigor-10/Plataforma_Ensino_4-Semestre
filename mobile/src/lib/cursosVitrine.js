@@ -1,7 +1,7 @@
 import { formatDayMonth } from "./format.js";
 import { cores } from "./theme.js";
 
-// Situacao de cada curso matriculado na vitrine de Cursos (docs/redesign-
+// Situacao de cada curso matriculado na vitrine de Cursos (docs/historico/redesign-
 // mobile/PROMPT-agente-cursos-vitrine.md) - usada pelos chips de filtro, a
 // ordenacao de "Todos" e a cor/rotulo do cartao (GradeCursosConteudos.jsx)
 // e do botao principal do painel de detalhes (ConteudosScreen.jsx), pra um

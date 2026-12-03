@@ -3,7 +3,7 @@ import { apiRequest } from "../lib/api.js";
 
 /* GET /Cursos/desempenho (já filtrado pelo servidor para o professor, o
    coordenador ou o Admin) como Map cursoId -> { totalAlunos, alunosAtivos,
-   percentualConclusao (0 a 100) }. Usado pelos Panoramas (docs/dashboards,
+   percentualConclusao (0 a 100) }. Usado pelos Panoramas (docs/historico/dashboards,
    01/12). Erro de rede: o mapa fica vazio e a tela mostra sem esses números. */
 export function useDesempenhoCursos(ativo = true) {
   const [porCursoId, setPorCursoId] = useState(() => new Map());

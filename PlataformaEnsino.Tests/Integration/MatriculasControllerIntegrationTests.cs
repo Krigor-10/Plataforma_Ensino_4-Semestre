@@ -10,7 +10,7 @@ namespace PlataformaEnsino.Tests.Integration;
 
 /// <summary>
 /// GET /Matriculas/aluno/{id} batendo no endpoint HTTP real - confere que
-/// MatriculaResponseDto expoe CertificadoEmitidoEm (docs/TelaConteudosAlunos/
+/// MatriculaResponseDto expoe CertificadoEmitidoEm (docs/historico/TelaConteudosAlunos/
 /// PROMPT-agente-trilha-aluno-modulo-em-tela-propria.md), usado pelo selo
 /// "Certificado emitido" do cartao do curso.
 /// </summary>

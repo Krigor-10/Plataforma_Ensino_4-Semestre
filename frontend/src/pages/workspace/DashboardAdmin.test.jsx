@@ -29,7 +29,7 @@ function renderDashboard(props = {}) {
   );
 }
 
-// PROMPT-agente-tela-inscricoes.md, item 9 + docs/dashboards (01/12): a taxa
+// PROMPT-agente-tela-inscricoes.md, item 9 + docs/historico/dashboards (01/12): a taxa
 // de conclusão (concluiram/inscritos de GET /Cursos/inscricoes, sem período)
 // agora se chama "Conclusão dos alunos" e o cartão é clicável.
 describe("DashboardAdmin - KPI 'Conclusão dos alunos'", () => {
@@ -67,7 +67,7 @@ describe("DashboardAdmin - KPI 'Conclusão dos alunos'", () => {
   });
 });
 
-describe("DashboardAdmin - vendas e Precisa da sua atenção (docs/dashboards, 01/12)", () => {
+describe("DashboardAdmin - vendas e Precisa da sua atenção (docs/historico/dashboards, 01/12)", () => {
   afterEach(() => {
     vi.clearAllMocks();
   });

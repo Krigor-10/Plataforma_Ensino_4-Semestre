@@ -166,7 +166,7 @@ builder.Services.AddHostedService<PagamentoVencimentoService>();
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseHealthCheck>("banco-de-dados");
 
-// Corte "na hora" de usuario inativado (docs/alunos-admin/PROMPT-agente-
+// Corte "na hora" de usuario inativado (docs/historico/alunos-admin/PROMPT-agente-
 // editar-e-inativar-aluno.md, item A4): cache curto (30s) por usuario pra
 // JwtBearerEvents.OnTokenValidated abaixo nao bater no banco em toda
 // requisicao autenticada. Invalidado ao inativar/reativar (AlunoService,
@@ -505,7 +505,7 @@ app.MapGet("/uploads/{subpasta}/{nomeArquivo}", async (
     // enableRangeProcessing: sem isso o player de video (web e expo-video)
     // fica parado em 0:00 - ele depende de Range/206 pra ler os metadados do
     // MP4 (moov costuma ficar no fim do arquivo) e pra avancar/voltar (ver
-    // docs/bugs/PROMPT-agente-video-nao-carrega-producao.md). So funciona de
+    // docs/historico/bugs/PROMPT-agente-video-nao-carrega-producao.md). So funciona de
     // fato quando o stream devolvido por IArmazenamentoArquivoService e
     // navegavel (CanSeek) e o Tamanho vem preenchido.
     var etag = arquivo.ETag is { Length: > 0 } valor ? new EntityTagHeaderValue($"\"{valor.Trim('"')}\"") : null;

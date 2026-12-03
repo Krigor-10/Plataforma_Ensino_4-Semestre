@@ -1,6 +1,6 @@
 import { calcularXp, XP_POR_CONTEUDO, XP_POR_CURSO, XP_POR_MODULO, XP_POR_NIVEL } from "../../../../shared/xp.js";
 
-// docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 1: shared/xp.js e
+// docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 1: shared/xp.js e
 // a fonte unica de calculo (web reexporta de la, ver frontend/src/lib/
 // xp.js e o teste equivalente em frontend/src/lib/xp.test.js) - este
 // arquivo testa a mesma logica pelo lado do mobile (jest), incluindo o

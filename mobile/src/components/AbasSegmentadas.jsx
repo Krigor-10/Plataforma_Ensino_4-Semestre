@@ -3,7 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { cores, raios, tipografia } from "../lib/theme.js";
 
-// Seletor segmentado reutilizavel (docs/certificados-mobile/PROMPT-agente-
+// Seletor segmentado reutilizavel (docs/historico/certificados-mobile/PROMPT-agente-
 // certificados-abas-topo.md) - mesmo mecanismo de pilula deslizante do
 // CustomTabBar.jsx (onLayout mede a largura real, reanimated anima a
 // posicao, respeita useReducedMotion), só que a pilula ocupa a opcao

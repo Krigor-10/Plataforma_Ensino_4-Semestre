@@ -1150,7 +1150,7 @@ public class AvaliacaoServiceTests
         Assert.Equal(2.5m, resultado.NotaBruta);
     }
 
-    // docs/TelaConteudosAlunos/PROMPT-agente-revisao-aluno-layout-professor.md,
+    // docs/historico/TelaConteudosAlunos/PROMPT-agente-revisao-aluno-layout-professor.md,
     // item 1: a revisao do aluno nao trazia os anexos da questao (imagem do
     // enunciado), diferente da execucao (MapQuestaoAluno), que ja trazia.
     [Fact]
@@ -1638,7 +1638,7 @@ public class AvaliacaoServiceTests
     }
 
     // ---------- EnviarRespostasAlunoAsync: avaliacao alterada durante a
-    // resposta (docs/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-
+    // resposta (docs/historico/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-
     // resposta.md) ----------
 
     [Theory]
@@ -1917,7 +1917,7 @@ public class AvaliacaoServiceTests
         Assert.Empty(resultadoNovo);
     }
 
-    // Regressao do achado docs/redesign-mobile/PROMPT-agente-avaliacoes-
+    // Regressao do achado docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-
     // ajustes-1.md, item 1: avaliacao sem Modulo (prova/exercicio final do
     // curso) nao tem Modulo.Curso pra navegar, entao CursoTitulo vinha vazio
     // e o app mostrava "Curso #id". Agora cai no titulo da matricula do
@@ -2255,7 +2255,7 @@ public class AvaliacaoServiceTests
     }
 
     // ---------- Quiz vinculado a um conteudo: ordem estrita da trilha ----------
-    // docs/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md:
+    // docs/historico/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md:
     // o quiz vinculado libera assim que o conteudo-pai e concluido, mesmo com
     // outros conteudos do modulo pendentes.
 
@@ -2336,7 +2336,7 @@ public class AvaliacaoServiceTests
         Assert.True(depois.ProgressoLiberado);
     }
 
-    // docs/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
+    // docs/historico/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
     // a nota lancada (via correcao automatica da prova objetiva) que atinge
     // o minimo de 7 emite o certificado automaticamente, quando o resto do
     // curso (conteudo) ja estava 100% concluido.

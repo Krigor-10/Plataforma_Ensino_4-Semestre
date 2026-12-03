@@ -234,7 +234,7 @@ describe("SecaoCursosAluno (tela Progresso)", () => {
     expect(screen.queryByText(/Parabens! Certificado disponivel/i)).not.toBeInTheDocument();
   });
 
-  // docs/TelaConteudosAlunos/PROMPT-agente-progresso-aluno-cabecalho-curso.md:
+  // docs/historico/TelaConteudosAlunos/PROMPT-agente-progresso-aluno-cabecalho-curso.md:
   // titulo + subtitulo de turma + grade-estatisticas (4 cartoes) saem, entra
   // o mesmo cabecalho CartaoCursoModulo medio da tela do modulo do
   // coordenador, com 3 KPIs e o selo da trilha do aluno.
@@ -910,7 +910,7 @@ describe("TelaCursoAluno / TelaModuloGestaoAluno (SecaoConteudosAluno, trilha no
   });
 });
 
-// docs/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-resposta.md: o
+// docs/historico/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-resposta.md: o
 // envio manda iniciadaEm e, quando o professor mexeu na avaliacao durante a
 // resposta, mostra a mensagem certa por codigo sem fechar a tela nem perder
 // o rascunho local.

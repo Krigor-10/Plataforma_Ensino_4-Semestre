@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import ScreenIndicator from "../ScreenIndicator.jsx";
 
-// docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 3: o placeholder
+// docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 3: o placeholder
 // de medalha vira o chip de XP real.
 const XP = { nivel: 3, percentualNivel: 40, xpNoNivel: 200, xpPorNivel: 500 };
 

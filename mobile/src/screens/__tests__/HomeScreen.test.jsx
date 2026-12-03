@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react-native
 import HomeScreen from "../HomeScreen.jsx";
 import { ROUTES } from "../../lib/routes.js";
 
-// Tela Inicio no estilo da referencia (docs/redesign-mobile/PROMPT-agente-
+// Tela Inicio no estilo da referencia (docs/historico/redesign-mobile/PROMPT-agente-
 // inicio-referencia.md) - estes testes cobrem exatamente a secao "Testes
 // (jest)" do prompt.
 
@@ -215,7 +215,7 @@ describe("HomeScreen - estilo da referencia", () => {
     expect(onAbrirAba).toHaveBeenCalledWith(ROUTES.CATALOGO);
   });
 
-  // docs/redesign-mobile/PROMPT-agente-inicio-seta-e-catalogo.md
+  // docs/historico/redesign-mobile/PROMPT-agente-inicio-seta-e-catalogo.md
   test("banner de avaliacoes: botao 'Ver' usa a seta arrow-forward", async () => {
     const snapshot = montarSnapshotComCursoEmAndamento({ avaliacoes: [AVALIACAO_DISPONIVEL] });
 
@@ -240,7 +240,7 @@ describe("HomeScreen - estilo da referencia", () => {
     expect(within(botaoVerCursos).getByTestId("icone-seta")).toBeTruthy();
   });
 
-  // docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 2.
+  // docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 2.
   describe("linha de XP na saudacao", () => {
     const XP = { nivel: 2, percentualNivel: 40, xpNoNivel: 200, xpPorNivel: 500, faltamParaProximo: 300, total: 700 };
 

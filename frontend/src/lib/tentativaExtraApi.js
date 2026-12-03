@@ -1,6 +1,6 @@
 import { apiRequest } from "./api.js";
 
-// Tentativa extra paga (30/11, docs/tentativa-extra/).
+// Tentativa extra paga (30/11, docs/historico/tentativa-extra/).
 export async function comprarTentativaExtra(avaliacaoId) {
   return apiRequest("/TentativasExtras", { method: "POST", body: JSON.stringify({ avaliacaoId }) });
 }

@@ -1,6 +1,6 @@
 import Botao from "./Botao.jsx";
 
-/* "Precisa da sua atenção" (docs/dashboards, proposta aprovada em 01/12):
+/* "Precisa da sua atenção" (docs/historico/dashboards, proposta aprovada em 01/12):
    bloco do topo dos Panoramas de Admin, Coordenador e Professor com o que a
    pessoa tem para resolver. Cada item: { id, tom, icone, titulo, detalhe,
    acao: { rotulo, onClick, variante? } }. tom = "aviso" | "erro" | "info" |

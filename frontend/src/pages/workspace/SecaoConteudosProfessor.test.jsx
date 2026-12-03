@@ -203,7 +203,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(selosRascunho[0]).toBeVisible();
   });
 
-  // docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-voltar-selo-
+  // docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-voltar-selo-
   // cartoes.md, item 3: titulo longo vira 1 linha com reticencias via CSS
   // (text-overflow), mas o nome completo precisa continuar acessivel no
   // `title` (tooltip nativo) - inclusive pro quiz dentro de um conteudo e
@@ -234,7 +234,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
 
   // A distincao "so expande com descricao propria" nao existe mais - toda
   // linha agora abre a previa completa (PreviaItemAluno) a direita, com ou
-  // sem descricao (docs/TelaConteudosProfessor/PROMPT-agente-fluxo-
+  // sem descricao (docs/historico/TelaConteudosProfessor/PROMPT-agente-fluxo-
   // professor-igual-coordenador.md, etapa 2). As duas linhas abaixo clicam
   // numa linha sem descricao e confirmam que a previa abre do mesmo jeito.
   test("linha sem descricao tambem abre a previa ao clicar", async () => {
@@ -455,7 +455,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
   });
 
   // A lista de modulos agora e cartoes que navegam pra tela do modulo (nao
-  // mais um acordeao que abre sozinho) - docs/TelaConteudosProfessor/
+  // mais um acordeao que abre sozinho) - docs/historico/TelaConteudosProfessor/
   // PROMPT-agente-fluxo-professor-igual-coordenador.md, etapa 3. O cartao do
   // modulo com rascunho mostra a contagem em ambar; clicar nele navega.
   test("cartao do modulo com rascunho mostra a contagem em destaque e navega pro modulo ao clicar", async () => {
@@ -663,7 +663,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(await screen.findByRole("dialog", { name: "Adicionar quiz" })).toBeInTheDocument();
   });
 
-  // docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-roteiro.md, item 1:
+  // docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-roteiro.md, item 1:
   // os 3 botoes de adicionar ficam no topo da tela (ao lado de "← curso"),
   // nao no cabecalho do roteiro nem na lista de passos.
   test('botoes de adicionar ficam no topo da tela, nao na lista do roteiro', () => {
@@ -1201,7 +1201,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
 
   // A pre-checagem (GET /Modulos/{id}/bloqueios-exclusao) ja mostra o motivo
   // ao abrir a janela - nao precisa mais clicar em "Confirmar exclusao" pra
-  // descobrir que esta bloqueado (docs/TelaConteudosProfessor/PROMPT-agente-
+  // descobrir que esta bloqueado (docs/historico/TelaConteudosProfessor/PROMPT-agente-
   // excluir-modulo-vazio.md), e o botao nem aparece nesse caso.
   test('"Excluir módulo" (cartao da lista) bloqueado por dependencias mostra a mensagem do backend', async () => {
     apiRequest.mockImplementation((url) =>
@@ -1224,7 +1224,7 @@ describe("TrilhaConteudosProfessor (SecaoConteudosProfessor)", () => {
     expect(screen.queryByRole("button", { name: "Confirmar exclusão" })).not.toBeInTheDocument();
   });
 
-  // docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-correcoes-1.md,
+  // docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-correcoes-1.md,
   // item 1: colocar `carregandoQuestoesId` nas dependencias do efeito fazia
   // o proprio `setCarregandoQuestoesId` dispara-lo de novo, cuja limpeza
   // cancelava a requisicao que tinha acabado de comecar - a resposta chegava

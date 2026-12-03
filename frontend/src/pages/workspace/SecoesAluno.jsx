@@ -654,7 +654,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
   // Momento em que o aluno abriu a avaliacao (mandado no envio) e o codigo
   // do ultimo erro de envio, usado so pra mostrar "Abrir de novo" quando o
-  // professor mudou as questoes - docs/bugs/PROMPT-agente-envio-avaliacao-
+  // professor mudou as questoes - docs/historico/bugs/PROMPT-agente-envio-avaliacao-
   // alterada-durante-resposta.md.
   const [iniciadaEm, setIniciadaEm] = useState(null);
   const [erroEnvioCodigo, setErroEnvioCodigo] = useState(null);
@@ -945,7 +945,7 @@ function useExecucaoAvaliacao({ onRefresh, onSessionExpired }) {
       // O professor arquivou/despublicou/excluiu a avaliacao ou trocou as
       // questoes enquanto o aluno respondia - as respostas continuam no
       // rascunho local (so apagado no envio com sucesso, acima) pra nao se
-      // perderem - docs/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-
+      // perderem - docs/historico/bugs/PROMPT-agente-envio-avaliacao-alterada-durante-
       // resposta.md.
       const codigo = err instanceof ApiError ? err.codigo : null;
       const mensagemPorCodigo = {
@@ -2101,7 +2101,7 @@ export function SecaoConteudosAluno({
   // Mesma regra de bloqueio do acordeao de antes (modulo so libera quando o
   // anterior estiver 100% concluido) - calculada uma vez aqui pra alimentar
   // tanto os cartoes de modulo (TelaCursoAluno) quanto a validacao de
-  // moduloIdSelecionado abaixo (docs/TelaConteudosAlunos/PROMPT-agente-
+  // moduloIdSelecionado abaixo (docs/historico/TelaConteudosAlunos/PROMPT-agente-
   // trilha-aluno-modulo-em-tela-propria.md).
   const modulosComEstadoCursoAtivo = useMemo(() => {
     if (!cursoAtivo) {
@@ -2320,7 +2320,7 @@ function obterProximoItemLiberado(modulosComEstado) {
   return null;
 }
 
-/* Tela do curso (Aluno), docs/TelaConteudosAlunos/PROMPT-agente-trilha-
+/* Tela do curso (Aluno), docs/historico/TelaConteudosAlunos/PROMPT-agente-trilha-
    aluno-modulo-em-tela-propria.md: substitui o acordeao de modulos por uma
    grade de cartoes (2 colunas a partir de 1024px), igual a lista de
    modulos do Professor/Coordenador - clicar num cartao liberado abre
@@ -2648,7 +2648,7 @@ function formatarTempoRestante(segundosRestantes) {
   return `${String(minutos).padStart(2, "0")}:${String(segundos).padStart(2, "0")}`;
 }
 
-// Selo do cartao do curso do aluno (docs/TelaConteudosAlunos/PROMPT-agente-
+// Selo do cartao do curso do aluno (docs/historico/TelaConteudosAlunos/PROMPT-agente-
 // trilha-aluno-modulo-em-tela-propria.md, item 3): "Certificado emitido" so
 // quando o certificado foi EMITIDO DE FATO (matricula.certificadoEmitidoEm,
 // preenchido por EmissaoCertificadoService) - nao so por progresso() >= 100,

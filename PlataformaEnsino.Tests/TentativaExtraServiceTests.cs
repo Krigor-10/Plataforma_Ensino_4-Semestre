@@ -25,7 +25,7 @@ internal static class AvaliacaoServiceParaTeste
             new CertificadoService(context, new AcessoAcademicoService(context))));
 }
 
-// Tentativa extra paga (30/11, docs/tentativa-extra/): Prova/Exercicio com
+// Tentativa extra paga (30/11, docs/historico/tentativa-extra/): Prova/Exercicio com
 // todas as tentativas usadas e melhor nota < 7,0 -> o aluno compra ate 2
 // tentativas a mais, pelo preco unico do Admin.
 public class TentativaExtraServiceTests

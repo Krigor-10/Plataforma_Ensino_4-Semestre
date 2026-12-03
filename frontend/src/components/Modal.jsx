@@ -33,7 +33,7 @@ export default function Modal({ titulo, subtitulo, onFechar, children, className
          os menus de contexto "..." de SecaoCursos/SecaoModulos/
          SecaoAvaliacoesProfessor e o TooltipGlobal, que senao fechariam/
          esconderiam ao interagir com o modal. `fecharAoClicarFora` (janela de
-         previa do modulo, docs/TelaConteudosProfessor/PROMPT-agente-tela-
+         previa do modulo, docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-
          modulo-lista-e-janela.md) inverte isso so quando o clique bate
          exatamente no fundo (target === currentTarget, nunca borbulhado de
          dentro da caixa) - cliques dentro continuam so fechando pelo X/Esc. */

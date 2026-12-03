@@ -3,7 +3,7 @@ import { APP_ANDROID, APP_WINDOWS, ROTA_BAIXAR } from "../data/apps.js";
 /* Rodape das paginas publicas (Home e /cursos). Docs/home-publica: "Cursos"
    leva para o catalogo completo e entra "Verificar certificado". Coluna "Legal"
    com Termos de Uso e Politica de Privacidade (docs/termos, 02/12/2026). Coluna "Apps" com o
-   download do app Android e do app para Windows (docs/baixar-app). */
+   download do app Android e do app para Windows (docs/historico/baixar-app). */
 export default function RodapePublico({ onNavigate }) {
   return (
     <footer className="rodape-publico" role="contentinfo">

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import BotaoContornoSeta from "../BotaoContornoSeta.jsx";
 
-// docs/redesign-mobile/PROMPT-agente-inicio-seta-e-catalogo.md, item 1
+// docs/historico/redesign-mobile/PROMPT-agente-inicio-seta-e-catalogo.md, item 1
 // (opcao B): componente reutilizavel pilula+seta -> que substitui o
 // "Ver"/chevron-forward fino e desalinhado dos banners da Inicio.
 describe("BotaoContornoSeta", () => {

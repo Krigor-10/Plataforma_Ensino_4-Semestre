@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 
-// Fino sobre expo-haptics (docs/redesign-mobile/PENDENTE-segunda-23-11-
+// Fino sobre expo-haptics (docs/historico/redesign-mobile/PENDENTE-segunda-23-11-
 // auditoria-ux-ui-mobile.md, Fase 2 — item de risco baixo/alto impacto):
 // nomes semanticos (selecao/sucesso/erro/toque) em vez de cada tela
 // escolher o ImpactFeedbackStyle/NotificationFeedbackType certo sozinha.

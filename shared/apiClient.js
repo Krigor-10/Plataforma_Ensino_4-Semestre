@@ -77,7 +77,7 @@ export function createApiClient({ baseUrl, storage }) {
     if (response.status === 401 && !AUTH_ENDPOINTS_SEM_RETRY.includes(endpoint.toLowerCase())) {
       const data = await readJson(response);
 
-      // Corte "na hora" de usuario inativado (docs/alunos-admin/PROMPT-
+      // Corte "na hora" de usuario inativado (docs/historico/alunos-admin/PROMPT-
       // agente-editar-e-inativar-aluno.md, item A4): o token de acesso ainda
       // e valido, so que Program.cs recusou porque o usuario foi inativado -
       // renovar so adiaria o mesmo 401 (o refresh tambem nega inativo),

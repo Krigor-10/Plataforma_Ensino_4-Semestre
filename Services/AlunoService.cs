@@ -274,7 +274,7 @@ public class AlunoService : IAlunoService
 
     /// <summary>
     /// "O aluno será desconectado e receberá um aviso no e-mail antigo e no
-    /// novo" (docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md,
+    /// novo" (docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md,
     /// item A2) - preço aqui não importa, o aviso é só informativo.
     /// </summary>
     private async Task EnviarAvisoTrocaEmailAsync(string nomeAluno, string emailAntigo, string emailNovo)

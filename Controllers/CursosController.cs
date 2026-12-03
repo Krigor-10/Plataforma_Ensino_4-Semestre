@@ -285,7 +285,7 @@ public class CursosController : ControllerBase
         return Ok(curso);
     }
 
-    // Home publica (docs/home-publica): o Admin destaca o curso na vitrine.
+    // Home publica (docs/historico/home-publica): o Admin destaca o curso na vitrine.
     [HttpPut("{id:int}/destaque")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DefinirDestaque(int id, [FromBody] DefinirDestaqueCursoDto dto)

@@ -70,7 +70,7 @@ public class Curso
     public DateTime? RetiradoDaVendaEm { get; private set; }
 
     /// <summary>
-    /// Destaque na Home publica (docs/home-publica, decisoes de 11/11 e
+    /// Destaque na Home publica (docs/historico/home-publica, decisoes de 11/11 e
     /// 01/12): o Admin marca quantos quiser; a Home mostra os destacados mais
     /// recentes primeiro (DestaqueEm) e completa com os publicados mais novos
     /// ate 6. So muda pela rota propria (PUT /Cursos/{id}/destaque), nunca

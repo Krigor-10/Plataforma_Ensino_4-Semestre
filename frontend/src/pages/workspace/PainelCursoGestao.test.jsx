@@ -169,7 +169,7 @@ describe("PainelCursoGestao", () => {
   });
 
   // A aba parou de ser acordeao - cada cartao navega pra tela propria da
-  // avaliacao (docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md).
+  // avaliacao (docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md).
   test("aba Avaliacoes do curso: cartao nao abre acordeao, navega pra tela da avaliacao ao clicar", async () => {
     mockApi(DESEMPENHO);
     const onNavigate = vi.fn();
@@ -261,7 +261,7 @@ describe("PainelCursoGestao", () => {
 
     await waitFor(() => expect(screen.getByText("Modulo A")).toBeInTheDocument());
 
-    // docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md:
+    // docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md:
     // acoes de cadastro saem da fila e vao para o menu "Mais acoes".
     expect(screen.queryByRole("button", { name: /Foto de capa/ })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /Mais ações/ }));
@@ -324,7 +324,7 @@ describe("PainelCursoGestao", () => {
     expect(screen.queryByRole("button", { name: /Atribuir coordenador/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Coordenador" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Novo módulo/ })).not.toBeInTheDocument();
-    // docs/fluxo-coordenador/partes/PARTE-2: titulo/descricao viram texto de
+    // docs/historico/fluxo-coordenador/partes/PARTE-2: titulo/descricao viram texto de
     // venda, editar curso agora e exclusivo do Admin.
     expect(screen.queryByRole("button", { name: /Editar curso/ })).not.toBeInTheDocument();
     // Com um item so (Professores), o "Mais acoes" vira botao direto.
@@ -606,7 +606,7 @@ describe("PainelCursoGestao - devolver ao professor", () => {
   });
 });
 
-describe("PainelCursoGestao - tela do modulo (docs/fluxo-coordenador/PROMPT-agente-modulo-tela-propria.md)", () => {
+describe("PainelCursoGestao - tela do modulo (docs/historico/fluxo-coordenador/PROMPT-agente-modulo-tela-propria.md)", () => {
   afterEach(() => {
     vi.clearAllMocks();
   });
@@ -768,7 +768,7 @@ describe("PainelCursoGestao - tela do modulo (docs/fluxo-coordenador/PROMPT-agen
   });
 });
 
-// Fluxo-coordenador: avaliacoes do curso em tela propria (docs/fluxo-
+// Fluxo-coordenador: avaliacoes do curso em tela propria (docs/historico/fluxo-
 // coordenador/PROMPT-agente-avaliacao-tela-propria.md) - mesmo fluxo da
 // tela do modulo acima, so que pra "Prova Completa"/"Prova Rascunho".
 // "Prova Rascunho" (501) propositalmente so existe em DESEMPENHO_AVALIACOES
@@ -866,12 +866,12 @@ function mockApiAvaliacoes() {
   });
 }
 
-describe("PainelCursoGestao - tela da avaliacao (docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md)", () => {
+describe("PainelCursoGestao - tela da avaliacao (docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md)", () => {
   afterEach(() => {
     vi.clearAllMocks();
   });
 
-  // docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-limpa.md: caminho
+  // docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-limpa.md: caminho
   // entrou pro header (alinha com os KPIs), sem "Somente leitura" no
   // titulo, resumo numa linha so (sem pilulas nem "avaliacao X de Y").
   test("caminho dentro do header, sem 'Somente leitura' no titulo, resumo numa linha so e descricao", async () => {
@@ -910,7 +910,7 @@ describe("PainelCursoGestao - tela da avaliacao (docs/fluxo-coordenador/PROMPT-a
 
   // jsdom nao calcula layout (flex/largura real) - este teste so garante a
   // estrutura/classe que o CSS depende pra nao espremer a questao
-  // (docs/bugs/PROMPT-agente-avaliacao-questao-espremida.md); a largura em
+  // (docs/historico/bugs/PROMPT-agente-avaliacao-questao-espremida.md); a largura em
   // si foi conferida visualmente no app real.
   test("indice e a questao ficam lado a lado dentro do corpo, cada um com a classe que o CSS usa pro layout", async () => {
     mockApiAvaliacoes();
@@ -961,7 +961,7 @@ describe("PainelCursoGestao - tela da avaliacao (docs/fluxo-coordenador/PROMPT-a
     expect(await screen.findByText("Primeira pergunta")).toBeInTheDocument();
   });
 
-  // docs/bugs/PROMPT-agente-avaliacao-botoes-anterior-proxima.md: so a
+  // docs/historico/bugs/PROMPT-agente-avaliacao-botoes-anterior-proxima.md: so a
   // questao aberta (aria-current) fica destacada no indice, mesmo depois
   // de clicar numa questao e voltar pra outra pelo rodape.
   test("so a questao aberta fica com aria-current, mesmo depois de ir e voltar entre questoes", async () => {

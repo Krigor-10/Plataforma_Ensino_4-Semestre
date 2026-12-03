@@ -3,7 +3,7 @@ import { formatDate, parseApiDate } from "./format.js";
 export const TIPO_AVALIACAO_PROVA = 2;
 export const TIPO_AVALIACAO_EXERCICIO = 3;
 
-// Icone+cor por tipo de avaliacao (docs/redesign-mobile/PROMPT-agente-
+// Icone+cor por tipo de avaliacao (docs/historico/redesign-mobile/PROMPT-agente-
 // avaliacoes-ajustes-2-icone.md, item 1, opcao A) - mapa central pra
 // reaproveitar depois na Home e no Progresso, nao so em AvaliacoesScreen.jsx.
 // Quiz (tipo 1) nunca passa por aqui - fica fora da aba Avaliacoes.

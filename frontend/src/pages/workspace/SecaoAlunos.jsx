@@ -36,7 +36,7 @@ function IconeOrdenacao({ ativo, direcao }) {
   return direcao === "asc" ? <TbChevronUp aria-hidden="true" size={14} /> : <TbChevronDown aria-hidden="true" size={14} />;
 }
 
-/* Tabela no mesmo padrao de SecaoProfessores.jsx (docs/alunos-admin/PROMPT-
+/* Tabela no mesmo padrao de SecaoProfessores.jsx (docs/historico/alunos-admin/PROMPT-
    agente-tabela-alunos-igual-professores.md): abas Ativos/Inativos, selecao
    em lote e menu kebab, so pro Admin - o Coordenador continua so com "Ver
    detalhes", sem checkbox nem barra de lote. Editar dados e inativar/

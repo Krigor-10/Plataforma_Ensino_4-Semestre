@@ -6,7 +6,7 @@ import Modal from "./Modal.jsx";
 import QrBaixarApp from "./QrBaixarApp.jsx";
 
 /* Janela "Baixar o app" aberta pelo item da barra lateral do aluno
-   (docs/baixar-app, aprovada em 02/12/2026): escolher entre celular Android
+   (docs/historico/baixar-app, aprovada em 02/12/2026): escolher entre celular Android
    (QR + APK) e computador Windows (instalador). Fecha no X, em Fechar ou Esc;
    "Como instalar" leva para a pagina /baixar. */
 export default function JanelaBaixarApp({ onFechar, onNavigate }) {

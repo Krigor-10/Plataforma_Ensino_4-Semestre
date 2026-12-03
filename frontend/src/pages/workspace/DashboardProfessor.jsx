@@ -1,6 +1,6 @@
 /* ============================================================
    DASHBOARD PROFESSOR — Panorama do professor
-   Proposta aprovada em 01/12 (docs/dashboards/proposta-dashboard-
+   Proposta aprovada em 01/12 (docs/historico/dashboards/proposta-dashboard-
    professor-2026-12-01.png): KPIs clicáveis e úteis, "Precisa da sua
    atenção" (curso devolvido/reaberto, avaliação e itens em rascunho),
    "Meus cursos" com alunos, % concluíram e situação, e avaliações com o

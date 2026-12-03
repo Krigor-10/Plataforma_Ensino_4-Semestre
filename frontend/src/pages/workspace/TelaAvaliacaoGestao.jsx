@@ -39,7 +39,7 @@ function resumoPeriodo(avaliacao) {
 }
 
 // Uma linha so, no lugar das pilulas da ficha + do "avaliacao X de Y" (que
-// ja repetia o caminho e o pe de pagina) - docs/fluxo-coordenador/PROMPT-
+// ja repetia o caminho e o pe de pagina) - docs/historico/fluxo-coordenador/PROMPT-
 // agente-avaliacao-tela-limpa.md, item 3.
 function montarResumo(avaliacaoResumo, avaliacaoCompleta, totalQuestoes) {
   const partes = [normalizeTipoAvaliacao(avaliacaoResumo.tipoAvaliacao), `${totalQuestoes} ${totalQuestoes === 1 ? "questão" : "questões"}`];
@@ -62,7 +62,7 @@ function montarResumo(avaliacaoResumo, avaliacaoCompleta, totalQuestoes) {
 }
 
 /* Avaliacoes do curso ganham tela propria (Admin/Coordenador), mesmo fluxo
-   da tela do modulo - docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
+   da tela do modulo - docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
    propria.md (fluxo original) + ...-avaliacao-tela-limpa.md (alinhamento do
    topo e menos repeticao). Mostrada por PainelCursoGestao.jsx no lugar do
    conteudo normal do curso quando ha avaliacaoIdSelecionada. Os 4 numeros

@@ -55,7 +55,7 @@ function IlustracaoCapelo() {
   );
 }
 
-/* Tela "Inicio" do Aluno, no estilo da referencia aprovada (docs/redesign-
+/* Tela "Inicio" do Aluno, no estilo da referencia aprovada (docs/historico/redesign-
    mobile/PROMPT-agente-inicio-referencia.md, inicio-referencia.png) - saiu
    o "Acesso rapido" (os 4 atalhos repetem a barra de navegacao) e a lista
    de avaliacoes virou um banner compacto. Todo numero mostrado aqui vem do
@@ -352,7 +352,7 @@ const estilos = StyleSheet.create({
   saudacaoTextos: { flex: 1 },
   saudacao: { color: cores.texto, fontSize: tipografia.titulo, fontWeight: "800" },
   subtitulo: { color: cores.textoSuave, fontSize: tipografia.corpo, marginTop: 2 },
-  // Linha fina de XP (docs/gamificacao/PROMPT-agente-barra-xp-mobile.md,
+  // Linha fina de XP (docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md,
   // item 2) - so aparece com `xp` (aluno com matricula liberada); mesmo
   // calculo do chip das outras abas (ScreenIndicator.jsx), um so por
   // AlunoWorkspace.jsx.

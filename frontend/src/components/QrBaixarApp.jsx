@@ -1,6 +1,6 @@
 import { CAMINHO_QR, TAMANHO_QR } from "../data/qrBaixarApp.js";
 
-/* QR que abre /baixar no celular (docs/baixar-app). Fundo branco fixo para
+/* QR que abre /baixar no celular (docs/historico/baixar-app). Fundo branco fixo para
    a camera ler bem tambem no tema escuro. */
 export default function QrBaixarApp({ tamanho = 120, legenda = "Aponte a câmera do celular" }) {
   return (

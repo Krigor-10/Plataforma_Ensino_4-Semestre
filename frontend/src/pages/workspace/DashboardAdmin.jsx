@@ -29,7 +29,7 @@ const MESES_EXTENSO = ["janeiro", "fevereiro", "março", "abril", "maio", "junho
 /* Generaliza o grafico "X por mes" pra qualquer lista com data (matriculas
    por dataSolicitacao, alunos por dataCadastro) - evita duplicar a mesma
    logica de janela de 6 meses pros dois graficos do Dashboard Admin.
-   A janela termina no mes ATUAL (docs/dashboards, 01/12): antes terminava
+   A janela termina no mes ATUAL (docs/historico/dashboards, 01/12): antes terminava
    no mes do ultimo registro, e cada grafico mostrava um periodo diferente
    com o mesmo rotulo "ultimos 6 meses". `hoje` existe para os testes. */
 export function gerarDadosPorMes(itens, obterData, hoje = new Date()) {

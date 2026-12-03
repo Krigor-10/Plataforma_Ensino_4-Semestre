@@ -46,7 +46,7 @@ namespace PlataformaEnsino.API.Controllers
 
         // PUT: api/Alunos/{id} — dados básicos/de contato (nome, e-mail,
         // telefone, RA). CPF, endereço, senha e Ativo não fazem parte do DTO
-        // (docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A2).
+        // (docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A2).
         [HttpPut("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<ActionResult<AlunoResponseDto>> AtualizarAluno(int id, [FromBody] AtualizarAlunoAdminDto dto)

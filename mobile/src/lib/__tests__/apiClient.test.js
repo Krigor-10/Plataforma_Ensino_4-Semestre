@@ -126,7 +126,7 @@ describe("createApiClient / obterTokenValido", () => {
   });
 });
 
-// docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A4: corte
+// docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A4: corte
 // "na hora" de usuario inativado - o apiClient e compartilhado entre web e
 // mobile, por isso o teste fica aqui (unico lugar que ja cobre apiRequest).
 describe("createApiClient / apiRequest - USUARIO_INATIVO", () => {

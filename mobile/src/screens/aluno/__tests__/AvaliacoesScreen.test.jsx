@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import AvaliacoesScreen from "../AvaliacoesScreen.jsx";
 
-// Lista direta, sem passo de selecao de curso (docs/redesign-mobile/
+// Lista direta, sem passo de selecao de curso (docs/historico/redesign-mobile/
 // PROMPT-agente-avaliacoes-lista-direta.md) - estes testes cobrem
 // exatamente a secao "Testes (jest)" do prompt.
 
@@ -246,7 +246,7 @@ describe("AvaliacoesScreen - lista direta", () => {
     expect(await screen.findByText("Agora não")).toBeTruthy();
   });
 
-  // docs/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 2: com
+  // docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 2: com
   // cursoTitulo vazio (prova final sem modulo), o chip e o cartao buscam o
   // nome em snapshot.cursos - nunca "Curso #id".
   test("chip e cartao: cursoTitulo vazio cai no nome de snapshot.cursos, nunca 'Curso #id'", async () => {
@@ -316,7 +316,7 @@ describe("AvaliacoesScreen - lista direta", () => {
     expect(screen.queryByText("Testes práticos e teóricos do seu curso")).toBeNull();
   });
 
-  // docs/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-2-icone.md
+  // docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-2-icone.md
   //
   // MaterialCommunityIcons renderiza o glifo internamente (name/color nao
   // sobrevivem como props no no host que o testID aponta) - a cor da

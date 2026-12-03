@@ -17,7 +17,7 @@ function limitarEscala(valor) {
 
 /* Paginas + barra de navegacao/zoom de um PDF, extraido de VisualizadorPdf.jsx
    (que virou so a casca com Modal + "Baixar") pra ser reaproveitado tambem
-   dentro de JanelaPreviaItem.jsx (docs/TelaConteudosProfessor/PROMPT-agente-
+   dentro de JanelaPreviaItem.jsx (docs/historico/TelaConteudosProfessor/PROMPT-agente-
    tela-modulo-lista-e-janela.md, item 4: "PDF: as paginas grandes, com
    rolagem dentro da janela, usando o mesmo visualizador do VisualizadorPdf"),
    que ja tem seu proprio dialogo/rodape de navegacao entre ITENS e nao pode

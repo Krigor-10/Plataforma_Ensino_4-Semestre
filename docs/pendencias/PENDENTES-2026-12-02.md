@@ -4,6 +4,8 @@ Registradas em 01/12 a pedido do usuário. Corrigir amanhã.
 
 ## 0. URGENTE — Limpar e organizar os arquivos (Visual Studio) e o GitHub
 
+> **Feito 02/12 (noite):** documentos do PIM em `PIM 4°SEM/Documentação`; `.claude/` e `*_backup_*.asta` no `.gitignore`; docs reorganizada em `historico/`, `referencias/` e `arquitetura/` (índice em `docs/README.md`, caminhos citados no código atualizados; `docs/chatbot` ficou no topo porque a API lê a base de conhecimento); script do banco de 25/11 no lugar do de 22/09; branch `diagramas-uml` apagada.
+
 Pedido do usuário em 01/12 à noite, marcado como **urgente**. Antes de apagar ou mover qualquer coisa, mostrar a lista ao usuário e pedir o OK; nada some sem confirmação.
 
 **O que já se vê na pasta do projeto** (levantamento de 01/12, só leitura):

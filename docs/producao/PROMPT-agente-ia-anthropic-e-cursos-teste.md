@@ -74,7 +74,7 @@ Deixar em produção três cursos completos para testar o fluxo real de ponta a 
 | **Qualidade de Software: Revisão ENADE** | Pago (pacote) | R$ 49,90 | Materiais + quiz em cada módulo |
 | **Lógica de Programação com Python** | Acompanhado (pago) | R$ 99,90 | Materiais; avaliação a cargo do professor no teste |
 
-Temas e preços são sugestões: **confirme com o usuário antes de criar em produção.** Material de base já no repositório: `docs/QuestoesCodeRyse/` (`Apostila - Inteligência Artificial.pdf`, `QuestoesBanco1.pdf`…`QuestoesBanco3.pdf`). Confirme com o usuário que esses arquivos podem ser publicados.
+Temas e preços são sugestões: **confirme com o usuário antes de criar em produção.** Material de base já no repositório: `docs/referencias/QuestoesCodeRyse/` (`Apostila - Inteligência Artificial.pdf`, `QuestoesBanco1.pdf`…`QuestoesBanco3.pdf`). Confirme com o usuário que esses arquivos podem ser publicados.
 
 ### B1. Pacote de conteúdo versionado (`docs/teste-usabilidade/cursos/`)
 

@@ -139,7 +139,7 @@ export function SecaoCertificados({ avaliacoes = [], matriculaRows = [], onSessi
           percentual,
           nota,
           // "Emitido" sempre desbloqueado, mesmo que uma avaliacao nova
-          // publicada depois tenha gerado uma pendencia (docs/certificados-
+          // publicada depois tenha gerado uma pendencia (docs/historico/certificados-
           // mobile/PROMPT-agente-certificados-mobile.md, item 13/Causa 1) -
           // certificadoDisponivel do backend ja reflete isso, aqui so deixa
           // explicito.

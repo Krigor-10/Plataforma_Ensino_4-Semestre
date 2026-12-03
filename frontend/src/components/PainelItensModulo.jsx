@@ -7,7 +7,7 @@ import NumeroModulo from "./NumeroModulo.jsx";
    + PROMPT-agente-tela-modulo-hierarquia-curso-kpis.md, item 3 - cabecalho
    discreto (quadrado com o numero do modulo + titulo, menor que o cartao do
    curso acima; pendencia 9 de 30/11: sem o rotulo "Módulo NN" repetido e
-   sem a pilula "N itens", que repetia o resumo - docs/TelaConteudosProfessor/
+   sem a pilula "N itens", que repetia o resumo - docs/historico/TelaConteudosProfessor/
    PROMPT-agente-cabecalho-modulo-sem-redundancia.md) e linhas grandes
    (uma por conteudo/quiz, na ordem de hoje). Clicar na linha inteira abre
    JanelaPreviaItem.jsx (quem chama decide o que "abrir" significa, via
@@ -19,7 +19,7 @@ import NumeroModulo from "./NumeroModulo.jsx";
    RoteiroModulo usava, só que achatado num objeto (sem estado aberto/fechado
    aqui: quem abre e a janela, nao o proprio painel).
 
-   Reaproveitado tambem pelo Aluno (docs/TelaConteudosAlunos/PROMPT-agente-
+   Reaproveitado tambem pelo Aluno (docs/historico/TelaConteudosAlunos/PROMPT-agente-
    trilha-aluno-modulo-em-tela-propria.md), que usa 3 campos opcionais por
    `linha` que Professor/Coordenador nunca preenchem: `bloqueado` (cadeado,
    opacidade reduzida, linha inerte - bloqueio por ordem, igual o acordeao
@@ -29,7 +29,7 @@ import NumeroModulo from "./NumeroModulo.jsx";
    curso ao levar o aluno direto pro quiz em questao), alem de `proximoPasso`
    (aro fixo no primeiro item liberado e ainda nao feito).
 
-   `vinculadoA: { id, titulo }` (os 3 perfis, docs/TelaConteudosAlunos/
+   `vinculadoA: { id, titulo }` (os 3 perfis, docs/historico/TelaConteudosAlunos/
    PROMPT-agente-quiz-vinculado-ordem-estrita.md, item 3) marca o quiz
    vinculado a um conteudo: a linha fica recuada, com um conector em "L"
    saindo do conteudo de cima, icone menor e "↳ Quiz sobre {conteudo}" no

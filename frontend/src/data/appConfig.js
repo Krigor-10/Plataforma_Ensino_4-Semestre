@@ -21,7 +21,7 @@ export const APP_SECTIONS = [
   { key: "certificados", label: "Certificados", roles: ["Aluno"], showInSidebar: false }
 ];
 
-// Diferenciais da Home publica (docs/home-publica, decisao de 11/11). `icone`
+// Diferenciais da Home publica (docs/historico/home-publica, decisao de 11/11). `icone`
 // e a chave do icone em PublicHome.jsx.
 export const PUBLIC_PILLARS = [
   {

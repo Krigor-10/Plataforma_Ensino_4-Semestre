@@ -4,7 +4,7 @@ import Botao from "./Botao.jsx";
 import LinkBaixarApp from "./LinkBaixarApp.jsx";
 import QrBaixarApp from "./QrBaixarApp.jsx";
 
-/* Faixa "Estude tambem pelo celular" da Home, antes do rodape (docs/baixar-app,
+/* Faixa "Estude tambem pelo celular" da Home, antes do rodape (docs/historico/baixar-app,
    aprovada em 02/12/2026). Os botoes baixam direto da Release do GitHub;
    "Como instalar" leva para /baixar. No celular o QR some (CSS). */
 export default function FaixaBaixarApp({ onNavigate, animacao = {} }) {

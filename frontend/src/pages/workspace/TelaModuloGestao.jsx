@@ -81,7 +81,7 @@ function montarItensDoModulo(moduloRevisao) {
   return { conteudos, itens };
 }
 
-/* Tela do modulo (Admin/Coordenador), docs/TelaConteudosProfessor/PROMPT-
+/* Tela do modulo (Admin/Coordenador), docs/historico/TelaConteudosProfessor/PROMPT-
    agente-tela-modulo-lista-e-janela.md + correcoes-1.md (itens 7-8) +
    hierarquia-curso-kpis.md: mesma tela do Professor (PainelItensModulo/
    JanelaPreviaItem, compartilhados), so que so leitura - sem menu, sem

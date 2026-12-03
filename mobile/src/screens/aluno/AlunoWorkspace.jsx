@@ -54,7 +54,7 @@ export default function AlunoWorkspace({ onLogout, onSessionExpired, onUsuarioAt
   // Mesma lista que a Home ja usa pra "Meus cursos" (snapshot.progressos.
   // cursos) decide se o aluno tem pelo menos uma matricula com acesso
   // liberado - sem isso, nem a linha da Inicio nem o chip das outras abas
-  // aparecem (docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 2).
+  // aparecem (docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 2).
   // Um calculo so aqui, repassado pro chip (AlunoHeaderBar) e pra Inicio
   // (AlunoTabsNavigator -> HomeScreen) - nada duplicado nas telas.
   const xp = useMemo(() => {

@@ -2,7 +2,7 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { cores, raios, tipografia } from "../lib/theme.js";
 
 // Chip de filtro por situação — extraído de CatalogoScreen.jsx
-// (docs/redesign-mobile/PROMPT-agente-cursos-vitrine.md, item 1: "os chips
+// (docs/historico/redesign-mobile/PROMPT-agente-cursos-vitrine.md, item 1: "os chips
 // no mesmo componente e estilo do Catálogo") pra ser reaproveitado também
 // na aba Cursos (meus cursos), sem duplicar o mesmo botão em dois lugares.
 export default function ChipFiltro({ ativo, onPress, rotulo }) {

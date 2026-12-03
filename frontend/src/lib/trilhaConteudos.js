@@ -120,7 +120,7 @@ export function montarModulosPublicados(modulosDoCurso, conteudosPorModuloId, qu
 }
 
 // Situacao do curso pro cartao do topo da tela do modulo (Coordenador/Admin,
-// docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
+// docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
 // item 1) - mesma regra de rotulo da tela Inscricoes (SecaoMatriculas.jsx,
 // ROTULO_SITUACAO_CURSO), calculada aqui a partir do proprio Curso (sem
 // endpoint novo): encerrado > a venda > aguardando encerramento > andamento.

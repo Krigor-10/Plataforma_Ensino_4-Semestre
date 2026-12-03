@@ -6,7 +6,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSeque
 import { ROUTES } from "../../lib/routes.js";
 import { cores, tamanhosIcone } from "../../lib/theme.js";
 
-// Barra flutuante com a aba ativa num quadrado roxo (docs/redesign-mobile/
+// Barra flutuante com a aba ativa num quadrado roxo (docs/historico/redesign-mobile/
 // PROMPT-agente-barra-navegacao-quadrado-roxo.md) - mesmas medidas usadas
 // por useAlturaBarraAbas.js, que as telas das 5 abas usam pra nao deixar
 // o ultimo item de cada lista escondido atras da barra. Arquivo proprio
@@ -21,7 +21,7 @@ const RAIO_BARRA_ABAS = 24;
 const TAMANHO_QUADRADO_ATIVO = 56;
 const RAIO_QUADRADO_ATIVO = 18;
 
-// 5 abas do redesign (docs/redesign-mobile/PROMPT-agente-mobile.md, secao 1).
+// 5 abas do redesign (docs/historico/redesign-mobile/PROMPT-agente-mobile.md, secao 1).
 // ROUTES.CONTEUDOS aponta pra ConteudosScreen.jsx - virou a aba "Cursos"
 // porque e essa tela que concentra a trilha do aluno (grade de selecao +
 // modulos). A antiga tela "Cursos" (CursosScreen.jsx) foi removida na

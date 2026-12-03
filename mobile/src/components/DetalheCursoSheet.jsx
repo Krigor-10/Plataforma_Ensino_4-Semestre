@@ -9,7 +9,7 @@ import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 const MODELO_ACOMPANHADO = 3;
 
 /* Painel de detalhes do curso — bottom sheet aberto ao tocar na capa ou em
-   "Detalhes" do cartao de vitrine (docs/redesign-mobile/PROMPT-agente-
+   "Detalhes" do cartao de vitrine (docs/historico/redesign-mobile/PROMPT-agente-
    catalogo-vitrine.md, item 3; reaproveitado pela aba Cursos em
    PROMPT-agente-cursos-vitrine.md). So mostra informacao: nao decide nada
    por conta propria — `acaoPrincipal` e um objeto pronto (rotulo/onPress/

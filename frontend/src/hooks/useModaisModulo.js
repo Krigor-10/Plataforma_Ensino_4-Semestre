@@ -20,7 +20,7 @@ export function useModaisModulo({ cursoFixoId = null, mostrarToast, onSalvo, onS
   // nesse caso a janela segue como antes, a tentativa de confirmar e que
   // acaba revelando o motivo via erro do DELETE). Uma vez respondida, guarda
   // { podeExcluir, temItemArquivado } pra decidir esconder "Confirmar
-  // exclusao" e mostrar o link "Ver arquivados" (docs/TelaConteudosProfessor/
+  // exclusao" e mostrar o link "Ver arquivados" (docs/historico/TelaConteudosProfessor/
   // PROMPT-agente-excluir-modulo-vazio.md).
   const [bloqueioExclusao, setBloqueioExclusao] = useState(null);
 

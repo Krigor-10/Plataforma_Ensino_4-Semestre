@@ -1,4 +1,4 @@
-/* Apps da CodeRyse para baixar pelo site (docs/baixar-app, aprovado em
+/* Apps da CodeRyse para baixar pelo site (docs/historico/baixar-app, aprovado em
    02/12/2026). Os arquivos ficam nas Releases do GitHub do projeto; o link
    ".../releases/latest/download/<arquivo>" sempre entrega o da Release mais
    nova. Para atualizar: crie uma Release nova e suba os dois arquivos com

@@ -42,7 +42,7 @@ public class AuthService : IAuthService
             // InativadoEm so existe em quem ja foi ativado e depois teve o
             // acesso revogado pelo Admin - distinto de quem nunca chegou a
             // ser ativado (cadastro novo aguardando liberacao). Ver
-            // docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md,
+            // docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md,
             // item A4.
             throw new UnauthorizedAccessException(
                 usuario.InativadoEm.HasValue

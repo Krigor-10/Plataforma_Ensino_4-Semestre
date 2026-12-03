@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import FaixaAcoesCurso from "./FaixaAcoesCurso.jsx";
 
-// docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 1.2.
+// docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 1.2.
 describe("FaixaAcoesCurso", () => {
   test("sem dica e sem botoes nao desenha nada", () => {
     const { container } = render(<FaixaAcoesCurso>{null}{false}</FaixaAcoesCurso>);

@@ -73,12 +73,12 @@ function ordenarPorCriacao(moduloA, moduloB) {
 /* Tela unica do curso, compartilhada entre Coordenador e Admin (rodada 1:
    "fluxo do coordenador: tela unica do curso"; rodada 2: ajustes de topo/
    abas/breadcrumb/quiz; rodada 3: Admin ganha a mesma tela, ver
-   docs/fluxo-coordenador/ e docs/fluxo-admin/). Renderizada por SecaoCursos
+   docs/historico/fluxo-coordenador/ e docs/historico/fluxo-admin/). Renderizada por SecaoCursos
    quando ha curso aberto - os modais de editar curso, foto de capa e
    atribuir coordenador continuam la (modaisComuns), SecaoCursos so passa os
    callbacks. `perfil`("Coordenador" default | "Admin") liga as acoes
    exclusivas de cada papel: Admin ganha Editar curso, Foto de capa e
-   atribuir Coordenador (docs/fluxo-coordenador/partes/PARTE-2 - titulo e
+   atribuir Coordenador (docs/historico/fluxo-coordenador/partes/PARTE-2 - titulo e
    descricao viram texto de venda, so o Admin define); Encerrar/Reabrir
    continua so do Coordenador (regra de negocio, nao de UI).
    Admin NAO tem mais "Novo modulo" aqui (ajuste de responsabilidades - a
@@ -126,7 +126,7 @@ export default function PainelCursoGestao({
   // 26/11): "publicar" ou "despublicar" aguardando confirmacao.
   const [confirmacaoCatalogo, setConfirmacaoCatalogo] = useState(null);
   const [processandoCatalogo, setProcessandoCatalogo] = useState(false);
-  // Destaque na Home publica (docs/home-publica): so o Admin. O valor local
+  // Destaque na Home publica (docs/historico/home-publica): so o Admin. O valor local
   // muda na hora; o curso recarrega em seguida (onRefresh).
   const [destaqueLocal, setDestaqueLocal] = useState(null);
   const [processandoDestaque, setProcessandoDestaque] = useState(false);
@@ -225,7 +225,7 @@ export default function PainelCursoGestao({
     onSessionExpired
   });
 
-  // Tela do modulo (docs/fluxo-coordenador/PROMPT-agente-modulo-tela-propria.md):
+  // Tela do modulo (docs/historico/fluxo-coordenador/PROMPT-agente-modulo-tela-propria.md):
   // a lista de conteudos/quizzes de cada modulo vem de GET /Cursos/{id}/
   // revisao-conteudo (so traz o que esta Publicado, ja com as questoes pro
   // gabarito) - carregada so quando o Admin/Coordenador entra num modulo pela
@@ -297,7 +297,7 @@ export default function PainelCursoGestao({
   // Ao entrar na tela da avaliacao, a aba "Avaliacoes do curso" ja fica
   // selecionada no estado - assim, quando o usuario voltar (inclusive apos
   // F5 direto na URL da avaliacao), o curso reaparece com essa aba ativa em
-  // vez de "Modulos" (docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
+  // vez de "Modulos" (docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
   // propria.md, item 2).
   useEffect(() => {
     if (avaliacaoIdSelecionada) {
@@ -517,7 +517,7 @@ export default function PainelCursoGestao({
   const origemConversao = textoOrigemConversao(curso);
   const rotuloModeloCurso = `${ROTULOS_MODELO_CURSO[Number(curso.modeloCurso)] || "—"}${origemConversao ? ` (${origemConversao})` : ""}`;
 
-  // Cabecalho do curso (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-
+  // Cabecalho do curso (docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-
   // curso-5-telas.md, item 2.1): cartao medio + faixa de acoes. As condicoes
   // de cada acao sao as mesmas de antes; muda so o lugar e o peso visual.
   const situacaoCurso = situacaoDoCurso(curso);

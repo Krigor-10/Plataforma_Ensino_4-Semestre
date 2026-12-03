@@ -11,7 +11,7 @@ Conteúdo pronto para o script de carga (`tools/carga-cursos-teste/`) criar os c
 | `acompanhado-redes` | Redes e Infraestrutura | Acompanhado | R$ 59,90 | Banco 1 (Tomo 18) + Banco 2 (Tomo 17) |
 
 Cada curso tem:
-- **2 módulos × 2 aulas em PDF.** Texto e figuras vêm dos PDFs originais de `docs/QuestoesCodeRyse`. Nenhuma imagem foi criada.
+- **2 módulos × 2 aulas em PDF.** Texto e figuras vêm dos PDFs originais de `docs/referencias/QuestoesCodeRyse`. Nenhuma imagem foi criada.
 - **1 quiz por módulo.** São 3 perguntas curtas com 4 alternativas cada, valem 1 ponto cada e não geram nota.
 - **1 avaliação final (Prova).** Fica solta no curso, sem módulo. Tem 5 questões no modelo ENADE, de 2 pontos cada, e 2 delas têm figura (anexo). A nota máxima é 10, e o certificado exige 7.
 
@@ -58,4 +58,4 @@ python aulas.py out
 python pacote.py ..
 ```
 
-Requisitos: `pymupdf`, `reportlab` e as fontes Arial do Windows. Os scripts leem os PDFs de `docs/QuestoesCodeRyse` (caminho absoluto em `extrair.py`, variável `SRC`).
+Requisitos: `pymupdf`, `reportlab` e as fontes Arial do Windows. Os scripts leem os PDFs de `docs/referencias/QuestoesCodeRyse` (caminho absoluto em `extrair.py`, variável `SRC`).

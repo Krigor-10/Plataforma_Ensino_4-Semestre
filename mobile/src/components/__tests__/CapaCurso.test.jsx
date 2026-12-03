@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import CapaCurso from "../CapaCurso.jsx";
 
-// docs/redesign-mobile/PROMPT-agente-catalogo-vitrine.md, item 4: curso sem
+// docs/historico/redesign-mobile/PROMPT-agente-catalogo-vitrine.md, item 4: curso sem
 // imagem e sem titulo mapeado em courseCovers.js nao tem capa (resolver
 // Imagem Curso retorna null) - reservaIniciais troca o quadrado vazio com
 // icone de livro por um degrade com as iniciais do titulo.

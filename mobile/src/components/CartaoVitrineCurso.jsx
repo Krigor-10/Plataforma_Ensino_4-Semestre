@@ -17,7 +17,7 @@ const ESTILO_POR_VARIANTE_ACAO = {
 };
 
 /* Cartão de vitrine comum ao Catálogo e à aba Cursos (meus cursos) —
-   extraído de CatalogoScreen.jsx (docs/redesign-mobile/PROMPT-agente-
+   extraído de CatalogoScreen.jsx (docs/historico/redesign-mobile/PROMPT-agente-
    cursos-vitrine.md, item 2, pré-requisito PROMPT-agente-catalogo-
    vitrine.md): capa grande com etiqueta/selo sobrepostos, barra fina
    opcional colada embaixo da capa, corpo com título + linha de apoio +

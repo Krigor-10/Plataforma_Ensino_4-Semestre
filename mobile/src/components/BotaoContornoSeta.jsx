@@ -4,7 +4,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { raios, tipografia } from "../lib/theme.js";
 
-// Botao pilula com borda + seta -> (docs/redesign-mobile/PROMPT-agente-
+// Botao pilula com borda + seta -> (docs/historico/redesign-mobile/PROMPT-agente-
 // inicio-seta-e-catalogo.md, item 1, opcao B escolhida pelo usuario) -
 // substitui "Ver"/chevron-forward nos banners da Inicio. O alinhamento
 // vertical do icone com o texto vem so do `lineHeight` igual ao tamanho do
@@ -12,7 +12,7 @@ import { raios, tipografia } from "../lib/theme.js";
 // seta fina "subida" antes (o <Text> sem lineHeight pegava a sobra de linha
 // da fonte, principalmente no Android com includeFontPadding).
 //
-// Relevo (docs/redesign-mobile/PROMPT-agente-botao-seta-relevo.md): o antigo
+// Relevo (docs/historico/redesign-mobile/PROMPT-agente-botao-seta-relevo.md): o antigo
 // contorno fino sem preenchimento parecia um selo, nao um botao. O preset
 // `sombra` do theme.js e preto/unico (pra cartoes/modais) e nao serve pra
 // alternar cor/intensidade no toque, por isso a sombra roxa e definida aqui.

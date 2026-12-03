@@ -71,7 +71,7 @@ export default function WorkspaceScreen({
   const isStudent = role === "Aluno";
 
   // Lista (e não só o total): o Panorama do Admin/Coordenador resume os
-  // assuntos e a idade do chamado mais antigo (docs/dashboards, 01/12).
+  // assuntos e a idade do chamado mais antigo (docs/historico/dashboards, 01/12).
   const [chamadosAbertos, setChamadosAbertos] = useState([]);
   const contadorChamadosAbertos = chamadosAbertos.length;
 
@@ -168,11 +168,11 @@ export default function WorkspaceScreen({
       return;
     }
 
-    // Tela do modulo e tela da avaliacao (Admin/Coordenador, docs/fluxo-
+    // Tela do modulo e tela da avaliacao (Admin/Coordenador, docs/historico/fluxo-
     // coordenador/PROMPT-agente-modulo-tela-propria.md e ...-avaliacao-tela-
     // propria.md): /app/cursos/:id/modulos/:moduloId e /app/cursos/:id/
     // avaliacoes/:avaliacaoId. Professor ganhou a mesma tela do modulo em
-    // /app/conteudos/:id/modulos/:moduloId (docs/TelaConteudosProfessor/
+    // /app/conteudos/:id/modulos/:moduloId (docs/historico/TelaConteudosProfessor/
     // PROMPT-agente-fluxo-professor-igual-coordenador.md, etapa 2) - sem essa
     // segunda condicao, este efeito cortava o /modulos/:moduloId de volta pro
     // canonico so com section/param assim que o professor clicava num modulo

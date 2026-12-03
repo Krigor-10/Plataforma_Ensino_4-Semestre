@@ -1,0 +1,955 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Banco de Dados — CodeRyse Academy</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap');
+@page { size: A4; margin: 18mm 16mm 18mm 16mm;
+  @bottom-center { content: counter(page); font-family: 'Outfit', sans-serif; font-size: 8pt; color: #aaa; } }
+@page capa { margin: 0; @bottom-center { content: none; } }
+@page paisagem { size: A4 landscape; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Outfit', 'Segoe UI', sans-serif; color: #333; font-size: 9.6pt; line-height: 1.55; margin: 0; }
+code, .mono { font-family: 'Courier Prime', 'Courier New', monospace; }
+.capa { page: capa; height: 297mm; padding: 14mm 12mm; }
+.capa-box { background: #1c1c1c; color: #fff; padding: 30mm 20mm 22mm; height: 228mm; display: flex; flex-direction: column; }
+.capa-topo { display: flex; justify-content: space-between; }
+.inst { color: #f4a261; font-size: 9.5pt; font-weight: 700; letter-spacing: .28em; line-height: 2.1; text-transform: uppercase; }
+.meta { font-size: 9.5pt; border-collapse: collapse; }
+.meta td { padding: 1.5px 0 1.5px 18px; vertical-align: top; }
+.meta td:first-child { color: #999; text-align: right; }
+.meta td:last-child { font-weight: 700; text-align: right; }
+.doc-tipo { color: #f4a261; font-size: 9pt; font-weight: 700; letter-spacing: .3em; margin-top: 22mm; }
+.capa h1 { font-size: 36pt; font-weight: 800; margin: 6px 0 4px; letter-spacing: -.02em; line-height: 1.1; }
+.capa h1 span { color: #f4a261; }
+.sub { color: #aaa; font-size: 12pt; }
+.linha { border-top: 1px solid #333; margin: 13mm 0 7mm; }
+.rotulo { color: #f4a261; font-size: 8pt; font-weight: 700; letter-spacing: .3em; margin-bottom: 9px; }
+.integrantes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; font-size: 10.5pt; }
+.integrantes div { display: flex; justify-content: space-between; gap: 10px; }
+.integrantes .ra { color: #777; font-family: 'Courier Prime', monospace; font-size: 8pt; white-space: nowrap; }
+.capa-pe { margin-top: auto; border-top: 1px solid #333; padding-top: 7mm; display: flex; justify-content: space-between; gap: 12mm; font-size: 9.5pt; color: #888; }
+.capa-pe b { color: #ddd; }
+.capa-pe .qtd { color: #fff; font-weight: 700; text-align: left; min-width: 30mm; }
+.quebra { break-before: page; }
+.paisagem { page: paisagem; break-before: page; }
+.secao { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid #1c1c1c; padding-bottom: 8px; margin: 0 0 16px; }
+.secao .n { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 15pt; color: #1c1c1c; }
+.secao .t { font-size: 9pt; font-weight: 700; letter-spacing: .26em; color: #777; text-transform: uppercase; }
+.mini { font-size: 8.5pt; font-weight: 700; letter-spacing: .26em; color: #777; text-transform: uppercase; border-bottom: 2px solid #1c1c1c; padding-bottom: 8px; margin: 22px 0 14px; }
+.mini::before { content: '— '; color: #1c1c1c; }
+h3.sub3 { font-size: 11pt; font-weight: 700; color: #1c1c1c; margin: 18px 0 6px; }
+p { margin: 0 0 9px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 6px 0 12px; }
+table.t th { background: #1c1c1c; color: #fff; text-align: left; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; padding: 8px 10px; }
+table.t td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+table.t tr:nth-child(even) td { background: #faf6ee; }
+table.t td.c { font-family: 'Courier Prime', monospace; font-weight: 700; color: #1c1c1c; }
+table.t td.tp { font-family: 'Courier Prime', monospace; color: #666; white-space: nowrap; }
+table.t td.num { font-family: 'Courier Prime', monospace; color: #999; }
+table.t tr { break-inside: avoid; }
+table.compacta td { padding: 3.2px 8px; font-size: 8pt; } table.compacta td:nth-child(3) { white-space: nowrap; color: #777; }
+.b { display: inline-block; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 6.4pt; letter-spacing: .12em; padding: 2px 6px; border-radius: 3px; margin: 1px 2px 1px 0; }
+.pk { background: #1c1c1c; color: #f4a261; } .fk { background: #4d8ff7; color: #fff; } .nn { background: #2ec4b6; color: #fff; }
+.nl { background: #ece6d6; color: #8a7f63; } .disc { background: #7c5cff; color: #fff; } .enum { background: #f07167; color: #fff; }
+.uq { background: #f4a261; color: #1c1c1c; } .ai { background: #ddd; color: #555; } .def { background: #fff3c4; color: #7a5b00; }
+.ref { font-family: 'Courier Prime', monospace; font-size: 7.4pt; color: #4d8ff7; }
+.legenda { background: #f5f1e6; border: 1px solid #e7e0cc; border-radius: 4px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 8.4pt; }
+.aviso { background: #fff8e1; border: 1px solid #f1d58a; border-radius: 6px; padding: 10px 14px; font-size: 8.8pt; margin: 8px 0 12px; }
+.aviso b { color: #5a4000; }
+.tab-titulo { margin: 20px 0 2px; display: flex; align-items: baseline; gap: 8px; break-after: avoid; }
+.tab-titulo .n { font-size: 8.5pt; color: #999; }
+.tab-titulo .nome { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14pt; color: #1c1c1c; }
+.tab-desc { color: #666; font-size: 9pt; margin: 0 0 6px; break-after: avoid; }
+.indices { font-size: 8pt; color: #777; margin: -6px 0 6px; }
+.indices code { color: #555; }
+ul.l { margin: 0 0 10px; padding-left: 18px; } ul.l li { margin-bottom: 5px; }
+.logico { border: 1px solid #e7e0cc; border-radius: 4px; padding: 10px 14px; margin: 0 0 12px; break-inside: avoid; }
+.logico h4 { margin: 0 0 6px; font-size: 8pt; letter-spacing: .24em; text-transform: uppercase; color: #f4a261; }
+.rel { font-family: 'Courier Prime', monospace; font-size: 8.3pt; line-height: 1.6; margin: 0 0 6px; color: #333; }
+.rel .nm { font-weight: 700; color: #1c1c1c; }
+.rel u { text-decoration-thickness: 1.5px; } .rel i { color: #4d8ff7; }
+pre.sql { break-inside: avoid; background: #1c1c1c; color: #eee; font-family: 'Courier Prime', monospace; font-size: 8.4pt; padding: 12px 14px; border-radius: 4px; white-space: pre-wrap; }
+pre.sql .cm { color: #f4a261; }
+.fig { text-align: center; } .fig img { max-width: 100%; max-height: 170mm; } .fig .leg { font-size: 8pt; color: #888; margin-top: 4px; }
+.sumario td.pg { text-align: right; font-family: 'Courier Prime', monospace; color: #999; }
+</style></head><body><section class="capa"><div class="capa-box">
+<div class="capa-topo"><div class="inst">Universidade Paulista — UNIP<br>Curso de Análise e Desenvolvimento<br>de Sistemas<br>Projeto Integrado Multidisciplinar —<br>PIM IV</div>
+<table class="meta"><tr><td>Versão</td><td>2.0</td></tr><tr><td>Semestre</td><td>2º Sem. 2026</td></tr><tr><td>Data</td><td>02/12/2026</td></tr><tr><td>Banco de<br>Dados</td><td>Azure SQL</td></tr></table></div>
+<div class="doc-tipo">DOCUMENTO TÉCNICO</div><h1>Banco de <span>Dados</span></h1>
+<div class="sub">CodeRyse Academy — PlataformaEnsinoDB</div>
+<div class="linha"></div><div class="rotulo">INTEGRANTES DO GRUPO</div><div class="integrantes">
+<div><span>Krigor de Sousa Nasare</span><span class="ra">RA: R2694J7</span></div>
+<div><span>Heitor Henrique Pereira Nadir</span><span class="ra">RA: R853AG4</span></div>
+<div><span>Maria Isabel Branco Iterce da Silva</span><span class="ra">RA: R868AE5</span></div>
+<div><span>Nicolas Pimentel dos Santos</span><span class="ra">RA: H6136J1</span></div>
+</div><div class="capa-pe"><div><b>Tecnologia:</b> .NET 10 · ASP.NET Core · Entity Framework Core (Code-First, TPT) · Azure SQL Database</div><div class="qtd">39 tabelas<br>documentadas</div></div></div></section>
+<div class="mini">Apresentação</div>
+<p>Este documento descreve o banco de dados da plataforma <b>CodeRyse Academy</b>, desenvolvida no Projeto Integrado Multidisciplinar (PIM IV) do curso de Análise e Desenvolvimento de Sistemas da Universidade Paulista — UNIP. O mesmo banco atende a API (.NET), o site, o aplicativo do celular e o aplicativo desktop.</p>
+<p>O banco foi modelado com a abordagem <b>Code-First</b> do Entity Framework Core e roda no <b>Azure SQL Database</b>. O documento apresenta os três níveis de modelagem — <b>modelo conceitual (MER)</b>, <b>modelo lógico</b> e <b>modelo físico</b> — e, em seguida, o dicionário de dados completo: para cada tabela, o nome da coluna, o tipo de dado SQL Server, as restrições de integridade e a descrição do campo.</p>
+<p>A documentação foi gerada a partir do script do esquema de 30/11/2026 e atualizada com as quatro colunas criadas depois dele (destaque de cursos e aceite dos Termos de Uso).</p>
+<div class="mini">Sumário</div><table class="t sumario"><tr><th>#</th><th>Seção</th><th>Conteúdo</th></tr>
+<tr><td class="num">1</td><td class="c">Visão geral</td><td>Propósito e números do banco</td></tr>
+<tr><td class="num">2</td><td class="c">Ambiente e configuração</td><td>Plataforma Azure e parâmetros</td></tr>
+<tr><td class="num">3</td><td class="c">Convenções e padrões</td><td>Nomes, chaves, datas, enumerações</td></tr>
+<tr><td class="num">4</td><td class="c">Domínios funcionais</td><td>Agrupamento das tabelas</td></tr>
+<tr><td class="num">5</td><td class="c">Modelo conceitual (MER)</td><td>Entidades e relacionamentos</td></tr>
+<tr><td class="num">6</td><td class="c">Modelo lógico</td><td>DER, regras de mapeamento e esquema textual</td></tr>
+<tr><td class="num">7</td><td class="c">Modelo físico</td><td>Implementação no Azure SQL</td></tr>
+<tr><td class="num">8</td><td class="c">Dicionário de dados</td><td>As 39 tabelas coluna a coluna</td></tr>
+<tr><td class="num">9</td><td class="c">Relacionamentos</td><td>As 66 chaves estrangeiras</td></tr>
+<tr><td class="num">10</td><td class="c">Cardinalidades principais</td><td>Regras de cada relacionamento</td></tr>
+<tr><td class="num">11</td><td class="c">Restrições e valores padrão</td><td>CHECK, DEFAULT e unicidades</td></tr>
+<tr><td class="num">12</td><td class="c">Pontos de atenção</td><td>Observações para manutenção</td></tr>
+</table>
+<div class="mini quebra">Sumário de tabelas</div><table class="t compacta"><tr><th>#</th><th>Tabela</th><th>Grupo</th><th>Descrição</th></tr>
+<tr><td class="num">8.1.1</td><td class="c">Usuarios</td><td>Identidade e acesso</td><td>Cadastro central de todas as pessoas (dados pessoais, endereço, credenciais e inativação)</td></tr>
+<tr><td class="num">8.1.2</td><td class="c">Admins</td><td>Identidade e acesso</td><td>Perfil de administrador</td></tr>
+<tr><td class="num">8.1.3</td><td class="c">Alunos</td><td>Identidade e acesso</td><td>Perfil de aluno</td></tr>
+<tr><td class="num">8.1.4</td><td class="c">Coordenadores</td><td>Identidade e acesso</td><td>Perfil de coordenador</td></tr>
+<tr><td class="num">8.1.5</td><td class="c">Professores</td><td>Identidade e acesso</td><td>Perfil de professor</td></tr>
+<tr><td class="num">8.1.6</td><td class="c">RefreshTokens</td><td>Identidade e acesso</td><td>Refresh tokens de autenticação (armazenados como hash).</td></tr>
+<tr><td class="num">8.1.7</td><td class="c">Notificacoes</td><td>Identidade e acesso</td><td>Notificações destinadas a usuários.</td></tr>
+<tr><td class="num">8.2.1</td><td class="c">Cursos</td><td>Estrutura acadêmica</td><td>Cursos da plataforma, com preço, responsáveis, ciclo de conclusão/encerramento e publicação para venda.</td></tr>
+<tr><td class="num">8.2.2</td><td class="c">Modulos</td><td>Estrutura acadêmica</td><td>Módulos que organizam o conteúdo de um curso.</td></tr>
+<tr><td class="num">8.2.3</td><td class="c">Turmas</td><td>Estrutura acadêmica</td><td>Turmas de um curso, conduzidas por um professor.</td></tr>
+<tr><td class="num">8.2.4</td><td class="c">ProfessoresCursos</td><td>Estrutura acadêmica</td><td>Associação N:N entre professores e cursos.</td></tr>
+<tr><td class="num">8.2.5</td><td class="c">ConteudosDidaticos</td><td>Estrutura acadêmica</td><td>Materiais didáticos de um módulo (texto, arquivo ou link), com ordem, peso de progresso e exclusão lógica.</td></tr>
+<tr><td class="num">8.2.6</td><td class="c">FeedbacksCurso</td><td>Estrutura acadêmica</td><td>Feedback/avaliação interna de um curso em um momento do seu ciclo, com nota 0–10.</td></tr>
+<tr><td class="num">8.2.7</td><td class="c">FeedbacksCursoVersoes</td><td>Estrutura acadêmica</td><td>Histórico de versões anteriores de cada feedback de curso.</td></tr>
+<tr><td class="num">8.3.1</td><td class="c">Matriculas</td><td>Matrícula e financeiro</td><td>Matrícula de um aluno em um curso/turma, com nota final e dados congelados (snapshots) usados no certificado.</td></tr>
+<tr><td class="num">8.3.2</td><td class="c">Pagamentos</td><td>Matrícula e financeiro</td><td>Pagamento da matrícula (relação 1:1).</td></tr>
+<tr><td class="num">8.3.3</td><td class="c">TentativasExtrasCompradas</td><td>Matrícula e financeiro</td><td>Tentativas extras de avaliação compradas pelo aluno.</td></tr>
+<tr><td class="num">8.3.4</td><td class="c">ConfiguracaoComercial</td><td>Matrícula e financeiro</td><td>Parâmetros comerciais globais, como o preço da tentativa extra. Sem relacionamentos.</td></tr>
+<tr><td class="num">8.4.1</td><td class="c">Avaliacoes</td><td>Avaliações</td><td>Avaliações (provas/atividades) de um curso, opcionalmente ligadas a módulo, turma ou conteúdo, com regras de tentativas, prazos e pesos.</td></tr>
+<tr><td class="num">8.4.2</td><td class="c">TentativasAvaliacao</td><td>Avaliações</td><td>Tentativas de realização de uma avaliação por uma matrícula.</td></tr>
+<tr><td class="num">8.4.3</td><td class="c">RespostasAlunos</td><td>Avaliações</td><td>Respostas do aluno a cada questão publicada dentro de uma tentativa.</td></tr>
+<tr><td class="num">8.4.4</td><td class="c">LancamentosNotasAlunos</td><td>Avaliações</td><td>Notas oficiais lançadas por matrícula e avaliação, com origem da correção, peso e liberação ao aluno.</td></tr>
+<tr><td class="num">8.4.5</td><td class="c">QuestoesPublicadas</td><td>Avaliações</td><td>Questões de uma avaliação, congeladas (snapshot) a partir do banco, com ordem e pontuação.</td></tr>
+<tr><td class="num">8.4.6</td><td class="c">AlternativasQuestoesPublicadas</td><td>Avaliações</td><td>Snapshot das alternativas de uma questão publicada.</td></tr>
+<tr><td class="num">8.4.7</td><td class="c">AfirmativasQuestoesPublicadas</td><td>Avaliações</td><td>Cópia imutável (snapshot) das afirmativas no momento em que a questão é publicada numa avaliação.</td></tr>
+<tr><td class="num">8.5.1</td><td class="c">QuestoesBanco</td><td>Banco de questões</td><td>Banco de questões reutilizáveis, de autoria de professores.</td></tr>
+<tr><td class="num">8.5.2</td><td class="c">AlternativasQuestoesBanco</td><td>Banco de questões</td><td>Alternativas (A–E) das questões do banco.</td></tr>
+<tr><td class="num">8.5.3</td><td class="c">AfirmativasQuestoesBanco</td><td>Banco de questões</td><td>Afirmativas (itens I, II, III…) de questões do banco, cada uma com correção e justificativa.</td></tr>
+<tr><td class="num">8.5.4</td><td class="c">AnexosQuestoesBanco</td><td>Banco de questões</td><td>Anexos (imagens, arquivos) vinculados a uma questão do banco.</td></tr>
+<tr><td class="num">8.6.1</td><td class="c">ProgressosConteudosAlunos</td><td>Progresso do aluno</td><td>Progresso do aluno em cada conteúdo didático.</td></tr>
+<tr><td class="num">8.6.2</td><td class="c">ProgressosModulosAlunos</td><td>Progresso do aluno</td><td>Progresso consolidado do aluno em cada módulo (conteúdos, avaliações, média).</td></tr>
+<tr><td class="num">8.6.3</td><td class="c">ProgressosCursosAlunos</td><td>Progresso do aluno</td><td>Progresso consolidado do aluno no curso (percentual, pesos, média).</td></tr>
+<tr><td class="num">8.7.1</td><td class="c">ChamadosSuporte</td><td>Suporte e chatbot</td><td>Chamados de suporte abertos por alunos, opcionalmente originados de uma conversa do chatbot e encaminhados a um coordenador.</td></tr>
+<tr><td class="num">8.7.2</td><td class="c">MensagensChamado</td><td>Suporte e chatbot</td><td>Mensagens trocadas dentro de um chamado de suporte.</td></tr>
+<tr><td class="num">8.7.3</td><td class="c">ConversasChatbot</td><td>Suporte e chatbot</td><td>Conversas de alunos com o chatbot.</td></tr>
+<tr><td class="num">8.7.4</td><td class="c">MensagensChatbot</td><td>Suporte e chatbot</td><td>Mensagens do chatbot, com métricas de tokens, custo e feedback de utilidade.</td></tr>
+<tr><td class="num">8.7.5</td><td class="c">ConfiguracaoChatbot</td><td>Suporte e chatbot</td><td>Configuração global do chatbot (liga/desliga e teto mensal de custo). Tabela de configuração sem relacionamentos.</td></tr>
+<tr><td class="num">8.7.6</td><td class="c">UsosChatbotVisitante</td><td>Suporte e chatbot</td><td>Registro de consumo (tokens/custo) do chatbot por visitantes anônimos.</td></tr>
+</table>
+<div class="secao quebra" style=""><span class="n">1</span><span class="t">Visão geral</span></div>
+<p>O banco sustenta uma plataforma de ensino a distância com cadastro de usuários e perfis, catálogo de cursos organizados em módulos e turmas, conteúdos didáticos, banco de questões e avaliações com tentativas e correção, matrículas com pagamento e certificado, acompanhamento de progresso, suporte por chamados e um chatbot com controle de custo de IA.</p>
+<table class="t"><tr><th>Item</th><th>Quantidade</th></tr>
+<tr><td class="c">Tabelas</td><td>39 (incluindo __EFMigrationsHistory)</td></tr>
+<tr><td class="c">Chaves estrangeiras</td><td>66</td></tr>
+<tr><td class="c">Índices não-PK</td><td>77 (26 únicos, 3 deles filtrados)</td></tr>
+<tr><td class="c">Restrições CHECK</td><td>1</td></tr>
+<tr><td class="c">Valores DEFAULT</td><td>8</td></tr>
+<tr><td class="c">Views, procedures, triggers e funções</td><td>0 no script do esquema (procedures e triggers documentados à parte)</td></tr>
+<tr><td class="c">Dados (INSERT)</td><td>nenhum — o script contém apenas o esquema</td></tr>
+</table>
+<div class="secao" style=""><span class="n">2</span><span class="t">Ambiente e configuração</span></div>
+<table class="t"><tr><th>Parâmetro</th><th>Valor</th></tr>
+<tr><td class="c">Nome</td><td>PlataformaEnsinoDB</td></tr>
+<tr><td class="c">Plataforma</td><td>Azure SQL Database (edição Basic, objetivo de serviço Basic, tamanho máximo 2 GB)</td></tr>
+<tr><td class="c">Nível de compatibilidade</td><td>170</td></tr>
+<tr><td class="c">Collation do catálogo</td><td>SQL_Latin1_General_CP1_CI_AS</td></tr>
+<tr><td class="c">Ledger</td><td>Desligado</td></tr>
+<tr><td class="c">READ_COMMITTED_SNAPSHOT</td><td>Ligado</td></tr>
+<tr><td class="c">ALLOW_SNAPSHOT_ISOLATION</td><td>Ligado</td></tr>
+<tr><td class="c">Criptografia (TDE)</td><td>Ligada</td></tr>
+<tr><td class="c">Query Store</td><td>Ligado (modo leitura/escrita, captura automática, retenção de 7 dias, 10 MB)</td></tr>
+<tr><td class="c">Schema</td><td>dbo (único)</td></tr>
+</table>
+<div class="secao quebra" style=""><span class="n">3</span><span class="t">Convenções e padrões de modelagem</span></div>
+<ul class="l">
+<li><b>Nomenclatura:</b> tabelas e colunas em português, PascalCase; chaves estrangeiras seguem o padrão &lt;Entidade&gt;Id; índices seguem IX_&lt;Tabela&gt;_&lt;Colunas&gt;.</li>
+<li><b>Chaves primárias:</b> coluna Id inteira. Nas tabelas ordinárias é IDENTITY(1,1); nas quatro tabelas de perfil (Admins, Alunos, Coordenadores, Professores) a PK é também FK para Usuarios.Id, sem identity.</li>
+<li><b>Especialização de Usuários:</b> Usuarios guarda os dados comuns e o discriminador TipoUsuario; cada perfil tem sua tabela com PK compartilhada (padrão table-per-type do EF Core).</li>
+<li><b>Snapshots:</b> dados que não podem mudar depois de usados são copiados — QuestoesPublicadas e suas alternativas/afirmativas (colunas *Snapshot), Matriculas (nome da turma, valor, dados do certificado).</li>
+<li><b>Enumerações:</b> colunas Status*, Tipo*, Papel, Assunto, Momento, ModeloCurso e similares são inteiros mapeados por enums da aplicação; o script não define a tabela de valores, portanto os significados exatos dependem do código.</li>
+<li><b>Datas:</b> datetime2(7); sufixos Em indicam data/hora (CriadoEm, PublicadoEm). ExcluidoEm em ConteudosDidaticos implementa exclusão lógica.</li>
+<li><b>Auditoria de uso de IA:</b> tokens e custo em USD (decimal(10,6)) são registrados por mensagem do chatbot e por uso de visitantes.</li>
+<li><b>ORM:</b> a tabela __EFMigrationsHistory indica abordagem code-first com Entity Framework Core.</li>
+</ul>
+<div class="secao" style=""><span class="n">4</span><span class="t">Domínios funcionais</span></div>
+<table class="t"><tr><th>Domínio</th><th>Tabelas</th></tr>
+<tr><td class="c">Identidade e acesso</td><td>Usuarios, Admins, Alunos, Coordenadores, Professores, RefreshTokens, Notificacoes</td></tr>
+<tr><td class="c">Estrutura acadêmica</td><td>Cursos, Modulos, Turmas, ProfessoresCursos, ConteudosDidaticos, FeedbacksCurso, FeedbacksCursoVersoes</td></tr>
+<tr><td class="c">Matrícula e financeiro</td><td>Matriculas, Pagamentos, TentativasExtrasCompradas, ConfiguracaoComercial</td></tr>
+<tr><td class="c">Avaliações</td><td>Avaliacoes, TentativasAvaliacao, RespostasAlunos, LancamentosNotasAlunos, QuestoesPublicadas, AlternativasQuestoesPublicadas, AfirmativasQuestoesPublicadas</td></tr>
+<tr><td class="c">Banco de questões</td><td>QuestoesBanco, AlternativasQuestoesBanco, AfirmativasQuestoesBanco, AnexosQuestoesBanco</td></tr>
+<tr><td class="c">Progresso do aluno</td><td>ProgressosConteudosAlunos, ProgressosModulosAlunos, ProgressosCursosAlunos</td></tr>
+<tr><td class="c">Suporte e chatbot</td><td>ChamadosSuporte, MensagensChamado, ConversasChatbot, MensagensChatbot, ConfiguracaoChatbot, UsosChatbotVisitante</td></tr>
+<tr><td class="c">Infraestrutura (EF Core)</td><td>__EFMigrationsHistory</td></tr>
+</table>
+<section class="paisagem">
+<div class="secao" style=""><span class="n">5</span><span class="t">Modelo conceitual (MER)</span></div>
+<p>O modelo conceitual representa o negócio sem pensar em tabelas: entidades, atributos, relacionamentos nomeados, cardinalidades (mín, máx), entidades dependentes e a especialização de Usuário em Admin, Aluno, Coordenador e Professor. A associação N:N entre Professor e Curso aparece como o relacionamento <i>leciona</i>.</p>
+<div class="fig"><img src="MER_PlataformaEnsinoDB.png"><div class="leg">Figura 1 — MER da PlataformaEnsinoDB</div></div></section>
+<section class="paisagem">
+<div class="secao" style=""><span class="n">6</span><span class="t">Modelo lógico</span></div>
+<p>O modelo lógico é o MER transformado em tabelas: cada entidade vira uma relação com seus atributos, a chave primária (PK) que identifica cada linha e as chaves estrangeiras (FK) que representam os relacionamentos. Nesta etapa ainda não entram detalhes do SGBD. A representação gráfica é o DER abaixo, em notação pé-de-galinha.</p>
+<div class="fig"><img src="DER_PlataformaEnsinoDB.png" style="max-height:162mm"><div class="leg">Figura 2 — DER (modelo lógico) da PlataformaEnsinoDB</div></div></section>
+<div class="quebra"></div><h3 class="sub3">6.1 Regras de mapeamento do MER para o modelo lógico</h3>
+<ul class="l">
+<li><b>Entidades:</b> cada entidade do MER virou uma tabela com chave primária Id (inteira, sem significado de negócio).</li>
+<li><b>Especialização de Usuário:</b> Usuarios guarda os dados comuns; Admins, Alunos, Coordenadores e Professores guardam só o que é de cada perfil. A PK de cada perfil é também FK para Usuarios.Id (uma tabela por subtipo).</li>
+<li><b>Relacionamentos 1:</b>N: a FK fica no lado N. Exemplos: Modulos.CursoId, Turmas.CursoId, Matriculas.AlunoId.</li>
+<li><b>Relacionamento N:</b>N: &quot;Professor leciona Curso&quot; virou a tabela associativa ProfessoresCursos (ProfessorId, CursoId), com o par único.</li>
+<li><b>Relacionamentos 1:</b>0..1: FK com restrição de unicidade. Exemplo: Pagamentos.MatriculaId (no máximo um pagamento por matrícula).</li>
+<li><b>Entidades dependentes:</b> alternativas, afirmativas, anexos, respostas e mensagens levam a FK da entidade forte e uma unicidade composta (ex.: QuestaoPublicadaId + Letra).</li>
+<li><b>Relacionamentos ternários:</b> tentativas, lançamentos de nota e progressos ligam Matrícula a Avaliação, Conteúdo, Módulo ou Curso, com unicidade composta (ex.: MatriculaId + AvaliacaoId + NumeroTentativa).</li>
+<li><b>Normalização:</b> o esquema está na 3ª forma normal. As exceções são intencionais: as cópias congeladas (colunas *Snapshot e os dados do certificado e o valor pago em Matriculas), que preservam o histórico, e os totais calculados das tabelas de progresso, que evitam recalcular a cada consulta.</li>
+</ul>
+<h3 class="sub3">6.2 Esquema lógico (notação textual)</h3>
+<div class="legenda" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:12px"><div><span class="rel"><u>Atributo</u></span> &nbsp;chave primária (PK)</div><div><span class="rel"><i>Atributo → Tabela</i></span> &nbsp;chave estrangeira (FK)</div><div><span class="rel"><i><u>Id → Tabela</u></i></span> &nbsp;PK que também é FK</div></div>
+<div class="logico"><h4>Identidade e acesso</h4>
+<p class="rel"><span class="nm">Usuarios</span> (<u>Id</u>, Nome, Email, Cpf, Telefone, Cep, Rua, Numero, Bairro, Cidade, Estado, DataCadastro, Ativo, TipoUsuario, SenhaHash, TokenRecuperacaoSenhaExpiraEm, TokenRecuperacaoSenhaHash, InativadoEm, InativadoPorId, MotivoInativacao, TermosVersaoAceita, TermosAceitosEm)</p>
+<p class="rel"><span class="nm">Admins</span> (<i><u>Id</u> → Usuarios</i>)</p>
+<p class="rel"><span class="nm">Alunos</span> (<i><u>Id</u> → Usuarios</i>, Matricula)</p>
+<p class="rel"><span class="nm">Coordenadores</span> (<i><u>Id</u> → Usuarios</i>, CodigoRegistro)</p>
+<p class="rel"><span class="nm">Professores</span> (<i><u>Id</u> → Usuarios</i>, CodigoRegistro, Especialidade)</p>
+<p class="rel"><span class="nm">RefreshTokens</span> (<u>Id</u>, TokenHash, <i>UsuarioId → Usuarios</i>, CriadoEm, ExpiraEm, RevogadoEm)</p>
+<p class="rel"><span class="nm">Notificacoes</span> (<u>Id</u>, <i>UsuarioId → Usuarios</i>, Titulo, Mensagem, Tipo, Link, Lida, CriadoEm, LidaEm)</p>
+</div>
+<div class="logico"><h4>Estrutura acadêmica</h4>
+<p class="rel"><span class="nm">Cursos</span> (<u>Id</u>, Titulo, Descricao, Preco, <i>CoordenadorId → Coordenadores</i>, <i>CriadoPor → Admins</i>, CodigoRegistro, ImagemUrl, ConcluidoPeloProfessorEm, <i>ConcluidoPeloProfessorId → Professores</i>, EncerradoEm, <i>EncerradoPorId → Coordenadores</i>, ModeloCurso, PublicadoParaVendaEm, RetiradoDaVendaEm, ModeloCursoOriginal, EmDestaque, DestaqueEm)</p>
+<p class="rel"><span class="nm">Modulos</span> (<u>Id</u>, Titulo, DataCriacao, <i>CursoId → Cursos</i>, CodigoRegistro)</p>
+<p class="rel"><span class="nm">Turmas</span> (<u>Id</u>, NomeTurma, DataCriacao, <i>CursoId → Cursos</i>, <i>ProfessorId → Professores</i>, CodigoRegistro)</p>
+<p class="rel"><span class="nm">ProfessoresCursos</span> (<u>Id</u>, <i>ProfessorId → Professores</i>, <i>CursoId → Cursos</i>, VinculadoEm)</p>
+<p class="rel"><span class="nm">ConteudosDidaticos</span> (<u>Id</u>, Titulo, Descricao, TipoConteudo, CorpoTexto, ArquivoUrl, LinkUrl, <i>ProfessorAutorId → Professores</i>, <i>TurmaId → Turmas</i>, <i>ModuloId → Modulos</i>, StatusPublicacao, OrdemExibicao, PesoProgresso, PublicadoEm, CriadoEm, AtualizadoEm, <i>CursoId → Cursos</i>, ExcluidoEm)</p>
+<p class="rel"><span class="nm">FeedbacksCurso</span> (<u>Id</u>, <i>CursoId → Cursos</i>, <i>AutorId → Usuarios</i>, Momento, Nota, PontosPositivos, PontosMelhoria, Observacoes, MotivoDevolucao, CriadoEm, AtualizadoEm)</p>
+<p class="rel"><span class="nm">FeedbacksCursoVersoes</span> (<u>Id</u>, <i>FeedbackCursoId → FeedbacksCurso</i>, Nota, PontosPositivos, PontosMelhoria, Observacoes, MotivoDevolucao, ValidaDesde, SubstituidaEm)</p>
+</div>
+<div class="logico"><h4>Matrícula e financeiro</h4>
+<p class="rel"><span class="nm">Matriculas</span> (<u>Id</u>, DataSolicitacao, NotaFinal, Status, <i>AlunoId → Alunos</i>, <i>TurmaId → Turmas</i>, <i>CursoId → Cursos</i>, CodigoRegistro, CertificadoEmitidoEm, NomeTurmaSnapshot, ValorNaMatricula, CertificadoRevogadoEm, CertificadoRevogadoPorId, MotivoRevogacaoCertificado, NomeAlunoCertificado, NotaFinalCertificado, TituloCursoCertificado)</p>
+<p class="rel"><span class="nm">Pagamentos</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, Valor, Status, CriadoEm, PagoEm)</p>
+<p class="rel"><span class="nm">TentativasExtrasCompradas</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, <i>AvaliacaoId → Avaliacoes</i>, Numero, Valor, CompradaEm)</p>
+<p class="rel"><span class="nm">ConfiguracaoComercial</span> (<u>Id</u>, PrecoTentativaExtra, AtualizadoEm)</p>
+</div>
+<div class="logico"><h4>Avaliações</h4>
+<p class="rel"><span class="nm">Avaliacoes</span> (<u>Id</u>, Titulo, Descricao, <i>ProfessorAutorId → Professores</i>, <i>TurmaId → Turmas</i>, <i>ModuloId → Modulos</i>, TipoAvaliacao, StatusPublicacao, DataAbertura, DataFechamento, TentativasPermitidas, TempoLimiteMinutos, NotaMaxima, PesoNota, PesoProgresso, PublicadoEm, CriadoEm, AtualizadoEm, <i>ConteudoDidaticoId → ConteudosDidaticos</i>, <i>CursoId → Cursos</i>)</p>
+<p class="rel"><span class="nm">TentativasAvaliacao</span> (<u>Id</u>, <i>AvaliacaoId → Avaliacoes</i>, <i>MatriculaId → Matriculas</i>, NumeroTentativa, StatusTentativa, IniciadaEm, EnviadaEm, CorrigidaEm, NotaBruta)</p>
+<p class="rel"><span class="nm">RespostasAlunos</span> (<u>Id</u>, <i>TentativaAvaliacaoId → TentativasAvaliacao</i>, <i>QuestaoPublicadaId → QuestoesPublicadas</i>, <i>AlternativaQuestaoPublicadaId → AlternativasQuestoesPublicadas</i>, RespostaTexto, Correta, PontosObtidos, RespondidaEm)</p>
+<p class="rel"><span class="nm">LancamentosNotasAlunos</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, <i>AvaliacaoId → Avaliacoes</i>, <i>ModuloId → Modulos</i>, <i>TentativaAvaliacaoId → TentativasAvaliacao</i>, <i>ProfessorResponsavelId → Professores</i>, NotaOficial, PesoNota, OrigemCorrecao, LiberadaAoAlunoEm, FeedbackProfessor, CriadoEm, AtualizadoEm)</p>
+<p class="rel"><span class="nm">QuestoesPublicadas</span> (<u>Id</u>, <i>AvaliacaoId → Avaliacoes</i>, <i>QuestaoBancoId → QuestoesBanco</i>, Ordem, ContextoSnapshot, EnunciadoSnapshot, TipoQuestao, ExplicacaoSnapshot, Pontos, ReferenciasBibliograficasSnapshot)</p>
+<p class="rel"><span class="nm">AlternativasQuestoesPublicadas</span> (<u>Id</u>, <i>QuestaoPublicadaId → QuestoesPublicadas</i>, Letra, Texto, EhCorreta, JustificativaSnapshot, Ordem)</p>
+<p class="rel"><span class="nm">AfirmativasQuestoesPublicadas</span> (<u>Id</u>, <i>QuestaoPublicadaId → QuestoesPublicadas</i>, Numero, Texto, EhCorreta, JustificativaSnapshot, Ordem)</p>
+</div>
+<div class="logico"><h4>Banco de questões</h4>
+<p class="rel"><span class="nm">QuestoesBanco</span> (<u>Id</u>, <i>ProfessorAutorId → Professores</i>, TituloInterno, Contexto, Enunciado, TipoQuestao, Tema, Subtema, Dificuldade, ExplicacaoPosResposta, Ativa, CriadoEm, AtualizadoEm, ReferenciasBibliograficas)</p>
+<p class="rel"><span class="nm">AlternativasQuestoesBanco</span> (<u>Id</u>, <i>QuestaoBancoId → QuestoesBanco</i>, Letra, Texto, EhCorreta, Justificativa, Ordem)</p>
+<p class="rel"><span class="nm">AfirmativasQuestoesBanco</span> (<u>Id</u>, <i>QuestaoBancoId → QuestoesBanco</i>, Numero, Texto, EhCorreta, Justificativa, Ordem)</p>
+<p class="rel"><span class="nm">AnexosQuestoesBanco</span> (<u>Id</u>, <i>QuestaoBancoId → QuestoesBanco</i>, Titulo, TipoAnexo, ArquivoUrl, Ordem)</p>
+</div>
+<div class="logico"><h4>Progresso do aluno</h4>
+<p class="rel"><span class="nm">ProgressosConteudosAlunos</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, <i>ConteudoDidaticoId → ConteudosDidaticos</i>, <i>ModuloId → Modulos</i>, StatusProgresso, PercentualConclusao, PrimeiroAcessoEm, UltimoAcessoEm, ConcluidoEm)</p>
+<p class="rel"><span class="nm">ProgressosModulosAlunos</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, <i>ModuloId → Modulos</i>, StatusProgresso, PercentualConclusao, PesoConcluido, PesoTotal, ConteudosConcluidos, TotalConteudos, AvaliacoesConcluidas, TotalAvaliacoes, MediaModulo, AtualizadoEm)</p>
+<p class="rel"><span class="nm">ProgressosCursosAlunos</span> (<u>Id</u>, <i>MatriculaId → Matriculas</i>, <i>CursoId → Cursos</i>, StatusProgresso, PercentualConclusao, PesoConcluido, PesoTotal, ModulosConcluidos, TotalModulos, MediaCurso, AtualizadoEm)</p>
+</div>
+<div class="logico"><h4>Suporte e chatbot</h4>
+<p class="rel"><span class="nm">ChamadosSuporte</span> (<u>Id</u>, <i>AlunoId → Alunos</i>, <i>CursoId → Cursos</i>, <i>CoordenadorDestinoId → Coordenadores</i>, <i>ConversaId → ConversasChatbot</i>, Status, Resumo, CriadoEm, AtualizadoEm, ResolvidoEm, Assunto)</p>
+<p class="rel"><span class="nm">MensagensChamado</span> (<u>Id</u>, <i>ChamadoId → ChamadosSuporte</i>, <i>AutorId → Usuarios</i>, Texto, CriadoEm)</p>
+<p class="rel"><span class="nm">ConversasChatbot</span> (<u>Id</u>, <i>AlunoId → Alunos</i>, CriadaEm, AtualizadaEm)</p>
+<p class="rel"><span class="nm">MensagensChatbot</span> (<u>Id</u>, <i>ConversaId → ConversasChatbot</i>, Papel, Texto, AcoesJson, FerramentasUsadasJson, SemResposta, TokensEntrada, TokensSaida, TokensCacheLeitura, TokensCacheEscrita, CustoUsd, Util, CriadoEm)</p>
+<p class="rel"><span class="nm">ConfiguracaoChatbot</span> (<u>Id</u>, Ativo, TetoMensalUsd, UltimoAvisoTetoEm, AtivoNaPaginaInicial)</p>
+<p class="rel"><span class="nm">UsosChatbotVisitante</span> (<u>Id</u>, CriadoEm, TokensEntrada, TokensSaida, TokensCacheLeitura, TokensCacheEscrita, CustoUsd, SemResposta)</p>
+</div>
+<div class="secao quebra" style=""><span class="n">7</span><span class="t">Modelo físico</span></div>
+<p>O modelo físico é o modelo lógico implementado no SGBD escolhido, o <b>Azure SQL Database</b> (SQL Server). Aqui entram os tipos de dados exatos, a obrigatoriedade de cada coluna (NULL ou NOT NULL), a geração automática das chaves, os valores padrão, as restrições, as regras de exclusão das chaves estrangeiras e os índices. O detalhe de cada coluna está no dicionário de dados (seção 8), e o modelo é materializado pelo script de criação do banco (<code>script.sql</code>).</p>
+<h3 class="sub3">7.1 Decisões de implementação</h3>
+<table class="t"><tr><th>Aspecto</th><th>Decisão no Azure SQL</th></tr>
+<tr><td class="c">SGBD</td><td>Azure SQL Database, edição Basic (2 GB), compatibilidade 170, collation SQL_Latin1_General_CP1_CI_AS, schema dbo</td></tr>
+<tr><td class="c">Chaves primárias</td><td>int IDENTITY(1,1), gerada pelo banco. Nas tabelas de perfil a PK não é identity: recebe o mesmo Id de Usuarios</td></tr>
+<tr><td class="c">Textos</td><td>nvarchar (Unicode). Tamanho limitado nos campos curtos (Nome 150, Email 180, Cpf 11, Estado 2) e nvarchar(max) nos textos longos</td></tr>
+<tr><td class="c">Valores e notas</td><td>decimal com precisão fixa: Preco decimal(10,2); custos de IA decimal(10,6)</td></tr>
+<tr><td class="c">Datas</td><td>datetime2(7), sempre em UTC; colunas terminadas em Em (CriadoEm, PublicadoEm, ExcluidoEm)</td></tr>
+<tr><td class="c">Enumerações</td><td>int (Status, TipoAvaliacao, ModeloCurso...), com os significados definidos no código da aplicação</td></tr>
+<tr><td class="c">Chaves estrangeiras</td><td>66 no total: 25 com ON DELETE CASCADE (dependências fortes) e 41 com NO ACTION, para nunca apagar histórico acadêmico</td></tr>
+<tr><td class="c">Índices</td><td>77 além das PK, 26 únicos (3 filtrados). Garantem regras de negócio e aceleram as consultas pelas FK</td></tr>
+<tr><td class="c">Restrições</td><td>CHECK CK_FeedbacksCurso_Nota (nota nula ou de 0 a 10) e 8 valores DEFAULT</td></tr>
+<tr><td class="c">Configuração</td><td>READ_COMMITTED_SNAPSHOT e ALLOW_SNAPSHOT_ISOLATION ligados, TDE e Query Store ligados</td></tr>
+<tr><td class="c">Criação</td><td>Code-First: o script é gerado pelas migrations do Entity Framework Core, a mesma fonte usada em produção</td></tr>
+</table>
+<h3 class="sub3">7.2 Exemplo de implementação física (tabela Matriculas)</h3>
+<p>Trecho do script mostrando como o modelo lógico de <code>Matriculas</code> fica no SQL Server: tipos, nulidade, chave primária, chaves estrangeiras e índices, incluindo o índice único filtrado que garante uma só matrícula aprovada por aluno e curso.</p>
+<pre class="sql">CREATE TABLE [dbo].[Matriculas] (
+    [Id] int IDENTITY(1,1) NOT NULL,
+    [DataSolicitacao] datetime2(7) NOT NULL,
+    [NotaFinal] decimal(4, 2) NOT NULL,
+    [Status] int NOT NULL,
+    [AlunoId] int NOT NULL,
+    [TurmaId] int NULL,
+    [CursoId] int NOT NULL DEFAULT 0,
+    [CodigoRegistro] nvarchar(16) NOT NULL,
+    [CertificadoEmitidoEm] datetime2(7) NULL,
+    [NomeTurmaSnapshot] nvarchar(120) NULL,
+    [ValorNaMatricula] decimal(10, 2) NOT NULL DEFAULT 0.0,
+    [CertificadoRevogadoEm] datetime2(7) NULL,
+    [CertificadoRevogadoPorId] int NULL,
+    [MotivoRevogacaoCertificado] nvarchar(300) NULL,
+    [NomeAlunoCertificado] nvarchar(150) NULL,
+    [NotaFinalCertificado] decimal(4, 2) NULL,
+    [TituloCursoCertificado] nvarchar(150) NULL,
+    CONSTRAINT [PK_Matriculas] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Matriculas_Alunos_AlunoId] FOREIGN KEY ([AlunoId]) REFERENCES [dbo].[Alunos] ([Id]) ON DELETE CASCADE,
+    CONSTRAINT [FK_Matriculas_Cursos_CursoId] FOREIGN KEY ([CursoId]) REFERENCES [dbo].[Cursos] ([Id]),
+    CONSTRAINT [FK_Matriculas_Turmas_TurmaId] FOREIGN KEY ([TurmaId]) REFERENCES [dbo].[Turmas] ([Id])
+);
+
+CREATE UNIQUE INDEX [IX_Matriculas_AlunoId_CursoId_Aprovada] ON [dbo].[Matriculas] ([AlunoId], [CursoId]) WHERE [Status] = 1;
+CREATE UNIQUE INDEX [IX_Matriculas_CodigoRegistro] ON [dbo].[Matriculas] ([CodigoRegistro]);
+CREATE INDEX [IX_Matriculas_TurmaId] ON [dbo].[Matriculas] ([TurmaId]);</pre>
+<h3 class="sub3">7.3 Atualização do esquema após o script de 30/11</h3>
+<p>Depois da geração do script foram criadas quatro colunas, já aplicadas no banco de produção e incluídas no dicionário:</p>
+<pre class="sql"><span class="cm">-- Destaque de cursos na página inicial (01/12/2026)</span>
+ALTER TABLE [dbo].[Cursos] ADD [EmDestaque] bit NOT NULL DEFAULT CAST(0 AS bit);
+ALTER TABLE [dbo].[Cursos] ADD [DestaqueEm] datetime2(7) NULL;
+
+<span class="cm">-- Aceite dos Termos de Uso e da Política de Privacidade (02/12/2026)</span>
+ALTER TABLE [dbo].[Usuarios] ADD [TermosVersaoAceita] nvarchar(20) NULL;
+ALTER TABLE [dbo].[Usuarios] ADD [TermosAceitosEm] datetime2(7) NULL;</pre>
+<div class="secao quebra" style=""><span class="n">8</span><span class="t">Dicionário de dados</span></div>
+<p>Para cada tabela: nome da coluna, tipo SQL Server, restrições de integridade e descrição. As descrições foram escritas a partir dos nomes das colunas e do uso no sistema.</p>
+<div class="mini">Legenda de restrições</div><div class="legenda"><div><span class="b pk">PK</span> Chave primária — identifica o registro</div><div><span class="b fk">FK</span> Chave estrangeira — referência a outra tabela</div><div><span class="b nn">NN</span> NOT NULL — campo obrigatório</div><div><span class="b nl">NULL</span> Permite valor nulo</div><div><span class="b uq">UQ</span> Valor único (índice único)</div><div><span class="b ai">IDENTITY</span> Gerado automaticamente pelo banco</div><div><span class="b disc">DISC</span> Discriminador do perfil de usuário</div><div><span class="b enum">ENUM</span> Inteiro mapeado a uma enumeração</div><div><span class="b def">DEFAULT</span> Valor padrão definido no banco</div></div>
+<div class="secao" style="margin-top:26px"><span class="n">8.1</span><span class="t">Identidade e acesso</span></div>
+<div class="tab-titulo"><span class="n">8.1.1</span><span class="nome">Usuarios</span></div>
+<p class="tab-desc">Cadastro central de todas as pessoas (dados pessoais, endereço, credenciais e inativação); raiz da especialização por perfil.</p>
+<div class="aviso"><b>Especialização (uma tabela por perfil):</b> Usuarios guarda os dados comuns a todas as pessoas. As tabelas Admins, Alunos, Coordenadores e Professores usam o mesmo <code>Id</code> como chave primária e estrangeira. O campo <code>TipoUsuario</code> indica o perfil.</div>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador do usuário</td></tr>
+<tr><td class="c">Nome</td><td class="tp">NVARCHAR(150)</td><td><span class="b nn">NN</span></td><td>Nome completo do usuário</td></tr>
+<tr><td class="c">Email</td><td class="tp">NVARCHAR(180)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>E-mail do usuário (único, usado no login)</td></tr>
+<tr><td class="c">Cpf</td><td class="tp">NVARCHAR(11)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>CPF do usuário (somente dígitos, único)</td></tr>
+<tr><td class="c">Telefone</td><td class="tp">NVARCHAR(20)</td><td><span class="b nn">NN</span></td><td>Telefone de contato</td></tr>
+<tr><td class="c">Cep</td><td class="tp">NVARCHAR(9)</td><td><span class="b nn">NN</span></td><td>CEP do endereço</td></tr>
+<tr><td class="c">Rua</td><td class="tp">NVARCHAR(200)</td><td><span class="b nn">NN</span></td><td>Logradouro do endereço</td></tr>
+<tr><td class="c">Numero</td><td class="tp">NVARCHAR(20)</td><td><span class="b nn">NN</span></td><td>Número do endereço</td></tr>
+<tr><td class="c">Bairro</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Bairro do endereço</td></tr>
+<tr><td class="c">Cidade</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Cidade do endereço</td></tr>
+<tr><td class="c">Estado</td><td class="tp">NVARCHAR(2)</td><td><span class="b nn">NN</span></td><td>UF do endereço (2 caracteres)</td></tr>
+<tr><td class="c">DataCadastro</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora do cadastro do usuário</td></tr>
+<tr><td class="c">Ativo</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se o usuário pode acessar o sistema</td></tr>
+<tr><td class="c">TipoUsuario</td><td class="tp">NVARCHAR(40)</td><td><span class="b disc">DISC</span><span class="b nn">NN</span></td><td>Discriminador do perfil (Admin, Aluno, Coordenador, Professor)</td></tr>
+<tr><td class="c">SenhaHash</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b def">DEFAULT &#x27;&#x27;</span><span class="b nn">NN</span></td><td>Hash da senha (padrão vazio)</td></tr>
+<tr><td class="c">TokenRecuperacaoSenhaExpiraEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Expiração do token de recuperação de senha</td></tr>
+<tr><td class="c">TokenRecuperacaoSenhaHash</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nl">NULL</span></td><td>Hash do token de recuperação de senha</td></tr>
+<tr><td class="c">InativadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da inativação do usuário</td></tr>
+<tr><td class="c">InativadoPorId</td><td class="tp">INT</td><td><span class="b nl">NULL</span></td><td>Usuário que realizou a inativação (sem FK declarada)</td></tr>
+<tr><td class="c">MotivoInativacao</td><td class="tp">NVARCHAR(300)</td><td><span class="b nl">NULL</span></td><td>Motivo informado para a inativação</td></tr>
+<tr><td class="c">TermosVersaoAceita</td><td class="tp">NVARCHAR(20)</td><td><span class="b nl">NULL</span></td><td>Versão dos Termos de Uso aceita pelo usuário</td></tr>
+<tr><td class="c">TermosAceitosEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que o usuário aceitou os termos</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Usuarios_Cpf</code> (único, Cpf); <code>IX_Usuarios_Email</code> (único, Email).</p>
+<div class="tab-titulo"><span class="n">8.1.2</span><span class="nome">Admins</span></div>
+<p class="tab-desc">Perfil de administrador; especialização de Usuarios.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>PK e FK para Usuarios.Id (especialização)</td></tr>
+</table>
+<div class="tab-titulo"><span class="n">8.1.3</span><span class="nome">Alunos</span></div>
+<p class="tab-desc">Perfil de aluno; especialização de Usuarios, com número de matrícula acadêmico.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>PK e FK para Usuarios.Id (especialização)</td></tr>
+<tr><td class="c">Matricula</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Número de matrícula do aluno (texto livre, sem índice)</td></tr>
+</table>
+<div class="tab-titulo"><span class="n">8.1.4</span><span class="nome">Coordenadores</span></div>
+<p class="tab-desc">Perfil de coordenador; especialização de Usuarios.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>PK e FK para Usuarios.Id (especialização)</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Coordenadores_CodigoRegistro</code> (único, CodigoRegistro filtrado onde [CodigoRegistro] IS NOT NULL).</p>
+<div class="tab-titulo"><span class="n">8.1.5</span><span class="nome">Professores</span></div>
+<p class="tab-desc">Perfil de professor; especialização de Usuarios.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>PK e FK para Usuarios.Id (especialização)</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+<tr><td class="c">Especialidade</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Especialidade/área de atuação do professor</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Professores_CodigoRegistro</code> (único, CodigoRegistro filtrado onde [CodigoRegistro] IS NOT NULL).</p>
+<div class="tab-titulo"><span class="n">8.1.6</span><span class="nome">RefreshTokens</span></div>
+<p class="tab-desc">Refresh tokens de autenticação (armazenados como hash).</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">TokenHash</td><td class="tp">NVARCHAR(200)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>Hash do refresh token (único)</td></tr>
+<tr><td class="c">UsuarioId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>Usuário relacionado</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">ExpiraEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de expiração do token</td></tr>
+<tr><td class="c">RevogadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da revogação do token</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_RefreshTokens_TokenHash</code> (único, TokenHash); <code>IX_RefreshTokens_UsuarioId</code> (UsuarioId).</p>
+<div class="tab-titulo"><span class="n">8.1.7</span><span class="nome">Notificacoes</span></div>
+<p class="tab-desc">Notificações destinadas a usuários.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">UsuarioId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>Usuário relacionado</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(150)</td><td><span class="b nn">NN</span></td><td>Título da notificação</td></tr>
+<tr><td class="c">Mensagem</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>Texto da notificação</td></tr>
+<tr><td class="c">Tipo</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Tipo da notificação (enum numérico)</td></tr>
+<tr><td class="c">Link</td><td class="tp">NVARCHAR(300)</td><td><span class="b nl">NULL</span></td><td>Link de destino da notificação</td></tr>
+<tr><td class="c">Lida</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a notificação foi lida</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">LidaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da leitura</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Notificacoes_UsuarioId_Lida_CriadoEm</code> (UsuarioId, Lida, CriadoEm).</p>
+<div class="secao quebra" style=""><span class="n">8.2</span><span class="t">Estrutura acadêmica</span></div>
+<div class="tab-titulo"><span class="n">8.2.1</span><span class="nome">Cursos</span></div>
+<p class="tab-desc">Cursos da plataforma, com preço, responsáveis, ciclo de conclusão/encerramento e publicação para venda.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(150)</td><td><span class="b nn">NN</span></td><td>Título do curso</td></tr>
+<tr><td class="c">Descricao</td><td class="tp">NVARCHAR(1000)</td><td><span class="b nn">NN</span></td><td>Descrição do curso</td></tr>
+<tr><td class="c">Preco</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b nn">NN</span></td><td>Preço de venda do curso</td></tr>
+<tr><td class="c">CoordenadorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Coordenadores.Id</span></td><td>Coordenador responsável pelo curso</td></tr>
+<tr><td class="c">CriadoPor</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Admins.Id</span></td><td>Administrador que criou o curso</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+<tr><td class="c">ImagemUrl</td><td class="tp">NVARCHAR(500)</td><td><span class="b nl">NULL</span></td><td>URL da imagem de capa do curso</td></tr>
+<tr><td class="c">ConcluidoPeloProfessorEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que o professor marcou o curso como concluído</td></tr>
+<tr><td class="c">ConcluidoPeloProfessorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Professores.Id</span></td><td>Professor que concluiu o curso</td></tr>
+<tr><td class="c">EncerradoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de encerramento do curso</td></tr>
+<tr><td class="c">EncerradoPorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Coordenadores.Id</span></td><td>Coordenador que encerrou o curso</td></tr>
+<tr><td class="c">ModeloCurso</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Modelo de oferta do curso (enum numérico)</td></tr>
+<tr><td class="c">PublicadoParaVendaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que o curso foi colocado à venda</td></tr>
+<tr><td class="c">RetiradoDaVendaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que o curso saiu de venda</td></tr>
+<tr><td class="c">ModeloCursoOriginal</td><td class="tp">INT</td><td><span class="b nl">NULL</span></td><td>Modelo de oferta original antes de alteração</td></tr>
+<tr><td class="c">EmDestaque</td><td class="tp">BIT</td><td><span class="b def">DEFAULT 0</span><span class="b nn">NN</span></td><td>Indica se o curso aparece em destaque na página inicial</td></tr>
+<tr><td class="c">DestaqueEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que o curso entrou em destaque</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Cursos_CodigoRegistro</code> (único, CodigoRegistro); <code>IX_Cursos_ConcluidoPeloProfessorId</code> (ConcluidoPeloProfessorId); <code>IX_Cursos_CoordenadorId</code> (CoordenadorId); <code>IX_Cursos_CriadoPor</code> (CriadoPor); <code>IX_Cursos_EncerradoPorId</code> (EncerradoPorId).</p>
+<div class="tab-titulo"><span class="n">8.2.2</span><span class="nome">Modulos</span></div>
+<p class="tab-desc">Módulos que organizam o conteúdo de um curso.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(150)</td><td><span class="b nn">NN</span></td><td>Título do módulo (único dentro do curso)</td></tr>
+<tr><td class="c">DataCriacao</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação do módulo</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Modulos_CodigoRegistro</code> (único, CodigoRegistro); <code>IX_Modulos_CursoId_Titulo</code> (único, CursoId, Titulo).</p>
+<div class="tab-titulo"><span class="n">8.2.3</span><span class="nome">Turmas</span></div>
+<p class="tab-desc">Turmas de um curso, conduzidas por um professor.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">NomeTurma</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Nome da turma (único dentro do curso)</td></tr>
+<tr><td class="c">DataCriacao</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação da turma</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">ProfessorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Professores.Id</span></td><td>Professor relacionado</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Turmas_CodigoRegistro</code> (único, CodigoRegistro); <code>IX_Turmas_CursoId</code> (CursoId); <code>IX_Turmas_NomeTurma_CursoId</code> (único, NomeTurma, CursoId); <code>IX_Turmas_ProfessorId</code> (ProfessorId).</p>
+<div class="tab-titulo"><span class="n">8.2.4</span><span class="nome">ProfessoresCursos</span></div>
+<p class="tab-desc">Associação N:N entre professores e cursos.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">ProfessorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Professores.Id</span></td><td>Professor relacionado</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">VinculadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora do vínculo</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ProfessoresCursos_CursoId</code> (CursoId); <code>IX_ProfessoresCursos_ProfessorId_CursoId</code> (único, ProfessorId, CursoId).</p>
+<div class="tab-titulo"><span class="n">8.2.5</span><span class="nome">ConteudosDidaticos</span></div>
+<p class="tab-desc">Materiais didáticos de um módulo (texto, arquivo ou link), com ordem, peso de progresso e exclusão lógica.</p>
+<div class="aviso"><b>Exclusão lógica:</b> conteúdo com progresso de alunos não é apagado; recebe <code>ExcluidoEm</code> e some das telas.</div>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(180)</td><td><span class="b nn">NN</span></td><td>Título do conteúdo</td></tr>
+<tr><td class="c">Descricao</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>Descrição do conteúdo</td></tr>
+<tr><td class="c">TipoConteudo</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Tipo do conteúdo (texto, arquivo, link…; enum numérico)</td></tr>
+<tr><td class="c">CorpoTexto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Corpo textual do conteúdo</td></tr>
+<tr><td class="c">ArquivoUrl</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>URL do arquivo armazenado</td></tr>
+<tr><td class="c">LinkUrl</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>URL externa do conteúdo</td></tr>
+<tr><td class="c">ProfessorAutorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Professores.Id</span></td><td>Professor autor</td></tr>
+<tr><td class="c">TurmaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Turmas.Id</span></td><td>Turma específica do conteúdo (nulo = todas)</td></tr>
+<tr><td class="c">ModuloId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Modulos.Id</span></td><td>Módulo ao qual o conteúdo pertence</td></tr>
+<tr><td class="c">StatusPublicacao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação de publicação (enum numérico)</td></tr>
+<tr><td class="c">OrdemExibicao</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição do conteúdo no módulo</td></tr>
+<tr><td class="c">PesoProgresso</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Peso no cálculo do progresso</td></tr>
+<tr><td class="c">PublicadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de publicação</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">ExcluidoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da exclusão lógica (soft delete); nulo = ativo</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ConteudosDidaticos_CursoId</code> (CursoId); <code>IX_ConteudosDidaticos_ModuloId</code> (ModuloId); <code>IX_ConteudosDidaticos_ProfessorAutorId</code> (ProfessorAutorId); <code>IX_ConteudosDidaticos_TurmaId</code> (TurmaId).</p>
+<div class="tab-titulo"><span class="n">8.2.6</span><span class="nome">FeedbacksCurso</span></div>
+<p class="tab-desc">Feedback/avaliação interna de um curso em um momento do seu ciclo, com nota 0–10.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">AutorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>Usuário autor do registro</td></tr>
+<tr><td class="c">Momento</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Momento do ciclo do curso em que o feedback foi dado (enum numérico)</td></tr>
+<tr><td class="c">Nota</td><td class="tp">DECIMAL(4, 2)</td><td><span class="b nl">NULL</span></td><td>Nota atribuída (0 a 10 em feedbacks)</td></tr>
+<tr><td class="c">PontosPositivos</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Pontos positivos apontados</td></tr>
+<tr><td class="c">PontosMelhoria</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Pontos de melhoria apontados</td></tr>
+<tr><td class="c">Observacoes</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Observações gerais</td></tr>
+<tr><td class="c">MotivoDevolucao</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Motivo da devolução do curso para ajustes</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_FeedbacksCurso_AutorId</code> (AutorId); <code>IX_FeedbacksCurso_CursoId</code> (CursoId).</p>
+<div class="tab-titulo"><span class="n">8.2.7</span><span class="nome">FeedbacksCursoVersoes</span></div>
+<p class="tab-desc">Histórico de versões anteriores de cada feedback de curso.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">FeedbackCursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ FeedbacksCurso.Id</span></td><td>Feedback de curso versionado</td></tr>
+<tr><td class="c">Nota</td><td class="tp">DECIMAL(4, 2)</td><td><span class="b nl">NULL</span></td><td>Nota registrada nesta versão</td></tr>
+<tr><td class="c">PontosPositivos</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Pontos positivos apontados</td></tr>
+<tr><td class="c">PontosMelhoria</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Pontos de melhoria apontados</td></tr>
+<tr><td class="c">Observacoes</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Observações gerais</td></tr>
+<tr><td class="c">MotivoDevolucao</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nl">NULL</span></td><td>Motivo da devolução do curso para ajustes</td></tr>
+<tr><td class="c">ValidaDesde</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Início de vigência da versão</td></tr>
+<tr><td class="c">SubstituidaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora em que a versão foi substituída</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_FeedbacksCursoVersoes_FeedbackCursoId</code> (FeedbackCursoId).</p>
+<div class="secao quebra" style=""><span class="n">8.3</span><span class="t">Matrícula e financeiro</span></div>
+<div class="tab-titulo"><span class="n">8.3.1</span><span class="nome">Matriculas</span></div>
+<p class="tab-desc">Matrícula de um aluno em um curso/turma, com nota final e dados congelados (snapshots) usados no certificado.</p>
+<div class="aviso"><b>Dados congelados:</b> nome da turma, valor pago e dados do certificado (nome do aluno, título do curso, nota) são copiados na matrícula para o certificado continuar igual mesmo se o curso mudar.</div>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da matrícula</td></tr>
+<tr><td class="c">DataSolicitacao</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora da solicitação da matrícula</td></tr>
+<tr><td class="c">NotaFinal</td><td class="tp">DECIMAL(4, 2)</td><td><span class="b nn">NN</span></td><td>Nota final do aluno no curso</td></tr>
+<tr><td class="c">Status</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação da matrícula (enum numérico; 1 = aprovada)</td></tr>
+<tr><td class="c">AlunoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Alunos.Id</span></td><td>Aluno relacionado</td></tr>
+<tr><td class="c">TurmaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Turmas.Id</span></td><td>Turma relacionada</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b def">DEFAULT 0</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso da matrícula (padrão 0 da migração)</td></tr>
+<tr><td class="c">CodigoRegistro</td><td class="tp">NVARCHAR(16)</td><td><span class="b uq">UQ</span><span class="b nn">NN</span></td><td>Código de registro público/legível da entidade (único)</td></tr>
+<tr><td class="c">CertificadoEmitidoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de emissão do certificado</td></tr>
+<tr><td class="c">NomeTurmaSnapshot</td><td class="tp">NVARCHAR(120)</td><td><span class="b nl">NULL</span></td><td>Nome da turma congelado na matrícula</td></tr>
+<tr><td class="c">ValorNaMatricula</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b def">DEFAULT 0.0</span><span class="b nn">NN</span></td><td>Valor do curso congelado na matrícula (padrão 0)</td></tr>
+<tr><td class="c">CertificadoRevogadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da revogação do certificado</td></tr>
+<tr><td class="c">CertificadoRevogadoPorId</td><td class="tp">INT</td><td><span class="b nl">NULL</span></td><td>Usuário que revogou o certificado (sem FK declarada)</td></tr>
+<tr><td class="c">MotivoRevogacaoCertificado</td><td class="tp">NVARCHAR(300)</td><td><span class="b nl">NULL</span></td><td>Motivo da revogação do certificado</td></tr>
+<tr><td class="c">NomeAlunoCertificado</td><td class="tp">NVARCHAR(150)</td><td><span class="b nl">NULL</span></td><td>Nome do aluno congelado no certificado</td></tr>
+<tr><td class="c">NotaFinalCertificado</td><td class="tp">DECIMAL(4, 2)</td><td><span class="b nl">NULL</span></td><td>Nota final congelada no certificado</td></tr>
+<tr><td class="c">TituloCursoCertificado</td><td class="tp">NVARCHAR(150)</td><td><span class="b nl">NULL</span></td><td>Título do curso congelado no certificado</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Matriculas_AlunoId</code> (AlunoId); <code>IX_Matriculas_AlunoId_CursoId_Aprovada</code> (único, AlunoId, CursoId filtrado onde [Status]=(1); <code>IX_Matriculas_CodigoRegistro</code> (único, CodigoRegistro); <code>IX_Matriculas_CursoId</code> (CursoId); <code>IX_Matriculas_TurmaId</code> (TurmaId).</p>
+<div class="tab-titulo"><span class="n">8.3.2</span><span class="nome">Pagamentos</span></div>
+<p class="tab-desc">Pagamento da matrícula (relação 1:1).</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b uq">UQ</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">Valor</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b nn">NN</span></td><td>Valor pago</td></tr>
+<tr><td class="c">Status</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação do pagamento (enum numérico)</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">PagoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da confirmação do pagamento</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Pagamentos_MatriculaId</code> (único, MatriculaId).</p>
+<div class="tab-titulo"><span class="n">8.3.3</span><span class="nome">TentativasExtrasCompradas</span></div>
+<p class="tab-desc">Tentativas extras de avaliação compradas pelo aluno.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">AvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Avaliacoes.Id</span></td><td>Avaliação relacionada</td></tr>
+<tr><td class="c">Numero</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Número da tentativa extra comprada</td></tr>
+<tr><td class="c">Valor</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b nn">NN</span></td><td>Valor pago pela tentativa extra</td></tr>
+<tr><td class="c">CompradaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora da compra</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_TentativasExtrasCompradas_AvaliacaoId</code> (AvaliacaoId); <code>IX_TentativasExtrasCompradas_CompradaEm</code> (CompradaEm); <code>IX_TentativasExtrasCompradas_MatriculaId_AvaliacaoId_Numero</code> (único, MatriculaId, AvaliacaoId, Numero).</p>
+<div class="tab-titulo"><span class="n">8.3.4</span><span class="nome">ConfiguracaoComercial</span></div>
+<p class="tab-desc">Parâmetros comerciais globais, como o preço da tentativa extra. Sem relacionamentos.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">PrecoTentativaExtra</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b nn">NN</span></td><td>Preço cobrado por tentativa extra de avaliação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+</table>
+<div class="secao quebra" style=""><span class="n">8.4</span><span class="t">Avaliações</span></div>
+<div class="tab-titulo"><span class="n">8.4.1</span><span class="nome">Avaliacoes</span></div>
+<p class="tab-desc">Avaliações (provas/atividades) de um curso, opcionalmente ligadas a módulo, turma ou conteúdo, com regras de tentativas, prazos e pesos.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(180)</td><td><span class="b nn">NN</span></td><td>Título da avaliação</td></tr>
+<tr><td class="c">Descricao</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>Descrição da avaliação</td></tr>
+<tr><td class="c">ProfessorAutorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Professores.Id</span></td><td>Professor autor</td></tr>
+<tr><td class="c">TurmaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Turmas.Id</span></td><td>Turma específica da avaliação (nulo = todas)</td></tr>
+<tr><td class="c">ModuloId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Modulos.Id</span></td><td>Módulo da avaliação (opcional)</td></tr>
+<tr><td class="c">TipoAvaliacao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Tipo da avaliação (enum numérico)</td></tr>
+<tr><td class="c">StatusPublicacao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação de publicação (enum numérico)</td></tr>
+<tr><td class="c">DataAbertura</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de abertura da avaliação</td></tr>
+<tr><td class="c">DataFechamento</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de fechamento da avaliação</td></tr>
+<tr><td class="c">TentativasPermitidas</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Número de tentativas permitidas</td></tr>
+<tr><td class="c">TempoLimiteMinutos</td><td class="tp">INT</td><td><span class="b nl">NULL</span></td><td>Tempo limite da avaliação em minutos (nulo = sem limite)</td></tr>
+<tr><td class="c">NotaMaxima</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Nota máxima da avaliação</td></tr>
+<tr><td class="c">PesoNota</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Peso da nota no cálculo da média</td></tr>
+<tr><td class="c">PesoProgresso</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Peso no cálculo do progresso</td></tr>
+<tr><td class="c">PublicadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de publicação da avaliação</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+<tr><td class="c">ConteudoDidaticoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ ConteudosDidaticos.Id</span></td><td>Conteúdo didático relacionado</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_Avaliacoes_ConteudoDidaticoId</code> (ConteudoDidaticoId); <code>IX_Avaliacoes_CursoId</code> (CursoId); <code>IX_Avaliacoes_ModuloId</code> (ModuloId); <code>IX_Avaliacoes_ProfessorAutorId</code> (ProfessorAutorId); <code>IX_Avaliacoes_TurmaId</code> (TurmaId).</p>
+<div class="tab-titulo"><span class="n">8.4.2</span><span class="nome">TentativasAvaliacao</span></div>
+<p class="tab-desc">Tentativas de realização de uma avaliação por uma matrícula.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">AvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Avaliacoes.Id</span></td><td>Avaliação relacionada</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">NumeroTentativa</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Número sequencial da tentativa do aluno na avaliação</td></tr>
+<tr><td class="c">StatusTentativa</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação da tentativa (enum numérico)</td></tr>
+<tr><td class="c">IniciadaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de início da tentativa</td></tr>
+<tr><td class="c">EnviadaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de envio da tentativa pelo aluno</td></tr>
+<tr><td class="c">CorrigidaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da correção</td></tr>
+<tr><td class="c">NotaBruta</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Nota bruta calculada da tentativa</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_TentativasAvaliacao_AvaliacaoId</code> (AvaliacaoId); <code>IX_TentativasAvaliacao_MatriculaId_AvaliacaoId_NumeroTentativa</code> (único, MatriculaId, AvaliacaoId, NumeroTentativa).</p>
+<div class="tab-titulo"><span class="n">8.4.3</span><span class="nome">RespostasAlunos</span></div>
+<p class="tab-desc">Respostas do aluno a cada questão publicada dentro de uma tentativa.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">TentativaAvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ TentativasAvaliacao.Id</span></td><td>Tentativa de avaliação relacionada</td></tr>
+<tr><td class="c">QuestaoPublicadaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesPublicadas.Id</span></td><td>Questão publicada relacionada</td></tr>
+<tr><td class="c">AlternativaQuestaoPublicadaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ AlternativasQuestoesPublicadas.Id</span></td><td>Alternativa publicada escolhida pelo aluno (questões objetivas)</td></tr>
+<tr><td class="c">RespostaTexto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto da resposta (questões discursivas)</td></tr>
+<tr><td class="c">Correta</td><td class="tp">BIT</td><td><span class="b nl">NULL</span></td><td>Indica se a resposta foi considerada correta (nulo = não corrigida)</td></tr>
+<tr><td class="c">PontosObtidos</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Pontos obtidos na resposta</td></tr>
+<tr><td class="c">RespondidaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora da resposta</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_RespostasAlunos_AlternativaQuestaoPublicadaId</code> (AlternativaQuestaoPublicadaId); <code>IX_RespostasAlunos_QuestaoPublicadaId</code> (QuestaoPublicadaId); <code>IX_RespostasAlunos_TentativaAvaliacaoId_QuestaoPublicadaId</code> (único, TentativaAvaliacaoId, QuestaoPublicadaId).</p>
+<div class="tab-titulo"><span class="n">8.4.4</span><span class="nome">LancamentosNotasAlunos</span></div>
+<p class="tab-desc">Notas oficiais lançadas por matrícula e avaliação, com origem da correção, peso e liberação ao aluno.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">AvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Avaliacoes.Id</span></td><td>Avaliação relacionada</td></tr>
+<tr><td class="c">ModuloId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Modulos.Id</span></td><td>Módulo relacionado</td></tr>
+<tr><td class="c">TentativaAvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ TentativasAvaliacao.Id</span></td><td>Tentativa de avaliação relacionada</td></tr>
+<tr><td class="c">ProfessorResponsavelId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Professores.Id</span></td><td>Professor responsável pela correção</td></tr>
+<tr><td class="c">NotaOficial</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Nota oficial lançada para o aluno</td></tr>
+<tr><td class="c">PesoNota</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Peso da nota no cálculo da média</td></tr>
+<tr><td class="c">OrigemCorrecao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Origem da correção (automática/manual; enum numérico)</td></tr>
+<tr><td class="c">LiberadaAoAlunoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora em que a nota foi liberada ao aluno</td></tr>
+<tr><td class="c">FeedbackProfessor</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Comentário do professor sobre a nota lançada</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_LancamentosNotasAlunos_AvaliacaoId</code> (AvaliacaoId); <code>IX_LancamentosNotasAlunos_MatriculaId_AvaliacaoId</code> (único, MatriculaId, AvaliacaoId); <code>IX_LancamentosNotasAlunos_ModuloId</code> (ModuloId); <code>IX_LancamentosNotasAlunos_ProfessorResponsavelId</code> (ProfessorResponsavelId); <code>IX_LancamentosNotasAlunos_TentativaAvaliacaoId</code> (TentativaAvaliacaoId).</p>
+<div class="tab-titulo"><span class="n">8.4.5</span><span class="nome">QuestoesPublicadas</span></div>
+<p class="tab-desc">Questões de uma avaliação, congeladas (snapshot) a partir do banco, com ordem e pontuação.</p>
+<div class="aviso"><b>Snapshot:</b> ao publicar, a questão do banco é copiada (colunas <code>*Snapshot</code>). Alterar a questão original depois não muda o que os alunos já responderam.</div>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">AvaliacaoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Avaliacoes.Id</span></td><td>Avaliação relacionada</td></tr>
+<tr><td class="c">QuestaoBancoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesBanco.Id</span></td><td>Questão do banco relacionada</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+<tr><td class="c">ContextoSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Cópia do contexto no momento da publicação</td></tr>
+<tr><td class="c">EnunciadoSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Cópia do enunciado no momento da publicação</td></tr>
+<tr><td class="c">TipoQuestao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Tipo da questão (enum numérico)</td></tr>
+<tr><td class="c">ExplicacaoSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Cópia da explicação no momento da publicação</td></tr>
+<tr><td class="c">Pontos</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Pontuação da questão na avaliação</td></tr>
+<tr><td class="c">ReferenciasBibliograficasSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b def">DEFAULT &#x27;&#x27;</span><span class="b nn">NN</span></td><td>Cópia das referências no momento da publicação (padrão vazio)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_QuestoesPublicadas_AvaliacaoId_Ordem</code> (único, AvaliacaoId, Ordem); <code>IX_QuestoesPublicadas_QuestaoBancoId</code> (QuestaoBancoId).</p>
+<div class="tab-titulo"><span class="n">8.4.6</span><span class="nome">AlternativasQuestoesPublicadas</span></div>
+<p class="tab-desc">Snapshot das alternativas de uma questão publicada.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">QuestaoPublicadaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesPublicadas.Id</span></td><td>Questão publicada relacionada</td></tr>
+<tr><td class="c">Letra</td><td class="tp">NVARCHAR(1)</td><td><span class="b nn">NN</span></td><td>Letra da alternativa (A, B, C…)</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto da alternativa</td></tr>
+<tr><td class="c">EhCorreta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a opção é a correta</td></tr>
+<tr><td class="c">JustificativaSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Cópia da justificativa no momento da publicação</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_AlternativasQuestoesPublicadas_QuestaoPublicadaId_Letra</code> (único, QuestaoPublicadaId, Letra).</p>
+<div class="tab-titulo"><span class="n">8.4.7</span><span class="nome">AfirmativasQuestoesPublicadas</span></div>
+<p class="tab-desc">Cópia imutável (snapshot) das afirmativas no momento em que a questão é publicada numa avaliação.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">QuestaoPublicadaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesPublicadas.Id</span></td><td>Questão publicada relacionada</td></tr>
+<tr><td class="c">Numero</td><td class="tp">NVARCHAR(10)</td><td><span class="b nn">NN</span></td><td>Numeração da afirmativa (I, II, III…)</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto da afirmativa</td></tr>
+<tr><td class="c">EhCorreta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a opção é a correta</td></tr>
+<tr><td class="c">JustificativaSnapshot</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Cópia da justificativa no momento da publicação</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_AfirmativasQuestoesPublicadas_QuestaoPublicadaId_Numero</code> (único, QuestaoPublicadaId, Numero).</p>
+<div class="secao quebra" style=""><span class="n">8.5</span><span class="t">Banco de questões</span></div>
+<div class="tab-titulo"><span class="n">8.5.1</span><span class="nome">QuestoesBanco</span></div>
+<p class="tab-desc">Banco de questões reutilizáveis, de autoria de professores.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">ProfessorAutorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Professores.Id</span></td><td>Professor autor</td></tr>
+<tr><td class="c">TituloInterno</td><td class="tp">NVARCHAR(180)</td><td><span class="b nn">NN</span></td><td>Título interno para busca no banco de questões</td></tr>
+<tr><td class="c">Contexto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto de contexto/apoio da questão</td></tr>
+<tr><td class="c">Enunciado</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Enunciado da questão</td></tr>
+<tr><td class="c">TipoQuestao</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Tipo da questão (enum numérico)</td></tr>
+<tr><td class="c">Tema</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Tema da questão</td></tr>
+<tr><td class="c">Subtema</td><td class="tp">NVARCHAR(120)</td><td><span class="b nn">NN</span></td><td>Subtema da questão</td></tr>
+<tr><td class="c">Dificuldade</td><td class="tp">TINYINT</td><td><span class="b nn">NN</span></td><td>Nível de dificuldade da questão (tinyint)</td></tr>
+<tr><td class="c">ExplicacaoPosResposta</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Explicação exibida ao aluno após responder</td></tr>
+<tr><td class="c">Ativa</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a questão está ativa para uso</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da última atualização</td></tr>
+<tr><td class="c">ReferenciasBibliograficas</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b def">DEFAULT &#x27;&#x27;</span><span class="b nn">NN</span></td><td>Referências bibliográficas da questão (padrão vazio)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_QuestoesBanco_ProfessorAutorId</code> (ProfessorAutorId).</p>
+<div class="tab-titulo"><span class="n">8.5.2</span><span class="nome">AlternativasQuestoesBanco</span></div>
+<p class="tab-desc">Alternativas (A–E) das questões do banco.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">QuestaoBancoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesBanco.Id</span></td><td>Questão do banco relacionada</td></tr>
+<tr><td class="c">Letra</td><td class="tp">NVARCHAR(1)</td><td><span class="b nn">NN</span></td><td>Letra da alternativa (A, B, C…)</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto da alternativa</td></tr>
+<tr><td class="c">EhCorreta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a opção é a correta</td></tr>
+<tr><td class="c">Justificativa</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Justificativa/explicação da opção</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_AlternativasQuestoesBanco_QuestaoBancoId_Letra</code> (único, QuestaoBancoId, Letra).</p>
+<div class="tab-titulo"><span class="n">8.5.3</span><span class="nome">AfirmativasQuestoesBanco</span></div>
+<p class="tab-desc">Afirmativas (itens I, II, III…) de questões do banco, cada uma com correção e justificativa.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">QuestaoBancoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesBanco.Id</span></td><td>Questão do banco relacionada</td></tr>
+<tr><td class="c">Numero</td><td class="tp">NVARCHAR(10)</td><td><span class="b nn">NN</span></td><td>Numeração da afirmativa (I, II, III…)</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Texto da afirmativa</td></tr>
+<tr><td class="c">EhCorreta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se a opção é a correta</td></tr>
+<tr><td class="c">Justificativa</td><td class="tp">NVARCHAR(MAX)</td><td><span class="b nn">NN</span></td><td>Justificativa/explicação da opção</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_AfirmativasQuestoesBanco_QuestaoBancoId_Numero</code> (único, QuestaoBancoId, Numero).</p>
+<div class="tab-titulo"><span class="n">8.5.4</span><span class="nome">AnexosQuestoesBanco</span></div>
+<p class="tab-desc">Anexos (imagens, arquivos) vinculados a uma questão do banco.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">QuestaoBancoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ QuestoesBanco.Id</span></td><td>Questão do banco relacionada</td></tr>
+<tr><td class="c">Titulo</td><td class="tp">NVARCHAR(160)</td><td><span class="b nn">NN</span></td><td>Título do anexo</td></tr>
+<tr><td class="c">TipoAnexo</td><td class="tp">NVARCHAR(40)</td><td><span class="b nn">NN</span></td><td>Tipo do anexo</td></tr>
+<tr><td class="c">ArquivoUrl</td><td class="tp">NVARCHAR(500)</td><td><span class="b nn">NN</span></td><td>URL do arquivo armazenado</td></tr>
+<tr><td class="c">Ordem</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Posição de exibição</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_AnexosQuestoesBanco_QuestaoBancoId</code> (QuestaoBancoId).</p>
+<div class="secao quebra" style=""><span class="n">8.6</span><span class="t">Progresso do aluno</span></div>
+<div class="tab-titulo"><span class="n">8.6.1</span><span class="nome">ProgressosConteudosAlunos</span></div>
+<p class="tab-desc">Progresso do aluno em cada conteúdo didático.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">ConteudoDidaticoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ ConteudosDidaticos.Id</span></td><td>Conteúdo didático relacionado</td></tr>
+<tr><td class="c">ModuloId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Modulos.Id</span></td><td>Módulo do conteúdo (desnormalização para consultas)</td></tr>
+<tr><td class="c">StatusProgresso</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação do progresso (enum numérico)</td></tr>
+<tr><td class="c">PercentualConclusao</td><td class="tp">DECIMAL(5, 2)</td><td><span class="b nn">NN</span></td><td>Percentual de conclusão (0–100)</td></tr>
+<tr><td class="c">PrimeiroAcessoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora do primeiro acesso</td></tr>
+<tr><td class="c">UltimoAcessoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora do último acesso</td></tr>
+<tr><td class="c">ConcluidoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora de conclusão</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ProgressosConteudosAlunos_ConteudoDidaticoId</code> (ConteudoDidaticoId); <code>IX_ProgressosConteudosAlunos_MatriculaId_ConteudoDidaticoId</code> (único, MatriculaId, ConteudoDidaticoId); <code>IX_ProgressosConteudosAlunos_ModuloId</code> (ModuloId).</p>
+<div class="tab-titulo"><span class="n">8.6.2</span><span class="nome">ProgressosModulosAlunos</span></div>
+<p class="tab-desc">Progresso consolidado do aluno em cada módulo (conteúdos, avaliações, média).</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">ModuloId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Modulos.Id</span></td><td>Módulo relacionado</td></tr>
+<tr><td class="c">StatusProgresso</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação do progresso (enum numérico)</td></tr>
+<tr><td class="c">PercentualConclusao</td><td class="tp">DECIMAL(5, 2)</td><td><span class="b nn">NN</span></td><td>Percentual de conclusão (0–100)</td></tr>
+<tr><td class="c">PesoConcluido</td><td class="tp">DECIMAL(8, 2)</td><td><span class="b nn">NN</span></td><td>Soma dos pesos já concluídos</td></tr>
+<tr><td class="c">PesoTotal</td><td class="tp">DECIMAL(8, 2)</td><td><span class="b nn">NN</span></td><td>Soma total dos pesos</td></tr>
+<tr><td class="c">ConteudosConcluidos</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Quantidade de conteúdos concluídos no módulo</td></tr>
+<tr><td class="c">TotalConteudos</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Total de conteúdos do módulo</td></tr>
+<tr><td class="c">AvaliacoesConcluidas</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Quantidade de avaliações concluídas no módulo</td></tr>
+<tr><td class="c">TotalAvaliacoes</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Total de avaliações do módulo</td></tr>
+<tr><td class="c">MediaModulo</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Média das notas do aluno no módulo</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora do último recálculo</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ProgressosModulosAlunos_MatriculaId_ModuloId</code> (único, MatriculaId, ModuloId); <code>IX_ProgressosModulosAlunos_ModuloId</code> (ModuloId).</p>
+<div class="tab-titulo"><span class="n">8.6.3</span><span class="nome">ProgressosCursosAlunos</span></div>
+<p class="tab-desc">Progresso consolidado do aluno no curso (percentual, pesos, média).</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">MatriculaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Matriculas.Id</span></td><td>Matrícula relacionada</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">StatusProgresso</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação do progresso (enum numérico)</td></tr>
+<tr><td class="c">PercentualConclusao</td><td class="tp">DECIMAL(5, 2)</td><td><span class="b nn">NN</span></td><td>Percentual de conclusão (0–100)</td></tr>
+<tr><td class="c">PesoConcluido</td><td class="tp">DECIMAL(8, 2)</td><td><span class="b nn">NN</span></td><td>Soma dos pesos já concluídos</td></tr>
+<tr><td class="c">PesoTotal</td><td class="tp">DECIMAL(8, 2)</td><td><span class="b nn">NN</span></td><td>Soma total dos pesos</td></tr>
+<tr><td class="c">ModulosConcluidos</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Quantidade de módulos concluídos no curso</td></tr>
+<tr><td class="c">TotalModulos</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Total de módulos do curso</td></tr>
+<tr><td class="c">MediaCurso</td><td class="tp">DECIMAL(6, 2)</td><td><span class="b nn">NN</span></td><td>Média das notas do aluno no curso</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora do último recálculo</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ProgressosCursosAlunos_CursoId</code> (CursoId); <code>IX_ProgressosCursosAlunos_MatriculaId_CursoId</code> (único, MatriculaId, CursoId).</p>
+<div class="secao quebra" style=""><span class="n">8.7</span><span class="t">Suporte e chatbot</span></div>
+<div class="tab-titulo"><span class="n">8.7.1</span><span class="nome">ChamadosSuporte</span></div>
+<p class="tab-desc">Chamados de suporte abertos por alunos, opcionalmente originados de uma conversa do chatbot e encaminhados a um coordenador.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">AlunoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Alunos.Id</span></td><td>Aluno relacionado</td></tr>
+<tr><td class="c">CursoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Cursos.Id</span></td><td>Curso relacionado</td></tr>
+<tr><td class="c">CoordenadorDestinoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ Coordenadores.Id</span></td><td>Coordenador para quem o chamado foi encaminhado</td></tr>
+<tr><td class="c">ConversaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nl">NULL</span><br><span class="ref">→ ConversasChatbot.Id</span></td><td>Conversa relacionada</td></tr>
+<tr><td class="c">Status</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Situação do chamado (enum numérico)</td></tr>
+<tr><td class="c">Resumo</td><td class="tp">NVARCHAR(1000)</td><td><span class="b nn">NN</span></td><td>Resumo do problema do chamado</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora da última atualização</td></tr>
+<tr><td class="c">ResolvidoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora da resolução do chamado</td></tr>
+<tr><td class="c">Assunto</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b def">DEFAULT 0</span><span class="b nn">NN</span></td><td>Categoria do assunto do chamado (enum numérico)</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ChamadosSuporte_AlunoId</code> (AlunoId); <code>IX_ChamadosSuporte_ConversaId</code> (ConversaId); <code>IX_ChamadosSuporte_CoordenadorDestinoId_Status</code> (CoordenadorDestinoId, Status); <code>IX_ChamadosSuporte_CursoId</code> (CursoId); <code>IX_ChamadosSuporte_ResolvidoEm</code> (ResolvidoEm).</p>
+<div class="tab-titulo"><span class="n">8.7.2</span><span class="nome">MensagensChamado</span></div>
+<p class="tab-desc">Mensagens trocadas dentro de um chamado de suporte.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">ChamadoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ ChamadosSuporte.Id</span></td><td>Chamado de suporte ao qual a mensagem pertence</td></tr>
+<tr><td class="c">AutorId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Usuarios.Id</span></td><td>Usuário autor do registro</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(2000)</td><td><span class="b nn">NN</span></td><td>Texto da mensagem</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_MensagensChamado_AutorId</code> (AutorId); <code>IX_MensagensChamado_ChamadoId_CriadoEm</code> (ChamadoId, CriadoEm).</p>
+<div class="tab-titulo"><span class="n">8.7.3</span><span class="nome">ConversasChatbot</span></div>
+<p class="tab-desc">Conversas de alunos com o chatbot.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">AlunoId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ Alunos.Id</span></td><td>Aluno relacionado</td></tr>
+<tr><td class="c">CriadaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">AtualizadaEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora da última atualização</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_ConversasChatbot_AlunoId_AtualizadaEm</code> (AlunoId, AtualizadaEm).</p>
+<div class="tab-titulo"><span class="n">8.7.4</span><span class="nome">MensagensChatbot</span></div>
+<p class="tab-desc">Mensagens do chatbot, com métricas de tokens, custo e feedback de utilidade.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">ConversaId</td><td class="tp">INT</td><td><span class="b fk">FK</span><span class="b nn">NN</span><br><span class="ref">→ ConversasChatbot.Id</span></td><td>Conversa relacionada</td></tr>
+<tr><td class="c">Papel</td><td class="tp">INT</td><td><span class="b enum">ENUM</span><span class="b nn">NN</span></td><td>Papel do autor da mensagem no chat (usuário/assistente; enum numérico)</td></tr>
+<tr><td class="c">Texto</td><td class="tp">NVARCHAR(4000)</td><td><span class="b nn">NN</span></td><td>Texto da mensagem do chat</td></tr>
+<tr><td class="c">AcoesJson</td><td class="tp">NVARCHAR(1000)</td><td><span class="b nl">NULL</span></td><td>Ações sugeridas/executadas pelo chatbot, serializadas em JSON</td></tr>
+<tr><td class="c">FerramentasUsadasJson</td><td class="tp">NVARCHAR(500)</td><td><span class="b nl">NULL</span></td><td>Ferramentas acionadas pelo chatbot, em JSON</td></tr>
+<tr><td class="c">SemResposta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica que o chatbot não soube responder</td></tr>
+<tr><td class="c">TokensEntrada</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens de entrada consumidos</td></tr>
+<tr><td class="c">TokensSaida</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens de saída gerados</td></tr>
+<tr><td class="c">TokensCacheLeitura</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens lidos do cache de prompt</td></tr>
+<tr><td class="c">TokensCacheEscrita</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens gravados em cache de prompt</td></tr>
+<tr><td class="c">CustoUsd</td><td class="tp">DECIMAL(10, 6)</td><td><span class="b nn">NN</span></td><td>Custo estimado da chamada ao modelo de IA, em USD</td></tr>
+<tr><td class="c">Util</td><td class="tp">BIT</td><td><span class="b nl">NULL</span></td><td>Avaliação de utilidade da resposta pelo aluno (nulo = não avaliada)</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_MensagensChatbot_ConversaId_CriadoEm</code> (ConversaId, CriadoEm); <code>IX_MensagensChatbot_CriadoEm</code> (CriadoEm).</p>
+<div class="tab-titulo"><span class="n">8.7.5</span><span class="nome">ConfiguracaoChatbot</span></div>
+<p class="tab-desc">Configuração global do chatbot (liga/desliga e teto mensal de custo). Tabela de configuração sem relacionamentos.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">Ativo</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica se o registro/recurso está ativo</td></tr>
+<tr><td class="c">TetoMensalUsd</td><td class="tp">DECIMAL(10, 2)</td><td><span class="b nn">NN</span></td><td>Teto mensal de gasto com IA, em USD</td></tr>
+<tr><td class="c">UltimoAvisoTetoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nl">NULL</span></td><td>Data/hora do último aviso de teto atingido</td></tr>
+<tr><td class="c">AtivoNaPaginaInicial</td><td class="tp">BIT</td><td><span class="b def">DEFAULT 1</span><span class="b nn">NN</span></td><td>Indica se o chatbot está habilitado na página inicial (padrão 1)</td></tr>
+</table>
+<div class="tab-titulo"><span class="n">8.7.6</span><span class="nome">UsosChatbotVisitante</span></div>
+<p class="tab-desc">Registro de consumo (tokens/custo) do chatbot por visitantes anônimos.</p>
+<table class="t"><tr><th style="width:27%">Coluna</th><th style="width:17%">Tipo SQL</th><th style="width:20%">Restrições</th><th>Descrição</th></tr>
+<tr><td class="c">Id</td><td class="tp">INT</td><td><span class="b pk">PK</span><span class="b ai">IDENTITY</span><span class="b nn">NN</span></td><td>Identificador da linha</td></tr>
+<tr><td class="c">CriadoEm</td><td class="tp">DATETIME2(7)</td><td><span class="b nn">NN</span></td><td>Data/hora de criação</td></tr>
+<tr><td class="c">TokensEntrada</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens de entrada consumidos</td></tr>
+<tr><td class="c">TokensSaida</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens de saída gerados</td></tr>
+<tr><td class="c">TokensCacheLeitura</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens lidos do cache de prompt</td></tr>
+<tr><td class="c">TokensCacheEscrita</td><td class="tp">INT</td><td><span class="b nn">NN</span></td><td>Tokens gravados em cache de prompt</td></tr>
+<tr><td class="c">CustoUsd</td><td class="tp">DECIMAL(10, 6)</td><td><span class="b nn">NN</span></td><td>Custo estimado da chamada ao modelo de IA, em USD</td></tr>
+<tr><td class="c">SemResposta</td><td class="tp">BIT</td><td><span class="b nn">NN</span></td><td>Indica que o chatbot não soube responder</td></tr>
+</table>
+<p class="indices"><b>Índices:</b> <code>IX_UsosChatbotVisitante_CriadoEm</code> (CriadoEm).</p>
+<div class="secao quebra" style=""><span class="n">9</span><span class="t">Relacionamentos (chaves estrangeiras)</span></div>
+<table class="t"><tr><th>#</th><th>Tabela filha</th><th>Coluna</th><th>Tabela pai</th><th>Coluna pai</th><th>Opcional</th><th>Ao excluir o pai</th></tr>
+<tr><td class="num">1</td><td class="c">Admins</td><td class="tp">Id</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">2</td><td class="c">AfirmativasQuestoesBanco</td><td class="tp">QuestaoBancoId</td><td class="c">QuestoesBanco</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">3</td><td class="c">AfirmativasQuestoesPublicadas</td><td class="tp">QuestaoPublicadaId</td><td class="c">QuestoesPublicadas</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">4</td><td class="c">AlternativasQuestoesBanco</td><td class="tp">QuestaoBancoId</td><td class="c">QuestoesBanco</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">5</td><td class="c">AlternativasQuestoesPublicadas</td><td class="tp">QuestaoPublicadaId</td><td class="c">QuestoesPublicadas</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">6</td><td class="c">Alunos</td><td class="tp">Id</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">7</td><td class="c">AnexosQuestoesBanco</td><td class="tp">QuestaoBancoId</td><td class="c">QuestoesBanco</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">8</td><td class="c">Avaliacoes</td><td class="tp">ConteudoDidaticoId</td><td class="c">ConteudosDidaticos</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">9</td><td class="c">Avaliacoes</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">10</td><td class="c">Avaliacoes</td><td class="tp">ModuloId</td><td class="c">Modulos</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">11</td><td class="c">Avaliacoes</td><td class="tp">ProfessorAutorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">12</td><td class="c">Avaliacoes</td><td class="tp">TurmaId</td><td class="c">Turmas</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">13</td><td class="c">ChamadosSuporte</td><td class="tp">AlunoId</td><td class="c">Alunos</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">14</td><td class="c">ChamadosSuporte</td><td class="tp">ConversaId</td><td class="c">ConversasChatbot</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">15</td><td class="c">ChamadosSuporte</td><td class="tp">CoordenadorDestinoId</td><td class="c">Coordenadores</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">16</td><td class="c">ChamadosSuporte</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">17</td><td class="c">ConteudosDidaticos</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">18</td><td class="c">ConteudosDidaticos</td><td class="tp">ModuloId</td><td class="c">Modulos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">19</td><td class="c">ConteudosDidaticos</td><td class="tp">ProfessorAutorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">20</td><td class="c">ConteudosDidaticos</td><td class="tp">TurmaId</td><td class="c">Turmas</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">21</td><td class="c">ConversasChatbot</td><td class="tp">AlunoId</td><td class="c">Alunos</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">22</td><td class="c">Coordenadores</td><td class="tp">Id</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">23</td><td class="c">Cursos</td><td class="tp">ConcluidoPeloProfessorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">24</td><td class="c">Cursos</td><td class="tp">CoordenadorId</td><td class="c">Coordenadores</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">25</td><td class="c">Cursos</td><td class="tp">CriadoPor</td><td class="c">Admins</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">26</td><td class="c">Cursos</td><td class="tp">EncerradoPorId</td><td class="c">Coordenadores</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">27</td><td class="c">FeedbacksCurso</td><td class="tp">AutorId</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">28</td><td class="c">FeedbacksCurso</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">29</td><td class="c">FeedbacksCursoVersoes</td><td class="tp">FeedbackCursoId</td><td class="c">FeedbacksCurso</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">30</td><td class="c">LancamentosNotasAlunos</td><td class="tp">AvaliacaoId</td><td class="c">Avaliacoes</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">31</td><td class="c">LancamentosNotasAlunos</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">32</td><td class="c">LancamentosNotasAlunos</td><td class="tp">ModuloId</td><td class="c">Modulos</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">33</td><td class="c">LancamentosNotasAlunos</td><td class="tp">ProfessorResponsavelId</td><td class="c">Professores</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">34</td><td class="c">LancamentosNotasAlunos</td><td class="tp">TentativaAvaliacaoId</td><td class="c">TentativasAvaliacao</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">35</td><td class="c">Matriculas</td><td class="tp">AlunoId</td><td class="c">Alunos</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">36</td><td class="c">Matriculas</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">37</td><td class="c">Matriculas</td><td class="tp">TurmaId</td><td class="c">Turmas</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">38</td><td class="c">MensagensChamado</td><td class="tp">AutorId</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">39</td><td class="c">MensagensChamado</td><td class="tp">ChamadoId</td><td class="c">ChamadosSuporte</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">40</td><td class="c">MensagensChatbot</td><td class="tp">ConversaId</td><td class="c">ConversasChatbot</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">41</td><td class="c">Modulos</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">42</td><td class="c">Notificacoes</td><td class="tp">UsuarioId</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">43</td><td class="c">Pagamentos</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">44</td><td class="c">Professores</td><td class="tp">Id</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">45</td><td class="c">ProfessoresCursos</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">46</td><td class="c">ProfessoresCursos</td><td class="tp">ProfessorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">47</td><td class="c">ProgressosConteudosAlunos</td><td class="tp">ConteudoDidaticoId</td><td class="c">ConteudosDidaticos</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">48</td><td class="c">ProgressosConteudosAlunos</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">49</td><td class="c">ProgressosConteudosAlunos</td><td class="tp">ModuloId</td><td class="c">Modulos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">50</td><td class="c">ProgressosCursosAlunos</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">51</td><td class="c">ProgressosCursosAlunos</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">52</td><td class="c">ProgressosModulosAlunos</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">53</td><td class="c">ProgressosModulosAlunos</td><td class="tp">ModuloId</td><td class="c">Modulos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">54</td><td class="c">QuestoesBanco</td><td class="tp">ProfessorAutorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">55</td><td class="c">QuestoesPublicadas</td><td class="tp">AvaliacaoId</td><td class="c">Avaliacoes</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">56</td><td class="c">QuestoesPublicadas</td><td class="tp">QuestaoBancoId</td><td class="c">QuestoesBanco</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">57</td><td class="c">RefreshTokens</td><td class="tp">UsuarioId</td><td class="c">Usuarios</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">58</td><td class="c">RespostasAlunos</td><td class="tp">AlternativaQuestaoPublicadaId</td><td class="c">AlternativasQuestoesPublicadas</td><td class="tp">Id</td><td>Sim</td><td>NO ACTION</td></tr>
+<tr><td class="num">59</td><td class="c">RespostasAlunos</td><td class="tp">QuestaoPublicadaId</td><td class="c">QuestoesPublicadas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">60</td><td class="c">RespostasAlunos</td><td class="tp">TentativaAvaliacaoId</td><td class="c">TentativasAvaliacao</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">61</td><td class="c">TentativasAvaliacao</td><td class="tp">AvaliacaoId</td><td class="c">Avaliacoes</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">62</td><td class="c">TentativasAvaliacao</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">63</td><td class="c">TentativasExtrasCompradas</td><td class="tp">AvaliacaoId</td><td class="c">Avaliacoes</td><td class="tp">Id</td><td>Não</td><td>CASCADE</td></tr>
+<tr><td class="num">64</td><td class="c">TentativasExtrasCompradas</td><td class="tp">MatriculaId</td><td class="c">Matriculas</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">65</td><td class="c">Turmas</td><td class="tp">CursoId</td><td class="c">Cursos</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+<tr><td class="num">66</td><td class="c">Turmas</td><td class="tp">ProfessorId</td><td class="c">Professores</td><td class="tp">Id</td><td>Não</td><td>NO ACTION</td></tr>
+</table>
+<p>Das 66 chaves estrangeiras, 25 usam exclusão em cascata e 41 usam NO ACTION. A cascata é usada nas dependências fortes (perfis → usuário, alternativas/afirmativas → questão, mensagens → conversa/chamado, pagamento → matrícula, tentativas → avaliação); relações entre cursos, módulos, turmas e progressos não propagam exclusão.</p>
+<div class="secao quebra" style=""><span class="n">10</span><span class="t">Cardinalidades principais</span></div>
+<table class="t"><tr><th>Relacionamento</th><th>Cardinalidade</th><th>Regra</th></tr>
+<tr><td class="c">Usuário → Admin/Aluno/Coordenador/Professor</td><td class="tp">1 : 0..1</td><td>Especialização por PK compartilhada</td></tr>
+<tr><td class="c">Curso → Módulo</td><td class="tp">1 : N</td><td>Título único por curso</td></tr>
+<tr><td class="c">Curso → Turma</td><td class="tp">1 : N</td><td>Nome da turma único por curso</td></tr>
+<tr><td class="c">Professor ↔ Curso</td><td class="tp">N : N</td><td>Via ProfessoresCursos, par único</td></tr>
+<tr><td class="c">Aluno → Matrícula</td><td class="tp">1 : N</td><td>Uma matrícula aprovada (Status = 1) por aluno e curso (índice único filtrado)</td></tr>
+<tr><td class="c">Matrícula → Pagamento</td><td class="tp">1 : 0..1</td><td>Índice único em MatriculaId</td></tr>
+<tr><td class="c">Avaliação → Questão Publicada</td><td class="tp">1 : N</td><td>Ordem única por avaliação</td></tr>
+<tr><td class="c">Questão do Banco → Questão Publicada</td><td class="tp">1 : N</td><td>Publicação cria snapshot</td></tr>
+<tr><td class="c">Matrícula + Avaliação → Tentativa</td><td class="tp">1 : N</td><td>NumeroTentativa único por matrícula e avaliação</td></tr>
+<tr><td class="c">Tentativa + Questão Publicada → Resposta</td><td class="tp">1 : 0..1</td><td>Uma resposta por questão em cada tentativa</td></tr>
+<tr><td class="c">Matrícula + Avaliação → Lançamento de Nota</td><td class="tp">1 : 0..1</td><td>Uma nota oficial por matrícula e avaliação</td></tr>
+<tr><td class="c">Matrícula + Conteúdo/Módulo/Curso → Progresso</td><td class="tp">1 : 0..1</td><td>Um registro de progresso por par</td></tr>
+<tr><td class="c">Conversa → Mensagem do Chatbot</td><td class="tp">1 : N</td><td>Cascata</td></tr>
+<tr><td class="c">Chamado → Mensagem de Chamado</td><td class="tp">1 : N</td><td>Cascata</td></tr>
+</table>
+<div class="secao" style=""><span class="n">11</span><span class="t">Restrições e valores padrão</span></div>
+<ul class="l">
+<li><b>CHECK:</b> CK_FeedbacksCurso_Nota — Nota deve ser nula ou estar entre 0 e 10.</li>
+<li><b>DEFAULT:</b> ChamadosSuporte.Assunto = 0; ConfiguracaoChatbot.AtivoNaPaginaInicial = 1; Matriculas.CursoId = 0; Matriculas.ValorNaMatricula = 0.0; QuestoesBanco.ReferenciasBibliograficas = &#x27;&#x27;; QuestoesPublicadas.ReferenciasBibliograficasSnapshot = &#x27;&#x27;; Usuarios.SenhaHash = &#x27;&#x27;; Cursos.EmDestaque = 0.</li>
+<li><b>Unicidades de negócio:</b> Usuarios.Email, Usuarios.Cpf, CodigoRegistro em Cursos, Matrículas, Módulos, Turmas, Professores e Coordenadores, RefreshTokens.TokenHash.</li>
+</ul>
+<div class="secao" style=""><span class="n">12</span><span class="t">Pontos de atenção</span></div>
+<p>Observações técnicas extraídas do script, úteis para evolução e manutenção:</p>
+<ul class="l">
+<li>Usuarios.InativadoPorId e Matriculas.CertificadoRevogadoPorId guardam IDs de usuário, mas não têm chave estrangeira declarada; a integridade fica a cargo da aplicação.</li>
+<li>Alunos.Matricula é nvarchar(max) sem índice nem restrição de unicidade, e seu nome pode ser confundido com a tabela Matriculas.</li>
+<li>Matriculas.CursoId tem DEFAULT 0, resíduo de migração; como há FK para Cursos, o valor 0 só é aceito se existir curso com Id 0.</li>
+<li>Os índices únicos de Professores e Coordenadores em CodigoRegistro são filtrados por IS NOT NULL, embora a coluna seja NOT NULL.</li>
+<li>ProgressosConteudosAlunos, ProgressosModulosAlunos e ProgressosCursosAlunos guardam valores calculados (percentuais, médias, totais), isto é, dados desnormalizados que precisam ser recalculados pela aplicação.</li>
+<li>Matriculas e TentativasExtrasCompradas registram valores monetários congelados, enquanto Cursos.Preco e ConfiguracaoComercial.PrecoTentativaExtra guardam o preço corrente.</li>
+<li>Campos longos (nvarchar(max)) concentram-se em questões, conteúdos e justificativas; vale monitorar o limite de 2 GB do plano Basic.</li>
+<li>Colunas Json (AcoesJson, FerramentasUsadasJson) armazenam JSON em texto comum, sem restrição ISJSON.</li>
+<li>As tabelas ConfiguracaoChatbot e ConfiguracaoComercial são de linha única por convenção, mas o banco não impõe isso.</li>
+</ul></body></html>

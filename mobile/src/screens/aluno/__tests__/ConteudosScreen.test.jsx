@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import ConteudosScreen from "../ConteudosScreen.jsx";
 import { ROUTES } from "../../../lib/routes.js";
 
-// docs/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 6: o
+// docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 6: o
 // titulo grande "Cursos" (e o subtitulo) saem desta tela - so o breadcrumb
 // (ScreenIndicator.jsx, fora desta tela) identifica onde o aluno esta.
 // Mocka os componentes pesados (video/arquivo/quiz) que esta tela carrega
@@ -74,7 +74,7 @@ describe("ConteudosScreen - titulo so no breadcrumb", () => {
   });
 });
 
-// Vitrine de "meus cursos" (docs/redesign-mobile/PROMPT-agente-cursos-
+// Vitrine de "meus cursos" (docs/historico/redesign-mobile/PROMPT-agente-cursos-
 // vitrine.md, item "Detalhes"): o painel reaproveita o DetalheCursoSheet do
 // Catalogo com a descricao inteira e o botao principal da situacao do
 // curso (aqui, "Começar", ja que o snapshot padrao nao tem progresso).
@@ -112,7 +112,7 @@ describe("ConteudosScreen - painel de detalhes da vitrine", () => {
   });
 });
 
-// Trilha do curso compacta (docs/redesign-mobile/PROMPT-agente-trilha-
+// Trilha do curso compacta (docs/historico/redesign-mobile/PROMPT-agente-trilha-
 // curso-compacta.md) - testes cobrem exatamente a secao "Testes (jest)" do
 // prompt. mockRouteParams simula a navegacao com cursoId (ver BuscaScreen.jsx)
 // pra cair direto na trilha do curso, sem precisar tocar na grade.
@@ -365,7 +365,7 @@ describe("ConteudosScreen - trilha do curso compacta: linha de conteudo", () => 
   });
 });
 
-// docs/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md,
+// docs/historico/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md,
 // item 4: mesma ordem estrita da web e quiz vinculado com conector "↳".
 describe("ConteudosScreen - ordem estrita + quiz vinculado", () => {
   const MODULO = { id: 100, cursoId: 10, titulo: "Fundamentos", dataCriacao: "2026-01-01" };

@@ -16,7 +16,7 @@ import { isCursoVisivelNoCatalogoPublico } from "../../../../shared/catalogoVisi
 
 const MODELO_ACOMPANHADO = 3;
 
-// Filtros de chip (docs/redesign-mobile/PROMPT-agente-catalogo-vitrine.md,
+// Filtros de chip (docs/historico/redesign-mobile/PROMPT-agente-catalogo-vitrine.md,
 // item 1) - "Todos" sempre primeiro, cada um com o criterio pra decidir
 // quais cursos ele mostra E se ele aparece (chip sem nenhum curso some).
 const FILTROS_CHIP = [
@@ -212,7 +212,7 @@ export default function CatalogoScreen({ onRecarregar, onSessionExpired, snapsho
 // titulo+descricao+rodape ("Detalhes" + botao pilula menor, sem repetir o
 // preco que ja esta na etiqueta). Tocar na capa ou em "Detalhes" abre o
 // DetalheCursoSheet; o botao de acao continua chamando onComecarGratis/
-// onComprar direto, como hoje. CartaoVitrineCurso (docs/redesign-mobile/
+// onComprar direto, como hoje. CartaoVitrineCurso (docs/historico/redesign-mobile/
 // PROMPT-agente-cursos-vitrine.md) e o mesmo componente reaproveitado pela
 // aba Cursos - aqui so calcula a cor/rotulo que cabe ao Catalogo.
 function ItemCursoCatalogoVitrine({ curso, onAbrirDetalhe, onComecarGratis, onComprar, processando }) {

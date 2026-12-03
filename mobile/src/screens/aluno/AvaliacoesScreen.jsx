@@ -46,7 +46,7 @@ function classificarAvaliacao(avaliacao) {
   return { disponibilidade, concluida, bloqueada };
 }
 
-// Reserva pro nome do curso (docs/redesign-mobile/PROMPT-agente-avaliacoes-
+// Reserva pro nome do curso (docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-
 // ajustes-1.md, item 2): avaliacao sem modulo (prova/exercicio final) pode
 // chegar com `cursoTitulo` vazio (achado do mesmo prompt, corrigido no
 // backend em AvaliacaoService.MapAvaliacaoAluno, mas o app nao deve
@@ -56,7 +56,7 @@ function resolverTituloCurso(avaliacao, cursoPorId) {
   return avaliacao.cursoTitulo || cursoPorId.get(avaliacao.cursoId)?.titulo || "Curso";
 }
 
-/* Lista direta, sem passo de selecao de curso (docs/redesign-mobile/
+/* Lista direta, sem passo de selecao de curso (docs/historico/redesign-mobile/
    PROMPT-agente-avaliacoes-lista-direta.md): snapshot.avaliacoes ja traz
    as avaliacoes de TODOS os cursos com cursoId/cursoTitulo, entao abrir a
    aba ja mostra tudo de uma vez - SeletorCurso/CartaoCursoAtivo saem desta
@@ -390,7 +390,7 @@ export default function AvaliacoesScreen({ onRecarregar, onSessionExpired, snaps
   );
 }
 
-// Icone por tipo, opcao A escolhida pelo usuario (docs/redesign-mobile/
+// Icone por tipo, opcao A escolhida pelo usuario (docs/historico/redesign-mobile/
 // PROMPT-agente-avaliacoes-ajustes-2-icone.md, item 1): quadrado 40x40 com
 // degrade diagonal na cor do tipo (Prova = roxo, Exercicio = azul) e borda
 // fina na mesma cor. Bloqueada vira cinza solido (sem bolinha de selo -
@@ -413,7 +413,7 @@ function IconeTipoAvaliacao({ bloqueada, visual }) {
   );
 }
 
-// Compacto e minimalista (docs/redesign-mobile/PROMPT-agente-avaliacoes-
+// Compacto e minimalista (docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-
 // ajustes-1.md, item 3): nome abreviado no texto visivel (abreviarNomeCurso),
 // mas o `rotulo` completo continua no accessibilityLabel pra quem usa
 // leitor de tela.

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import CatalogoScreen from "../CatalogoScreen.jsx";
 
-// Catalogo em vitrine (docs/redesign-mobile/PROMPT-agente-catalogo-
+// Catalogo em vitrine (docs/historico/redesign-mobile/PROMPT-agente-catalogo-
 // vitrine.md) - estes testes cobrem exatamente a secao "Testes (jest)" do
 // prompt.
 

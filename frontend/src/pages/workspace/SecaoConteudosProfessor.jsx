@@ -171,7 +171,7 @@ export function SecaoConteudosProfessor({
     [cursoAtivo, modulosPorCursoId]
   );
 
-  // Tela do modulo do professor (docs/TelaConteudosProfessor/PROMPT-agente-
+  // Tela do modulo do professor (docs/historico/TelaConteudosProfessor/PROMPT-agente-
   // fluxo-professor-igual-coordenador.md, etapas 2/3): mesmo padrao de
   // PainelCursoGestao/TelaModuloGestao (Coordenador/Admin) - moduloIdSelecionado
   // troca a lista de modulos (ListaModulosProfessor) pela tela de um modulo so
@@ -1020,7 +1020,7 @@ export function SecaoConteudosProfessor({
 }
 
 /* Lista de modulos do professor (um cartao por modulo, igual ao visual de
-   PainelCursoGestao - docs/TelaConteudosProfessor/PROMPT-agente-fluxo-
+   PainelCursoGestao - docs/historico/TelaConteudosProfessor/PROMPT-agente-fluxo-
    professor-igual-coordenador.md, etapa 3). Ja foi uma trilha em acordeao com
    todos os modulos abertos na mesma pagina (nome antigo TrilhaConteudosProfessor);
    clicar num cartao agora navega pra TelaModuloGestaoProfessor (etapa 2), que

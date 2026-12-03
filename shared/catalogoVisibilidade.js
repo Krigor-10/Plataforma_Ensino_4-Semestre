@@ -18,7 +18,7 @@ const MODELO_CURSO_ACOMPANHADO = 3;
  * Extraida pra shared/ (Round 7) pra parar de duplicar entre
  * frontend/src/data/appConfig.js (que passa a reexportar esta funcao) e o
  * filtro inline que existia em mobile/src/screens/aluno/CatalogoScreen.jsx.
- * Deixa pronto pro prompt da Home Publica (docs/home-publica/, ainda nao
+ * Deixa pronto pro prompt da Home Publica (docs/historico/home-publica/, ainda nao
  * aplicado) reaproveitar quando integrar destaques/EmDestaque depois.
  */
 export function isCursoVisivelNoCatalogoPublico(curso) {

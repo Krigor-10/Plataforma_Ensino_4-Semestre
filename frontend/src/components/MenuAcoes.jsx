@@ -12,7 +12,7 @@
    (`textoBotao`) e os itens com `divisor`. Sem isso, o menu ficava
    cortado por qualquer ancestral com overflow (cartao do modulo,
    rolagem da lista - pedido de ajuste da tela do modulo, ref.
-   docs/TelaConteudosProfessor/modulo-compacto-exemplo.png). A classe
+   docs/historico/TelaConteudosProfessor/modulo-compacto-exemplo.png). A classe
    .menu-contexto__lista continua
    com `position: absolute` por padrao (usada tambem fora deste
    componente, ex. PainelCursoGestao.jsx) - aqui ela ganha `position:

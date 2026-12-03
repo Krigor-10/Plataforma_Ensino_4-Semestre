@@ -57,7 +57,7 @@ function categoriaCicloCurso(curso) {
   return abaAdminDoCurso(curso);
 }
 
-// Situacao do Coordenador (docs/fluxo-coordenador/partes/PARTE-1), eixo
+// Situacao do Coordenador (docs/historico/fluxo-coordenador/partes/PARTE-1), eixo
 // independente da categorizacao de 4 abas do Admin acima - so dois estados,
 // e "encerrados" inclui o que ja virou pacote (so olha encerradoEm).
 function categoriaSituacaoCoordenador(curso) {
@@ -196,7 +196,7 @@ export function SecaoCursos({
     return contagem;
   }, [cursos]);
 
-  // Atalho "N sem coordenador" (docs/bugs/PROMPT-agente-filtros-cursos-
+  // Atalho "N sem coordenador" (docs/historico/bugs/PROMPT-agente-filtros-cursos-
   // admin.md): conta so dentro da aba aberta, independente dos filtros de
   // coordenador/modelo/busca - mesmo criterio do "N sem curso" ja usado em
   // SecaoCoordenadores.jsx.
@@ -1066,7 +1066,7 @@ export function SecaoCursos({
                       <p className="catalogo-card__data">
                         {ROTULO_MODELO_CURSO[Number(curso.modeloCurso)] || "—"}
                         {origemConversao ? ` · ${origemConversao}` : ""}
-                        {/* Destaque na Home publica (docs/home-publica). */}
+                        {/* Destaque na Home publica (docs/historico/home-publica). */}
                         {curso.emDestaque ? (
                           <span className="selo-destaque-home">
                             {" · "}

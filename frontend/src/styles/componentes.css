@@ -911,7 +911,7 @@ select.campo__entrada option {
 }
 
 /* Janela de previa de um item do modulo, components/JanelaPreviaItem.jsx
-   (docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
+   (docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
    item 4) - a unica janela do app com esse tamanho e com fechar ao clicar
    fora (prop `fecharAoClicarFora` do Modal). Abaixo de 768px ocupa a tela
    inteira. */
@@ -931,7 +931,7 @@ select.campo__entrada option {
   }
 }
 
-/* Revisao detalhada do aluno (docs/TelaConteudosAlunos/PROMPT-agente-
+/* Revisao detalhada do aluno (docs/historico/TelaConteudosAlunos/PROMPT-agente-
    revisao-aluno-layout-professor.md, item 2): mesmo tamanho da janela do
    quiz do professor acima, no lugar do min(820px, 92vw) de antes. */
 .modal-caixa--revisao-avaliacao {
@@ -1039,7 +1039,7 @@ select.campo__entrada option {
 
 /* Subtitulo opcional (ex.: "Imagem · Módulo 01" na janela de previa do
    modulo) - fica no cabecalho, abaixo do titulo, ao inves do corpo, pra nao
-   ser cortado pela borda do cabecalho (docs/TelaConteudosProfessor/PROMPT-
+   ser cortado pela borda do cabecalho (docs/historico/TelaConteudosProfessor/PROMPT-
    agente-tela-modulo-correcoes-1.md, item 11). */
 .modal-subtitulo {
   margin: 0;
@@ -1667,7 +1667,7 @@ select.campo__entrada option {
 }
 
 /* ============================================================
-   JANELA "BAIXAR O APP" (docs/baixar-app, aprovada em 02/12/2026)
+   JANELA "BAIXAR O APP" (docs/historico/baixar-app, aprovada em 02/12/2026)
    ============================================================ */
 .janela-baixar-app {
   max-width: 640px;

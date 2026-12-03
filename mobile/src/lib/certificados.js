@@ -18,7 +18,7 @@ export function construirMapaStatusCertificados(statusLista) {
  * Sem entrada no Map (falha ao carregar o status, ou matricula ainda nao
  * contemplada pela resposta) = bloqueado por padrao, nunca liberado.
  *
- * `situacao` (desde docs/certificados-mobile/PROMPT-agente-certificados-
+ * `situacao` (desde docs/historico/certificados-mobile/PROMPT-agente-certificados-
  * mobile.md) e a string calculada pelo servidor - "Emitido",
  * "AguardandoPagamento", "EmAndamento", "AvaliacaoPendente",
  * "AguardandoCorrecao", "NotaAbaixoDoMinimo", "AguardandoConclusaoProfessor",

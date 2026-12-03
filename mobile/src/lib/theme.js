@@ -1,4 +1,4 @@
-// Paleta do redesign (ver docs/redesign-mobile/PROMPT-agente-mobile.md,
+// Paleta do redesign (ver docs/historico/redesign-mobile/PROMPT-agente-mobile.md,
 // secao 2) - nomes de chave mantidos de proposito (as telas existentes ja os
 // usam), so os valores de fundo/texto/borda mudaram. Status (sucesso/erro/
 // aviso/informativo) ficam iguais, por pedido explicito do prompt. `destaque`
@@ -24,7 +24,7 @@ export const cores = {
   aviso: "#f59e0b",
   informativo: "#3b82f6",
   bloqueado: "#5c5468",
-  // Fundo da barra de navegacao flutuante (docs/redesign-mobile/PROMPT-
+  // Fundo da barra de navegacao flutuante (docs/historico/redesign-mobile/PROMPT-
   // agente-barra-navegacao-quadrado-roxo.md) - preto puro, diferente de
   // `fundo`/`fundoCartao` (que tem um leve tom roxo) de proposito, pra
   // destacar a barra flutuando sobre o conteudo.

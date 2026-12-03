@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace PlataformaEnsino.API.DTOs;
 
 /// <summary>
-/// PUT /Alunos/{id}, só Admin (docs/alunos-admin/PROMPT-agente-editar-e-
+/// PUT /Alunos/{id}, só Admin (docs/historico/alunos-admin/PROMPT-agente-editar-e-
 /// inativar-aluno.md, item A2) - de propósito só tem os dados básicos/de
 /// contato. CPF, endereço, senha e Ativo não fazem parte deste DTO: se
 /// vierem no corpo da requisição, o model binding os ignora.

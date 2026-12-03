@@ -1,4 +1,4 @@
-/* QR code da pagina /baixar em producao (docs/baixar-app, 02/12/2026).
+/* QR code da pagina /baixar em producao (docs/historico/baixar-app, 02/12/2026).
    Gerado uma vez, sem dependencia nova: o endereco e fixo. Se o dominio
    mudar, gere de novo com qualquer gerador de QR e troque CAMINHO/TAMANHO. */
 export const URL_QR_BAIXAR = "https://app-coderyse-academy.azurewebsites.net/baixar";

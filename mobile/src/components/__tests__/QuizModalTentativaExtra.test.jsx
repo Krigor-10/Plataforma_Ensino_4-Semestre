@@ -9,7 +9,7 @@ jest.mock("../../lib/api.js", () => {
 });
 jest.mock("../../lib/haptics.js", () => ({ hapticErro: jest.fn(), hapticSelecao: jest.fn(), hapticSucesso: jest.fn(), hapticToqueLeve: jest.fn() }));
 
-// Tentativa extra paga (30/11, docs/tentativa-extra/).
+// Tentativa extra paga (30/11, docs/historico/tentativa-extra/).
 const PROVA_REPROVADA = {
   id: 9,
   titulo: "Prova Final",

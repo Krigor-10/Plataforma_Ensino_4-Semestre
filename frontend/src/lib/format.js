@@ -194,7 +194,7 @@ export function maskCpf(value) {
 
 // Mascara "ao vivo" (cada digito novo reformata o campo inteiro) - diferente
 // de formatCep/maskCpf acima, que so formatam um valor ja completo pra
-// exibicao. Usado so na edicao de aluno pelo Admin (docs/alunos-admin/
+// exibicao. Usado so na edicao de aluno pelo Admin (docs/historico/alunos-admin/
 // PROMPT-agente-editar-e-inativar-aluno.md, item B2): 10 digitos vira fixo
 // "(11) 1234-5678", 11 vira celular "(11) 91234-5678".
 export function maskTelefone(value) {

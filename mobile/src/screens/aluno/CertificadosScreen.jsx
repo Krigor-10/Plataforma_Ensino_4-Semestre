@@ -33,7 +33,7 @@ const SELO_COR_POR_SITUACAO = {
   EmAndamento: { cor: cores.textoSuave, fundo: cores.bordaCartao }
 };
 
-/* Reescrita (docs/certificados-mobile/PROMPT-agente-certificados-mobile.md):
+/* Reescrita (docs/historico/certificados-mobile/PROMPT-agente-certificados-mobile.md):
    "Conquistados" vem de GET /Certificados/meus (certificado ja emitido
    sempre aparece, sem depender do POST). "Em andamento"/"Aguardando
    pagamento" vem de GET /Certificados/status, agrupado por `situacao`
@@ -42,7 +42,7 @@ const SELO_COR_POR_SITUACAO = {
    (caso das antigas, de antes da emissao automatica existir no servidor),
    e recarrega /meus pra ela aparecer em Conquistados.
 
-   Abas no topo (docs/certificados-mobile/PROMPT-agente-certificados-abas-
+   Abas no topo (docs/historico/certificados-mobile/PROMPT-agente-certificados-abas-
    topo.md) substituem as secoes empilhadas: "Em andamento" e "Conquistados"
    cada uma com seu conteudo de hoje, sem o titulo repetido nem a linha de
    numeros (os totais ja aparecem na propria aba). */

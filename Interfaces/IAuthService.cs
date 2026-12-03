@@ -13,7 +13,7 @@ public interface IAuthService
 
     /// <summary>
     /// Revoga todos os refresh tokens ainda ativos de um usuário - extraído
-    /// de RedefinirSenhaAsync (docs/alunos-admin/PROMPT-agente-editar-e-
+    /// de RedefinirSenhaAsync (docs/historico/alunos-admin/PROMPT-agente-editar-e-
     /// inativar-aluno.md, item A1) para ser reaproveitado também ao editar
     /// o e-mail de um aluno e ao inativá-lo (AlunoService).
     /// </summary>

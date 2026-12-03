@@ -10,7 +10,7 @@ using PlataformaEnsino.API.Models;
 namespace PlataformaEnsino.Tests.Integration;
 
 /// <summary>
-/// docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md - cobre o que
+/// docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md - cobre o que
 /// so o pipeline HTTP real exercita: autorizacao por papel nos endpoints
 /// novos e o corte "na hora" via JwtBearerEvents (token de acesso ainda
 /// valido, mas o usuario foi inativado entre uma requisicao e outra).

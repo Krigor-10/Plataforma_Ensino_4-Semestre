@@ -122,7 +122,7 @@ function statusConteudo(conteudo) {
   return { icone: <TbCircle aria-hidden="true" size="0.85rem" />, texto: "Não iniciado" };
 }
 
-/* Tela do modulo (Aluno), docs/TelaConteudosAlunos/PROMPT-agente-trilha-
+/* Tela do modulo (Aluno), docs/historico/TelaConteudosAlunos/PROMPT-agente-trilha-
    aluno-modulo-em-tela-propria.md: mesmo fluxo lista+janela do Professor/
    Coordenador (PainelItensModulo/JanelaPreviaItem/CartaoCursoModulo medio,
    compartilhados), com o ponto de vista do aluno - linha de dados mostra o

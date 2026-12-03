@@ -23,7 +23,7 @@ const MENSAGEM_SEM_ARQUIVO = "Este item ainda não tem arquivo.";
 // peca um novo pedaco (Range) do navegador pode cair com o token ja vencido.
 // aoDarErro recalcula o link (pega o token mais recente do localStorage,
 // que a essa altura ja foi renovado em segundo plano pelo refresh token) e
-// tenta de novo UMA vez so, retomando de onde o video estava (docs/bugs/
+// tenta de novo UMA vez so, retomando de onde o video estava (docs/historico/bugs/
 // PROMPT-agente-video-nao-carrega-producao.md).
 function VideoConteudo({ conteudo }) {
   const [src, setSrc] = useState(() => obterLinkArquivoConteudo(conteudo));

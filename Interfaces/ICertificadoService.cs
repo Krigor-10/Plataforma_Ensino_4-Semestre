@@ -19,7 +19,7 @@ public record PendenciaCertificadoAluno(int AlunoId, string Pendencia);
 /// mesma ordem/texto que EmitirCertificadoAsync usaria pra lancar excecao.
 /// Situacao resume tudo isso numa unica string pra tela, na ordem definida
 /// em CertificadoService.CalcularSituacao - "Emitido" tem prioridade sobre
-/// qualquer pendencia nova (docs/certificados-mobile/PROMPT-agente-
+/// qualquer pendencia nova (docs/historico/certificados-mobile/PROMPT-agente-
 /// certificados-mobile.md, item 1): com certificado ja emitido, Pendencias
 /// sempre vem vazia (ObterPendenciasAsync nem checa o resto nesse caso).
 /// </summary>

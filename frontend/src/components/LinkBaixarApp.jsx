@@ -7,7 +7,7 @@ const APPS = {
 };
 
 /* Link com cara de botao que baixa o arquivo da Release mais nova no GitHub
-   (docs/baixar-app). E um <a> de verdade: o navegador cuida do download. */
+   (docs/historico/baixar-app). E um <a> de verdade: o navegador cuida do download. */
 export default function LinkBaixarApp({ plataforma, variante = "primario", children, className = "" }) {
   const { app, Icone } = APPS[plataforma];
   return (

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
    busca e paginacao (ex.: um item que deixa de aparecer na aba Ativos depois
    de inativado) sem precisar de reset manual em cada handler. Extraido de
    SecaoProfessores.jsx pra ser reaproveitado em SecaoCoordenadores.jsx (ver
-   docs/bugs/PROMPT-agente-selecao-em-lote-coordenadores.md). */
+   docs/historico/bugs/PROMPT-agente-selecao-em-lote-coordenadores.md). */
 export function useSelecaoEmLote(itensPagina) {
   const [selecionados, setSelecionados] = useState(() => new Set());
   const refCheckboxCabecalho = useRef(null);

@@ -1043,7 +1043,7 @@ public class AvaliacaoService : IAvaliacaoService
     /// tenha saido do ar (arquivada/despublicada) depois que o aluno abriu -
     /// ao contrario de ObterAvaliacaoPublicadaDoAlunoAsync (usado so pra
     /// ABRIR a avaliacao, que continua exigindo Publicado sempre - um aluno
-    /// nao pode comecar a responder algo ja arquivado). Ver docs/bugs/
+    /// nao pode comecar a responder algo ja arquivado). Ver docs/historico/bugs/
     /// PROMPT-agente-envio-avaliacao-alterada-durante-resposta.md.
     /// </summary>
     private async Task<(Avaliacao Avaliacao, Matricula Matricula)> ObterAvaliacaoParaEnvioDoAlunoAsync(int avaliacaoId, int alunoId, DateTime? iniciadaEm)
@@ -1822,7 +1822,7 @@ public class AvaliacaoService : IAvaliacaoService
             // Avaliacao sem Modulo (prova/exercicio final do curso) nao tem
             // Modulo.Curso pra navegar - cai no titulo da matricula do aluno
             // (ja carregado em ListarAvaliacoesPorAlunoAsync, sem query
-            // extra). Ver docs/redesign-mobile/PROMPT-agente-avaliacoes-
+            // extra). Ver docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-
             // ajustes-1.md, item 1.
             CursoTitulo = avaliacao.Modulo?.Curso?.Titulo ?? tituloCursoFallback ?? string.Empty,
             ModuloId = avaliacao.ModuloId,

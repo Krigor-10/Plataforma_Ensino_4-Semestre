@@ -1,6 +1,6 @@
 /* ============================================================
    DASHBOARD COORDENADOR — Panorama do coordenador
-   Proposta aprovada em 01/12 (docs/dashboards/proposta-dashboard-
+   Proposta aprovada em 01/12 (docs/historico/dashboards/proposta-dashboard-
    coordenador-2026-12-01.png): KPIs alinhados como nos outros perfis e
    clicáveis, "Precisa da sua atenção" (curso concluído pelo professor
    aguardando revisão, chamados abertos), gráfico "Alunos inscritos por

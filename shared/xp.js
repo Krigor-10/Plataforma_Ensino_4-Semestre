@@ -22,7 +22,7 @@ function contarConcluidos(itens) {
 }
 
 /**
- * XP e nivel do aluno (docs/gamificacao) - valor derivado do progresso que
+ * XP e nivel do aluno (docs/historico/gamificacao) - valor derivado do progresso que
  * ja existe (ProgressoConteudoAluno/ProgressoModuloAluno/ProgressoCursoAluno),
  * calculado no cliente, nada e gravado no backend. 10 XP por conteudo
  * concluido, 50 por modulo, 200 por curso; um nivel a cada 500 XP. Quiz,

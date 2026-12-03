@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Documentação Técnica — CodeRyse Academy</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root { --roxo:#7b2ff7; --roxo-claro:#b992ff; --roxo-fundo:rgba(123,47,247,.07); --cinza-fundo:#f4f5f9; --cinza-borda:#e2e4ef;
+  --texto:#0d0f18; --texto-suave:#4a5068; --verde:#22c55e; --azul:#3b82f6; --laranja:#f59e0b; --vermelho:#ef4444; }
+@page { size: A4; margin: 16mm 15mm 18mm;
+  @bottom-center { content: counter(page); font-family: 'Inter', sans-serif; font-size: 8pt; color: #9aa0b4; } }
+@page capa { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; font-size: 10pt; line-height: 1.65; color: var(--texto); }
+.capa { page: capa; height: 297mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30mm; }
+.capa__logo { font-size: 50pt; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: #9a9fb0; }
+.capa__logo span { color: var(--roxo); }
+.capa__sub { font-size: 8pt; font-weight: 800; letter-spacing: .4em; color: #b8bccb; margin: 8px 0 70px; }
+.capa__titulo { font-size: 21pt; font-weight: 700; color: #9a9fb0; margin-bottom: 14px; }
+.capa__desc { color: #b0b4c3; font-size: 10pt; max-width: 125mm; line-height: 1.7; margin-bottom: 50px; }
+.capa__meta { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.capa__rot { font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #c2c6d3; margin-bottom: 3px; }
+.capa__val { font-size: 10pt; font-weight: 700; color: var(--roxo); }
+.capa__grupo { margin-top: 46px; font-size: 8.5pt; color: #9a9fb0; line-height: 1.9; }
+.capa__grupo b { color: #6b7086; font-weight: 600; }
+.capa__grupo .ra { font-family: 'Courier New', monospace; color: #b0b4c3; }
+.sumario { break-after: page; }
+.sumario h2 { font-size: 17pt; font-weight: 800; padding-bottom: 10px; border-bottom: 2px solid var(--roxo); margin-bottom: 22px; }
+.sumario ol { list-style: none; }
+.sumario > ol > li { margin-bottom: 9px; font-size: 10.5pt; }
+.sumario .n { color: var(--roxo); font-weight: 700; display: inline-block; min-width: 26px; }
+.sumario .sub { padding-left: 26px; margin-top: 1px; font-size: 8.6pt; color: var(--texto-suave); }
+.sumario .sub::before { content: "— "; color: var(--roxo-claro); }
+.secao { break-before: page; }
+.secao__cab { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 12px; border-bottom: 2px solid var(--cinza-borda); margin-bottom: 20px; }
+.secao__num { color: #9aa0b4; font-size: 9pt; font-weight: 700; padding-top: 7px; min-width: 18px; }
+.secao__titulo { font-size: 17pt; font-weight: 800; line-height: 1.25; }
+.secao__desc { font-size: 9pt; color: var(--texto-suave); margin-top: 2px; }
+h3 { font-size: 12.5pt; font-weight: 700; margin: 22px 0 10px; padding-left: 11px; border-left: 3px solid var(--roxo); break-after: avoid; }
+h4 { font-size: 10pt; font-weight: 700; color: var(--roxo); margin: 16px 0 6px; break-after: avoid; }
+p { margin-bottom: 10px; color: var(--texto-suave); }
+strong { color: var(--texto); }
+code { font-family: 'Courier New', Consolas, monospace; font-size: 8.6pt; background: var(--roxo-fundo); color: var(--roxo); padding: 1px 5px; border-radius: 3px; }
+pre { font-family: 'Courier New', Consolas, monospace; font-size: 8.4pt; background: var(--cinza-fundo); border: 1px solid var(--cinza-borda); color: #3a3f55; border-radius: 8px; padding: 12px 16px; margin: 10px 0 16px; line-height: 1.5; white-space: pre-wrap; break-inside: avoid; }
+pre.arvore { break-inside: auto; }
+pre code { background: none; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 8px 0 16px; }
+thead th { text-align: left; font-weight: 600; color: #7a8099; font-size: 8pt; padding: 7px 10px; border-bottom: 1px solid var(--cinza-borda); }
+tbody td { padding: 7px 10px; border-bottom: 1px solid var(--cinza-borda); vertical-align: top; color: var(--texto-suave); }
+tbody td:first-child { font-weight: 700; color: var(--texto); }
+tbody td.mono, td .mono { font-family: 'Courier New', monospace; font-size: 8.4pt; }
+tr { break-inside: avoid; }
+ul.lista { padding-left: 18px; margin: 6px 0 14px; color: var(--texto-suave); }
+ul.lista li { margin-bottom: 4px; } ul.lista li::marker { color: var(--roxo); }
+.destaque { background: #fff; border: 1px solid var(--cinza-borda); border-radius: 10px; padding: 13px 18px; margin: 12px 0 18px; color: var(--texto-suave); break-inside: avoid; }
+.destaque strong { color: var(--roxo); }
+.grid-perfis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 20px; }
+.card { border: 1px solid var(--cinza-borda); border-top: 3px solid var(--roxo); border-radius: 8px; padding: 14px 10px; text-align: center; break-inside: avoid; }
+.card__ic { font-size: 20pt; margin-bottom: 4px; } .card__nome { font-weight: 700; font-size: 9.5pt; margin-bottom: 3px; }
+.card__desc { font-size: 7.8pt; color: var(--texto-suave); line-height: 1.5; }
+.c-aluno { border-top-color: var(--roxo); } .c-prof { border-top-color: var(--azul); } .c-coord { border-top-color: var(--laranja); } .c-admin { border-top-color: var(--vermelho); }
+.pasta { background: var(--cinza-fundo); border: 1px solid var(--cinza-borda); border-left: 4px solid var(--roxo); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+.pasta__nome { font-family: 'Courier New', monospace; font-weight: 800; color: var(--roxo); font-size: 10pt; margin-bottom: 3px; }
+.pasta__desc { font-size: 8.8pt; color: var(--texto-suave); margin-bottom: 6px; }
+.pasta ul { list-style: none; }
+.pasta li { display: flex; gap: 10px; font-size: 8.5pt; margin-bottom: 3px; }
+.pasta li .arq { font-family: 'Courier New', monospace; font-weight: 700; min-width: 58mm; flex-shrink: 0; color: var(--texto); }
+.pasta li .d { color: var(--texto-suave); }
+.chips { line-height: 2; font-size: 7.8pt; margin: 4px 0 12px; }
+.chips span { display: inline-block; font-family: 'Courier New', monospace; background: #fff; border: 1px solid var(--cinza-borda); border-radius: 4px; padding: 0 6px; margin: 0 4px 0 0; color: #3a3f55; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 7.6pt; font-weight: 700; white-space: nowrap; margin: 1px 2px 1px 0; }
+.t-roxo { background: rgba(123,47,247,.12); color: #6d28d9; } .t-azul { background: rgba(59,130,246,.12); color: #1d4ed8; }
+.t-laranja { background: rgba(245,158,11,.14); color: #b45309; } .t-verm { background: rgba(239,68,68,.12); color: #b91c1c; }
+.t-verde { background: rgba(34,197,94,.12); color: #15803d; } .t-cinza { background: rgba(100,116,139,.1); color: #475569; }
+.fluxo { margin: 8px 0 16px; break-inside: avoid; }
+.passo { display: flex; gap: 10px; align-items: flex-start; font-size: 9pt; color: var(--texto-suave); margin-bottom: 5px; }
+.passo .num { background: var(--roxo); color: #fff; font-size: 7.5pt; font-weight: 800; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.arq-diag { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0 18px; break-inside: avoid; }
+.camada { border: 1px solid var(--cinza-borda); border-radius: 10px; padding: 10px 14px; }
+.camada__rot { font-size: 7pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--roxo); margin-bottom: 6px; }
+.caixas { display: flex; gap: 8px; flex-wrap: wrap; }
+.caixa { flex: 1; min-width: 30mm; background: var(--cinza-fundo); border-radius: 6px; padding: 7px 9px; font-size: 8pt; color: var(--texto-suave); }
+.caixa b { display: block; color: var(--texto); font-size: 8.8pt; }
+.seta { text-align: center; color: var(--roxo-claro); font-size: 12pt; line-height: 1; }
+.sim { color: #15803d; font-weight: 700; } .nao { color: #c2c6d3; } .rest { color: #b45309; font-weight: 600; }
+</style></head><body><section class="capa"><div class="capa__logo">Code<span>Ryse</span></div><div class="capa__sub">ACADEMY</div><div class="capa__titulo">Documentação Técnica Completa</div><div class="capa__desc">Arquitetura, pastas, arquivos, funcionalidades, fluxos, permissões e implantação da plataforma — API, site, aplicativo de celular e aplicativo desktop — para apresentação acadêmica do PIM IV — UNIP.</div><div class="capa__meta"><div><div class="capa__rot">Curso</div><div class="capa__val">Análise e Desenv. de Sistemas</div></div><div><div class="capa__rot">Projeto</div><div class="capa__val">PIM IV — UNIP</div></div><div><div class="capa__rot">Stack</div><div class="capa__val">ASP.NET Core + React + Expo + Electron</div></div></div><div class="capa__rot">Versão</div><div class="capa__val">2.0.0 — 2026</div><div class="capa__grupo"><b>Krigor de Sousa Nasare</b> <span class="ra">RA R2694J7</span><br><b>Heitor Henrique Pereira Nadir</b> <span class="ra">RA R853AG4</span><br><b>Maria Isabel Branco Iterce da Silva</b> <span class="ra">RA R868AE5</span><br><b>Nicolas Pimentel dos Santos</b> <span class="ra">RA H6136J1</span></div></section><section class="sumario"><h2>Sumário</h2><ol><li><span class="n">1.</span>Visão Geral do Projeto<div class="sub">Perfis de usuário · Stack tecnológico · Tipo de aplicação</div></li><li><span class="n">2.</span>Arquitetura da Solução<div class="sub">Visão em camadas · Camadas do backend · Ambientes</div></li><li><span class="n">3.</span>Estrutura do Repositório</li><li><span class="n">4.</span>Backend — API ASP.NET Core<div class="sub">Controllers e rotas · Serviços · Entidades e enumerações · Common e Data · Serviços em segundo plano</div></li><li><span class="n">5.</span>Autenticação e Segurança<div class="sub">Fluxo de autenticação · Proteções</div></li><li><span class="n">6.</span>Banco de Dados</li><li><span class="n">7.</span>Frontend Web — React + Vite<div class="sub">Telas públicas · Workspace (área logada) · components/ · hooks/ e lib/ · styles/</div></li><li><span class="n">8.</span>Aplicativo Mobile — React Native (Expo)<div class="sub">Telas · Recursos do aparelho · Build</div></li><li><span class="n">9.</span>Aplicativo Desktop, Gateway e Código Compartilhado<div class="sub">desktop/ — Electron · gateway/ — Express · shared/</div></li><li><span class="n">10.</span>Inteligência Artificial<div class="sub">Geração de questões · Assistente virtual</div></li><li><span class="n">11.</span>Fluxos Principais da Plataforma<div class="sub">Ciclo de vida do curso · Compra e matrícula · Estudo e progresso · Avaliação · Certificado · Chamado de suporte</div></li><li><span class="n">12.</span>Permissões por Perfil</li><li><span class="n">13.</span>Testes, CI/CD e Implantação<div class="sub">Testes automatizados · Integração contínua · Deploy na Azure</div></li><li><span class="n">14.</span>Estrutura Completa de Arquivos</li></ol></section><section class="secao"><div class="secao__cab"><div class="secao__num">01</div><div><div class="secao__titulo">Visão Geral do Projeto</div><div class="secao__desc">O que é, para que serve e como está estruturado</div></div></div>
+<p><strong>CodeRyse Academy</strong> é uma plataforma de ensino a distância desenvolvida para o PIM IV (Projeto Integrado Multidisciplinar) do curso de Análise e Desenvolvimento de Sistemas da UNIP. No PIM III o projeto era um protótipo só de frontend, com dados simulados no navegador. No PIM IV ele virou um <strong>sistema completo e em produção</strong>: uma API em ASP.NET Core com banco Azure SQL, um site em React, um aplicativo de celular em React Native (Expo) e um aplicativo desktop em Electron — todos usando a mesma API e o mesmo banco.</p>
+<p>A plataforma cobre o ciclo inteiro de um curso: criação pelo Admin, montagem dos módulos e materiais pelo professor, avaliações com banco de questões (inclusive geradas por IA), compra ou inscrição gratuita do aluno, acompanhamento de progresso, emissão automática de certificado com verificação pública, chamados de suporte e um assistente virtual.</p>
+<div class="grid-perfis"><div class="card c-aluno"><div class="card__ic">🎓</div><div class="card__nome">Aluno</div><div class="card__desc">Compra ou começa grátis, estuda os módulos, faz quizzes e provas, acompanha o progresso e recebe o certificado</div></div><div class="card c-prof"><div class="card__ic">👩‍🏫</div><div class="card__nome">Professor</div><div class="card__desc">Cria módulos, materiais, avaliações e questões (com IA), acompanha as turmas e conclui o curso acompanhado</div></div><div class="card c-coord"><div class="card__ic">📋</div><div class="card__nome">Coordenador</div><div class="card__desc">Supervisiona os cursos que coordena, vincula professores, revisa avaliações e encerra cursos</div></div><div class="card c-admin"><div class="card__ic">🔐</div><div class="card__nome">Admin</div><div class="card__desc">Controle total: usuários, cursos, preços, publicação para venda, destaques, chamados e assistente</div></div></div>
+<h3>Stack Tecnológico</h3>
+<table><thead><tr><th>Camada</th><th>Tecnologia</th><th>Versão</th><th>Função no projeto</th></tr></thead><tbody>
+<tr><td>Backend</td><td>ASP.NET Core Web API</td><td>.NET 10</td><td>API REST versionada (<code>/api/v1</code>) com toda a regra de negócio</td></tr>
+<tr><td>ORM</td><td>Entity Framework Core</td><td>10.0.5</td><td>Mapeamento objeto-relacional, migrations (Code-First) e herança por tabela (TPT)</td></tr>
+<tr><td>Banco de dados</td><td>Azure SQL Database</td><td>compat. 170</td><td>Banco relacional de produção (LocalDB em desenvolvimento)</td></tr>
+<tr><td>Arquivos</td><td>Azure Blob Storage</td><td>12.30</td><td>Capas de curso, materiais e anexos de questões (disco local em desenvolvimento)</td></tr>
+<tr><td>Segurança</td><td>JWT Bearer + BCrypt</td><td>—</td><td>Autenticação por token, refresh token de 30 dias e senhas com hash</td></tr>
+<tr><td>Site</td><td>React + Vite</td><td>19.2 / 8.0</td><td>SPA servida pela própria API em produção</td></tr>
+<tr><td>Animações e gráficos</td><td>Framer Motion · Recharts</td><td>12.38 / 3.8</td><td>Transições da interface e gráficos dos painéis</td></tr>
+<tr><td>Celular</td><td>React Native + Expo</td><td>0.86 / SDK 57</td><td>Aplicativo Android do aluno (APK gerado pelo EAS Build)</td></tr>
+<tr><td>Desktop</td><td>Electron + electron-builder</td><td>45.5 / 26.18</td><td>Aplicativo Windows que abre o sistema em produção</td></tr>
+<tr><td>Gateway</td><td>Node.js + Express</td><td>4.19</td><td>Proxy de desenvolvimento que une site, celular e desktop numa porta só</td></tr>
+<tr><td>IA</td><td>Claude (Anthropic) · Gemini</td><td>Opus 5 / Haiku 5.5</td><td>Geração de questões a partir de materiais e assistente virtual</td></tr>
+<tr><td>Documentos</td><td>PdfPig · OpenXML · ClosedXML</td><td>—</td><td>Leitura de PDF/DOCX para a IA e exportação de planilhas</td></tr>
+<tr><td>E-mail</td><td>MailKit</td><td>4.18</td><td>Recuperação de senha</td></tr>
+<tr><td>Infra e CI/CD</td><td>Azure App Service · Bicep · GitHub Actions</td><td>—</td><td>Hospedagem, infraestrutura como código, testes e deploy automático</td></tr>
+</tbody></table>
+<h3>Tipo de Aplicação</h3>
+<p>A solução é <strong>multiplataforma com API única</strong>. Toda a regra de negócio fica no backend; os clientes (site, celular e desktop) só exibem dados e chamam a API. Em produção, um único App Service na Azure entrega a API e o site já compilado (<code>wwwroot</code>), em <code>https://app-coderyse-academy.azurewebsites.net</code>. O aplicativo de celular chama a mesma URL, e o desktop carrega o site dentro de uma janela própria.</p>
+<div class="destaque"><strong>Do PIM III para o PIM IV:</strong> o <code>localStorage</code> que simulava o banco foi substituído por uma API real com banco relacional; as permissões que eram só visuais passaram a ser validadas no servidor; e o sistema ganhou celular, desktop, pagamentos simulados, certificados verificáveis, IA e implantação na nuvem.</div>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">02</div><div><div class="secao__titulo">Arquitetura da Solução</div><div class="secao__desc">Como as partes se conectam</div></div></div>
+<div class="arq-diag"><div class="camada"><div class="camada__rot">Clientes</div><div class="caixas"><div class="caixa"><b>Site (React + Vite)</b>Navegador — todos os perfis</div><div class="caixa"><b>App Android (Expo)</b>Aluno — biometria, PDF e vídeo nativos</div><div class="caixa"><b>App Windows (Electron)</b>Abre o site de produção</div></div></div><div class="seta">▼ HTTPS · JSON · Authorization: Bearer &lt;JWT&gt;</div><div class="camada"><div class="camada__rot">Azure App Service</div><div class="caixas"><div class="caixa"><b>API ASP.NET Core (.NET 10)</b>Controllers → Services → Repositories</div><div class="caixa"><b>Serviços em segundo plano</b>Vencimento de pagamentos, limpeza de tokens, expurgo do chatbot</div><div class="caixa"><b>Site compilado (wwwroot)</b>Servido pela própria API</div></div></div><div class="seta">▼</div><div class="camada"><div class="camada__rot">Serviços externos</div><div class="caixas"><div class="caixa"><b>Azure SQL Database</b>PlataformaEnsinoDB — 39 tabelas</div><div class="caixa"><b>Azure Blob Storage</b>Container <code>uploads</code></div><div class="caixa"><b>APIs de IA</b>Anthropic (Claude) e Google (Gemini)</div><div class="caixa"><b>SMTP · ViaCEP</b>E-mail e consulta de endereço</div></div></div></div>
+<h3>Camadas do backend</h3>
+<p>O backend segue uma <strong>arquitetura em camadas</strong>, com injeção de dependência registrada no <code>Program.cs</code>. Cada camada conhece apenas a de baixo, por meio de interfaces:</p>
+<table><thead><tr><th>Camada</th><th>Pasta</th><th>Responsabilidade</th></tr></thead><tbody>
+<tr><td>Apresentação</td><td><code>Controllers/</code></td><td>Recebe a requisição HTTP, valida o perfil (<code>[Authorize(Roles)]</code>) e delega ao serviço. Não tem regra de negócio</td></tr>
+<tr><td>Contratos</td><td><code>DTOs/</code></td><td>Objetos de entrada e saída da API; a entidade do banco nunca é exposta diretamente</td></tr>
+<tr><td>Negócio</td><td><code>Services/</code> + <code>Interfaces/</code></td><td>Regras do domínio: matrícula, avaliação, progresso, certificado, pagamento, IA...</td></tr>
+<tr><td>Acesso a dados</td><td><code>Repositories/</code></td><td>Consultas com EF Core; <code>GenericRepository&lt;T&gt;</code> é a base</td></tr>
+<tr><td>Domínio</td><td><code>Models/</code></td><td>Entidades e enumerações (o modelo de classes do sistema)</td></tr>
+<tr><td>Persistência</td><td><code>Data/</code> + <code>Migrations/</code></td><td><code>PlataformaContext</code>, configurações por domínio e histórico de migrations</td></tr>
+<tr><td>Transversal</td><td><code>Common/</code></td><td>Middleware de erros e de log, extensões de mapeamento, validações e utilitários</td></tr>
+</tbody></table>
+<h3>Ambientes</h3>
+<table><thead><tr><th>Ambiente</th><th>Como roda</th><th>Banco e arquivos</th></tr></thead><tbody>
+<tr><td>Desenvolvimento</td><td><code>dotnet run</code> (:5000) → <code>gateway</code> (:4000) → <code>frontend</code> (:5173) ou <code>mobile</code> (:8081)</td><td>SQL Server LocalDB, uploads em <code>Storage/Uploads</code>, seed automático de contas de teste</td></tr>
+<tr><td>Docker</td><td><code>docker-compose.yml</code> sobe API e SQL Server em contêineres</td><td>SQL Server em contêiner, migrations aplicadas no primeiro boot</td></tr>
+<tr><td>Produção</td><td>Azure App Service (só a API, que serve o site)</td><td>Azure SQL Database e Azure Blob Storage; segredos em variáveis de ambiente</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">03</div><div><div class="secao__titulo">Estrutura do Repositório</div><div class="secao__desc">Pastas da raiz e o papel de cada uma</div></div></div>
+<p>Um único repositório (monorepo) guarda o backend e os três clientes. A solução .NET se chama <code>Sistema Academico Integrado.sln</code> e o namespace raiz é <code>PlataformaEnsino.API</code>.</p>
+<div class="pasta"><div class="pasta__nome">/ (raiz)</div><div class="pasta__desc">Projeto da API ASP.NET Core e arquivos de configuração</div><ul>
+<li><span class="arq">Program.cs</span><span class="d">Ponto de entrada: injeção de dependência, JWT, CORS, rate limiting, health check, OpenAPI e arquivos estáticos</span></li>
+<li><span class="arq">Sistema Academico Integrado.csproj</span><span class="d">Projeto .NET 10 com os pacotes NuGet</span></li>
+<li><span class="arq">appsettings*.json</span><span class="d">Configuração em camadas (geral, Development, Production e modelo de exemplo)</span></li>
+<li><span class="arq">global.json</span><span class="d">Fixa a versão do SDK .NET</span></li>
+<li><span class="arq">Dockerfile · docker-compose.yml</span><span class="d">Execução em contêineres</span></li>
+<li><span class="arq">README.md · CLAUDE.md</span><span class="d">Guia de execução e regras obrigatórias de desenvolvimento</span></li>
+</ul></div>
+<table><thead><tr><th>Pasta</th><th>Conteúdo</th></tr></thead><tbody>
+<tr><td><code>Controllers/</code></td><td>18 controllers da API REST</td></tr>
+<tr><td><code>Services/</code></td><td>43 serviços com a regra de negócio</td></tr>
+<tr><td><code>Interfaces/</code></td><td>38 contratos de serviços e repositórios</td></tr>
+<tr><td><code>Repositories/</code></td><td>Acesso a dados com EF Core</td></tr>
+<tr><td><code>Models/</code></td><td>41 entidades e enumerações do domínio</td></tr>
+<tr><td><code>DTOs/</code></td><td>76 objetos de entrada e saída</td></tr>
+<tr><td><code>Data/</code></td><td>DbContext, configurações das entidades e seed de desenvolvimento</td></tr>
+<tr><td><code>Migrations/</code></td><td>62 migrations do EF Core</td></tr>
+<tr><td><code>Common/</code></td><td>Middlewares, extensões e utilitários</td></tr>
+<tr><td><code>PlataformaEnsino.Tests/</code></td><td>43 arquivos de teste xUnit (unidade e integração)</td></tr>
+<tr><td><code>frontend/</code></td><td>Site em React + Vite</td></tr>
+<tr><td><code>mobile/</code></td><td>Aplicativo Android em React Native (Expo)</td></tr>
+<tr><td><code>desktop/</code></td><td>Aplicativo Windows em Electron</td></tr>
+<tr><td><code>gateway/</code></td><td>Proxy Express para desenvolvimento local</td></tr>
+<tr><td><code>shared/</code></td><td>Código JavaScript comum ao site e ao celular</td></tr>
+<tr><td><code>infra/</code></td><td>Infraestrutura como código (Bicep) e guia de deploy</td></tr>
+<tr><td><code>.github/workflows/</code></td><td>Pipelines de CI (testes) e deploy na Azure</td></tr>
+<tr><td><code>tools/</code></td><td>Scripts auxiliares (carga de cursos de teste)</td></tr>
+<tr><td><code>docs/</code></td><td>Auditorias, decisões, prompts de implementação, permissões e materiais de apresentação</td></tr>
+<tr><td><code>wwwroot/</code></td><td>Site compilado servido pela API (gerado no build, não editado à mão)</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">04</div><div><div class="secao__titulo">Backend — API ASP.NET Core</div><div class="secao__desc">Controllers, serviços, entidades e utilitários</div></div></div>
+<h3>Controllers e rotas</h3>
+<p>Todas as rotas ficam sob <code>/api/v1/&lt;controller&gt;</code>. A coluna Perfis mostra quem acessa; rotas sem perfil específico exigem apenas usuário autenticado, e algumas são públicas (login, cadastro, catálogo, verificação de certificado).</p>
+<table><thead><tr><th>Controller</th><th>Endpoints</th><th>O que faz</th><th>Perfis</th></tr></thead><tbody>
+<tr><td><span class="mono">AuthController</span></td><td>7</td><td>Login, refresh token, logout, esqueci/redefinir senha, aceite dos termos</td><td><span class="tag t-cinza">Público</span><span class="tag t-verde">Autenticado</span></td></tr>
+<tr><td><span class="mono">UsuariosController</span></td><td>5</td><td>Perfil do próprio usuário (<code>/me</code>), troca de senha, listagem geral</td><td><span class="tag t-verde">Autenticado</span><span class="tag t-verm">Admin</span></td></tr>
+<tr><td><span class="mono">AlunosController</span></td><td>6</td><td>Cadastro público, gestão de alunos, edição e inativação com motivo</td><td><span class="tag t-cinza">Público</span><span class="tag t-verm">Admin</span></td></tr>
+<tr><td><span class="mono">ProfessoresController</span></td><td>4</td><td>Cadastro, edição, inativação e exclusão de professores</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span></td></tr>
+<tr><td><span class="mono">CoordenadoresController</span></td><td>4</td><td>Cadastro, edição e exclusão de coordenadores</td><td><span class="tag t-verm">Admin</span></td></tr>
+<tr><td><span class="mono">CursosController</span></td><td>26</td><td>Catálogo, CRUD, capa, professores, coordenador, desempenho, inscrições, conclusão, encerramento, venda e destaque</td><td><span class="tag t-cinza">Público</span><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span><span class="tag t-azul">Professor</span></td></tr>
+<tr><td><span class="mono">ModulosController</span></td><td>9</td><td>CRUD de módulos, ordenação, arquivar/excluir e trilha do aluno</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td></tr>
+<tr><td><span class="mono">ConteudosDidaticosController</span></td><td>7</td><td>Materiais (texto, PDF, vídeo, link, imagem), publicação e conclusão pelo aluno</td><td><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td></tr>
+<tr><td><span class="mono">TurmasController</span></td><td>9</td><td>Turmas, desempenho por turma e exportação</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span><span class="tag t-azul">Professor</span></td></tr>
+<tr><td><span class="mono">AvaliacoesController</span></td><td>19</td><td>Banco de questões, anexos, geração por IA, publicação, tentativas, envio e revisão</td><td><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td></tr>
+<tr><td><span class="mono">MatriculasController</span></td><td>7</td><td>Compra/inscrição grátis, cancelamento, reabertura e listagem</td><td><span class="tag t-roxo">Aluno</span><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span></td></tr>
+<tr><td><span class="mono">PagamentosController</span></td><td>3</td><td>Pagamento simulado da matrícula (confirmação pelo aluno)</td><td><span class="tag t-roxo">Aluno</span></td></tr>
+<tr><td><span class="mono">TentativasExtrasController</span></td><td>3</td><td>Compra de tentativa extra de avaliação e configuração do preço</td><td><span class="tag t-roxo">Aluno</span><span class="tag t-verm">Admin</span></td></tr>
+<tr><td><span class="mono">ProgressosController</span></td><td>2</td><td>Progresso do aluno por curso, módulo e conteúdo</td><td><span class="tag t-roxo">Aluno</span></td></tr>
+<tr><td><span class="mono">CertificadosController</span></td><td>5</td><td>Emissão, listagem, status, revogação e verificação pública</td><td><span class="tag t-roxo">Aluno</span><span class="tag t-verm">Admin</span><span class="tag t-cinza">Público</span></td></tr>
+<tr><td><span class="mono">NotificacoesController</span></td><td>4</td><td>Notificações do usuário e marcação como lidas</td><td><span class="tag t-verde">Autenticado</span></td></tr>
+<tr><td><span class="mono">ChamadosController</span></td><td>8</td><td>Chamados de suporte por assunto, mensagens e encaminhamento</td><td><span class="tag t-roxo">Aluno</span><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span></td></tr>
+<tr><td><span class="mono">ChatbotController</span></td><td>8</td><td>Assistente virtual (aluno e visitante), feedback, configuração e uso</td><td><span class="tag t-roxo">Aluno</span><span class="tag t-cinza">Público</span><span class="tag t-verm">Admin</span></td></tr>
+</tbody></table>
+<p>Exemplo de rota protegida por perfil:</p>
+<pre><code>[HttpPost("comprar")]
+[Authorize(Roles = "Aluno")]
+public async Task&lt;ActionResult&lt;MatriculaResponseDto&gt;&gt; Comprar(ComprarCursoDto dto)
+{
+    var alunoId = User.ObterUsuarioId();          // claim do JWT
+    var matricula = await _matriculaService.ComprarAsync(alunoId, dto);
+    return Ok(matricula);                           // erros viram 400/404/409/422 no middleware
+}</code></pre>
+<h3>Serviços</h3>
+<p>Cada área do domínio tem um serviço com interface própria. Os principais:</p>
+<table><thead><tr><th>Área</th><th>Serviços</th><th>Responsabilidade</th></tr></thead><tbody>
+<tr><td>Acesso</td><td><span class=mono>AuthService, UsuarioService, AlunoService, ProfessorService, CoordenadorService</span></td><td>Login, tokens, senhas, cadastros e inativação</td></tr>
+<tr><td>Cursos</td><td><span class=mono>CursoService, CursoAutorizacaoService, CursoDesempenhoService, CursoInscricoesService, CursoRevisaoConteudoService, ModuloService, TurmaService</span></td><td>Ciclo de vida do curso, quem pode mexer em quê, KPIs e revisão antes da venda</td></tr>
+<tr><td>Conteúdo</td><td><span class=mono>ConteudoDidaticoService, AcessoAcademicoService, UploadAutorizacaoService</span></td><td>Materiais, ordem estrita da trilha e autorização de arquivos</td></tr>
+<tr><td>Avaliação</td><td><span class=mono>AvaliacaoService, AvaliacaoIAService, GeminiAvaliacaoIAService, ValidadorQuestaoIaService, ExtratorTextoMaterialService</span></td><td>Questões, tentativas, correção automática e geração por IA a partir de PDF/DOCX</td></tr>
+<tr><td>Matrícula</td><td><span class=mono>MatriculaService, PagamentoService, PagamentoVencimentoService, TentativaExtraService, TaxaAdesaoService</span></td><td>Compra, pagamento simulado, vencimento em 3 dias, tentativas extras e taxa de adesão</td></tr>
+<tr><td>Progresso</td><td><span class=mono>ProgressoAlunoService, CertificadoService</span></td><td>Recálculo de progresso e emissão automática do certificado</td></tr>
+<tr><td>Suporte</td><td><span class=mono>ChamadoSuporteService, ChatbotService, ChatbotIAService, ChatbotFerramentasService, ChatbotExpurgoService</span></td><td>Chamados, assistente virtual com dados do aluno e limpeza de conversas antigas</td></tr>
+<tr><td>Infra</td><td><span class=mono>ArmazenamentoArquivoBlobService, ArmazenamentoArquivoLocalService, EmailService, NotificacaoService, FeedbackCursoService</span></td><td>Arquivos (Azure ou disco), e-mail, notificações e avaliação do curso pelo aluno</td></tr>
+</tbody></table>
+<h3>Entidades e enumerações</h3>
+<p>A pasta <code>Models/</code> tem 41 arquivos. <code>Usuario</code> é a classe base abstrata, especializada em <code>Admin</code>, <code>Aluno</code>, <code>Coordenador</code> e <code>Professor</code> (herança mapeada como uma tabela por tipo). As demais entidades:</p>
+<div class="chips"><span>Admin</span><span>AfirmativaQuestaoBanco</span><span>AfirmativaQuestaoPublicada</span><span>AlternativaQuestaoBanco</span><span>AlternativaQuestaoPublicada</span><span>Aluno</span><span>AnexoQuestaoBanco</span><span>Avaliacao</span><span>ChamadoSuporte</span><span>ConfiguracaoChatbot</span><span>ConfiguracaoComercial</span><span>ConteudoDidatico</span><span>ConversaChatbot</span><span>Coordenador</span><span>Curso</span><span>FeedbackCurso</span><span>FeedbackCursoVersao</span><span>LancamentoNotaAluno</span><span>Matricula</span><span>MensagemChamado</span><span>MensagemChatbot</span><span>Modulo</span><span>Notificacao</span><span>Pagamento</span><span>Professor</span><span>ProfessorCurso</span><span>ProgressoConteudoAluno</span><span>ProgressoCursoAluno</span><span>ProgressoModuloAluno</span><span>QuestaoBanco</span><span>QuestaoPublicada</span><span>RefreshToken</span><span>RespostaAluno</span><span>TentativaAvaliacao</span><span>TentativaExtraComprada</span><span>Turma</span><span>UsoChatbotVisitante</span><span>Usuario</span></div>
+<p>Principais enumerações (gravadas como inteiro no banco):</p>
+<table><thead><tr><th>Enumeração</th><th>Valores</th></tr></thead><tbody>
+<tr><td class=mono>ModeloCurso</td><td>Gratuito · PagoPacote · Acompanhado</td></tr>
+<tr><td class=mono>StatusMatricula</td><td>Pendente · Aprovada · Rejeitada · Cancelada</td></tr>
+<tr><td class=mono>StatusPagamento</td><td>Pendente · Pago · Cancelado</td></tr>
+<tr><td class=mono>TipoConteudoDidatico</td><td>Texto · Pdf · Video · Link · Imagem</td></tr>
+<tr><td class=mono>StatusPublicacao</td><td>Rascunho · Publicado · Arquivado</td></tr>
+<tr><td class=mono>TipoAvaliacao</td><td>Quiz · Prova · Exercicio</td></tr>
+<tr><td class=mono>TipoQuestao</td><td>MultiplaEscolha · VerdadeiroFalso · Dissertativa · AfirmativasCombinadas</td></tr>
+<tr><td class=mono>StatusTentativaAvaliacao</td><td>EmAndamento · Enviada · Corrigida · Expirada</td></tr>
+<tr><td class=mono>SituacaoCurso (calculada)</td><td>EmAndamento · AguardandoCoordenador · Encerrado · ProntoParaPublicar · AVenda · NoCatalogo · ForaDeVenda</td></tr>
+</tbody></table>
+<h3>Common e Data</h3>
+<div class="pasta"><div class="pasta__nome">Common/</div><div class="pasta__desc">Peças transversais usadas por toda a API</div><ul>
+<li><span class="arq">ApiExceptionMiddleware</span><span class="d">Converte exceções em respostas HTTP: KeyNotFound → 404, UnauthorizedAccess → 401, Argument → 400, ConflitoDeNegocio → 409, InvalidOperation → 422</span></li>
+<li><span class="arq">RequestLoggingMiddleware</span><span class="d">Registra cada requisição com tempo de resposta</span></li>
+<li><span class="arq">ClaimsPrincipalExtensions</span><span class="d">Lê o id e o perfil do usuário a partir do token</span></li>
+<li><span class="arq">*MappingExtensions</span><span class="d">Conversão de entidades para DTOs (usuário, avaliação, conteúdo)</span></li>
+<li><span class="arq">ChatbotPromptBuilder · ChatbotAcoesParser</span><span class="d">Montagem do contexto do assistente e leitura das ações sugeridas</span></li>
+<li><span class="arq">CodigoRegistroGenerator</span><span class="d">Códigos únicos de registro e de certificado</span></li>
+<li><span class="arq">TermosVigentes</span><span class="d">Versão atual dos Termos de Uso que o usuário precisa aceitar</span></li>
+<li><span class="arq">DatabaseHealthCheck</span><span class="d">Verificação do banco usada pelo endpoint <code>/health</code></span></li>
+</ul></div>
+<div class="pasta"><div class="pasta__nome">Data/</div><div class="pasta__desc">Persistência</div><ul>
+<li><span class="arq">PlataformaContext</span><span class="d">DbContext com os DbSets das 38 tabelas de negócio</span></li>
+<li><span class="arq">Configurations/</span><span class="d">Uma classe de configuração por domínio (chaves, índices, relacionamentos, regras de exclusão)</span></li>
+<li><span class="arq">DevelopmentDataSeeder</span><span class="d">Cria contas e cursos de teste ao subir em Development</span></li>
+</ul></div>
+<h3>Serviços em segundo plano</h3>
+<table><thead><tr><th>Serviço</th><th>O que faz</th></tr></thead><tbody>
+<tr><td class=mono>PagamentoVencimentoService</td><td>Cancela matrículas com pagamento pendente há mais de 3 dias</td></tr>
+<tr><td class=mono>RefreshTokenCleanupService</td><td>Apaga refresh tokens vencidos ou revogados</td></tr>
+<tr><td class=mono>ChatbotExpurgoService</td><td>Remove conversas antigas do assistente, conforme a política de retenção</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">05</div><div><div class="secao__titulo">Autenticação e Segurança</div><div class="secao__desc">Login, tokens, perfis e proteções da API</div></div></div>
+<h3>Fluxo de autenticação</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>O usuário envia e-mail e senha para <code>POST /api/v1/auth/login</code>.</span></div><div class="passo"><span class="num">2</span><span>A API confere a senha com <strong>BCrypt</strong> e verifica se a conta está ativa.</span></div><div class="passo"><span class="num">3</span><span>Gera um <strong>JWT (HS256)</strong> de 20 minutos com o id e o perfil do usuário, e um <strong>refresh token</strong> de 30 dias guardado no banco (apenas o hash).</span></div><div class="passo"><span class="num">4</span><span>O cliente envia o token em <code>Authorization: Bearer</code> a cada requisição.</span></div><div class="passo"><span class="num">5</span><span>Quando o JWT vence, o cliente chama <code>/auth/refresh</code> e recebe um novo par, sem pedir a senha de novo.</span></div><div class="passo"><span class="num">6</span><span>No primeiro acesso, ou quando os termos mudam, o usuário precisa aceitar os <strong>Termos de Uso e a Política de Privacidade</strong> (<code>/auth/aceitar-termos</code>).</span></div></div>
+<div class="destaque"><strong>Por que 20 minutos?</strong> Um token curto faz com que inativar uma conta ou trocar o perfil de alguém tenha efeito quase imediato; o refresh token mantém a pessoa logada sem incômodo. No celular, o refresh token fica no <code>SecureStore</code> e o app pode ser desbloqueado por biometria.</div>
+<h3>Proteções</h3>
+<table><thead><tr><th>Proteção</th><th>Como foi feita</th></tr></thead><tbody>
+<tr><td>Autorização por perfil</td><td><code>[Authorize(Roles = ...)]</code> nos controllers e verificação de vínculo nos serviços (ex.: professor só mexe em curso em que está vinculado)</td></tr>
+<tr><td>Limite de requisições</td><td>Rate limiting por política: login e cadastro (10 por minuto), geração por IA (10 por hora), chatbot do aluno (30 por hora) e do visitante (10 por hora)</td></tr>
+<tr><td>Senhas</td><td>Hash BCrypt; regras de força validadas no servidor</td></tr>
+<tr><td>CORS</td><td>Somente as origens configuradas (site de produção e portas locais de desenvolvimento)</td></tr>
+<tr><td>Segredos</td><td>Chave JWT, connection string e chaves de IA em variáveis de ambiente; a API se recusa a subir em produção com a chave JWT padrão</td></tr>
+<tr><td>Arquivos</td><td>Upload validado por tipo e tamanho; download de anexo só para quem tem acesso ao curso</td></tr>
+<tr><td>Dados pessoais (LGPD)</td><td>Aceite registrado com versão e data; inativação com motivo em vez de exclusão de histórico</td></tr>
+<tr><td>Monitoramento</td><td><code>/health</code> com verificação do banco e log de cada requisição</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">06</div><div><div class="secao__titulo">Banco de Dados</div><div class="secao__desc">Resumo — o detalhe está no documento Banco de Dados — CodeRyse Academy</div></div></div>
+<p>O banco <strong>PlataformaEnsinoDB</strong> roda no Azure SQL Database e é criado pelas migrations do Entity Framework Core (abordagem Code-First). O MER, o modelo lógico, o modelo físico e o dicionário de dados completo estão no documento próprio do banco.</p>
+<table><thead><tr><th>Item</th><th>Quantidade</th></tr></thead><tbody>
+<tr><td>Tabelas</td><td>39 (38 de negócio + histórico de migrations)</td></tr>
+<tr><td>Chaves estrangeiras</td><td>66 (25 CASCADE, 41 NO ACTION)</td></tr>
+<tr><td>Índices além das PK</td><td>77 (26 únicos, 3 filtrados)</td></tr>
+<tr><td>Migrations</td><td>62</td></tr>
+</tbody></table>
+<table><thead><tr><th>Domínio</th><th>Tabelas</th></tr></thead><tbody>
+<tr><td>Identidade e acesso</td><td>Usuarios, Admins, Alunos, Coordenadores, Professores, RefreshTokens, Notificacoes</td></tr>
+<tr><td>Estrutura acadêmica</td><td>Cursos, Modulos, Turmas, ProfessoresCursos, ConteudosDidaticos, FeedbacksCurso, FeedbacksCursoVersoes</td></tr>
+<tr><td>Matrícula e financeiro</td><td>Matriculas, Pagamentos, TentativasExtrasCompradas, ConfiguracaoComercial</td></tr>
+<tr><td>Avaliações</td><td>Avaliacoes, TentativasAvaliacao, RespostasAlunos, LancamentosNotasAlunos, QuestoesPublicadas, Alternativas/AfirmativasQuestoesPublicadas</td></tr>
+<tr><td>Banco de questões</td><td>QuestoesBanco, AlternativasQuestoesBanco, AfirmativasQuestoesBanco, AnexosQuestoesBanco</td></tr>
+<tr><td>Progresso do aluno</td><td>ProgressosConteudosAlunos, ProgressosModulosAlunos, ProgressosCursosAlunos</td></tr>
+<tr><td>Suporte e chatbot</td><td>ChamadosSuporte, MensagensChamado, ConversasChatbot, MensagensChatbot, ConfiguracaoChatbot, UsosChatbotVisitante</td></tr>
+</tbody></table>
+<div class="destaque"><strong>Snapshot de questões:</strong> ao publicar uma avaliação, cada questão do banco é copiada para <code>QuestoesPublicadas</code>. Assim, editar a questão original depois não altera o que os alunos já responderam.</div>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">07</div><div><div class="secao__titulo">Frontend Web — React + Vite</div><div class="secao__desc">Telas, componentes, hooks e estilos do site</div></div></div>
+<p>O site é uma SPA em React 19 com roteador próprio e leve (<code>lib/router.js</code>). A API é chamada por <code>lib/api.js</code>, que injeta o token, renova a sessão e transforma erros em mensagens. Em produção, o build do Vite vai para o <code>wwwroot</code> e é servido pela própria API.</p>
+<h3>Telas públicas — <code>src/pages/</code></h3>
+<div class="pasta"><div class="pasta__nome">pages/</div><div class="pasta__desc">Telas acessíveis sem login e a casca da área logada</div><ul>
+<li><span class="arq">PublicHome.jsx</span><span class="d">Página inicial: carrossel de destaques, filtro de cursos, animações e assistente para visitantes</span></li>
+<li><span class="arq">CatalogoPublico.jsx</span><span class="d">Catálogo completo em <code>/cursos</code>, com busca e filtros</span></li>
+<li><span class="arq">LoginScreen · CadastroScreen</span><span class="d">Entrada e criação de conta de aluno (com CEP via ViaCEP e aceite dos termos)</span></li>
+<li><span class="arq">EsqueciSenha · RedefinirSenha</span><span class="d">Recuperação de senha por e-mail</span></li>
+<li><span class="arq">VerificarCertificadoScreen</span><span class="d">Verificação pública da autenticidade de um certificado pelo código</span></li>
+<li><span class="arq">PaginaBaixarApp.jsx</span><span class="d">Download do app Android (APK) e Windows, com QR Code</span></li>
+<li><span class="arq">PaginaLegal.jsx</span><span class="d">Termos de Uso e Política de Privacidade</span></li>
+<li><span class="arq">WorkspaceScreen.jsx</span><span class="d">Casca da área logada: escolhe as seções do menu conforme o perfil</span></li>
+</ul></div>
+<h3>Workspace (área logada) — <code>src/pages/workspace/</code></h3>
+<p>As seções do menu lateral são definidas em <code>data/appConfig.js</code>, cada uma com os perfis que a enxergam:</p>
+<table><thead><tr><th>Seção</th><th>Perfis</th><th>Componente principal</th></tr></thead><tbody>
+<tr><td>Dashboard</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td><td><span class=mono>DashboardAdmin · DashboardCoordenador · DashboardProfessor · DashboardAluno</span></td></tr>
+<tr><td>Alunos · Professores · Coordenadores</td><td><span class="tag t-verm">Admin</span></td><td><span class=mono>SecaoAlunos · SecaoProfessores · SecaoCoordenadores</span></td></tr>
+<tr><td>Cursos (gestão)</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span></td><td><span class=mono>SecaoCursos → PainelCursoGestao → TelaModuloGestao</span></td></tr>
+<tr><td>Chamados</td><td><span class="tag t-verm">Admin</span><span class="tag t-laranja">Coordenador</span></td><td><span class=mono>SecaoChamados</span></td></tr>
+<tr><td>Cursos (conteúdos)</td><td><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td><td><span class=mono>SecaoConteudosProfessor · TelaModuloGestaoProfessor · TelaModuloGestaoAluno</span></td></tr>
+<tr><td>Avaliações</td><td><span class="tag t-azul">Professor</span><span class="tag t-roxo">Aluno</span></td><td><span class=mono>SecaoAvaliacoesProfessor · AssistenteQuizAvaliacao · AssistenteGeracaoIA · RevisaoTentativaAvaliacao</span></td></tr>
+<tr><td>Inscrições</td><td><span class="tag t-verm">Admin</span><span class="tag t-roxo">Aluno</span></td><td><span class=mono>SecaoMatriculas</span></td></tr>
+<tr><td>Turmas</td><td><span class="tag t-azul">Professor</span></td><td><span class=mono>SecaoTurmasProfessor</span></td></tr>
+<tr><td>Progresso · Meus cursos · Certificados</td><td><span class="tag t-roxo">Aluno</span></td><td><span class=mono>SecoesAluno · SecaoCertificados</span></td></tr>
+</tbody></table>
+<p>Componentes de layout: <code>LayoutWorkspace</code>, <code>BarraLateral</code>, <code>BarraTopo</code>, <code>BarraNavMobile</code> (navegação inferior no celular) e <code>ModalPerfilWorkspace</code> (Meu perfil e Configurações).</p>
+<h3>components/ — reutilizáveis</h3>
+<p>55 componentes compartilhados entre as telas, além da pasta <code>chatbot/</code>. Entre eles: modais e janelas (<code>Modal</code>, <code>JanelaPreviaItem</code>, <code>JanelaAceiteTermos</code>, <code>ConfirmacaoCompraModal</code>), cartões (<code>CartaoCursoPublico</code>, <code>CartaoCursoModulo</code>, <code>CartaoEstatistica</code>), visualizadores (<code>VisualizadorPdfConteudo</code>, <code>ImagemComZoom</code>) e elementos de interface (<code>Botao</code>, <code>Toast</code>, <code>GavetaLateral</code>, <code>ProgressoXp</code>).</p>
+<div class="chips"><span>AvaliacoesCursoCoordenador</span><span>AvisoCursoDevolvido</span><span>BarraProgresso</span><span>BlocoProfessoresCurso</span><span>Botao</span><span>BotaoVoltar</span><span>CaixaAceiteTermos</span><span>CampoBuscaCursos</span><span>CampoSenha</span><span>CamposAvaliacaoCoordenador</span><span>CarrosselDestaques</span><span>CartaoCursoModulo</span><span>CartaoCursoPublico</span><span>CartaoEstatistica</span><span>ConfirmacaoCompraModal</span><span>ErrorBoundary</span><span>FaixaAcoesCurso</span><span>FaixaBaixarApp</span><span>FaixaSituacaoCertificado</span><span>GabaritoQuestoes</span><span>GavetaLateral</span><span>GlobalHeader</span><span>GradeCursosProfessor</span><span>GraficoTaxaAdesao</span><span>ImagemComZoom</span><span>Insignia</span><span>JanelaAceiteTermos</span><span>JanelaBaixarApp</span><span>JanelaPreviaItem</span><span>LinhaCursoPanorama</span><span>LinkBaixarApp</span><span>MenuAcoes</span><span>MenuKebabTabela</span><span>ModaisModulo</span><span>Modal</span><span>ModalCursoPublico</span><span>ModalPrepararVenda</span><span>NumeroModulo</span><span>PainelAtencao</span><span>PainelItensModulo</span><span>PreviaTrilhaAluno</span><span>Primitives</span><span>ProgressoXp</span><span>QrBaixarApp</span><span>RodapePublico</span><span>SecaoTentativaExtraConfiguracoes</span><span>SelectSimples</span><span>SelectUsuario</span><span>SeloSituacaoCurso</span><span>Switch</span><span>TentativaExtra</span><span>TextoComNegrito</span><span>Toast</span><span>TooltipGlobal</span><span>VisualizadorPdfConteudo</span></div>
+<h3>hooks/ e lib/</h3>
+<table><thead><tr><th>Arquivo</th><th>Função</th></tr></thead><tbody>
+<tr><td class=mono>hooks/useRecargaAutomatica</td><td>Atualiza os dados da tela a cada 1 minuto e após as ações do próprio usuário</td></tr>
+<tr><td class=mono>hooks/useAssistenteChatbot</td><td>Estado e envio de mensagens do assistente virtual</td></tr>
+<tr><td class=mono>hooks/useConsultaCep</td><td>Preenche o endereço a partir do CEP</td></tr>
+<tr><td class=mono>hooks/useFocusTrap · useBloqueioScroll</td><td>Acessibilidade de modais (foco preso e rolagem travada)</td></tr>
+<tr><td class=mono>hooks/useSelecaoEmLote</td><td>Seleção de várias linhas para ações em lote nas tabelas</td></tr>
+<tr><td class=mono>lib/api.js</td><td>Cliente HTTP com token, renovação de sessão e tratamento de erros</td></tr>
+<tr><td class=mono>lib/router.js</td><td>Roteador próprio da SPA (rotas públicas e área logada)</td></tr>
+<tr><td class=mono>lib/situacaoCurso.js</td><td>Textos e cores da situação do curso (em andamento, à venda, encerrado...)</td></tr>
+<tr><td class=mono>lib/tipoConteudo.js</td><td>Cor e ícone de cada tipo de material</td></tr>
+<tr><td class=mono>lib/xp.js · panorama.js · graficos.js</td><td>Barra de XP do aluno, dados dos painéis e gráficos</td></tr>
+<tr><td class=mono>lib/pageMetadata.js</td><td>Título e meta description de cada página (SEO)</td></tr>
+</tbody></table>
+<h3>styles/</h3>
+<table><thead><tr><th>Arquivo</th><th>Conteúdo</th></tr></thead><tbody>
+<tr><td class=mono>base.css</td><td>Variáveis de cor, tipografia e reset</td></tr>
+<tr><td class=mono>layout.css</td><td>Estrutura geral e grades responsivas</td></tr>
+<tr><td class=mono>componentes.css</td><td>Botões, cartões, modais, tabelas e selos</td></tr>
+<tr><td class=mono>workspace.css</td><td>Área logada</td></tr>
+<tr><td class=mono>publico.css</td><td>Home, catálogo e páginas públicas</td></tr>
+<tr><td class=mono>autenticacao.css</td><td>Login, cadastro e recuperação de senha</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">08</div><div><div class="secao__titulo">Aplicativo Mobile — React Native (Expo)</div><div class="secao__desc">O app Android do aluno</div></div></div>
+<p>O aplicativo de celular é feito em <strong>React Native 0.86 com Expo SDK 57</strong> e é voltado ao <strong>aluno</strong> (outros perfis veem uma tela avisando para usar o site). Ele usa a mesma API do site e compartilha código pela pasta <code>shared/</code> (cliente da API, sessão, termos e XP).</p>
+<h3>Telas — <code>mobile/src/screens/</code></h3>
+<table><thead><tr><th>Tela</th><th>Função</th></tr></thead><tbody>
+<tr><td class=mono>LoginScreen · DesbloqueioScreen</td><td>Entrada e desbloqueio por biometria</td></tr>
+<tr><td class=mono>AceiteTermosScreen</td><td>Aceite dos Termos de Uso no primeiro acesso</td></tr>
+<tr><td class=mono>aluno/AlunoTabsNavigator</td><td>Navegação em 5 abas com barra personalizada (<code>CustomTabBar</code>)</td></tr>
+<tr><td class=mono>aluno/CatalogoScreen · BuscaScreen</td><td>Vitrine de cursos, filtros e compra (<code>ConfirmacaoCompraSheet</code>)</td></tr>
+<tr><td class=mono>aluno/ConteudosScreen</td><td>Trilha do curso: módulos em ordem, materiais (texto, PDF, vídeo, imagem) e quizzes</td></tr>
+<tr><td class=mono>aluno/AvaliacoesScreen</td><td>Provas e quizzes, com rascunho salvo e revisão</td></tr>
+<tr><td class=mono>aluno/ProgressoScreen</td><td>Progresso por curso e barra de XP</td></tr>
+<tr><td class=mono>aluno/CertificadosScreen · CertificadoDetalheScreen</td><td>Abas Em andamento / Conquistados e compartilhamento do certificado</td></tr>
+<tr><td class=mono>aluno/NotificacoesScreen · PerfilScreen</td><td>Avisos e dados do perfil</td></tr>
+</tbody></table>
+<h3>Recursos do aparelho</h3>
+<ul class="lista"><li><strong>Biometria</strong> (<code>expo-local-authentication</code>) para desbloquear o app sem digitar a senha</li><li><strong>Armazenamento seguro</strong> do token (<code>expo-secure-store</code>)</li><li><strong>PDF e vídeo</strong> nativos (<code>react-native-pdf</code>, <code>expo-video</code>)</li><li><strong>Compartilhamento</strong> de arquivos e certificados (<code>expo-sharing</code>, <code>expo-file-system</code>)</li><li><strong>Vibração</strong> de retorno (<code>expo-haptics</code>) e animações (<code>react-native-reanimated</code>)</li><li><strong>Assistente virtual</strong> com botão flutuante acima da barra de abas</li><li><strong>Monitoramento de erros</strong> com Sentry</li></ul>
+<h3>Build</h3>
+<p>O APK é gerado pelo <strong>EAS Build</strong> (servidores da Expo), com o perfil <code>production</code> apontando para a URL da Azure. O arquivo fica disponível para download na página <code>/baixar</code> do site e na Release do GitHub. Comando: <code>npx eas-cli build --platform android --profile production</code>.</p>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">09</div><div><div class="secao__titulo">Aplicativo Desktop, Gateway e Código Compartilhado</div><div class="secao__desc">Electron, proxy Express e pasta shared</div></div></div>
+<h3>desktop/ — Electron</h3>
+<p>O aplicativo Windows é uma <strong>casca Electron</strong> que abre o sistema de produção numa janela própria, com ícone e nome da CodeRyse. Assim o desktop recebe toda atualização do site sem precisar de nova instalação.</p>
+<div class="pasta"><div class="pasta__nome">desktop/</div><div class="pasta__desc">Electron 45 + electron-builder (instalador NSIS)</div><ul>
+<li><span class="arq">main.js</span><span class="d">Cria a janela, carrega <code>APP_URL</code> (produção), libera só origens conhecidas (ex.: ViaCEP) e abre links externos no navegador</span></li>
+<li><span class="arq">offline.html</span><span class="d">Tela exibida quando não há internet, com botão para tentar de novo</span></li>
+<li><span class="arq">build/</span><span class="d">Ícones do instalador</span></li>
+<li><span class="arq">dist/</span><span class="d">Instalador gerado (versão 1.1.0)</span></li>
+</ul></div>
+<h3>gateway/ — Express</h3>
+<p>Proxy reverso usado <strong>apenas no desenvolvimento</strong>. Ele recebe as chamadas do site (:5173), do celular (:8081) e do desktop numa única porta (:4000) e repassa <code>/api/*</code> para a API .NET (:5000), com Helmet, CORS e log (Morgan). Não tem regra de negócio e não é implantado na Azure.</p>
+<h3>shared/</h3>
+<table><thead><tr><th>Arquivo</th><th>Função</th></tr></thead><tbody>
+<tr><td class=mono>apiClient.js</td><td>Cliente HTTP comum ao site e ao celular</td></tr>
+<tr><td class=mono>session.js · sessionKeys.js</td><td>Leitura e gravação da sessão</td></tr>
+<tr><td class=mono>termos.js</td><td>Versão vigente dos termos e URL de produção</td></tr>
+<tr><td class=mono>xp.js</td><td>Cálculo da barra de XP</td></tr>
+<tr><td class=mono>assuntosChamado.js</td><td>Assuntos dos chamados de suporte</td></tr>
+<tr><td class=mono>catalogoVisibilidade.js</td><td>Regras de quais cursos aparecem no catálogo</td></tr>
+</tbody></table>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">10</div><div><div class="secao__titulo">Inteligência Artificial</div><div class="secao__desc">Geração de questões e assistente virtual</div></div></div>
+<h3>Geração de questões</h3>
+<p>O professor pode gerar questões a partir de um tema ou de um material do curso (PDF ou DOCX). O texto é extraído pelo <code>ExtratorTextoMaterialService</code> (PdfPig e OpenXML) e enviado ao provedor configurado — <strong>Claude</strong> (Anthropic, padrão) ou <strong>Gemini</strong> (Google).</p>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>O professor escolhe o material ou tema, a quantidade e o tipo das questões.</span></div><div class="passo"><span class="num">2</span><span><code>PromptGeracaoQuestoesIa</code> monta o pedido com as regras de formato.</span></div><div class="passo"><span class="num">3</span><span>A resposta é lida por <code>RespostaIaUtil</code> e conferida pelo <code>ValidadorQuestaoIaService</code> (gabarito, alternativas, duplicidade).</span></div><div class="passo"><span class="num">4</span><span>As questões aprovadas entram como rascunho no banco do professor, que revisa antes de publicar.</span></div></div>
+<h3>Assistente virtual</h3>
+<p>O assistente usa o modelo <strong>Claude Haiku 5.5</strong> e atende o aluno logado (no site e no celular) e os visitantes da página inicial. Para o aluno, o <code>ChatbotFerramentasService</code> fornece os dados dele — cursos, progresso, avaliações, pagamentos — para respostas personalizadas; o assistente também pode sugerir abrir um chamado.</p>
+<ul class="lista"><li>Custo de cada mensagem calculado (<code>CustoChatbotCalculator</code>) e registrado em <code>MensagensChatbot</code></li><li>Limites de uso por minuto e por visitante; o Admin liga, desliga e configura o assistente em Meu perfil › Configurações</li><li>Conversas antigas são apagadas automaticamente pelo <code>ChatbotExpurgoService</code></li><li>Sem chave de IA configurada, a função fica indisponível sem derrubar o sistema</li></ul>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">11</div><div><div class="secao__titulo">Fluxos Principais da Plataforma</div><div class="secao__desc">Do curso criado ao certificado emitido</div></div></div>
+<h3>Ciclo de vida do curso</h3>
+<table><thead><tr><th>Modelo</th><th>Como funciona</th></tr></thead><tbody>
+<tr><td>Acompanhado</td><td>Curso com professor e turma. O professor libera o conteúdo e conclui; o coordenador encerra. Um curso encerrado pode virar pacote à venda</td></tr>
+<tr><td>Gratuito</td><td>Chega pronto e completo; o Admin publica no catálogo e o aluno começa grátis</td></tr>
+<tr><td>Pago (pacote)</td><td>Também chega completo e travado para edição; o Admin define o preço e publica para venda</td></tr>
+</tbody></table>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>Admin cria o curso e define o modelo, o coordenador e os professores.</span></div><div class="passo"><span class="num">2</span><span>Professor monta os módulos, materiais e avaliações (rascunho → publicado).</span></div><div class="passo"><span class="num">3</span><span>Coordenador revisa e, no Acompanhado, encerra depois que o professor conclui (ou devolve ao professor).</span></div><div class="passo"><span class="num">4</span><span>Admin prepara a venda (revisão do conteúdo, preço) e publica; pode marcar o curso como destaque da Home.</span></div><div class="passo"><span class="num">5</span><span>Retirar da venda tira o curso do catálogo sem afetar quem já está matriculado.</span></div></div>
+<h3>Compra e matrícula</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>Aluno escolhe o curso no catálogo e clica em Comprar ou Começar grátis.</span></div><div class="passo"><span class="num">2</span><span><code>POST /api/v1/matriculas/comprar</code> cria a matrícula (aprovada na hora se for grátis).</span></div><div class="passo"><span class="num">3</span><span>Nos pagos, é gerado um pagamento pendente; o aluno confirma o pagamento (simulado) e a matrícula é aprovada.</span></div><div class="passo"><span class="num">4</span><span>Pagamento pendente por mais de 3 dias cancela a matrícula automaticamente.</span></div><div class="passo"><span class="num">5</span><span>O valor pago e os dados do curso ficam congelados na matrícula.</span></div></div>
+<h3>Estudo e progresso</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>Os módulos seguem <strong>ordem estrita</strong>: o próximo só abre quando o anterior é concluído.</span></div><div class="passo"><span class="num">2</span><span>Cada material concluído grava <code>ProgressoConteudoAluno</code>; o serviço recalcula módulo e curso.</span></div><div class="passo"><span class="num">3</span><span>O aluno vê o progresso em porcentagem, a barra de XP e o botão Continuar de onde parou.</span></div></div>
+<h3>Avaliação</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>O aluno inicia uma tentativa (há limite de tentativas; é possível comprar até 2 extras).</span></div><div class="passo"><span class="num">2</span><span>Responde às questões objetivas; o rascunho fica salvo.</span></div><div class="passo"><span class="num">3</span><span>Ao enviar, a correção é automática e a nota fica em <code>LancamentosNotasAlunos</code>.</span></div><div class="passo"><span class="num">4</span><span>A revisão mostra acertos, erros e a justificativa de cada alternativa.</span></div></div>
+<h3>Certificado</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>Ao concluir 100% do curso com nota mínima 7,0 nas avaliações formais, o servidor emite o certificado automaticamente.</span></div><div class="passo"><span class="num">2</span><span>Nome do aluno, título do curso, nota e código de registro ficam gravados na matrícula.</span></div><div class="passo"><span class="num">3</span><span>Qualquer pessoa confere a autenticidade em <code>/verificar/&lt;código&gt;</code>.</span></div><div class="passo"><span class="num">4</span><span>O Admin pode revogar um certificado, informando o motivo.</span></div></div>
+<h3>Chamado de suporte</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span>O aluno abre um chamado escolhendo o assunto (ou a partir de uma conversa com o assistente).</span></div><div class="passo"><span class="num">2</span><span>O assunto define quem atende: Admin (conta, pagamento) ou coordenador do curso (conteúdo).</span></div><div class="passo"><span class="num">3</span><span>As mensagens ficam no histórico do chamado; o atendente pode encaminhar para outra pessoa.</span></div></div>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">12</div><div><div class="secao__titulo">Permissões por Perfil</div><div class="secao__desc">O que cada perfil pode fazer — validado no servidor</div></div></div>
+<p>No PIM III as permissões só escondiam botões. No PIM IV cada ação é conferida na API: perfil pelo token e, quando necessário, vínculo com o curso. <span class=sim>Sim</span> = pode · <span class=rest>Restrito</span> = pode com limite · <span class=nao>—</span> = não pode.</p>
+<table><thead><tr><th>Funcionalidade</th><th>Admin</th><th>Coord.</th><th>Prof.</th><th>Aluno</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Cadastrar e editar coordenadores</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td></td></tr>
+<tr><td>Cadastrar, editar e inativar professores</td><td><span class=sim>Sim</span></td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Coordenador age sobre qualquer professor</td></tr>
+<tr><td>Gerenciar alunos (editar, inativar)</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Inativação exige motivo e corta o acesso na hora</td></tr>
+<tr><td>Criar curso e definir preço/modelo</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td></td></tr>
+<tr><td>Editar título e descrição do curso</td><td><span class=sim>Sim</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Coordenador só nos cursos que coordena</td></tr>
+<tr><td>Vincular professores ao curso</td><td><span class=sim>Sim</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Coordenador só nos cursos que coordena</td></tr>
+<tr><td>Criar módulo</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td>Professor só em curso vinculado</td></tr>
+<tr><td>Editar módulo</td><td><span class=sim>Sim</span></td><td><span class=rest>Restrito</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td>Nos cursos do coordenador ou do professor</td></tr>
+<tr><td>Criar e publicar materiais e avaliações</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td>Só em curso vinculado; quiz só publica com questão</td></tr>
+<tr><td>Banco de questões e geração por IA</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td>Cada professor gerencia o próprio banco</td></tr>
+<tr><td>Concluir curso acompanhado</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td>Depois de liberar todo o conteúdo</td></tr>
+<tr><td>Encerrar ou devolver curso acompanhado</td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Depois que o professor concluiu</td></tr>
+<tr><td>Publicar para venda, retirar e destacar</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td></td></tr>
+<tr><td>Ver desempenho do curso</td><td><span class=sim>Sim</span></td><td><span class=rest>Restrito</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td>Coordenador: seus cursos; professor: suas turmas</td></tr>
+<tr><td>Comprar curso ou começar grátis</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=sim>Sim</span></td><td></td></tr>
+<tr><td>Estudar, fazer avaliações e ver a revisão</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td>Só cursos matriculados, dentro do limite de tentativas</td></tr>
+<tr><td>Emitir certificado</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=rest>Restrito</span></td><td>Automático ao concluir o curso</td></tr>
+<tr><td>Revogar certificado</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Com motivo</td></tr>
+<tr><td>Abrir chamado</td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=sim>Sim</span></td><td></td></tr>
+<tr><td>Atender chamados</td><td><span class=sim>Sim</span></td><td><span class=rest>Restrito</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Coordenador: assuntos dos seus cursos</td></tr>
+<tr><td>Configurar assistente e tentativa extra</td><td><span class=sim>Sim</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td><span class=nao>—</span></td><td>Meu perfil › Configurações</td></tr>
+</tbody></table>
+<p><strong>Sem login:</strong> entrar, criar conta de aluno, ver a Home e o catálogo, conversar com o assistente de visitantes e verificar certificados.</p>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">13</div><div><div class="secao__titulo">Testes, CI/CD e Implantação</div><div class="secao__desc">Qualidade e entrega contínua</div></div></div>
+<h3>Testes automatizados</h3>
+<table><thead><tr><th>Parte</th><th>Ferramenta</th><th>Arquivos de teste</th><th>O que cobre</th></tr></thead><tbody>
+<tr><td>Backend</td><td>xUnit + EF Core InMemory/SQL</td><td>43</td><td>Serviços de negócio, concorrência de matrícula, integração de avaliações, IA e chatbot</td></tr>
+<tr><td>Site</td><td>Vitest + Testing Library</td><td>69</td><td>Telas, componentes, hooks e utilitários</td></tr>
+<tr><td>Celular</td><td>Jest + Testing Library RN</td><td>36</td><td>Telas, componentes e bibliotecas do app</td></tr>
+</tbody></table>
+<h3>Integração contínua</h3>
+<p>O workflow <code>.github/workflows/ci.yml</code> roda a cada push e pull request, em quatro trabalhos paralelos:</p>
+<table><thead><tr><th>Trabalho</th><th>Etapas</th></tr></thead><tbody>
+<tr><td>Backend (.NET)</td><td>restore → build Release → testes</td></tr>
+<tr><td>Frontend (React)</td><td>npm ci → lint → testes → build</td></tr>
+<tr><td>Mobile (Expo)</td><td>npm ci → testes</td></tr>
+<tr><td>Gateway (Express)</td><td>npm ci → verificação</td></tr>
+</tbody></table>
+<h3>Deploy na Azure</h3>
+<div class="fluxo"><div class="passo"><span class="num">1</span><span><code>infra/main.bicep</code> provisiona App Service, Azure SQL e Storage Account (uma vez).</span></div><div class="passo"><span class="num">2</span><span>Quando o CI passa na <code>main</code>, o <code>deploy-azure.yml</code> compila o site a partir do código-fonte.</span></div><div class="passo"><span class="num">3</span><span>Aplica as migrations pendentes no Azure SQL.</span></div><div class="passo"><span class="num">4</span><span>Publica a API (com o site em <code>wwwroot</code>) no App Service.</span></div><div class="passo"><span class="num">5</span><span>O app Android é gerado à parte pelo EAS Build e o instalador Windows pelo electron-builder.</span></div></div>
+</section>
+<section class="secao"><div class="secao__cab"><div class="secao__num">14</div><div><div class="secao__titulo">Estrutura Completa de Arquivos</div><div class="secao__desc">Mapa das pastas principais</div></div></div>
+<pre class="arvore"><code>ConsoleApp3/
+├── Controllers/
+│   ├── AlunosController.cs
+│   ├── AuthController.cs
+│   ├── AvaliacoesController.cs
+│   ├── CertificadosController.cs
+│   ├── ChamadosController.cs
+│   ├── ChatbotController.cs
+│   ├── ConteudosDidaticosController.cs
+│   ├── CoordenadoresController.cs
+│   ├── CursosController.cs
+│   ├── MatriculasController.cs
+│   ├── ModulosController.cs
+│   ├── NotificacoesController.cs
+│   ├── PagamentosController.cs
+│   ├── ProfessoresController.cs
+│   ├── ProgressosController.cs
+│   ├── TentativasExtrasController.cs
+│   ├── TurmasController.cs
+│   ├── UsuariosController.cs
+├── Services/
+│   ├── AcessoAcademicoService.cs
+│   ├── AlunoService.cs
+│   ├── ArmazenamentoArquivoBlobService.cs
+│   ├── ArmazenamentoArquivoLocalService.cs
+│   ├── ArmazenamentoArquivoServiceBase.cs
+│   ├── AuthService.cs
+│   ├── AvaliacaoIAService.cs
+│   ├── AvaliacaoService.cs
+│   ├── CertificadoService.cs
+│   ├── ChamadoSuporteService.cs
+│   ├── ChatbotExpurgoExecutor.cs
+│   ├── ChatbotExpurgoService.cs
+│   ├── ChatbotFerramentasService.cs
+│   ├── ChatbotIAService.cs
+│   ├── ChatbotService.cs
+│   ├── ConteudoDidaticoService.cs
+│   ├── CoordenadorService.cs
+│   ├── CursoAutorizacaoService.cs
+│   ├── CursoDesempenhoService.cs
+│   ├── CursoInscricoesService.cs
+│   ├── CursoRevisaoConteudoService.cs
+│   ├── CursoService.cs
+│   ├── EmailService.cs
+│   ├── ExtratorTextoMaterialService.cs
+│   ├── FeedbackCursoService.cs
+│   ├── GeminiAvaliacaoIAService.cs
+│   ├── MatriculaService.cs
+│   ├── ModuloService.cs
+│   ├── NotificacaoService.cs
+│   ├── PagamentoService.cs
+│   ├── PagamentoVencimentoExecutor.cs
+│   ├── PagamentoVencimentoService.cs
+│   ├── ProfessorService.cs
+│   ├── ProgressoAlunoService.cs
+│   ├── PromptGeracaoQuestoesIa.cs
+│   ├── RefreshTokenCleanupService.cs
+│   ├── RespostaIaUtil.cs
+│   ├── TaxaAdesaoService.cs
+│   ├── TentativaExtraService.cs
+│   ├── TurmaService.cs
+│   ├── UploadAutorizacaoService.cs
+│   ├── UsuarioService.cs
+│   ├── ValidadorQuestaoIaService.cs
+├── Models/
+│   ├── Admin.cs
+│   ├── AfirmativaQuestaoBanco.cs
+│   ├── AfirmativaQuestaoPublicada.cs
+│   ├── AlternativaQuestaoBanco.cs
+│   ├── AlternativaQuestaoPublicada.cs
+│   ├── Aluno.cs
+│   ├── AnexoQuestaoBanco.cs
+│   ├── Avaliacao.cs
+│   ├── ChamadoSuporte.cs
+│   ├── ConfiguracaoChatbot.cs
+│   ├── ConfiguracaoComercial.cs
+│   ├── ConteudoDidatico.cs
+│   ├── ConversaChatbot.cs
+│   ├── Coordenador.cs
+│   ├── Curso.cs
+│   ├── FeedbackCurso.cs
+│   ├── FeedbackCursoVersao.cs
+│   ├── LancamentoNotaAluno.cs
+│   ├── Matricula.cs
+│   ├── MensagemChamado.cs
+│   ├── MensagemChatbot.cs
+│   ├── Modulo.cs
+│   ├── Notificacao.cs
+│   ├── Pagamento.cs
+│   ├── PedagogicalEnums.cs
+│   ├── Professor.cs
+│   ├── ProfessorCurso.cs
+│   ├── ProgressoConteudoAluno.cs
+│   ├── ProgressoCursoAluno.cs
+│   ├── ProgressoModuloAluno.cs
+│   ├── QuestaoBanco.cs
+│   ├── QuestaoPublicada.cs
+│   ├── RefreshToken.cs
+│   ├── RespostaAluno.cs
+│   ├── SituacaoCurso.cs
+│   ├── StatusMatricula.cs
+│   ├── TentativaAvaliacao.cs
+│   ├── TentativaExtraComprada.cs
+│   ├── Turma.cs
+│   ├── UsoChatbotVisitante.cs
+│   ├── Usuario.cs
+├── Interfaces/            (contratos I*Service, I*Repository)
+├── Repositories/          (GenericRepository + 4 específicos)
+├── DTOs/                  (objetos de entrada e saída)
+├── Data/
+│   ├── Configurations/    (11 classes de configuração)
+│   ├── PlataformaContext.cs
+│   └── DevelopmentDataSeeder.cs
+├── Migrations/            (62 migrations)
+├── Common/
+│   ├── ApiExceptionMiddleware.cs
+│   ├── AvaliacaoMappingExtensions.cs
+│   ├── CacheChaves.cs
+│   ├── ChatbotAcoesParser.cs
+│   ├── ChatbotPromptBuilder.cs
+│   ├── ClaimsPrincipalExtensions.cs
+│   ├── CodigoRegistroGenerator.cs
+│   ├── ConflitoDeNegocioException.cs
+│   ├── ConteudoDidaticoMappingExtensions.cs
+│   ├── CustoChatbotCalculator.cs
+│   ├── DatabaseHealthCheck.cs
+│   ├── ErroEnvioAvaliacaoException.cs
+│   ├── ExceptionMiddlewareExtensions.cs
+│   ├── RequestLoggingMiddleware.cs
+│   ├── RequestLoggingMiddlewareExtensions.cs
+│   ├── TermosVigentes.cs
+│   ├── UsuarioMappingExtensions.cs
+│   ├── UsuarioValidacao.cs
+├── PlataformaEnsino.Tests/
+├── Program.cs
+├── frontend/
+│   └── src/
+│       ├── main.jsx · App.jsx
+│       ├── pages/              (telas públicas)
+│       │   └── workspace/      (área logada)
+│       ├── components/         (reutilizáveis + chatbot/)
+│       ├── hooks/
+│       ├── lib/
+│       ├── data/               (appConfig, termos, capas)
+│       └── styles/
+├── mobile/
+│   ├── App.js
+│   └── src/
+│       ├── screens/            (login, termos, desbloqueio)
+│       │   └── aluno/          (abas do aluno)
+│       ├── components/
+│       └── lib/
+├── desktop/
+│   ├── main.js
+│   └── offline.html
+├── gateway/src/index.js
+├── shared/
+├── infra/main.bicep
+└── .github/workflows/  (ci.yml, deploy-azure.yml)</code></pre>
+</section></body></html>

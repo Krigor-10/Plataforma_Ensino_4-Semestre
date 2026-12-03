@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 import { cores, espacamentos, tipografia } from "../lib/theme.js";
 
-/* Estado vazio padronizado (docs/redesign-mobile/PENDENTE-segunda-23-11-
+/* Estado vazio padronizado (docs/historico/redesign-mobile/PENDENTE-segunda-23-11-
    auditoria-ux-ui-mobile.md, Fase 2) - substitui o texto cinza solto que
    cada tela desenhava por conta propria (HomeScreen, Certificados,
    Progresso, Avaliacoes, Catalogo, Notificacoes, Conteudos...) por um

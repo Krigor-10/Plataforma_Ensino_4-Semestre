@@ -132,7 +132,7 @@ export function DashboardAluno({ avaliacoes = [], conteudos = [], matriculas = [
         {matriculasAprovadas.length > 0 ? <ProgressoXp variante="completa" xp={calcularXp(progressos)} /> : null}
       </header>
 
-      {/* Pendencia 10 (30/11, opcao A da imagem docs/panorama-aluno/
+      {/* Pendencia 10 (30/11, opcao A da imagem docs/historico/panorama-aluno/
           panorama-kpis-opcoes.png): os KPIs ficavam no fim e sumiam da tela
           com muitos cursos - agora numa faixa logo abaixo do "Ola". */}
       <section aria-labelledby="titulo-stats-aluno" className="dashboard-aluno__kpis">

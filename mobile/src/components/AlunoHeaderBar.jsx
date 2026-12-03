@@ -26,7 +26,7 @@ const TELAS_INFO = {
 // `xp`/`onAbrirXp` vem de AlunoWorkspace.jsx (um calculo so, ver
 // calcularXp em shared/xp.js) - na aba Inicio o chip some de proposito
 // porque a saudacao da HomeScreen.jsx ja mostra o mesmo XP na propria
-// linha (docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 3).
+// linha (docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 3).
 export default function AlunoHeaderBar({ navigation, notificacoesVersao, onAbrirMenu, onAbrirXp, route, usuario, xp }) {
   const nomeAtivo = getFocusedRouteNameFromRoute(route) ?? ROUTES.INICIO;
   const info = TELAS_INFO[nomeAtivo];

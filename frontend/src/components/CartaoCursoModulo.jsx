@@ -4,7 +4,7 @@ import Insignia from "./Insignia.jsx";
 import { resolverUrlArquivo } from "../lib/api.js";
 
 /* Cartao do curso, topo da tela do modulo (Professor/Coordenador/Admin) -
-   docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
+   docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-lista-e-janela.md,
    item 1. Icone: a imagem de capa de verdade quando o curso tem uma
    (curso.imagemUrl, upload do Admin) - senao o quadrado roxo em degrade com
    um icone generico, igual a referencia aprovada (nunca o fallback estatico
@@ -14,7 +14,7 @@ import { resolverUrlArquivo } from "../lib/api.js";
    situacao do curso, barra = progresso medio dos alunos) - quem chama
    decide, este componente so exibe.
 
-   `variante="medio"` (docs/TelaConteudosProfessor/PROMPT-agente-tela-
+   `variante="medio"` (docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-
    modulo-hierarquia-curso-kpis.md) substitui a antiga `compacto` (correcoes-
    1.md, item 8): o curso volta a ser o bloco mais forte da tela do modulo -
    rotulo "CURSO", titulo grande (1.45rem) e descricao numa linha so, barra
@@ -25,7 +25,7 @@ import { resolverUrlArquivo } from "../lib/api.js";
    (sem brigar de espaco com os KPIs); sem `kpis`, o selo fica no canto
    superior direito (Professor).
 
-   `rotulo` e `seloElemento` (so variante media, docs/TelaConteudosProfessor/
+   `rotulo` e `seloElemento` (so variante media, docs/historico/TelaConteudosProfessor/
    PROMPT-agente-cabecalho-curso-5-telas.md): o rotulo pequeno acima do
    titulo deixa de ser sempre "Curso" ("Curso · Gratuito", "Avaliações do
    curso", "Progresso do curso"); `seloElemento` e um no pronto (ex.:

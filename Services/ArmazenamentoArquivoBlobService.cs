@@ -55,7 +55,7 @@ public class ArmazenamentoArquivoBlobService : ArmazenamentoArquivoServiceBase
         // navegavel (CanSeek) - o DownloadStreamingAsync so entrega o arquivo
         // inteiro em sequencia, sem suporte a Range, e o player de video
         // (web e expo-video) depende de Range/206 pra ler os metadados do
-        // MP4 (moov no fim do arquivo) e pra avancar/voltar (ver docs/bugs/
+        // MP4 (moov no fim do arquivo) e pra avancar/voltar (ver docs/historico/bugs/
         // PROMPT-agente-video-nao-carrega-producao.md).
         var stream = await blobCliente.OpenReadAsync();
 

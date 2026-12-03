@@ -407,7 +407,7 @@ public class CertificadoServiceTests
         Assert.Null(statusIncompleto.Matricula.CertificadoEmitidoEm);
     }
 
-    // ---------- Situacao (docs/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 1) ----------
+    // ---------- Situacao (docs/historico/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 1) ----------
 
     [Fact]
     public async Task ListarStatusCertificadosDoAlunoAsync_SemAcessoLiberado_SituacaoAguardandoPagamento()

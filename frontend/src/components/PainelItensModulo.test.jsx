@@ -53,7 +53,7 @@ describe("PainelItensModulo - quiz vinculado", () => {
   });
 });
 
-// Pendencia 9 de 30/11 (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-
+// Pendencia 9 de 30/11 (docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-
 // modulo-sem-redundancia.md): sem o rotulo "Módulo 01" repetido e sem a pilula
 // "N itens"; o numero fica so no quadrado, com nome acessivel "Módulo 01".
 describe("PainelItensModulo - cabecalho do modulo", () => {

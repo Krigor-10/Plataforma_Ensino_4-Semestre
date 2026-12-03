@@ -131,7 +131,7 @@ public class ModulosController : ControllerBase
     }
 
     // Pre-checagem pra janela "Excluir modulo" (web) ja abrir sabendo se da pra
-    // excluir - mesma permissao do DELETE (docs/TelaConteudosProfessor/PROMPT-
+    // excluir - mesma permissao do DELETE (docs/historico/TelaConteudosProfessor/PROMPT-
     // agente-excluir-modulo-vazio.md).
     [HttpGet("{id:int}/bloqueios-exclusao")]
     [Authorize(Roles = "Admin,Coordenador,Professor")]

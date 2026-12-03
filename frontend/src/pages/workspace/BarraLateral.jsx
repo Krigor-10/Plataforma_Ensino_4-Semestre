@@ -88,7 +88,7 @@ export default function BarraLateral({
     () => localStorage.getItem("coderyse-sidebar") === "recolhida"
   );
   const [hovering, setHovering] = useState(false);
-  // "Baixar o app" (docs/baixar-app, 02/12/2026): so o Aluno ve o item.
+  // "Baixar o app" (docs/historico/baixar-app, 02/12/2026): so o Aluno ve o item.
   const [janelaAppAberta, setJanelaAppAberta] = useState(false);
   const mostrarBaixarApp = usuario.tipoUsuario === "Aluno";
   const [expandidos, setExpandidos] = useState(() => {

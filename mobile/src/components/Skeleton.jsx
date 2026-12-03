@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { cores, espacamentos, raios } from "../lib/theme.js";
 
-/* Skeleton loading (docs/redesign-mobile/PENDENTE-segunda-23-11-auditoria-
+/* Skeleton loading (docs/historico/redesign-mobile/PENDENTE-segunda-23-11-auditoria-
    ux-ui-mobile.md, Fase 2) - retangulo com "respiracao" de opacidade via
    Reanimated (ja instalado, sem lib nova), no lugar do ActivityIndicator
    generico centralizado que cada tela usava enquanto o snapshot carrega.

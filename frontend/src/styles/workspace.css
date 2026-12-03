@@ -3896,7 +3896,7 @@
    ativo so troca a cor da borda da propria Insignia (via style prop) pra
    --cor-borda-forte, ja usada em destaques leves no resto do app. O
    equivalente em Cursos do Admin ("N sem coordenador") virou opcao do
-   proprio select de Coordenador na rodada 2 (docs/bugs/PROMPT-agente-
+   proprio select de Coordenador na rodada 2 (docs/historico/bugs/PROMPT-agente-
    filtros-cursos-admin-rodada2.md), sem chip solto. */
 .tela-coordenadores .indicador-filtro {
   background: none;
@@ -3907,7 +3907,7 @@
 }
 
 /* Abas + filtros de Cursos do Admin numa linha so, estavel - rodada 2
-   (docs/bugs/PROMPT-agente-filtros-cursos-admin-rodada2.md): a rodada 1
+   (docs/historico/bugs/PROMPT-agente-filtros-cursos-admin-rodada2.md): a rodada 1
    (margin-left:auto, acima) deixava o grupo pular de lugar porque os itens
    apareciam/sumiam e mudavam de largura (chip "N sem coordenador", filtro
    de Modelo escondido nas abas de venda, "Limpar filtros" so com filtro
@@ -4567,7 +4567,7 @@
 }
 
 /* ACESSO COORDENADOR — hierarquia visual dos modulos expandidos (prompt
-   10/11, geometria corrigida em 10/11 - ver docs/bugs/PROMPT-agente-linhas-
+   10/11, geometria corrigida em 10/11 - ver docs/historico/bugs/PROMPT-agente-linhas-
    ligacao-curso-gestao.md): reaproveita o MESMO padrao de linha de ligacao
    da trilha de Conteudos (".trilha-conteudos", ver comentario "linha de
    ligacao do quiz" mais abaixo), um nivel acima - aqui o tronco liga o
@@ -5318,7 +5318,7 @@
 }
 
 /* "Adicionar Quiz" e "Gerar quiz com IA" (hoje no cabecalho da tela do
-   modulo, docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
+   modulo, docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
    organizacao.md): cor propria em vez de variante="fantasma", que no tema
    claro vira fundo branco opaco (ver [data-tema="claro"] .botao--fantasma
    em base.css) e apagava a cor. */
@@ -5434,7 +5434,7 @@
 /* ------------------------------------------------------------
    VISUALIZADOR DE PDF (react-pdf) — components/VisualizadorPdfConteudo.jsx,
    reaproveitado por JanelaPreviaItem.jsx (o aluno abre PDF pela janela
-   grande, docs/TelaConteudosAlunos/PENDENTE-segunda-23-11-trilha-aluno-
+   grande, docs/historico/TelaConteudosAlunos/PENDENTE-segunda-23-11-trilha-aluno-
    estilo-modulo.md, nao mais pelo modal simples VisualizadorPdf.jsx,
    removido).
    ------------------------------------------------------------ */
@@ -8264,7 +8264,7 @@
 
 /* Cards da mesma linha com a mesma altura (bug: titulo longo + "Sem
    coordenador" quebrando em 2 linhas deixava um card mais alto que o
-   vizinho, docs/bugs/PROMPT-agente-cards-cursos-altura-desigual.md). O <li>
+   vizinho, docs/historico/bugs/PROMPT-agente-cards-cursos-altura-desigual.md). O <li>
    ja estica ate a altura da linha (comportamento padrao do grid), mas o
    .catalogo-card (ou o botao .catalogo-card--acionavel dentro dele, abaixo)
    so tinha a altura do proprio conteudo - sem isso o margin-top:auto do
@@ -8293,7 +8293,7 @@
   border-color: var(--cor-borda-forte);
 }
 
-/* Grade de Cursos do Coordenador (docs/fluxo-coordenador/partes/PARTE-1):
+/* Grade de Cursos do Coordenador (docs/historico/fluxo-coordenador/partes/PARTE-1):
    professor ja concluiu, aguardando o Coordenador encerrar - precisa se
    destacar na lista antes dos demais cards. */
 .catalogo-card--aguardando,
@@ -9250,7 +9250,7 @@
 
 /* ------------------------------------------------------------
    TABELA — checkbox customizado (tela de modulo do professor,
-   docs/TelaConteudosProfessor/PROMPT-agente-fluxo-professor-igual-
+   docs/historico/TelaConteudosProfessor/PROMPT-agente-fluxo-professor-igual-
    coordenador.md, etapa 3 item 5). appearance:none pra desenhar o quadrado
    escuro com o check/traço via pseudo-elemento em vez do checkbox nativo do
    navegador - o alvo de toque continua em .atividades-curso__checkbox-alvo,
@@ -9399,7 +9399,7 @@
 
 /* Contexto de apoio da questao (so quando `mostrarFicha`, ver
    GabaritoQuestoes.jsx) - discreto, sem fundo nem italico, so uma borda
-   esquerda fina (docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
+   esquerda fina (docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-
    limpa.md, item 7, e ...-avaliacao-figura-layout.md, item 4). A citacao
    bibliografica do professor, se houver, ja vem dentro do proprio
    `contexto`, digitada por ele - as `referenciasBibliograficas` do banco de
@@ -9619,7 +9619,7 @@
 
 /* ------------------------------------------------------------
    REVISAO DETALHADA DO ALUNO — RevisaoTentativaAvaliacao.jsx, mesma
-   estrutura do quiz do professor (docs/TelaConteudosAlunos/PROMPT-agente-
+   estrutura do quiz do professor (docs/historico/TelaConteudosAlunos/PROMPT-agente-
    revisao-aluno-layout-professor.md): lista de questoes a esquerda
    (reaproveita .janela-previa-item__quiz*, de JanelaPreviaItem.jsx) + uma
    questao por vez a direita (.revisao-questao, compartilhada com
@@ -9933,7 +9933,7 @@
    sem altura fixa: a PAGINA rola inteira, nos 4 perfis. */
 
 /* ------------------------------------------------------------
-   TELA DO MODULO — "lista + janela" (docs/TelaConteudosProfessor/PROMPT-
+   TELA DO MODULO — "lista + janela" (docs/historico/TelaConteudosProfessor/PROMPT-
    agente-tela-modulo-lista-e-janela.md + correcoes-1.md, itens 7-8):
    substitui o "roteiro da aula" (linha do tempo com bloco expansivel no
    lugar) por um painel do modulo com linhas grandes, ocupando a largura
@@ -10223,7 +10223,7 @@
   }
 }
 
-/* Variante media (docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
+/* Variante media (docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
    hierarquia-curso-kpis.md) - sucede a antiga `--compacto` (correcoes-1.md,
    item 8): o curso volta a ser o bloco mais forte da tela do modulo (o
    modulo, discreto, fica por baixo - ver PainelItensModulo.jsx). ~96px,
@@ -10367,7 +10367,7 @@
 }
 
 /* Faixa de acoes abaixo do cartao do curso - components/FaixaAcoesCurso.jsx
-   (docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md):
+   (docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md):
    dica a esquerda, botoes a direita. */
 .faixa-acoes-curso {
   display: flex;
@@ -10502,7 +10502,7 @@
   box-shadow: var(--relevo-card-topo);
 }
 
-/* Numero do modulo (pendencia 9 de 30/11, docs/TelaConteudosProfessor/
+/* Numero do modulo (pendencia 9 de 30/11, docs/historico/TelaConteudosProfessor/
    PROMPT-agente-cabecalho-modulo-sem-redundancia.md): ~44px, perto dos 48px
    dos icones dos itens logo abaixo (antes 30px). Escopado aqui pra nao
    afetar os outros usos do NumeroModulo (lista de modulos etc.). */
@@ -10711,7 +10711,7 @@
   background: color-mix(in srgb, var(--cor-tipo-quiz) 80%, var(--cor-fundo-elevado));
 }
 
-/* Linha bloqueada (so Aluno, docs/TelaConteudosAlunos/PROMPT-agente-trilha-
+/* Linha bloqueada (so Aluno, docs/historico/TelaConteudosAlunos/PROMPT-agente-trilha-
    aluno-modulo-em-tela-propria.md) - bloqueio por ordem, mesma regra do
    acordeao de antes, so que a linha continua visivel (opacidade reduzida)
    em vez de sumir. */
@@ -10741,7 +10741,7 @@
   animation: painel-itens-modulo-destaque 1.4s ease-in-out 2;
 }
 
-/* Proximo passo (so Aluno, docs/TelaConteudosAlunos/PROMPT-agente-quiz-
+/* Proximo passo (so Aluno, docs/historico/TelaConteudosAlunos/PROMPT-agente-quiz-
    vinculado-ordem-estrita.md): aro fixo no primeiro item liberado e ainda
    nao feito - com a ordem estrita, e o quiz vinculado logo depois do
    conteudo concluido, ou o proximo conteudo. */
@@ -10867,7 +10867,7 @@
 }
 
 /* Icone + texto de cada parte da linha de dados (ex.: "▤ Texto", "✓
-   Publicado") lado a lado, na mesma linha (docs/TelaConteudosProfessor/
+   Publicado") lado a lado, na mesma linha (docs/historico/TelaConteudosProfessor/
    PROMPT-agente-tela-modulo-correcoes-1.md, item 9) - preciso porque
    svg/picture/canvas sao `display: block` no reset global (base.css), o que
    empurraria o icone pra cima do texto dentro de um <span> comum. */
@@ -11192,7 +11192,7 @@
    usado hoje so junto com `mostrarFicha` pela tela da avaliacao
    (TelaAvaliacaoGestao.jsx). Cabecalho "QUESTAO N" + pilula "Resposta: X",
    sem os rotulos "Alternativas"/"Explicacao" em cima, letra em circulo e
-   menos espaco por questao - docs/fluxo-coordenador/PROMPT-agente-modulo-
+   menos espaco por questao - docs/historico/fluxo-coordenador/PROMPT-agente-modulo-
    leitura-compacta.md, item 4 (nasceu aqui, mas a previa de um item
    (PreviaItemAluno.jsx) e a previa do Professor (PreviaTrilhaAluno) usam o
    formato padrao, igual ao que o aluno ve).
@@ -11278,7 +11278,7 @@
 
 /* ------------------------------------------------------------
    TELA DA AVALIACAO (Admin/Coordenador) — pages/workspace/
-   TelaAvaliacaoGestao.jsx, docs/fluxo-coordenador/PROMPT-agente-
+   TelaAvaliacaoGestao.jsx, docs/historico/fluxo-coordenador/PROMPT-agente-
    avaliacao-tela-propria.md (fluxo original) + ...-avaliacao-tela-
    limpa.md (caminho dentro do header, resumo numa linha so, faixa sem
    participantes). Reaproveita o "← Voltar"/cabecalho/rodape da tela do
@@ -11456,7 +11456,7 @@
    faz o navegador ignorar o conteudo pra calcular a largura "natural" do
    item (vira 0); sem `flex: 1` ele encolhia pro minimo, uma coluna fina de
    ~150px com o cabecalho e o enunciado quebrando palavra por palavra -
-   docs/bugs/PROMPT-agente-avaliacao-questao-espremida.md. */
+   docs/historico/bugs/PROMPT-agente-avaliacao-questao-espremida.md. */
 @media (min-width: 768px) {
   .avaliacao-gestao__questao {
     flex: 1 1 0;
@@ -11472,7 +11472,7 @@
    figura logo depois do enunciado, sem duplicar nada no DOM (o truque
    anterior com `:has()`+`grid-row: 2 / -1` tirava o cabecalho da 1a linha
    da grade porque "-1" conta so linhas definidas em `grid-template-rows`,
-   que esse grid nao tem - docs/bugs/PROMPT-agente-avaliacao-figura-
+   que esse grid nao tem - docs/historico/bugs/PROMPT-agente-avaliacao-figura-
    layout.md). A partir de 900px (container da area da questao, acima),
    vira grade de 2 colunas de verdade: coluna de texto deixa de ser
    `contents` e a figura fica sticky ao lado, alinhada no topo com o
@@ -12347,7 +12347,7 @@
   color: var(--cor-texto-forte);
 }
 
-/* Destaque na Home publica no card da grade do Admin (docs/home-publica). */
+/* Destaque na Home publica no card da grade do Admin (docs/historico/home-publica). */
 .selo-destaque-home {
   color: var(--cor-aviso);
   font-weight: 700;
@@ -12357,7 +12357,7 @@
   vertical-align: -1px;
 }
 
-/* ===== Panoramas de Admin, Coordenador e Professor (docs/dashboards, 01/12) ===== */
+/* ===== Panoramas de Admin, Coordenador e Professor (docs/historico/dashboards, 01/12) ===== */
 .painel-atencao {
   margin-top: var(--espaco-xl);
   border-left: 4px solid var(--cor-aviso);

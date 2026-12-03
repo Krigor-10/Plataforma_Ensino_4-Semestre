@@ -14,7 +14,7 @@ const STATUS_PUBLICADO = 2;
 
 /* Progresso do Professor › curso (SecaoTurmasProfessor.jsx), no mesmo estilo
    do Progresso do aluno (pendencia 17, aprovada em 30/11 com
-   docs/progresso-professor/progresso-professor-proposta.png):
+   docs/historico/progresso-professor/progresso-professor-proposta.png):
    - abas "Modulos | Avaliacoes do curso" (as avaliacoes sem modulo deixam de
      vir abertas em cima dos modulos);
    - modulo em uma linha: numero, titulo, "N conteudos · N quizzes", mini

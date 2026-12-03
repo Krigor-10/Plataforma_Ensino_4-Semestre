@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import ProgressoScreen from "../ProgressoScreen.jsx";
 
-// Visao geral direta (docs/redesign-mobile/PROMPT-agente-progresso-visao-
+// Visao geral direta (docs/historico/redesign-mobile/PROMPT-agente-progresso-visao-
 // geral.md) - estes testes cobrem exatamente a secao "Testes (jest)" do
 // prompt.
 
@@ -99,7 +99,7 @@ describe("ProgressoScreen - visao geral direta", () => {
     expect(screen.queryByLabelText(/Ver progresso de/i)).toBeNull();
   });
 
-  // docs/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 6: o
+  // docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item 6: o
   // titulo grande "Progresso" (e o subtitulo) saem desta tela.
   test("nao renderiza mais o titulo grande 'Progresso' nem o subtitulo", async () => {
     await render(<ProgressoScreen snapshot={montarSnapshot()} />);
@@ -147,7 +147,7 @@ describe("ProgressoScreen - visao geral direta", () => {
     expect(screen.getByText("Seus cursos")).toBeTruthy();
   });
 
-  // docs/redesign-mobile/PROMPT-agente-progresso-voltar-margem.md: o Voltar
+  // docs/historico/redesign-mobile/PROMPT-agente-progresso-voltar-margem.md: o Voltar
   // precisa rolar junto com o conteudo (dentro do ScrollView), senao o
   // cartao do curso passa por baixo dele e aparece cortado.
   test("no detalhe do curso, o Voltar fica dentro do ScrollView", async () => {

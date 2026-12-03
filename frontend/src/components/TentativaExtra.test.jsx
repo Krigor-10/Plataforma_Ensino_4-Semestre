@@ -9,7 +9,7 @@ vi.mock("../lib/tentativaExtraApi.js", () => ({
   comprarTentativaExtra: vi.fn()
 }));
 
-// Tentativa extra paga (30/11, docs/tentativa-extra/).
+// Tentativa extra paga (30/11, docs/historico/tentativa-extra/).
 function avaliacaoReprovada(sobrescritas = {}) {
   return {
     id: 7,

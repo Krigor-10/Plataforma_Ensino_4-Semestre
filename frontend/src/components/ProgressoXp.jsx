@@ -2,7 +2,7 @@ import { TbBolt } from "react-icons/tb";
 import BarraProgresso from "./BarraProgresso.jsx";
 
 /* Barra de XP/nivel do aluno (prompt "barra de XP do aluno",
-   docs/gamificacao) - xp vem de calcularXp (lib/xp.js), derivado do
+   docs/historico/gamificacao) - xp vem de calcularXp (lib/xp.js), derivado do
    progresso que ja existe, nada e persistido. variante="completa" no
    Panorama, variante="compacta" na barra de abas do Academico. */
 export default function ProgressoXp({ xp, variante = "completa" }) {

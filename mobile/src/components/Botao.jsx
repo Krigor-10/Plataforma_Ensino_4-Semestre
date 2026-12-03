@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, Text, TouchableOpacity } from "react-nat
 import { hapticToqueLeve } from "../lib/haptics.js";
 import { cores, raios } from "../lib/theme.js";
 
-// So primario/sucesso/aviso vibram ao toque (docs/redesign-mobile/PENDENTE-
+// So primario/sucesso/aviso vibram ao toque (docs/historico/redesign-mobile/PENDENTE-
 // segunda-23-11-auditoria-ux-ui-mobile.md, Fase 2) - sao as acoes
 // principais de cada tela (Continuar, Enviar, Iniciar, Concluir compra...).
 // secundario/perigo/fantasma ficam sem haptic de proposito: sao acoes
@@ -16,7 +16,7 @@ const COR_TEXTO_POR_VARIANTE = {
   secundario: cores.destaque,
   perigo: cores.erro,
   sucesso: cores.texto,
-  // Cor escura sobre o fundo ambar (docs/redesign-mobile/PROMPT-agente-
+  // Cor escura sobre o fundo ambar (docs/historico/redesign-mobile/PROMPT-agente-
   // cursos-vitrine.md) - mesmo criterio de contraste da etiqueta "Compra
   // pendente"/"Comprar" do CartaoVitrineCurso.jsx.
   aviso: cores.fundo,

@@ -1,7 +1,7 @@
 import { ASSUNTOS_CHAMADO } from "../../../shared/assuntosChamado.js";
 import { parseApiDate } from "./format.js";
 
-/* Auxiliares dos Panoramas (docs/dashboards, 01/12). */
+/* Auxiliares dos Panoramas (docs/historico/dashboards, 01/12). */
 
 export function plural(n, um, varios) {
   return `${n} ${n === 1 ? um : varios}`;

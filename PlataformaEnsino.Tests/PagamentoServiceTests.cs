@@ -118,7 +118,7 @@ public class PagamentoServiceTests
         Assert.Equal(TipoNotificacao.PagamentoConfirmado, notificacao.Tipo);
     }
 
-    // docs/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
+    // docs/historico/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
     // confirmar o pagamento de um curso que o aluno ja tinha concluido
     // (so faltava o pagamento pra liberar o acesso de verdade) emite o
     // certificado automaticamente na mesma chamada.

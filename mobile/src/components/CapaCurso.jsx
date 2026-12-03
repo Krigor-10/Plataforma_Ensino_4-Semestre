@@ -4,7 +4,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { resolverImagemCurso } from "../lib/courseCovers.js";
 import { cores, raios } from "../lib/theme.js";
 
-// 4 pares fixos (docs/redesign-mobile/PROMPT-agente-catalogo-vitrine.md,
+// 4 pares fixos (docs/historico/redesign-mobile/PROMPT-agente-catalogo-vitrine.md,
 // item 4) - escolhido por curso.id, nao por indice na lista, pra o mesmo
 // curso sempre cair no mesmo degrade em qualquer tela/filtro.
 const GRADIENTES_RESERVA = [

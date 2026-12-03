@@ -10,7 +10,7 @@ public class StatusCertificadoMatriculaDto
     public DateTime? CertificadoRevogadoEm { get; set; }
 
     /// <summary>
-    /// Situacao resumida pra tela, calculada no servidor (docs/certificados-
+    /// Situacao resumida pra tela, calculada no servidor (docs/historico/certificados-
     /// mobile/PROMPT-agente-certificados-mobile.md, item 1): Emitido,
     /// AguardandoPagamento, EmAndamento, AvaliacaoPendente (prova/exercicio
     /// ainda nao feita), AguardandoCorrecao (enviada, sem correcao),

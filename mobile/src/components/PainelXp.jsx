@@ -12,7 +12,7 @@ const COMO_GANHAR_XP = [
   { rotulo: "Curso concluído", valor: XP_POR_CURSO }
 ];
 
-/* Painel "Seu nível" (docs/gamificacao/PROMPT-agente-barra-xp-mobile.md,
+/* Painel "Seu nível" (docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md,
    item 4) - aberto pelo chip de XP (ScreenIndicator.jsx, outras abas) ou
    pela linha de XP da saudacao (HomeScreen.jsx), ambos via o mesmo estado
    em AlunoWorkspace.jsx. So mostra o que calcularXp (shared/xp.js) ja

@@ -140,7 +140,7 @@ export function normalizarTermoBusca(valor) {
     .replace(/[̀-ͯ]/g, "");
 }
 
-// Chip de curso compacto (docs/redesign-mobile/PROMPT-agente-avaliacoes-
+// Chip de curso compacto (docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-
 // ajustes-1.md, item 3): corta na ultima palavra inteira que ainda cabe
 // antes de `max`, nunca no meio de uma palavra. So quando a 1a palavra
 // sozinha ja passa do limite, corta ela mesma no limite de caracteres -

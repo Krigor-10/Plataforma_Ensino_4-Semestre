@@ -25,7 +25,7 @@ function Passos({ titulo, passos, dica }) {
   );
 }
 
-/* Pagina publica /baixar (docs/baixar-app, aprovada em 02/12/2026): app
+/* Pagina publica /baixar (docs/historico/baixar-app, aprovada em 02/12/2026): app
    Android (APK) e app para Windows, com o passo a passo dos avisos de
    instalacao. Aberta sem login; a Home, o rodape e a barra lateral do aluno
    trazem para ca. */

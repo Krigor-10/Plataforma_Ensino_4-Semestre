@@ -40,7 +40,7 @@ function compararCursos(itemA, itemB) {
   return (Number(itemB.progresso) || 0) - (Number(itemA.progresso) || 0);
 }
 
-/* Vitrine de 1 coluna pra "meus cursos" na aba Cursos (docs/redesign-
+/* Vitrine de 1 coluna pra "meus cursos" na aba Cursos (docs/historico/redesign-
    mobile/PROMPT-agente-cursos-vitrine.md) - mesmo formato/estilo do
    Catalogo em vitrine (PROMPT-agente-catalogo-vitrine.md): chips por
    situacao + CartaoVitrineCurso.jsx compartilhado entre as duas telas. A

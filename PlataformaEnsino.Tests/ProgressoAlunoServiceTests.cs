@@ -197,7 +197,7 @@ public class ProgressoAlunoServiceTests
         Assert.Equal(StatusProgressoAprendizagem.Concluido, cursoProgresso.StatusProgresso);
     }
 
-    // docs/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
+    // docs/historico/certificados-mobile/PROMPT-agente-certificados-mobile.md, item 0:
     // concluir o ultimo conteudo do curso (curso so com conteudo, sem
     // avaliacao formal) emite o certificado automaticamente, sem o aluno
     // precisar abrir a tela de certificados.

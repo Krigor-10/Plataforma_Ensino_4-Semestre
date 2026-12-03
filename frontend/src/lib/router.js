@@ -8,7 +8,7 @@ export function readRoute(pathname = window.location.pathname) {
     return { kind: "home" };
   }
 
-  // Catalogo completo do visitante (docs/home-publica).
+  // Catalogo completo do visitante (docs/historico/home-publica).
   if (normalized === "/cursos") {
     return { kind: "catalogo" };
   }
@@ -22,7 +22,7 @@ export function readRoute(pathname = window.location.pathname) {
     return { kind: "privacidade" };
   }
 
-  // Download do app Android e do app para Windows (docs/baixar-app, 02/12/2026).
+  // Download do app Android e do app para Windows (docs/historico/baixar-app, 02/12/2026).
   if (normalized === "/baixar") {
     return { kind: "baixar" };
   }

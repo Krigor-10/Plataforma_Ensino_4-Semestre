@@ -10,7 +10,7 @@ namespace PlataformaEnsino.Tests.Integration;
 
 /// <summary>
 /// PUT /Cursos/{id} batendo no endpoint HTTP real - editar titulo e descricao
-/// e exclusivo do Admin (docs/fluxo-coordenador/partes/PARTE-2, a descricao
+/// e exclusivo do Admin (docs/historico/fluxo-coordenador/partes/PARTE-2, a descricao
 /// virou o texto de venda na home, definido junto do preco/modelo). Ver
 /// ApiWebApplicationFactory para o porque desse padrao de teste.
 /// </summary>

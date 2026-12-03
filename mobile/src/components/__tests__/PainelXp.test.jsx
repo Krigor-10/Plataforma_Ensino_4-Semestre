@@ -6,7 +6,7 @@ jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 })
 }));
 
-// docs/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 4 - os valores de
+// docs/historico/gamificacao/PROMPT-agente-barra-xp-mobile.md, item 4 - os valores de
 // "Como ganhar XP" vem das constantes de shared/xp.js, nao de numeros
 // fixos no componente (por isso o teste tambem importa de la, em vez de
 // escrever +10/+50/+200 direto).

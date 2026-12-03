@@ -25,7 +25,7 @@ function usePorPagina() {
   return porPagina;
 }
 
-/* Carrossel dos cursos em destaque da Home (docs/home-publica, decisao de
+/* Carrossel dos cursos em destaque da Home (docs/historico/home-publica, decisao de
    01/12): ate 6 cursos, 3 por vez; passa sozinho a cada 6 s e para com o
    mouse ou o foco em cima; setas, pontinhos e arrastar com o dedo. Com
    "reduzir movimento" ligado no sistema, nao passa sozinho nem anima. */

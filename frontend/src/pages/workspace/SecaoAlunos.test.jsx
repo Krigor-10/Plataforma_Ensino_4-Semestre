@@ -5,7 +5,7 @@ import { SecaoAlunos } from "./SecaoAlunos.jsx";
 import { ToastProvider } from "../../hooks/useToast.jsx";
 import { apiRequest } from "../../lib/api.js";
 
-// docs/alunos-admin/PROMPT-agente-tabela-alunos-igual-professores.md e
+// docs/historico/alunos-admin/PROMPT-agente-tabela-alunos-igual-professores.md e
 // PROMPT-agente-editar-e-inativar-aluno.md - estes testes cobrem a secao
 // "Testes" (Vitest) dos dois prompts.
 vi.mock("../../lib/api.js", async () => {

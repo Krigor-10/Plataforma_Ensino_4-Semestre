@@ -69,7 +69,7 @@ function renderWorkspace({ onNavigate, route, usuario = ADMIN }) {
   );
 }
 
-// Bug do commit 2324570, corrigido em seguida (docs/bugs/PROMPT-agente-rota-
+// Bug do commit 2324570, corrigido em seguida (docs/historico/bugs/PROMPT-agente-rota-
 // modulo-volta-sozinha.md): o efeito de rota canonica do WorkspaceScreen so
 // olhava section/param, entao cortava /modulos/:id de volta pra /app/cursos/:id
 // assim que a tela do modulo comecava a abrir.
@@ -111,7 +111,7 @@ describe("WorkspaceScreen - rota canonica preserva /modulos/:id", () => {
 });
 
 // Mesma regressao do bloco acima, pra rota da avaliacao em tela propria
-// (docs/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md).
+// (docs/historico/fluxo-coordenador/PROMPT-agente-avaliacao-tela-propria.md).
 describe("WorkspaceScreen - rota canonica preserva /avaliacoes/:id", () => {
   afterEach(() => {
     vi.clearAllMocks();

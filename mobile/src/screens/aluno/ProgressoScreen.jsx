@@ -26,7 +26,7 @@ const ABA_CERTIFICADOS_CONQUISTADOS = "conquistados";
 // Certificado" (Emitido, que formatarSeloSituacao() nao tem - aquela e so
 // pros 4 estados "em andamento" bloqueados) e "Nao iniciado" (0% de
 // progresso, que nem e um campo do servidor, e so uma leitura do
-// percentual). "Disponivel" (reserva antiga, ver docs/certificados-mobile)
+// percentual). "Disponivel" (reserva antiga, ver docs/historico/certificados-mobile)
 // cai no fallback "Em andamento": tecnicamente ja cumpriu tudo, mas sem
 // CertificadoEmitidoEm preenchido ainda, mostrar "🏆 Certificado" aqui
 // seria antecipar um dado que o servidor ainda nao gravou.
@@ -58,7 +58,7 @@ export function obterSeloCurso(situacao, percentual) {
   return { cor: cores.textoSuave, fundo: cores.bordaCartao, rotulo: "Em andamento" };
 }
 
-/* Visao geral direta (docs/redesign-mobile/PROMPT-agente-progresso-visao-
+/* Visao geral direta (docs/historico/redesign-mobile/PROMPT-agente-progresso-visao-
    geral.md): mesma ideia de Avaliacoes/Conteudos (resumo + cartao por
    curso + detalhe), so que agora a lista de cursos e a tela inicial - sem
    passo de SeletorCurso. cursoDetalheId controla so se o detalhe de um

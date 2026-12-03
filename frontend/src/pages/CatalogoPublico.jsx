@@ -10,7 +10,7 @@ import { apiRequest } from "../lib/api.js";
 import { TIPOS_CATALOGO, contarPorTipo, cursoDoTipo, filtrarPorBusca } from "../lib/catalogoPublico.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 
-/* Catalogo completo do visitante, rota /cursos (docs/home-publica; filtro por
+/* Catalogo completo do visitante, rota /cursos (docs/historico/home-publica; filtro por
    tipo + busca decididos em 01/12). Mesma regra de visibilidade da Home e do
    cadastro (isCursoVisivelNoCatalogoPublico) e mesmo cartao/detalhe. */
 export default function CatalogoPublico({ hasSession, isDemoMode, onNavigate }) {

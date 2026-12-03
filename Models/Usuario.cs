@@ -56,7 +56,7 @@ public abstract class Usuario
 
     public bool Ativo { get; private set; } = true;
 
-    // Inativacao administrativa (docs/alunos-admin/PROMPT-agente-editar-e-
+    // Inativacao administrativa (docs/historico/alunos-admin/PROMPT-agente-editar-e-
     // inativar-aluno.md, item A1) - hoje so usado por Aluno (InativarAsync/
     // ReativarAsync em AlunoService), mas vive na base Usuario porque
     // Desativar()/Ativar() ja sao da base. Professor/Coordenador continuam
@@ -193,7 +193,7 @@ public abstract class Usuario
     }
 
     /// <summary>
-    /// Inativacao administrativa de Aluno (docs/alunos-admin/PROMPT-agente-
+    /// Inativacao administrativa de Aluno (docs/historico/alunos-admin/PROMPT-agente-
     /// editar-e-inativar-aluno.md, item A1): registra quem inativou, quando e
     /// o motivo (obrigatorio, 5 a 300 caracteres apos o trim).
     /// </summary>

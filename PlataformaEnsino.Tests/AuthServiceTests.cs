@@ -122,7 +122,7 @@ public class AuthServiceTests
             () => service.LoginAsync(aluno.Email!, "Senha@123"));
     }
 
-    // docs/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A4:
+    // docs/historico/alunos-admin/PROMPT-agente-editar-e-inativar-aluno.md, item A4:
     // "pendente de liberacao" so pra quem nunca foi ativado (InativadoEm
     // nulo) - cadastro novo aguardando aprovacao, nunca teve acesso liberado.
     [Fact]
@@ -309,7 +309,7 @@ public class AuthServiceTests
             () => service.RedefinirSenhaAsync(string.Empty, "SenhaNova@123"));
     }
 
-    // Extraido de dentro de RedefinirSenhaAsync (docs/alunos-admin/PROMPT-
+    // Extraido de dentro de RedefinirSenhaAsync (docs/historico/alunos-admin/PROMPT-
     // agente-editar-e-inativar-aluno.md, item A1) pra ser reaproveitado por
     // AlunoService ao trocar o e-mail/inativar um aluno - cobre o metodo
     // isoladamente, sem precisar passar pelo fluxo de redefinicao de senha.

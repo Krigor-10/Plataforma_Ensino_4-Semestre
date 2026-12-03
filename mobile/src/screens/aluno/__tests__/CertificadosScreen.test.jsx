@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import CertificadosScreen from "../CertificadosScreen.jsx";
 
-// Abas no topo (docs/certificados-mobile/PROMPT-agente-certificados-abas-
+// Abas no topo (docs/historico/certificados-mobile/PROMPT-agente-certificados-abas-
 // topo.md) substituem as secoes empilhadas "Conquistados"/"Em andamento" -
 // estes testes cobrem exatamente a secao "Testes (jest)" do prompt.
 

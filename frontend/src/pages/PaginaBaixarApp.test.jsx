@@ -11,7 +11,7 @@ import { readRoute } from "../lib/router.js";
 
 const RELEASES = "https://github.com/Krigor-10/Plataforma_Ensino_4-Semestre/releases/latest/download/";
 
-// docs/baixar-app (02/12/2026): onde o aluno baixa o app pelo site.
+// docs/historico/baixar-app (02/12/2026): onde o aluno baixa o app pelo site.
 describe("Baixar o app", () => {
   test("links apontam para a Release mais nova do GitHub, com nome fixo", () => {
     expect(APP_ANDROID.url).toBe(`${RELEASES}CodeRyse.apk`);

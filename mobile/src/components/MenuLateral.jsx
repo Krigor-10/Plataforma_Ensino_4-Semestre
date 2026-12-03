@@ -10,7 +10,7 @@ import { usePausaRecarga } from "../lib/recargaAutomatica.js";
 
 const LARGURA_MENU = Math.min(320, Dimensions.get("window").width * 0.8);
 
-// Redesign (docs/redesign-mobile/PROMPT-agente-mobile.md, secao 1): o menu
+// Redesign (docs/historico/redesign-mobile/PROMPT-agente-mobile.md, secao 1): o menu
 // fica so com Meu perfil + Catalogo - Cursos e Certificados viraram abas da
 // bottom bar (ver AlunoTabsNavigator.jsx). A antiga tela "Cursos"
 // (CursosScreen.jsx, confirmar pagamento/ver matricula) foi removida na

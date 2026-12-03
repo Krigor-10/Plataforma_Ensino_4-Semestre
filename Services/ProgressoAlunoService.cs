@@ -16,7 +16,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
     // existentes (que instanciam ProgressoAlunoService direto, sem DI) a
     // passar um fake - em produção o ASP.NET Core sempre injeta o de
     // verdade via Program.cs. Quando nulo, a tentativa de emissao
-    // automatica (docs/certificados-mobile/PROMPT-agente-certificados-
+    // automatica (docs/historico/certificados-mobile/PROMPT-agente-certificados-
     // mobile.md, item 0) simplesmente nao dispara.
     public ProgressoAlunoService(PlataformaContext context, IAcessoAcademicoService acessoAcademicoService, ICertificadoService? certificadoService = null)
     {
@@ -232,7 +232,7 @@ public class ProgressoAlunoService : IProgressoAlunoService
         // So aqui (o professor mudou algo que pode ter liberado o ultimo
         // criterio) - nunca na migracao RecalcularProgressoDeCursosNaoEncerradosAsync
         // abaixo, que e so correcao de dados historicos e nao pode emitir
-        // certificado retroativo (docs/certificados-mobile/PROMPT-agente-
+        // certificado retroativo (docs/historico/certificados-mobile/PROMPT-agente-
         // certificados-mobile.md, item 0, "sem retroativo").
         if (_certificadoService is not null)
         {

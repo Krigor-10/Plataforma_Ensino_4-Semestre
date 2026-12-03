@@ -1,7 +1,7 @@
 import { TbInfoCircle } from "react-icons/tb";
 
 /* Faixa logo abaixo do cartao do curso (CartaoCursoModulo variante media) -
-   docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, item
+   docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, item
    1.2. A esquerda, uma frase curta de orientacao ("Proximo passo: ...",
    motivo da trava); a direita, os botoes da tela (no maximo 1 primario).
    Sem dica e sem botoes, nao desenha nada. */

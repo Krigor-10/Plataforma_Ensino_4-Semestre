@@ -1,7 +1,7 @@
 """Le blocos (paragrafos/figuras) dos PDFs em ordem de leitura, sem cabecalho/rodape."""
 import re, sys, pymupdf
 
-SRC = "E:/Projetos/Projetos/Projetos/Edtech/ConsoleApp3/docs/QuestoesCodeRyse/"
+SRC = "E:/Projetos/Projetos/Projetos/Edtech/ConsoleApp3/docs/referencias/QuestoesCodeRyse/"
 ARQ = {"ia": "Apostila - Inteligência Artificial.pdf", "b1": "QuestoesBanco1.pdf",
        "b2": "QuestoesBanco2.pdf", "b3": "QuestoesBanco3.pdf"}
 BULLETS = "\uf0b7\uf0a7\uf0d8\uf076\u25aa\u25cf"

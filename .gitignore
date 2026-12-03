@@ -386,3 +386,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Configuração local do Claude Code (settings.local.json, worktrees de agentes)
+.claude/
+
+# Backups automáticos dos diagramas do Astah (ficam só no disco)
+*_backup_*.asta

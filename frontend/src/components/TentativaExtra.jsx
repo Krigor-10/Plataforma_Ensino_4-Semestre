@@ -7,7 +7,7 @@ import { ApiError } from "../lib/api.js";
 import { formatMoney } from "../lib/format.js";
 import { comprarTentativaExtra } from "../lib/tentativaExtraApi.js";
 
-/* Tentativa extra paga (30/11, docs/tentativa-extra/PROPOSTA-tentativa-
+/* Tentativa extra paga (30/11, docs/historico/tentativa-extra/PROPOSTA-tentativa-
    extra-paga-2026-11-30.md). O servidor ja manda pronto na avaliacao do
    aluno: reprovada, podeComprarTentativaExtra, precoTentativaExtra,
    tentativasExtrasCompradas e maximoTentativasExtras. */

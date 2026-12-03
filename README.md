@@ -258,7 +258,22 @@ mobile/         App Expo/React Native
 desktop/        Empacotamento Electron
 shared/         Código JS compartilhado entre frontend e mobile (cliente de API, sessão)
 PlataformaEnsino.Tests/  Testes automatizados (xUnit)
+infra/          Infraestrutura como código (Bicep) e guia de deploy na Azure
+tools/          Scripts auxiliares (carga dos cursos de teste)
+docs/           Documentação de desenvolvimento (ver docs/README.md)
+PIM 4°SEM/      Entregáveis acadêmicos do PIM IV (documentação, diagramas UML, scripts do banco)
 ```
+
+## 📚 Documentação do PIM IV
+
+Os documentos finais ficam em [`PIM 4°SEM/Documentação`](PIM%204°SEM/Documentação):
+
+| Documento | Conteúdo |
+|---|---|
+| [Banco de Dados — CodeRyse Academy (PDF)](PIM%204°SEM/Documentação/Banco%20de%20Dados/Banco%20de%20Dados%20—%20CodeRyse%20Academy.pdf) | Modelo conceitual (MER), modelo lógico (DER), modelo físico e dicionário de dados das 39 tabelas |
+| [Documentação Técnica — CodeRyse Academy (PDF)](PIM%204°SEM/Documentação/Documentação%20Técnica/Documentação%20Técnica%20—%20CodeRyse%20Academy.pdf) | Arquitetura, backend, segurança, site, app mobile, app desktop, IA, fluxos, permissões, testes e deploy |
+
+Também em `PIM 4°SEM/`: os diagramas UML do Astah (`Diagramas UML/`), o script completo do banco (`script-banco-dados-completo.sql`), as procedures e triggers (`procedures-triggers.sql`) e o texto de cada etapa (`etapa*.md`).
 
 ## 🧪 Testes
 

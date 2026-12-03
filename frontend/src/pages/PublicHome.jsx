@@ -16,7 +16,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 
 const ICONE_PILAR = { ia: TbSparkles, certificado: TbCertificate, progresso: TbChartBar };
 
-/* Home publica (docs/home-publica, decisoes de 11/11 e 01/12): vitrine curta
+/* Home publica (docs/historico/home-publica, decisoes de 11/11 e 01/12): vitrine curta
    focada em ver e comprar cursos. Topo mais baixo; logo abaixo, os cursos em
    destaque (destacados pelo Admin + publicados mais novos, ate 6) num
    carrossel com filtro por tipo; "Ver catalogo completo" leva para /cursos;

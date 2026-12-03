@@ -316,7 +316,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
         const pagamentosDaMatricula = matricula ? (pagamentosPorMatriculaId.get(matricula.id) || []) : [];
         const pagamentoPago = pagamentosDaMatricula.find((pagamento) => pagamento.status === PAGAMENTO_PAGO);
         const pagamentoPendente = pagamentosDaMatricula.find((pagamento) => pagamento.status === PAGAMENTO_PENDENTE);
-        // "N de M modulos" da vitrine (docs/redesign-mobile/PROMPT-agente-
+        // "N de M modulos" da vitrine (docs/historico/redesign-mobile/PROMPT-agente-
         // cursos-vitrine.md, item 2) - mesma conta de modulosTotal/
         // modulosConcluidos de resumoCurso (cabecalho da trilha), reaplicada
         // aqui por curso pra nao exigir endpoint novo.
@@ -498,7 +498,7 @@ export default function ConteudosScreen({ onRecarregar, onSessionExpired, snapsh
   // - com o visualizador aberto por mais tempo, um avanco/retrocesso que
   // peca um pedaco novo do video pode cair com o token ja vencido. Recalcula
   // o link (token mais recente, ja renovado em segundo plano pelo refresh
-  // token) e tenta de novo UMA vez so (docs/bugs/PROMPT-agente-video-nao-
+  // token) e tenta de novo UMA vez so (docs/historico/bugs/PROMPT-agente-video-nao-
   // carrega-producao.md). useVideoPlayer recria o player sozinho quando a
   // URL muda (ver expo-video), retomando a posicao via VisualizadorVideo.
   async function recarregarVideoAposErro() {
@@ -1184,7 +1184,7 @@ const estilos = StyleSheet.create({
   // Recuo alinhado ao inicio do texto do item pai (quadrado 34 + gap md), nao
   // a borda do card — mesmo recuo pra todo quiz vinculado a um conteudo.
   linhaRecuada: { paddingLeft: 14 + 34 + espacamentos.md },
-  // Conector em "L" do quiz vinculado (docs/TelaConteudosAlunos/PROMPT-
+  // Conector em "L" do quiz vinculado (docs/historico/TelaConteudosAlunos/PROMPT-
   // agente-quiz-vinculado-ordem-estrita.md, item 4): desce do centro do
   // icone do conteudo de cima e entra no icone do quiz. Decorativo.
   conectorVinculo: {

@@ -7,7 +7,7 @@ using PlataformaEnsino.API.Models;
 namespace PlataformaEnsino.API.Services;
 
 /// <summary>
-/// Tentativa extra paga (30/11, docs/tentativa-extra/). Decisoes do usuario:
+/// Tentativa extra paga (30/11, docs/historico/tentativa-extra/). Decisoes do usuario:
 /// vale em todos os cursos (inclusive Gratuito); preco unico da plataforma,
 /// definido pelo Admin; ate 2 por avaliacao, sem espera; ninguem libera de
 /// graca. So Prova/Exercicio (quiz e formativo, nao conta pra media). Vale a

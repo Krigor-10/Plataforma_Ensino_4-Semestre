@@ -28,7 +28,7 @@ function renderSecaoCursos(props = {}) {
   );
 }
 
-// Rodada 2 do filtro de Cursos do Admin (docs/bugs/PROMPT-agente-filtros-
+// Rodada 2 do filtro de Cursos do Admin (docs/historico/bugs/PROMPT-agente-filtros-
 // cursos-admin-rodada2.md): 3 itens fixos (Coordenador/Modelo/Limpar), sem
 // chip solto, sem o filtro de Modelo sumindo nas abas de venda.
 describe("SecaoCursos - filtros do Admin (rodada 2)", () => {

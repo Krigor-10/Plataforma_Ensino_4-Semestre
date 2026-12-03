@@ -5,7 +5,7 @@ import Modal from "./Modal.jsx";
 import { formatMoney } from "../lib/format.js";
 
 /* Detalhe do curso nas paginas publicas (Home e /cursos), extraido de
-   PublicHome.jsx para as duas usarem o mesmo (docs/home-publica). */
+   PublicHome.jsx para as duas usarem o mesmo (docs/historico/home-publica). */
 export default function ModalCursoPublico({ curso, onComprar, onFechar }) {
   if (!curso) {
     return null;

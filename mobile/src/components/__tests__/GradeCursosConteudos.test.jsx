@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import GradeCursosConteudos from "../GradeCursosConteudos.jsx";
 
-// Vitrine de "meus cursos" (docs/redesign-mobile/PROMPT-agente-cursos-
+// Vitrine de "meus cursos" (docs/historico/redesign-mobile/PROMPT-agente-cursos-
 // vitrine.md) - estes testes cobrem exatamente a secao "Testes (jest)" do
 // prompt.
 

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace PlataformaEnsino.API.Models;
 
-// Tentativa extra paga (30/11, docs/tentativa-extra/PROPOSTA-tentativa-extra-
+// Tentativa extra paga (30/11, docs/historico/tentativa-extra/PROPOSTA-tentativa-extra-
 // paga-2026-11-30.md): quando o aluno usa todas as tentativas de uma Prova/
 // Exercicio e a melhor nota fica abaixo de 7,0, ele pode comprar ate 2
 // tentativas a mais. Cada compra libera UMA tentativa (soma em

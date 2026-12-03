@@ -4,7 +4,7 @@ import { ROUTES } from "../../../lib/routes.js";
 
 // CustomTabBar testado isolado do NavigationContainer: react-navigation
 // passa `state`/`navigation` desse mesmo formato pra prop `tabBar` (ver
-// docs/redesign-mobile/PROMPT-agente-barra-navegacao-quadrado-roxo.md,
+// docs/historico/redesign-mobile/PROMPT-agente-barra-navegacao-quadrado-roxo.md,
 // secao "Testes").
 jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 20, left: 0, right: 0 })

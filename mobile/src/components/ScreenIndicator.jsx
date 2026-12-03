@@ -20,7 +20,7 @@ import { cores, espacamentos, raios } from "../lib/theme.js";
    com header totalmente customizado. Sem isso, a faixa aparecia clara/fora
    do tema escuro mesmo com o texto certo por cima.
 
-   Regra (docs/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item
+   Regra (docs/historico/redesign-mobile/PROMPT-agente-avaliacoes-ajustes-1.md, item
    6): este titulo e o UNICO "onde estou" grande das 5 telas de aba
    (Inicio/Cursos/Avaliacoes/Progresso/Certificados) - nenhuma delas repete
    um titulo grande igual "Avaliações"/"Progresso"/"Cursos" logo abaixo
@@ -28,7 +28,7 @@ import { cores, espacamentos, raios } from "../lib/theme.js";
    continuam com titulo proprio do CONTEUDO (nome do curso, "CURSO" + nome
    do modulo...), que nao e repeticao do nome da aba. */
 // O placeholder de medalha (so o icone, sem numero nenhum atras) foi
-// trocado pelo chip de XP real (docs/gamificacao/PROMPT-agente-barra-xp-
+// trocado pelo chip de XP real (docs/historico/gamificacao/PROMPT-agente-barra-xp-
 // mobile.md, item 3) - `xp` vem de calcularXp (shared/xp.js), calculado
 // uma unica vez em AlunoWorkspace.jsx e repassado via AlunoHeaderBar.jsx.
 // Sem `xp` (aluno sem matricula liberada, ou na aba Inicio - que mostra o

@@ -287,7 +287,7 @@ public class CertificadoService : ICertificadoService
     {
         // Certificado ja emitido vale pra sempre - uma avaliacao nova
         // publicada depois nao pode tirar um certificado que ja foi
-        // entregue (docs/certificados-mobile/PROMPT-agente-certificados-
+        // entregue (docs/historico/certificados-mobile/PROMPT-agente-certificados-
         // mobile.md, item 1/Causa 1). Nenhum outro sinal importa nesse caso.
         if (matricula.CertificadoEmitidoEm is not null)
         {
@@ -491,7 +491,7 @@ public class CertificadoService : ICertificadoService
         // Mesmo short-circuit de ObterSinaisAsync: certificado ja emitido
         // devolve sem checar pendencia nenhuma - EmitirCertificadoAsync (que
         // usa este metodo) fica idempotente mesmo quando uma avaliacao nova
-        // some depois (docs/certificados-mobile/PROMPT-agente-certificados-
+        // some depois (docs/historico/certificados-mobile/PROMPT-agente-certificados-
         // mobile.md, item 2).
         if (matricula.CertificadoEmitidoEm is not null)
         {

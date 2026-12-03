@@ -3,7 +3,7 @@ using PlataformaEnsino.API.Models;
 namespace PlataformaEnsino.API.Interfaces;
 
 /// <summary>
-/// Contagens de tudo que prende a exclusao de um modulo (docs/TelaConteudosProfessor/
+/// Contagens de tudo que prende a exclusao de um modulo (docs/historico/TelaConteudosProfessor/
 /// PROMPT-agente-excluir-modulo-vazio.md). Substitui o antigo PossuiDependenciasAsync
 /// (so true/false) - aqui da pra montar uma mensagem especifica do que precisa sair
 /// do caminho antes.

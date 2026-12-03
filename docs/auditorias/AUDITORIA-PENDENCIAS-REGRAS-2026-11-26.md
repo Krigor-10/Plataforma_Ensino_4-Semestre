@@ -75,8 +75,8 @@ Há **três regras escritas** e elas não são a mesma:
 
 | Data | Regra | Onde está |
 |---|---|---|
-| 11/11 (aplicada) | **Gratuito** concluído → encerrado → Admin transforma em **pacote pago**. "O Acompanhado continua igual." | `docs/fluxo-venda-cursos/PROMPT-agente-fluxo-curso-gratuito-para-pacote.md` |
-| 25/11 (não aplicada) | **Gratuito e Pago chegam completos**: professor monta, conclui, **Admin publica** ("Publicar no catálogo" / "Colocar à venda"). Acompanhado não muda. | `docs/fluxo-venda-cursos/PROMPT-agente-gratuito-e-pago-ja-completos.md` |
+| 11/11 (aplicada) | **Gratuito** concluído → encerrado → Admin transforma em **pacote pago**. "O Acompanhado continua igual." | `docs/historico/fluxo-venda-cursos/PROMPT-agente-fluxo-curso-gratuito-para-pacote.md` |
+| 25/11 (não aplicada) | **Gratuito e Pago chegam completos**: professor monta, conclui, **Admin publica** ("Publicar no catálogo" / "Colocar à venda"). Acompanhado não muda. | `docs/historico/fluxo-venda-cursos/PROMPT-agente-gratuito-e-pago-ja-completos.md` |
 | 26/11 (este pedido) | **Acompanhado** concluído → encerrado → Admin transforma em **Pago/Pacote ou Gratuito** → publica → À venda → Fora de venda | Item 11 deste pedido |
 
 O código implementa **só a de 11/11**.
@@ -657,7 +657,7 @@ Está acima. O que **não foi decidido** por você está nas decisões F1–F3.
 
 **Classificação:** **IMPLEMENTADO CORRETAMENTE** (em 26/11, **ainda sem commit**)
 
-- **Aplicado** pela sessão do Claude Code em 26/11, seguindo `docs/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md`, nos 4 itens:
+- **Aplicado** pela sessão do Claude Code em 26/11, seguindo `docs/historico/TelaConteudosAlunos/PROMPT-agente-quiz-vinculado-ordem-estrita.md`, nos 4 itens:
   - servidor: o quiz vinculado libera com o conteúdo-pai (`LiberacaoAvaliacoesInfo.ConteudosConcluidos`, `AvaliacaoService.AvaliacaoLiberadaPorProgresso`);
   - web: bloqueio em ordem e motivo "Responda o quiz acima para liberar" (`TelaModuloGestaoAluno.montarItensOrdenadosAluno`);
   - recuo com conector e "↳ Quiz sobre…" nos 3 perfis (`PainelItensModulo`);
@@ -874,4 +874,4 @@ Servidor recusou o refresh (inativado, expirou, revogado) → login normal com s
 
 **Todas as decisões deste pedido foram tomadas em 26/11** (D1–D10 + D6b + D8b, E1–E3, F0–F3, G1–G2, H1–H2) e estão registradas em cada bloco. Nenhum item ficou com regra de negócio em aberto.
 
-> **Atenção para a implementação:** as decisões D2/D3 mudam a regra do prompt `docs/fluxo-venda-cursos/PROMPT-agente-gratuito-e-pago-ja-completos.md` (25/11). Ele precisa ser **atualizado** antes de ser aplicado (passa a incluir o curso convertido e a aba "Encerrados" como "precisa de ação do Admin").
+> **Atenção para a implementação:** as decisões D2/D3 mudam a regra do prompt `docs/historico/fluxo-venda-cursos/PROMPT-agente-gratuito-e-pago-ja-completos.md` (25/11). Ele precisa ser **atualizado** antes de ser aplicado (passa a incluir o curso convertido e a aba "Encerrados" como "precisa de ação do Admin").

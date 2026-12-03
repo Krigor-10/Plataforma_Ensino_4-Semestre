@@ -6,7 +6,7 @@ import { enviarMensagemVisitanteStream, obterDisponibilidadeAssistenteVisitante 
 import { limparMarcadoresAssistente, renderizarTextoComNegrito } from "../../lib/textoComNegrito.jsx";
 
 /* Assistente CodeRyse para o VISITANTE (Home, Entrar e Cadastro, sem login;
-   pendencia 14 de 30/11, docs/chatbot-home-publica). Mesmo botao e mesmo
+   pendencia 14 de 30/11, docs/historico/chatbot-home-publica). Mesmo botao e mesmo
    visual do assistente do aluno (BotaoAssistente + classes assistente-
    painel__*), mas sem conta: nada de "Meus chamados", feedback ou historico
    no servidor. A conversa fica so nesta aba do navegador (sessionStorage),

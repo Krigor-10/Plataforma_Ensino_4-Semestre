@@ -91,7 +91,7 @@ public class UploadsEndpointIntegrationTests : IClassFixture<ApiWebApplicationFa
         Assert.NotEqual(HttpStatusCode.Forbidden, resposta.StatusCode);
     }
 
-    // docs/bugs/PROMPT-agente-video-nao-carrega-producao.md: sem Range (206)
+    // docs/historico/bugs/PROMPT-agente-video-nao-carrega-producao.md: sem Range (206)
     // o player de video fica parado em 0:00. "/uploads/cursos" e publico, o
     // que deixa testar sem precisar de token.
     [Fact]

@@ -4,7 +4,7 @@ import CartaoCursoModulo from "./CartaoCursoModulo.jsx";
 
 const CURSO = { id: 1, titulo: "Curso Teste", descricao: "Descricao do curso", imagemUrl: "" };
 
-// docs/TelaConteudosAlunos/PROMPT-agente-tela-modulo-redundancias-e-icones.md,
+// docs/historico/TelaConteudosAlunos/PROMPT-agente-tela-modulo-redundancias-e-icones.md,
 // item 1: na variante media, o selo tinha que aparecer em um lugar so - sem
 // kpis (Professor/Aluno) so no canto, com kpis (Coordenador/Admin, e agora
 // Progresso do aluno) so na linha da barra, porque o canto e dos KPIs.
@@ -34,7 +34,7 @@ describe("CartaoCursoModulo - variante media, selo em um lugar so", () => {
   });
 });
 
-// docs/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 1.1.
+// docs/historico/TelaConteudosProfessor/PROMPT-agente-cabecalho-curso-5-telas.md, 1.1.
 describe("CartaoCursoModulo - rotulo e seloElemento", () => {
   test("rotulo padrao e 'Curso' e pode ser trocado", () => {
     const { rerender } = render(<CartaoCursoModulo curso={CURSO} percentual={10} variante="medio" />);

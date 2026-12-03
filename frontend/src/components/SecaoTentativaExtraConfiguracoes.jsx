@@ -7,7 +7,7 @@ import { ApiError } from "../lib/api.js";
 import { atualizarPrecoTentativaExtra, obterPrecoTentativaExtra } from "../lib/tentativaExtraApi.js";
 
 /**
- * Preco da tentativa extra paga (30/11, docs/tentativa-extra/): valor unico
+ * Preco da tentativa extra paga (30/11, docs/historico/tentativa-extra/): valor unico
  * para a plataforma toda, que so o Admin define (Meu perfil > Configuracoes,
  * junto com o Assistente). Vale para as proximas compras.
  */

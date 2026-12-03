@@ -93,7 +93,7 @@ function montarResumoCurso(modulosOrdenados, conteudos, avaliacoes) {
   return { percentualPublicado, totalRascunhos };
 }
 
-/* Tela do modulo do professor (docs/TelaConteudosProfessor/PROMPT-agente-
+/* Tela do modulo do professor (docs/historico/TelaConteudosProfessor/PROMPT-agente-
    tela-modulo-lista-e-janela.md + correcoes-1.md, itens 7-8): cartao do
    curso em linha compacta + painel do modulo com linhas grandes, ocupando a
    largura toda (sem coluna de modulos nem seletor) - clicar numa linha abre
@@ -182,7 +182,7 @@ export default function TelaModuloGestaoProfessor({
   // `setCarregandoQuestoesId` disparar o efeito de novo, cuja limpeza
   // cancelava (`ativo = false`) a requisicao que tinha acabado de comecar -
   // a resposta chegava depois mas era descartada, e o "Carregando..." ficava
-  // preso pra sempre (docs/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
+  // preso pra sempre (docs/historico/TelaConteudosProfessor/PROMPT-agente-tela-modulo-
   // correcoes-1.md, item 1). A resposta agora e sempre gravada quando chega
   // (o item aberto pode ja ter mudado - tudo bem, o Map guarda por quizId),
   // so nao mexe em estado se o COMPONENTE foi desmontado.
